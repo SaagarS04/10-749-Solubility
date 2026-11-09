@@ -1,0 +1,19 @@
+# Stage 2 split definitions. Splits are computed once (make splits) and reused by every model.
+inner_validation_fraction: 0.10     # held out of each training fold, same split type, for early stopping / HP selection
+
+random:
+  # The team's scheme (benchmark_aqueous_count_regression.py): default_rng(seed); per repeat
+  # outer[r, rng.permutation(N_full)] = arange(N_full) % n_folds on the full prepare_water population,
+  # then restricted to the cohort. On v20 this must reproduce results/.../folds.csv and folds.json.
+  seed: 20261022
+  n_folds: 5
+  repeats: 5                        # all 5 repeats for cheap models; repeat 0 only for Chemprop, GNN, LoRA
+
+scaffold:
+  n_folds: 5
+  seed: 20261022                    # inner-validation group shuffling only; fold assignment is deterministic
+  shuffle_inner_groups: true
+
+size:
+  test_fraction: 0.20               # largest 20 % by heavy-atom count
+  seed: 20261022

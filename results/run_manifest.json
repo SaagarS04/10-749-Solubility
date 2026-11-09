@@ -375,6 +375,35 @@
           "aqueous-count-regression/molecules.csv"
         ]
       }
+    },
+    "splits": {
+      "timestamp": "2026-11-09T13:51:48",
+      "main_version": "v22",
+      "config": {
+        "inner_validation_fraction": 0.1,
+        "random": {
+          "seed": 20261022,
+          "n_folds": 5,
+          "repeats": 5
+        },
+        "scaffold": {
+          "n_folds": 5,
+          "seed": 20261022,
+          "shuffle_inner_groups": true
+        },
+        "size": {
+          "test_fraction": 0.2,
+          "seed": 20261022
+        }
+      },
+      "team_fold_verification_v20": {
+        "folds_csv_identical": true,
+        "folds_csv_disagreements": 0,
+        "folds_json_entries": 100,
+        "folds_json_mismatched_entries": 0,
+        "passed": true
+      },
+      "wall_clock_seconds": 0.3
     }
   }
 }

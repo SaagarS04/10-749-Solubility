@@ -1,7 +1,7 @@
 # PROGRESS.md — 10-749 frontier-model latents for aqueous solubility
 
 Agent log. Newest material at the top of each section. Spec: `AGENT_PLAN.MD`.
-Status (2026-11-09): **Stage 1 complete; Stage 2 (splits) in progress.**
+Status (2026-11-09): **Stages 0–2 complete; Stage 3 (baselines) in progress.**
 
 ---
 
@@ -36,6 +36,33 @@ Status (2026-11-09): **Stage 1 complete; Stage 2 (splits) in progress.**
    below the 15 % threshold). Main experiments will run on v2.2, with the v2.0 reproduction as the pipeline check.
 
 ---
+
+## Stage 2 — Splits (DONE 2026-11-09, ~45 min wall-clock, < 1 s compute)
+
+Deliverables: `src/solu/splits/make_splits.py`, `configs/splits.yaml`, `tests/test_splits.py`;
+outputs `splits/{random,scaffold,size}_{v20,v22}.json` (+ unsuffixed copies = v22), `results/split_stats.csv`.
+Each fold stores `train`, `val` (≈ 10 % inner validation, same split type) and `test` as InChIKey lists.
+
+### ⛔ Gate: random folds reproduce the team's folds — **PASSED**
+Rebuilt with `default_rng(20261022)` on the full prepare_water population and restricted to the cohort:
+identical to `aqueous-count-regression/folds.csv` (0 disagreements over 5 repeats × 10,421 rows) and to all
+100 `training_indices`/`test_indices` entries of `expanded-nannoolal-regression/folds.json`.
+
+### Split facts (v2.2)
+- **random**: 5 × 5 folds, test sizes 1,783–1,833. ~104 InChIKey-connectivity collisions per fold
+  (stereo/tautomer siblings split across train/test) and ~309 shared scaffolds — expected for a molecule split.
+- **scaffold**: greedy largest-first, scaffold-disjoint (verified). Test sizes 2,261 / 1,736 / 1,696 / 1,696 / 1,695.
+  Because the plan assigns whole scaffold groups largest-first, **fold 0's test set is the entire acyclic group
+  (2,261 molecules, 1 "scaffold") and fold 1's is one giant scaffold (1,736 molecules, benzene-type)**; folds 2–4
+  hold ~600 scaffolds each. Test-fold logS means range −1.88 … −4.22, so this split is a genuine distribution
+  shift and per-fold variance will be large. This follows §5 Stage 2 exactly; flagging it so nobody is surprised
+  by wide fold std on the scaffold split. Connectivity collisions: 0–1 per fold.
+- **size**: test = 1,817 molecules with ≥ 22 heavy atoms (train median 13, test median 26; test logS mean −4.77
+  vs train −2.55). Scaffolds are shared across the boundary by design.
+- Inner validation for the scaffold split holds out whole scaffold groups; a first version let the 2,261-molecule
+  acyclic group fall into one fold's validation set (34 %). Fixed by skipping groups that would overshoot the 10 %
+  target by > 5 %; validation fractions are now 9.6–10.2 %.
+- Tests: **33 passed**.
 
 ## Stage 1 — Cohort (DONE 2026-11-09, ~1 h wall-clock, 21 s compute)
 

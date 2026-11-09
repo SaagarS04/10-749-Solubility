@@ -16,6 +16,7 @@ PY = sys.executable
 TARGETS = {
     "acquire": [[PY, "src/solu/data/acquire.py"]],
     "data": [[PY, "src/solu/data/build_cohort.py"], [PY, "src/solu/data/noise_floor.py"]],
+    "splits": [[PY, "src/solu/splits/make_splits.py"]],
     "test": [[PY, "-m", "pytest", "tests/", "-q"]],
     # Later stages are added as they are implemented (see PROGRESS.md).
 }

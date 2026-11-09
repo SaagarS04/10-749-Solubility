@@ -14,7 +14,10 @@ data:
 	$(PY) src/solu/data/build_cohort.py
 	$(PY) src/solu/data/noise_floor.py
 
-splits baselines extract probes lora analysis figures report:
+splits:
+	$(PY) src/solu/splits/make_splits.py
+
+baselines extract probes lora analysis figures report:
 	@echo "target '$@' is implemented in a later stage (see PROGRESS.md)"; exit 1
 
 test:
