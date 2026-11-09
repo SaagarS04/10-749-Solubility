@@ -1,0 +1,303 @@
+{
+  "project": "10-749 frontier-model latents for aqueous solubility",
+  "stages": {
+    "acquire": {
+      "date": "2026-11-09",
+      "timestamp": "2026-11-09T13:34:18",
+      "python": "3.11.9",
+      "platform": "Windows-10-10.0.26200-SP0",
+      "team_repo": {
+        "url": "https://github.com/pfdsim/pfdsim.git",
+        "dest": "external/pfdsim",
+        "commit": "cc6b9c6aeee7c764eee47fbaa2e94a79abd287e2",
+        "commit_date": "2026-10-31T01:21:09-04:00",
+        "clean_worktree": true,
+        "eol_mismatches": 0,
+        "pinned_commit_ok": true
+      },
+      "team_files": [
+        {
+          "src": "solubility/data/curated-solubility-dataset.csv",
+          "dest": "data/raw/aqsoldb.csv",
+          "sha256": "7c47e021d03a5720f53cfddb7aef90c8911ea276a36306c839798733d8630332",
+          "original": {
+            "name": "AqSolDB (Sorkun, Khetan & Er 2019)",
+            "url": "https://doi.org/10.7910/DVN/OVHAW8",
+            "dataverse_file_id": 3407241,
+            "dataverse_md5": "02f732e52de921b8adaf4ef03cf747bf"
+          },
+          "expected_columns": [
+            "ID",
+            "Name",
+            "InChI",
+            "InChIKey",
+            "SMILES",
+            "Solubility",
+            "SD",
+            "Ocurrences",
+            "Group"
+          ],
+          "dest_abs": "C:\\Users\\saaga\\Downloads\\10749 Project\\data\\raw\\aqsoldb.csv",
+          "bytes": 3750208,
+          "rows": 9982,
+          "n_columns": 26,
+          "md5": "02f732e52de921b8adaf4ef03cf747bf",
+          "source_sha256": "7c47e021d03a5720f53cfddb7aef90c8911ea276a36306c839798733d8630332"
+        },
+        {
+          "src": "solubility/data/BigSolDBv2.0.csv",
+          "dest": "data/raw/BigSolDBv2.0.csv",
+          "sha256": "879f55f39db977e295c705e304d011d89d6e10da1daaa3f069181108c1de38b0",
+          "original": {
+            "name": "BigSolDB 2.0",
+            "url": "https://doi.org/10.5281/zenodo.15094979",
+            "zenodo_record": 15094979,
+            "zenodo_md5": "1e6d8a510387746e9faab5f39dc46317"
+          },
+          "expected_columns": [
+            "SMILES_Solute",
+            "Temperature_K",
+            "Solvent",
+            "SMILES_Solvent",
+            "Solubility(mole_fraction)",
+            "Solubility(mol/L)",
+            "LogS(mol/L)",
+            "Compound_Name",
+            "CAS",
+            "PubChem_CID",
+            "FDA_Approved",
+            "Source"
+          ],
+          "dest_abs": "C:\\Users\\saaga\\Downloads\\10749 Project\\data\\raw\\BigSolDBv2.0.csv",
+          "bytes": 18280116,
+          "rows": 103944,
+          "n_columns": 12,
+          "md5": "1e6d8a510387746e9faab5f39dc46317",
+          "source_sha256": "879f55f39db977e295c705e304d011d89d6e10da1daaa3f069181108c1de38b0"
+        },
+        {
+          "src": "solubility/data/BigSolDBv2.0_densities.csv",
+          "dest": "data/raw/BigSolDBv2.0_densities.csv",
+          "sha256": "02226420d9fb3294cb32211dac7f6ff7fa067511924afdb9f1893af1e334aac6",
+          "original": {
+            "name": "BigSolDB 2.0 densities",
+            "url": "https://doi.org/10.5281/zenodo.15094979",
+            "zenodo_record": 15094979,
+            "zenodo_md5": "059ae2deadb2ad1523fd4e24b2c88133"
+          },
+          "dest_abs": "C:\\Users\\saaga\\Downloads\\10749 Project\\data\\raw\\BigSolDBv2.0_densities.csv",
+          "bytes": 120029,
+          "rows": 2210,
+          "n_columns": 4,
+          "md5": "059ae2deadb2ad1523fd4e24b2c88133",
+          "source_sha256": "02226420d9fb3294cb32211dac7f6ff7fa067511924afdb9f1893af1e334aac6"
+        }
+      ],
+      "zenodo": {
+        "name": "BigSolDB 2.2",
+        "record": 22648301,
+        "doi": "10.5281/zenodo.22648301",
+        "concept_doi": "10.5281/zenodo.15094978",
+        "title": "BigSolDB 2.2: A Comprehensive Dataset of Solubility Values for Organic Compounds in Organic Solvents and Water at Various Temperatures",
+        "publication_date": "2026-09-07",
+        "is_latest_version": true,
+        "api_reachable": true,
+        "files": [
+          {
+            "name": "BigSolDBv2.2.csv",
+            "dest": "data/raw/BigSolDBv2.2.csv",
+            "md5": "a1e12ae9575319ac4f89fea6a63a6422",
+            "sha256": "6b63f86601369f92530bedf6b93c3fb92a2731390b28a0aabf55ad005acba401",
+            "expected_columns": [
+              "SMILES_Solute",
+              "Temperature_K",
+              "Solvent",
+              "SMILES_Solvent",
+              "Solubility(mole_fraction)",
+              "Solubility(mol/L)",
+              "LogS(mol/L)",
+              "LogS(mole_fraction)",
+              "Compound_Name",
+              "CAS",
+              "PubChem_CID",
+              "FDA_Approved",
+              "Source",
+              "solid_form_label"
+            ],
+            "dest_abs": "C:\\Users\\saaga\\Downloads\\10749 Project\\data\\raw\\BigSolDBv2.2.csv",
+            "bytes": 24678209,
+            "rows": 125752,
+            "n_columns": 14,
+            "zenodo_md5_matches": true
+          },
+          {
+            "name": "BigSolDBv2.2_densities.csv",
+            "dest": "data/raw/BigSolDBv2.2_densities.csv",
+            "md5": "059ae2deadb2ad1523fd4e24b2c88133",
+            "sha256": "02226420d9fb3294cb32211dac7f6ff7fa067511924afdb9f1893af1e334aac6",
+            "dest_abs": "C:\\Users\\saaga\\Downloads\\10749 Project\\data\\raw\\BigSolDBv2.2_densities.csv",
+            "bytes": 120029,
+            "rows": 2210,
+            "n_columns": 4,
+            "zenodo_md5_matches": true
+          },
+          {
+            "name": "BigSolDBv2.2_methods.csv",
+            "dest": "data/raw/BigSolDBv2.2_methods.csv",
+            "md5": "4e7a688055d0e8ebf4c8c3a202b29b7c",
+            "sha256": "1ed6e3aadfd6095c4ff3e5f9307087ba7ec4a688201b94e8b5efc4827a635eae",
+            "dest_abs": "C:\\Users\\saaga\\Downloads\\10749 Project\\data\\raw\\BigSolDBv2.2_methods.csv",
+            "bytes": 164212,
+            "rows": 1842,
+            "n_columns": 10,
+            "zenodo_md5_matches": true
+          },
+          {
+            "name": "BigSolDBv2.2_solid_forms.csv",
+            "dest": "data/raw/BigSolDBv2.2_solid_forms.csv",
+            "md5": "3a077abad5373f52341f7915a9a38757",
+            "sha256": "e2f62971eb32a6806daac6da4e2d39a029235b496452c4d2e03cfdf4d9df2584",
+            "dest_abs": "C:\\Users\\saaga\\Downloads\\10749 Project\\data\\raw\\BigSolDBv2.2_solid_forms.csv",
+            "bytes": 429267,
+            "rows": 2295,
+            "n_columns": 15,
+            "zenodo_md5_matches": true
+          },
+          {
+            "name": "BigSolDBv2.2_gamma.csv",
+            "dest": "data/raw/BigSolDBv2.2_gamma.csv",
+            "md5": "ea4f654ce347b69218a4dc22755ea5ac",
+            "sha256": "8d6d7a06240af28316a357576fd90657699e287f09a446d3cd6f40585621e592",
+            "dest_abs": "C:\\Users\\saaga\\Downloads\\10749 Project\\data\\raw\\BigSolDBv2.2_gamma.csv",
+            "bytes": 12728567,
+            "rows": 59680,
+            "n_columns": 16,
+            "zenodo_md5_matches": true
+          }
+        ]
+      },
+      "dataverse": {
+        "doi": "https://doi.org/10.7910/DVN/OVHAW8",
+        "file_id": 3407241,
+        "pinned_md5": "02f732e52de921b8adaf4ef03cf747bf",
+        "local_md5": "02f732e52de921b8adaf4ef03cf747bf",
+        "local_matches_pinned": true,
+        "api_reachable": true,
+        "api_md5": "02f732e52de921b8adaf4ef03cf747bf",
+        "api_original_size": 3750208,
+        "local_matches_api": true,
+        "dataset_version": "1.0",
+        "release_time": "2019-07-18T09:49:57Z"
+      },
+      "team_tests": {
+        "command": "python -m pytest solubility/tests -q  (cwd=external/pfdsim, PYTHONUTF8=1)",
+        "returncode": 0,
+        "passed": true,
+        "summary": "34 passed in 3.07s",
+        "seconds": 4.7
+      },
+      "gpu": {
+        "nvidia_smi": "NVIDIA GeForce RTX 5070 Ti, 610.60, 16303 MiB, 1527 MiB",
+        "torch_cuda_available": true,
+        "torch": "2.7.1+cu128",
+        "torch_cuda": "12.8",
+        "gpu": "NVIDIA GeForce RTX 5070 Ti",
+        "total_memory_GB": 17.09,
+        "free_memory_GB_at_check": 15.77,
+        "capability": [
+          12,
+          0
+        ]
+      },
+      "models": {
+        "hf_user": "Saagar04",
+        "models": [
+          {
+            "id": "Qwen/Qwen3-4B",
+            "role": "primary LLM (SMILES + name)",
+            "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+            "gated": false,
+            "num_hidden_layers": 36,
+            "hidden_size": 2560,
+            "architectures": [
+              "Qwen3ForCausalLM"
+            ],
+            "torch_dtype": "bfloat16",
+            "needs_trust_remote_code": false
+          },
+          {
+            "id": "Qwen/Qwen3-1.7B",
+            "role": "size sweep (H5)",
+            "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+            "gated": false,
+            "num_hidden_layers": 28,
+            "hidden_size": 2048,
+            "architectures": [
+              "Qwen3ForCausalLM"
+            ],
+            "torch_dtype": "bfloat16",
+            "needs_trust_remote_code": false
+          },
+          {
+            "id": "Qwen/Qwen3-0.6B",
+            "role": "size sweep (H5)",
+            "revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+            "gated": false,
+            "num_hidden_layers": 28,
+            "hidden_size": 1024,
+            "architectures": [
+              "Qwen3ForCausalLM"
+            ],
+            "torch_dtype": "bfloat16",
+            "needs_trust_remote_code": false
+          },
+          {
+            "id": "ibm-research/MoLFormer-XL-both-10pct",
+            "role": "chemistry SMILES encoder",
+            "trust_remote_code": true,
+            "alias": "ibm/MoLFormer-XL-both-10pct",
+            "revision": "361063d0ad524ef77cf39b08469f6be770dc550f",
+            "gated": false,
+            "num_hidden_layers": 12,
+            "hidden_size": 768,
+            "architectures": [
+              "MolformerForMaskedLM"
+            ],
+            "torch_dtype": "float32",
+            "needs_trust_remote_code": true
+          }
+        ]
+      },
+      "packages": {
+        "torch": "2.7.1+cu128",
+        "transformers": "5.12.1",
+        "peft": "0.19.1",
+        "accelerate": "1.14.0",
+        "bitsandbytes": "0.49.2",
+        "huggingface_hub": "1.19.0",
+        "rdkit": "2026.09.1",
+        "sklearn": "1.7.0",
+        "numpy": "2.3.1",
+        "pandas": "2.3.1",
+        "pyarrow": "23.0.1",
+        "scipy": "1.16.0",
+        "matplotlib": "3.10.3",
+        "yaml": "6.0.3",
+        "tqdm": "4.67.1",
+        "pubchempy": "1.0.5",
+        "pytest": "9.0.3",
+        "numba": "0.63.1",
+        "openpyxl": "3.1.5",
+        "chemicals": "1.5.2",
+        "CoolProp": "8.0.0",
+        "py2opsin": "1.2.0",
+        "ht": "1.2.0",
+        "ase": "3.29.0",
+        "pypdf": "6.16.2",
+        "torch_geometric": null,
+        "chemprop": null
+      },
+      "wall_clock_seconds": 19.5
+    }
+  }
+}

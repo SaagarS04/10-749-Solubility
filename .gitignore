@@ -1,0 +1,16 @@
+# team repo is pinned by commit SHA in configs/data.yaml and data/raw/SOURCES.md
+external/
+# raw inputs are re-acquired by `python make.py acquire`; hashes are pinned
+data/raw/*.csv
+data/interim/
+# large generated artefacts
+latents/
+*.npy
+*.pt
+*.safetensors
+# python / tooling
+__pycache__/
+*.pyc
+.pytest_cache/
+# latex build
+report/*.aux report/*.log report/*.out report/*.fls report/*.fdb_latexmk report/*.bbl report/*.blg

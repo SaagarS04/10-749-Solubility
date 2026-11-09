@@ -1,0 +1,145 @@
+# PROGRESS.md — 10-749 frontier-model latents for aqueous solubility
+
+Agent log. Newest material at the top of each section. Spec: `AGENT_PLAN.MD`.
+Status (2026-11-09): **Stage 0 complete, awaiting team review before Stage 1.**
+
+---
+
+## Questions for the team (blocking items marked ⛔; everything else proceeds under the stated assumption)
+
+1. **`nannoolal_method.py` used for the team's Nannoolal studies is not the committed one.** The manifests of
+   `nannoolal-aqueous-regression`, `nannoolal-coverage-analysis`, `expanded-nannoolal-preliminary` and
+   `expanded-nannoolal-regression` fingerprint `../../../nannoolal_method.py` as sha256
+   `7dd14bfb…b0a510`. No commit on any branch of pfdsim (LF or CRLF form) produces that hash; the committed
+   file at `cc6b9c6a` is `83417bc7…7a34be` (last changed 2026-10-13, "docs: organize property estimation
+   references", before the 2026-10-22 study commit). So the studies ran against an uncommitted local variant.
+   The team's own `verify_manifest()` therefore refuses those four result directories on a clean checkout.
+   *Ask:* can someone send the exact `nannoolal_method.py` with hash `7dd14bfb…`, or confirm the local edits
+   were non-functional (docstrings/comments)? *Assumption until answered:* the committed file is functionally
+   identical; the Stage 3 equivalence gate (MAE 0.835 ± 0.005 on 8,128 molecules) is the empirical test. If the
+   gate fails, this is the first suspect.
+2. **Tooling to install on this Windows machine** (neither is present; `winget` 1.29 is available):
+   - GNU Make for `make all` — `winget install ezwinports.make`. Until then `python make.py <target>` is a
+     drop-in with identical targets (already written).
+   - A LaTeX toolchain for Stage 9 (`latexmk -pdf`): `winget install MiKTeX.MiKTeX` (+ Strawberry Perl for
+     latexmk) or TeX Live. Needed in ~1 week; no action until then unless you prefer to install now.
+   *Assumption:* OK to install both when needed. Say no if you'd rather compile the report elsewhere.
+3. **Version control.** The project folder is not a git repository. *Assumption:* I initialise one at the
+   project root (with `.gitignore` for `latents/`, large raw files, HF cache) at the start of Stage 1 so every
+   stage is committed. Tell me if the team wants it inside the pfdsim repo or elsewhere instead.
+4. **GPU sharing.** During Stage 0 other processes (Chrome, Snipping Tool) held up to 6.4 GB of the 16 GB and
+   95 % utilisation at one point; free memory was 15.8 GB a few minutes later. The §4/§6 memory plans assume
+   ~15 GB free. *Ask:* close GPU-heavy apps during Stage 4 (extraction) and Stage 6 (LoRA), or accept smaller
+   batches / QLoRA fallback as per §8.
+5. **Dataset version (confirmation only; pre-set rule applies).** v2.2 reproduces the team's pipeline without
+   code changes and grows the neutral/connected/carbon cohort from 9,044 to **9,084** molecules (+0.44 %, far
+   below the 15 % threshold). Main experiments will run on v2.2, with the v2.0 reproduction as the pipeline check.
+
+---
+
+## Stage 0 — Acquire (DONE 2026-11-09, ~1.5 h wall-clock)
+
+Deliverables: `src/solu/data/acquire.py` (idempotent; `python make.py acquire` / `make acquire`),
+`configs/data.yaml` (pinned hashes), `data/raw/SOURCES.md`, `results/run_manifest.json` (`stages.acquire`),
+`Makefile`, `make.py`.
+
+### What was acquired and verified
+
+| Item | Result |
+|---|---|
+| Team repo `pfdsim/pfdsim` | Full clone at `external/pfdsim`, commit **`cc6b9c6aeee7c764eee47fbaa2e94a79abd287e2`** (main, 2026-10-31). Clean worktree, byte-exact LF checkout. |
+| AqSolDB | Copied to `data/raw/aqsoldb.csv`: 9,982 rows × 26 cols, sha256 `7c47e021…`. **Byte-identical to the Harvard Dataverse original** (doi:10.7910/DVN/OVHAW8, file 3407241, v1.0 2019-07-18): md5 `02f732e5…` equals Dataverse's original-format md5, and a fresh download compared `cmp`-identical. |
+| BigSolDB v2.0 (+densities) | Copied from the team repo: 103,944 rows × 12 cols, sha256 `879f55f3…`, md5 `1e6d8a51…` = Zenodo 15094979 md5 (fresh download `cmp`-identical). Densities md5 `059ae2de…` = Zenodo. |
+| BigSolDB v2.2 | Downloaded all five files of Zenodo **22648301** (DOI 10.5281/zenodo.22648301, concept 10.5281/zenodo.15094978, published 2026-09-07; confirmed **latest** version — concept history: 2.0 → 15094979 (2025-03-27), 2.1 → 18552681 (2026-02-09), 2.2 → 22648301). `BigSolDBv2.2.csv`: 125,752 rows × 14 cols; **all 14 columns named in §1.3 present, none extra**. All md5s match Zenodo; sha256s pinned in `configs/data.yaml`. Extra file `_gamma.csv` (not in the plan) downloaded, unused. `v2.2_densities.csv` is byte-identical to `v2.0_densities.csv`. |
+| Team tests | `python -m pytest solubility/tests/` from `external/pfdsim`: **34 passed** (after installing the team's declared deps `chemicals, CoolProp, py2opsin, ht, ase, pypdf` and `rdkit`; see problems 1–2). |
+| GPU | NVIDIA GeForce RTX 5070 Ti, 16,303 MiB (17.09 GB reported by torch), driver 610.60, compute capability 12.0 (`sm_120` in torch's arch list). torch 2.7.1+cu128 runs bf16 matmul fine (~15 TFLOPS measured). Free memory at check: 15.77 GB. |
+| Hugging Face | Logged in as `Saagar04` (token file present; `hf` CLI not installed, `huggingface_hub` 1.19.0 works). All four model repos public and reachable; `config.json` fetched. **Qwen3-4B: 36 layers × 2,560; Qwen3-1.7B: 28 × 2,048; Qwen3-0.6B: 28 × 1,024; MoLFormer-XL-both-10pct: 12 × 768, float32, needs `trust_remote_code`.** `ibm/MoLFormer-XL-both-10pct` is an HTTP 307 redirect to `ibm-research/…`. Revisions recorded in SOURCES.md. Weights not downloaded yet (Stage 4). |
+| Team docs read | `solubility/README.md`, `METRICS_SUMMARY.md`, `MAE_SUMMARY.md`, plus `benchmark_aqueous_count_regression.py` (`prepare_water`, fold construction), `analyze_aqueous_count_domains.py` (domain rule), `benchmark_expanded_nannoolal.py` (`choose`, `fit_predict`, main), `expanded_nannoolal_features.py` signatures, `scripts/benchmark_esol.py` header, `solubility_paths.py`. |
+
+### Problems found and how they were resolved
+
+1. **Git CRLF conversion broke the team's fingerprints.** The machine has system-level `core.autocrlf=true`,
+   so the first clone rewrote all text files to CRLF; every one of the team's 19 result manifests then failed
+   `verify_manifest()`. Fixed by re-cloning with `git -c core.autocrlf=false` and setting `core.autocrlf=false`
+   in that repo's local config only (global/system config untouched). Now 6 manifests verify, 3 are the team's
+   intentional "historical snapshot unavailable" refusals, 6 fail only because they reference the five large
+   files the team gitignores (`metric_records.npy`, `predictions.csv` of the UNIFAC-transfer runs), and 4 fail
+   on `nannoolal_method.py` (question 1 above). `acquire.py` enforces the LF clone and reports EOL mismatches.
+2. **Windows default encoding.** The team opens CSVs with the locale codec (cp1252 here) → `UnicodeDecodeError`
+   in `prepare_water`. Fixed by running all Python with `PYTHONUTF8=1` (set in `Makefile`/`make.py`/`acquire.py`);
+   no change to `external/`.
+3. **Missing packages.** `rdkit`, `pubchempy` installed (rdkit 2026.09.1, pubchempy 1.0.5). The team's repo-root
+   `conftest.py` imports the whole pfdsim package, which needs `chemicals, CoolProp, py2opsin, ht, ase, pypdf`;
+   installed. `torch_geometric` (2.8.1, pure Python) and `chemprop` (adds lightning + torchmetrics; dry-run shows
+   no torch change) are **not yet installed** — scheduled for Stage 3 so `requirements.txt` can be pinned once.
+4. **Python version.** The team's `pyproject.toml` requires Python ≥ 3.12, numpy ≥ 2.5, pandas ≥ 3.0, scipy ≥ 1.18,
+   numba ≥ 0.67. This machine has 3.11.9 / 2.3.1 / 2.3.1 / 1.16 / 0.63. Their solubility tests pass regardless;
+   logged as a deviation in `run_manifest.json`.
+5. **Dataverse API returns HTTP 403 to any User-Agent mentioning `python-urllib`.** `acquire.py` now sends a
+   plain `solu-acquire/0.1` UA; the live md5 cross-check (file 3407241, dataset v1.0) is recorded in
+   `run_manifest.json` and `SOURCES.md`. The downloaded original was also compared `cmp`-identical by hand.
+6. **No project `CLAUDE.md`.** `C:\Users\saaga\Downloads\CLAUDE.md` (one level up) describes an unrelated NFL
+   RL project and was ignored. `AGENT_PLAN.MD` is the sole spec.
+7. `py2opsin` warns that Java is missing — irrelevant (not used by the solubility code).
+
+### Facts learned from the team code that later stages depend on
+
+- **Identity key = full standard InChI string** (`chemical()` in `benchmark_solubility_transfer.py`), not the
+  InChIKey; SMILES are RDKit-canonical isomeric. On the 9,044 cohort InChI and InChIKey are both unique, but only
+  **8,710 distinct InChIKey connectivity blocks** → ~334 stereoisomer/tautomer pairs share a 2D skeleton. I will
+  keep the team's identity rule (comparability) and add a leakage diagnostic to `split_stats.csv` (count of
+  connectivity-block collisions across train/test per split). Not a rule change.
+- **Domain filter** = `neutral_single & (elements[:,5] > 0)`, where `elements` is the per-Z atom-count matrix
+  (index 5 ↔ Z = 6, carbon). Smoke check reproduces **9,044** on v2.0 (gate value) and gives **9,084** on v2.2.
+- **Fold scheme**: `rng = np.random.default_rng(20261022)`; for each of 5 repeats
+  `outer[r, rng.permutation(N_all)] = arange(N_all) % 5` built on the **full 10,421-compound population**, then
+  restricted to the clean subset (`outer[:, clean]`). Stage 2 must replicate this ordering exactly; the saved
+  `results/aqueous-count-regression/folds.csv` (repeat, index, fold) and `expanded-nannoolal-regression/folds.json`
+  (100 entries = 4 models × 5 repeats × 5 folds, `training_indices`/`test_indices` into the 9,044 subset in
+  sorted-InChI order) are the references. Inner 3-fold seeds: `seed + repeat*5 + fold`.
+- **Reference predictions available**: `expanded-nannoolal-regression/predictions.npz` (2 MB; `index`, `target`,
+  per-model `[9044, 5]` arrays incl. `expanded_adaptive`, `element_adaptive`, `native_adaptive`) and
+  `esol-comparison/predictions.csv` (8,128 molecules, both ESOL variants + Nannoolal). These give the 0.835 /
+  1.024 / 1.004 / 0.972 reference numbers directly and will be re-scored by our `metrics.py` as a check.
+- **Team run times** (their summaries, 5 workers): aqueous-count regression 1.6 min, expanded Nannoolal 1.1 min,
+  native Nannoolal 1.5 min → Stage 3 GC baselines are cheap.
+- **Names**: 100 % coverage from AqSolDB `Name` / BigSolDB `Compound_Name` on both cohorts (0 missing) →
+  `names.py` reduces to provenance bookkeeping; PubChem fallback stays implemented but idle. H2's "name-available
+  subset" = full cohort.
+- **v2.2 smoke** (team code unchanged, v2.2 renamed into a temp dir): 10,467 compounds (v2.0: 10,421);
+  water rows 20–30 °C 2,274 (v2.0: 2,045); 3 water rows with empty `LogS(mol/L)` are excluded by the team's own
+  rule; `SMILES_Solvent == 'O'` assertion holds for all 7,577 water rows. Overlap audit: 275 AqSolDB∩BigSolDB
+  molecules, median |ΔlogS| 0.136 (v2.0: 255, 0.131), 95th pct 2.66 (v2.0: 2.74).
+- **UNIFAC-transfer stretch** needs `metric_records.npy`/`predictions.csv` that are gitignored → a fresh base
+  run of `benchmark_solubility_transfer.py` would be required (team README: long). Budget accordingly; it stays
+  last in the cut order.
+
+---
+
+## Stage-by-stage plan with estimates (agent wall-clock incl. implementation and tests; GPU-hours separately)
+
+Pre-registered rules in §4 are not touched. Each stage ends with its tests, a PROGRESS.md update and a
+3–5 line summary for the team; hard gates stop the run.
+
+| Stage | Work | Wall-clock | GPU-h | Gate / stop condition |
+|---|---|---:|---:|---|
+| 1 Cohort | `build_cohort.py` wrapping `prepare_water` (v2.0 and v2.2-in-temp-dir), team domain rule, derived columns (InChIKey, heavy atoms, MW, cLogP, Murcko scaffold), audit JSONs; `names.py`; `noise_floor.py` (AqSolDB-vs-BigSolDB and between-article pairs, σ/√2, bootstrap CIs); `tests/test_cohort.py` | 2–3 h | 0 | ⛔ v2.0 cohort = **9,044** exactly |
+| 2 Splits | random (team scheme, 5×5, seed 20261022, built on the full population), scaffold (greedy GroupKFold, largest first), size (top 20 % heavy atoms); inner 10 % validation; `split_stats.csv` + connectivity-collision diagnostic; `tests/test_splits.py` | 1.5–2 h | 0 | ⛔ random folds reproduce the team's `folds.json` / `folds.csv` |
+| 3 Baselines | Mean; ESOL frozen (team calculator via AST import) + Delaney-coefficient sensitivity + ESOL refit; `gc_pfdsim.py` (element counts + size/ridge, expanded Nannoolal adaptive via `choose`/`fit_predict`/`fit_vocabulary`, `gc_covered` flags); ECFP ridge; PyG GINE (`graphs.py` featurisation + `from_smiles` unit tests, ≤ 12-config grid on random repeat 0, then frozen); Chemprop v2; `tests/test_metrics.py`; pin `requirements.txt` | 1 day | 3–5 | ⛔ GC wrapper on team folds: expanded Nannoolal **0.835 ± 0.005** on 8,128 valid; element counts 1.024. GNN vs Chemprop gap > 0.15 → investigate |
+| 4 Extraction | Qwen3-4B (SMILES mean + last-token; name mean), Qwen3-1.7B/0.6B (SMILES mean), MolFormer (+ random-init control); fp16 per-layer `.npy` + `meta.json`; peak-memory probe before each full run; `tests/test_pooling.py`. ~13 GB of weights to download; ~7 GB latents | 3–4 h | 1.5 | OOM at batch 1 → §8 fallback (1.7B primary) |
+| 5 Probes | Ridge (13 α, inner-val selection, refit on train+val) for every model × layer × split × fold × seed (~6,000 fits, joblib); MLP probe (PCA-256) layer sweep on scaffold + best layer on all splits; permuted-label control; `best_layers.json` by inner-val MAE | 1 day | 1 | — |
+| 6 LoRA | Pick Qwen3-4B-SMILES vs MolFormer by scaffold best-layer probe MAE (ties → MolFormer); truncate at best layer; profile one step; LoRA r∈{4,16} + head-only, scaffold + random, 5 folds, seed 0 | 1–1.5 days | Qwen3-4B 5–8 / MolFormer 1–2 | peak > 14.5 GB → QLoRA → r=4 → bs 8×4 → MolFormer |
+| 7 Analysis | `metrics.py`/`stats.py`; main table; H1–H5 tests exactly as pre-registered; fold-bootstrap CIs (2,000); learning curves (GC, ECFP, GNN, Chemprop ≥ 5 %, probes; 3 subsample seeds); size bins; coverage; noise-floor gaps; `costs.csv`; `summary.json` | 1 day | 2–4 (learning-curve GNN/Chemprop) | — |
+| 8 Figures | F1–F8, T1–T4 from `summary.json`, colours from `configs/figures.yaml`, PDF + 300-dpi PNG | 0.5 day | 0 | — |
+| 9 Report | NeurIPS `main.tex`, `fill_numbers.py` → `numbers.tex`, `refs.bib` (verify each entry), page-count check in the build, `slides/outline.md`, `README.md` | 1 day | 0 | needs LaTeX (question 2) |
+| Stretch | UNIFAC transfer (needs fresh base run), second LLM family — only if core done | 0.5–1 day | 1–3 | — |
+
+Totals: ≈ 7–8 agent working days; **≈ 14–22 GPU-hours**, inside the ~25 h budget. If projections slip, cut in
+the §6 order: second LLM family → UNIFAC stretch → Qwen3-4B last-token pooling → MLP layer sweep → LoRA random
+split → LoRA r = 16.
+
+### Immediately after approval (Stage 1)
+1. `git init` + `.gitignore` (unless told otherwise), commit Stage 0.
+2. `src/solu/data/build_cohort.py` → `data/processed/cohort_v20.parquet`, `cohort_v22.parquet`
+   (`cohort.parquet` → v2.2 unless the v2.0 gate fails), `results/cohort_audit_{v20,v22}.json`.
+3. Gate check 9,044; `names.py`; `noise_floor.py`; `tests/test_cohort.py`; update this file; 3–5 line summary.

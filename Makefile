@@ -1,0 +1,17 @@
+# 10-749 project pipeline. Run from the repo root. On Windows without GNU make,
+# use:  python make.py <target>   (same targets).
+PY ?= python
+export PYTHONUTF8 = 1
+
+.PHONY: all acquire data splits baselines extract probes lora analysis figures report test
+
+all: acquire data splits baselines extract probes lora analysis figures report
+
+acquire:
+	$(PY) src/solu/data/acquire.py
+
+data splits baselines extract probes lora analysis figures report:
+	@echo "target '$@' is implemented in a later stage (see PROGRESS.md)"; exit 1
+
+test:
+	$(PY) -m pytest tests/ -q
