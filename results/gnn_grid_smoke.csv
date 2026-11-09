@@ -1,0 +1,2 @@
+layers,hidden,dropout,lr,repeat,fold,val_mae,best_epoch,epochs_run,peak_gpu_gb
+3,128,0.0,0.001,0,0,0.9370743632316589,1,3,0.04

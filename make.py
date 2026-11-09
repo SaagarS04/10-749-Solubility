@@ -17,6 +17,14 @@ TARGETS = {
     "acquire": [[PY, "src/solu/data/acquire.py"]],
     "data": [[PY, "src/solu/data/build_cohort.py"], [PY, "src/solu/data/noise_floor.py"]],
     "splits": [[PY, "src/solu/splits/make_splits.py"]],
+    "baselines": [[PY, "src/solu/baselines/gc_pfdsim.py", "--version", "v20", "--splits", "random", "--gate"],
+                  [PY, "src/solu/baselines/mean.py"], [PY, "src/solu/baselines/esol.py"],
+                  [PY, "src/solu/baselines/gc_pfdsim.py"], [PY, "src/solu/baselines/fingerprints.py"],
+                  [PY, "src/solu/baselines/gnn.py"], [PY, "src/solu/baselines/chemprop_runner.py"]],
+    "extract": [[PY, "src/solu/latents/extract_qwen.py", "--all"], [PY, "src/solu/latents/extract_molformer.py", "--both"]],
+    "probes": [[PY, "src/solu/probes/run_probes.py", "--all"]],
+    "lora": [[PY, "src/solu/lora/train_lora.py"]],
+    "analysis": [[PY, "src/solu/analysis/learning_curves.py"], [PY, "src/solu/analysis/aggregate.py"]],
     "test": [[PY, "-m", "pytest", "tests/", "-q"]],
     # Later stages are added as they are implemented (see PROGRESS.md).
 }

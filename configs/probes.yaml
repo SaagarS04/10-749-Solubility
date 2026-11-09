@@ -1,0 +1,20 @@
+# Stage 5 probes. Features standardised on the training data only. Best layer = lowest mean inner-validation
+# MAE on the scaffold split (never test MAE).
+ridge:
+  alphas_log10: [-1, 5, 13]        # numpy.logspace(start, stop, num); chosen on inner validation, then refit on train+val
+mlp:
+  pca_dims: 256
+  hidden: 256
+  dropout: 0.1
+  lr: 0.001
+  weight_decay: 0.0001
+  batch_size: 256
+  max_epochs: 300
+  patience: 20
+  seed: 0
+  layer_sweep_split: scaffold      # MLP layer sweep on scaffold only; best layer on every split
+control:
+  permutation_seed: 0              # labels permuted within the training fold (train + inner val) at the best layer
+selection_split: scaffold
+splits: [random, scaffold, size]
+random_repeats: [0, 1, 2, 3, 4]

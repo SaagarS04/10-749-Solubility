@@ -1,0 +1,45 @@
+# Stage 3 baselines. Predictions outside [-30, 3] or nonfinite are invalid, never clipped (team convention).
+valid_range: [-30.0, 3.0]
+splits: [random, scaffold, size]
+random_repeats_cheap: [0, 1, 2, 3, 4]     # mean, ESOL, GC, ECFP ridge
+random_repeats_expensive: [0]             # PyG GNN, Chemprop (and LoRA in Stage 6)
+
+esol:
+  reference_dir: external/pfdsim/solubility/provenance/esol-reference   # pinned Pat Walters esol.py (team provenance)
+
+ecfp_ridge:
+  radius: 2
+  n_bits: 2048
+  counts: true
+  alphas_log10: [-2, 4, 13]               # numpy.logspace(start, stop, num), selected on inner validation
+
+gc_pfdsim:
+  minimum_molecules: 20                   # team default --minimum-molecules
+  inner_folds: 3                          # team nested 3-fold inner CV (seed = split seed + repeat*5 + fold)
+  gate:
+    version: v20
+    split: random
+    expanded_mae: 0.835
+    expanded_tolerance: 0.005
+    expanded_valid_molecules: 8128
+    element_mae: 1.024
+    element_tolerance: 0.005
+
+gnn:
+  # grid (<= 12 configs) chosen on the random split repeat 0 inner validation, then frozen for every split
+  grid:
+    layers: [3, 5]
+    hidden: [128, 256]
+    dropout: [0.0, 0.2]
+    lr: [0.001]
+    conv: [gine]
+  batch_size: 64
+  max_epochs: 200
+  patience: 20
+  seed: 0
+
+chemprop:
+  max_epochs: 100
+  patience: 20
+  batch_size: 64
+  seed: 0

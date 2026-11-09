@@ -1,0 +1,29 @@
+{
+  "version": "v20",
+  "split": "random",
+  "gc_expanded": {
+    "our_mae_valid_all_repeats": 0.8352408930928662,
+    "our_valid_molecules": 8128,
+    "team_mae": 0.8352408930928664,
+    "team_valid_molecules": 8128,
+    "target_mae": 0.835,
+    "tolerance": 0.005,
+    "max_abs_pred_diff_vs_team": 5.226929999935237e-13,
+    "same_support_pattern": true,
+    "n_pred_mismatch_gt_1e6": 0,
+    "passed": true
+  },
+  "gc_element": {
+    "our_mae_valid_all_repeats": 1.0230024951498091,
+    "our_valid_molecules": 9041,
+    "team_mae": 1.023002495149809,
+    "team_valid_molecules": 9041,
+    "target_mae": 1.024,
+    "tolerance": 0.005,
+    "max_abs_pred_diff_vs_team": 1.0325074129013956e-12,
+    "same_support_pattern": true,
+    "n_pred_mismatch_gt_1e6": 0,
+    "passed": true
+  },
+  "passed": true
+}

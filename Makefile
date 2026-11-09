@@ -17,7 +17,30 @@ data:
 splits:
 	$(PY) src/solu/splits/make_splits.py
 
-baselines extract probes lora analysis figures report:
+baselines:
+	$(PY) src/solu/baselines/gc_pfdsim.py --version v20 --splits random --gate
+	$(PY) src/solu/baselines/mean.py
+	$(PY) src/solu/baselines/esol.py
+	$(PY) src/solu/baselines/gc_pfdsim.py
+	$(PY) src/solu/baselines/fingerprints.py
+	$(PY) src/solu/baselines/gnn.py
+	$(PY) src/solu/baselines/chemprop_runner.py
+
+extract:
+	$(PY) src/solu/latents/extract_qwen.py --all
+	$(PY) src/solu/latents/extract_molformer.py --both
+
+probes:
+	$(PY) src/solu/probes/run_probes.py --all
+
+lora:
+	$(PY) src/solu/lora/train_lora.py
+
+analysis:
+	$(PY) src/solu/analysis/learning_curves.py
+	$(PY) src/solu/analysis/aggregate.py
+
+figures report:
 	@echo "target '$@' is implemented in a later stage (see PROGRESS.md)"; exit 1
 
 test:

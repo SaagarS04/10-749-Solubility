@@ -1,0 +1,21 @@
+{"model": "gc_element", "split": "random", "seconds": 2.36, "device": "cpu", "timestamp": "2026-11-09T13:57:54", "version": "v20"}
+{"model": "gc_expanded", "split": "random", "seconds": 29.99, "device": "cpu", "timestamp": "2026-11-09T13:58:24", "version": "v20"}
+{"model": "mean", "split": "random", "seconds": 0.16, "device": "cpu", "timestamp": "2026-11-09T13:58:26", "version": "v22"}
+{"model": "mean", "split": "scaffold", "seconds": 0.03, "device": "cpu", "timestamp": "2026-11-09T13:58:26", "version": "v22"}
+{"model": "mean", "split": "size", "seconds": 0.02, "device": "cpu", "timestamp": "2026-11-09T13:58:26", "version": "v22"}
+{"model": "esol", "split": "random", "seconds": 0.33, "device": "cpu", "timestamp": "2026-11-09T13:58:32", "version": "v22"}
+{"model": "esol", "split": "scaffold", "seconds": 0.08, "device": "cpu", "timestamp": "2026-11-09T13:58:32", "version": "v22"}
+{"model": "esol", "split": "size", "seconds": 0.02, "device": "cpu", "timestamp": "2026-11-09T13:58:32", "version": "v22"}
+{"model": "ecfp_ridge", "split": "random", "seconds": 54.19, "device": "cpu", "timestamp": "2026-11-09T13:59:28", "version": "v22"}
+{"model": "ecfp_ridge", "split": "scaffold", "seconds": 10.69, "device": "cpu", "timestamp": "2026-11-09T13:59:39", "version": "v22"}
+{"model": "ecfp_ridge", "split": "size", "seconds": 2.16, "device": "cpu", "timestamp": "2026-11-09T13:59:41", "version": "v22"}
+{"model": "gc_element", "split": "random", "seconds": 2.38, "device": "cpu", "timestamp": "2026-11-09T14:02:14", "version": "v20"}
+{"model": "gc_expanded", "split": "random", "seconds": 27.16, "device": "cpu", "timestamp": "2026-11-09T14:02:41", "version": "v20"}
+{"model": "gc_element", "split": "random", "seconds": 2.41, "device": "cpu", "timestamp": "2026-11-09T14:02:58", "version": "v22"}
+{"model": "gc_expanded", "split": "random", "seconds": 30.31, "device": "cpu", "timestamp": "2026-11-09T14:03:28", "version": "v22"}
+{"model": "gc_element", "split": "scaffold", "seconds": 0.5, "device": "cpu", "timestamp": "2026-11-09T14:03:29", "version": "v22"}
+{"model": "gc_expanded", "split": "scaffold", "seconds": 6.44, "device": "cpu", "timestamp": "2026-11-09T14:03:35", "version": "v22"}
+{"model": "gc_element", "split": "size", "seconds": 0.08, "device": "cpu", "timestamp": "2026-11-09T14:03:35", "version": "v22"}
+{"model": "gc_expanded", "split": "size", "seconds": 1.16, "device": "cpu", "timestamp": "2026-11-09T14:03:37", "version": "v22"}
+{"model": "gnn", "split": "scaffold", "seconds": 2.14, "device": "cuda", "timestamp": "2026-11-09T14:04:15", "version": "v22", "n_runs": 1, "peak_gpu_gb": 0.04}
+{"model": "chemprop", "split": "scaffold", "seconds": 10.47, "device": "cuda", "timestamp": "2026-11-09T14:04:28", "version": "v22", "n_runs": 1, "peak_gpu_gb": 0.08}

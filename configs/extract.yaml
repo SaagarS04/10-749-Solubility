@@ -1,0 +1,33 @@
+# Stage 4 latent extraction. Store latents/{name}/layer_{k:02d}.npy (float16, [N, d], cohort order) + meta.json
+output_dir: latents
+dtype_store: float16
+
+templates:
+  smiles: "Molecule (SMILES): {smiles}"
+  name: "Molecule: {name}"
+
+qwen:
+  dtype: bfloat16
+  batch_size: 32            # halved automatically on CUDA OOM, down to 1
+  max_length: 256
+  models:
+    - id: Qwen/Qwen3-4B
+      name: qwen3-4b
+      inputs: [smiles, name]
+      also_last_token: true   # secondary pooling variant, 4B only
+    - id: Qwen/Qwen3-1.7B
+      name: qwen3-1.7b
+      inputs: [smiles]
+      also_last_token: false
+    - id: Qwen/Qwen3-0.6B
+      name: qwen3-0.6b
+      inputs: [smiles]
+      also_last_token: false
+
+molformer:
+  id: ibm-research/MoLFormer-XL-both-10pct
+  name: molformer
+  random_control_name: molformer-random
+  random_seed: 0
+  batch_size: 128
+  max_length: 202

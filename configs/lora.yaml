@@ -1,0 +1,29 @@
+# Stage 6 LoRA fine-tuning (AGENT_PLAN Stage 6). Encoder truncated at the best probe layer, masked-mean pool, head.
+choice:
+  candidates: [qwen3-4b_smiles, molformer_smiles]
+  criterion: scaffold best-layer ridge inner-validation MAE (ties -> molformer_smiles)
+splits: [scaffold, random]          # random: repeat 0 only
+ranks: [4, 16]
+lora:
+  alpha_multiplier: 2               # alpha = 2r
+  dropout: 0.05
+  targets:
+    qwen3-4b: [q_proj, k_proj, v_proj, o_proj]
+    molformer: '.*attention\.(self\.(query|key|value)|output\.dense)'   # regex: attention q/k/v + attention output dense only
+training:
+  head: mlp                         # "linear" or "mlp" (2-layer, 256 hidden)
+  head_hidden: 256
+  lr_head: 0.001
+  lr_lora: 0.0001
+  weight_decay: 0.0
+  warmup_fraction: 0.05
+  batch_size: 16
+  grad_accumulation: 2              # effective 32
+  max_length: 128
+  max_epochs: 20
+  patience: 3
+  seed: 0
+  gradient_checkpointing: true
+  dtype: bfloat16
+memory:
+  qlora_threshold_gb: 14.5          # profile one step; above this switch to 4-bit NF4 base weights
