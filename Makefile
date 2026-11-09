@@ -40,8 +40,12 @@ analysis:
 	$(PY) src/solu/analysis/learning_curves.py
 	$(PY) src/solu/analysis/aggregate.py
 
-figures report:
-	@echo "target '$@' is implemented in a later stage (see PROGRESS.md)"; exit 1
+figures:
+	$(PY) src/solu/figures/make_figures.py
+
+report:
+	$(PY) src/solu/report/fill_numbers.py
+	$(PY) src/solu/report/build.py
 
 test:
 	$(PY) -m pytest tests/ -q

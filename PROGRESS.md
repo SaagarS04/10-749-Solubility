@@ -37,6 +37,25 @@ Status (2026-11-09): **Stages 0–2 complete; Stage 3 (baselines) in progress.**
 
 ---
 
+## Stage 4 — Latent extraction (DONE 2026-11-09, ~4 min GPU, ran concurrently with the Stage 3 GNN grid)
+
+Deliverables: `src/solu/latents/{pooling,extract_qwen,extract_molformer}.py`, `configs/extract.yaml`,
+`tests/test_pooling.py` (6 tests incl. a real-tokenizer check that the mask covers exactly the molecule string and
+excludes every template token). Outputs: `latents/{name}/layer_{k:02d}.npy` (float16, cohort order) + `meta.json`,
+7.8 GB total; model revisions and run metadata in `run_manifest.json → stages.extract`.
+
+| Representation | layers × d | time | peak GPU | notes |
+|---|---|---:|---:|---|
+| qwen3-4b_smiles (+ `_last` last-token variant) | 37 × 2,560 | 69 s | 10.8 GB | batch 32, max_len 256, 0 truncations, 20.0 molecule tokens/mol |
+| qwen3-4b_name (+ `_last`) | 37 × 2,560 | 72 s | 11.0 GB | 15.4 name tokens/mol |
+| qwen3-1.7b_smiles | 29 × 2,048 | 33 s | 5.3 GB | |
+| qwen3-0.6b_smiles | 29 × 1,024 | 20 s | 2.5 GB | |
+| molformer_smiles, molformer-random_smiles (seed 0 init) | 13 × 768 | 11 s each | 1.7 GB | 1 molecule truncated at MolFormer's 202-token limit (the 164-heavy-atom outlier) |
+
+Templates: `"Molecule (SMILES): {smiles}"`, `"Molecule: {name}"`; bf16 `AutoModel` base forward, no chat template,
+`torch.inference_mode`, hidden states pooled to CPU per layer, memmapped to disk (nothing large kept in RAM/GPU).
+Layer 00 = embedding output. Much faster than the plan's < 1 h estimate: the RTX 5070 Ti does the 4B pass in ~70 s.
+
 ## Stage 2 — Splits (DONE 2026-11-09, ~45 min wall-clock, < 1 s compute)
 
 Deliverables: `src/solu/splits/make_splits.py`, `configs/splits.yaml`, `tests/test_splits.py`;

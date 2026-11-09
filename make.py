@@ -25,6 +25,8 @@ TARGETS = {
     "probes": [[PY, "src/solu/probes/run_probes.py", "--all"]],
     "lora": [[PY, "src/solu/lora/train_lora.py"]],
     "analysis": [[PY, "src/solu/analysis/learning_curves.py"], [PY, "src/solu/analysis/aggregate.py"]],
+    "figures": [[PY, "src/solu/figures/make_figures.py"]],
+    "report": [[PY, "src/solu/report/fill_numbers.py"], [PY, "src/solu/report/build.py"]],
     "test": [[PY, "-m", "pytest", "tests/", "-q"]],
     # Later stages are added as they are implemented (see PROGRESS.md).
 }

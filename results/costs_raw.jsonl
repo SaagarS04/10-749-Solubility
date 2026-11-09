@@ -25,3 +25,5 @@
 {"model": "extract_qwen3-4b_name", "split": "all", "seconds": 71.64, "device": "cuda", "timestamp": "2026-11-09T14:18:58", "peak_gpu_gb": 11.02, "n": 9084}
 {"model": "extract_qwen3-1.7b_smiles", "split": "all", "seconds": 32.59, "device": "cuda", "timestamp": "2026-11-09T14:19:36", "peak_gpu_gb": 5.29, "n": 9084}
 {"model": "extract_qwen3-0.6b_smiles", "split": "all", "seconds": 19.55, "device": "cuda", "timestamp": "2026-11-09T14:19:58", "peak_gpu_gb": 2.52, "n": 9084}
+{"model": "probe_ridge_molformer-random_smiles", "split": "all", "seconds": 46.98, "device": "cuda", "timestamp": "2026-11-09T14:21:49", "n_layers": 13}
+{"model": "probe_ridge_molformer_smiles", "split": "all", "seconds": 46.16, "device": "cuda", "timestamp": "2026-11-09T14:22:47", "n_layers": 13}
