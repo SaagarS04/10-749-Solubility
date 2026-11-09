@@ -298,6 +298,83 @@
         "chemprop": null
       },
       "wall_clock_seconds": 19.5
+    },
+    "data": {
+      "timestamp": "2026-11-09T13:48:16",
+      "main_version": "v22",
+      "cohorts": {
+        "v20": {
+          "molecules": 9044,
+          "by_source": {
+            "AqSolDB": 8710,
+            "BigSolDB_only": 334
+          },
+          "names": {
+            "version": "v20",
+            "total": 9044,
+            "from_data": 9044,
+            "missing_before_lookup": 0,
+            "pubchem_found": 0,
+            "still_missing": 0,
+            "coverage": 1.0,
+            "by_source": {
+              "AqSolDB_Name": 8710,
+              "BigSolDB_Compound_Name": 334
+            }
+          }
+        },
+        "v22": {
+          "molecules": 9084,
+          "by_source": {
+            "AqSolDB": 8710,
+            "BigSolDB_only": 374
+          },
+          "names": {
+            "version": "v22",
+            "total": 9084,
+            "from_data": 9084,
+            "missing_before_lookup": 0,
+            "pubchem_found": 0,
+            "still_missing": 0,
+            "coverage": 1.0,
+            "by_source": {
+              "AqSolDB_Name": 8710,
+              "BigSolDB_Compound_Name": 374
+            }
+          }
+        }
+      },
+      "wall_clock_seconds": 14.4,
+      "noise_floor_primary": {
+        "v20": {
+          "estimator": "all_pairs.mae_floor",
+          "value": 0.28194101342346256,
+          "ci95": [
+            0.2139909241941757,
+            0.35687866999765355
+          ],
+          "sigma": 0.6573254760429608
+        },
+        "v22": {
+          "estimator": "all_pairs.mae_floor",
+          "value": 0.23943872599210478,
+          "ci95": [
+            0.18448137754369456,
+            0.30980732577969045
+          ],
+          "sigma": 0.5765674045372937
+        }
+      },
+      "gate_v20": {
+        "expected": 9044,
+        "observed": 9044,
+        "passed": true,
+        "problems": [],
+        "checked_against": [
+          "aqueous-count-domain-check/domain_membership.csv",
+          "aqueous-count-regression/molecules.csv"
+        ]
+      }
     }
   }
 }

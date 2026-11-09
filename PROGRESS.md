@@ -1,7 +1,7 @@
 # PROGRESS.md — 10-749 frontier-model latents for aqueous solubility
 
 Agent log. Newest material at the top of each section. Spec: `AGENT_PLAN.MD`.
-Status (2026-11-09): **Stage 0 complete, awaiting team review before Stage 1.**
+Status (2026-11-09): **Stage 1 complete; Stage 2 (splits) in progress.**
 
 ---
 
@@ -36,6 +36,51 @@ Status (2026-11-09): **Stage 0 complete, awaiting team review before Stage 1.**
    below the 15 % threshold). Main experiments will run on v2.2, with the v2.0 reproduction as the pipeline check.
 
 ---
+
+## Stage 1 — Cohort (DONE 2026-11-09, ~1 h wall-clock, 21 s compute)
+
+Decisions taken via the question tool before starting: git repo initialised at the project root (Stage 0
+committed as `41f2901`); Stage 3 gate will be tested with the committed `nannoolal_method.py`; GNU Make not
+installed, `python make.py <target>` is the entry point on this machine.
+
+Deliverables: `src/solu/pfdsim_bridge.py` (imports team modules read-only, re-execs under `PYTHONUTF8=1`),
+`src/solu/data/build_cohort.py`, `names.py`, `noise_floor.py`, `tests/test_cohort.py`, `conftest.py`;
+outputs `data/processed/cohort_{v20,v22}.parquet` + `cohort.parquet` (= v22), `results/cohort_audit_{v20,v22}.json`,
+`results/name_coverage_{v20,v22}.json`, `results/noise_floor.json` (= v22) + `noise_floor_v20.json`,
+`results/noise_floor_pairs_{v20,v22}.csv`.
+
+### ⛔ Gate: v2.0 cohort = 9,044 — **PASSED**
+`prepare_water` (team code, unchanged) → 10,421 compounds; `neutral_single & carbon` → **9,044**. Beyond the
+count, the clean rows are index-for-index and InChI-for-InChI identical to the team's saved
+`aqueous-count-domain-check/domain_membership.csv`, and the labels equal `aqueous-count-regression/molecules.csv`.
+For v2.2 the identical rules give 10,467 compounds → **9,084** molecules (+40, +0.44 %; AqSolDB-sourced 8,710 in
+both; BigSolDB-only 334 → 374). Main experiments run on v2.2 as pre-set.
+
+### Cohort facts (v2.2; v2.0 in parentheses where different)
+- logS range −13.17 … +2.14, mean −2.99, std 2.30. Sources: AqSolDB 8,710 / BigSolDB-only 374 (334).
+- Heavy atoms 1 … 164, median 15. Murcko scaffolds 1,813 (1,798); 2,261 (2,253) acyclic molecules share the
+  empty scaffold. 8,745 (8,710) distinct InChIKey connectivity blocks → ~340 stereo/tautomer pairs.
+- **Names: 100 % coverage** from the data (AqSolDB `Name` 8,710, BigSolDB `Compound_Name` 374); PubChem path
+  implemented but never triggered. The H2 "name-available subset" is the whole cohort.
+- Row order = the team's sorted-InChI order restricted to the clean subset; `team_index` keeps the position in
+  the full population so Stage 2 can rebuild the team's folds exactly.
+
+### Noise floor (`results/noise_floor.json`, v2.2; 2,000 molecule-level bootstrap draws)
+311 molecules have ≥ 2 distinct sources (231 with 2, 60 with 3, 20 with 4–10) giving 626 source-level pairs.
+- **Primary: MAE floor = mean|Δ|/√2 = 0.239 log units, 95 % CI [0.184, 0.310]**; σ = std(Δ)/√2 = 0.577 [0.466, 0.701];
+  Gaussian-implied MAE σ√(2/π) = 0.460.
+- The difference distribution is heavy-tailed: median |Δ| = 0.075, 95th pct = 1.94, robust σ (MAD) = 0.079.
+  So "typical" duplicate agreement is ~0.1 log units while a minority of sources disagree by > 1 log unit.
+- AqSolDB-vs-BigSolDB pairs (370 pairs / 262 molecules): MAE floor 0.316; BigSolDB-vs-BigSolDB (256 / 120): 0.129.
+- Supplementary: AqSolDB's own per-molecule SD across its merged sources (1,962 cohort molecules with ≥ 2
+  occurrences): RMS 0.461, mean 0.272, median 0.121 — consistent with the pairwise estimates.
+- v2.0: 287 molecules, 567 pairs, MAE floor 0.282 [0.214, 0.357], σ 0.657.
+The report will quote the primary MAE floor with its CI and the robust/Gaussian variants as the range.
+
+### Deviations / notes
+- `tests/test_cohort.py` label-range bound widened from [−13, 3] to [−13.5, 3]: the team's AqSolDB label for
+  dechlorane plus is −13.1719 and labels are not ours to alter. One molecule; logged here as the plan requires.
+- Tests: **19 passed** (`python -m pytest tests/ -q`).
 
 ## Stage 0 — Acquire (DONE 2026-11-09, ~1.5 h wall-clock)
 

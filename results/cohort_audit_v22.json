@@ -1,0 +1,65 @@
+{
+  "version": "v22",
+  "date": "2026-11-09",
+  "team_commit": "cc6b9c6aeee7c764eee47fbaa2e94a79abd287e2",
+  "inputs": {
+    "curated-solubility-dataset.csv": "7c47e021d03a5720f53cfddb7aef90c8911ea276a36306c839798733d8630332",
+    "BigSolDBv2.0.csv": "6b63f86601369f92530bedf6b93c3fb92a2731390b28a0aabf55ad005acba401"
+  },
+  "input_files": {
+    "curated-solubility-dataset.csv": "aqsoldb.csv",
+    "BigSolDBv2.0.csv": "BigSolDBv2.2.csv"
+  },
+  "team_prepare_water_audit": {
+    "AqSolDB_input_rows": 9982,
+    "AqSolDB_InChI_recoveries": 2,
+    "BigSolDB_room_temperature_water_rows": 2271,
+    "BigSolDB_water_invalid_identity_or_value_excluded": 3,
+    "compounds": 10467,
+    "AqSolDB_unique": 9982,
+    "BigSolDB_unique": 760,
+    "overlapping_compounds": 275,
+    "BigSolDB_only": 485,
+    "overlap_median_absolute_logS_difference": 0.13603791453555147,
+    "overlap_absolute_logS_difference_95pct": 2.661008746024718
+  },
+  "full_population": 10467,
+  "neutral_single": 9172,
+  "carbon_containing": 10141,
+  "cohort": 9084,
+  "dropped_not_neutral_single": 1295,
+  "dropped_neutral_single_but_no_carbon": 88,
+  "by_source": {
+    "AqSolDB": 8710,
+    "BigSolDB_only": 374
+  },
+  "logS": {
+    "min": -13.1719,
+    "max": 2.1376816201,
+    "mean": -2.994264601596614,
+    "std": 2.297116167158518
+  },
+  "unique_inchikey": 9084,
+  "unique_inchikey_connectivity": 8745,
+  "n_scaffolds": 1813,
+  "acyclic": 2261,
+  "heavy_atoms": {
+    "min": 1,
+    "max": 164,
+    "median": 15.0
+  },
+  "names": {
+    "version": "v22",
+    "total": 9084,
+    "from_data": 9084,
+    "missing_before_lookup": 0,
+    "pubchem_found": 0,
+    "still_missing": 0,
+    "coverage": 1.0,
+    "by_source": {
+      "AqSolDB_Name": 8710,
+      "BigSolDB_Compound_Name": 374
+    }
+  },
+  "elapsed_seconds": 5.4
+}

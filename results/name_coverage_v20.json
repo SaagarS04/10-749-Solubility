@@ -1,0 +1,13 @@
+{
+  "version": "v20",
+  "total": 9044,
+  "from_data": 9044,
+  "missing_before_lookup": 0,
+  "pubchem_found": 0,
+  "still_missing": 0,
+  "coverage": 1.0,
+  "by_source": {
+    "AqSolDB_Name": 8710,
+    "BigSolDB_Compound_Name": 334
+  }
+}

@@ -90,3 +90,4 @@ cohort:
   label_column: "LogS(mol/L)"
   domain: neutral, single connected component, at least one carbon atom
   gate_v20_molecules: 9044
+  main_version: v22        # pre-set in AGENT_PLAN 1.3; v2.2 changes the cohort by < 15% and runs the team code unchanged

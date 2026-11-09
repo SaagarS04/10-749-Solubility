@@ -1,0 +1,154 @@
+{
+  "version": "v22",
+  "date": "2026-11-09",
+  "draws": 2000,
+  "definition": "sigma = std(diff)/sqrt(2); mae_floor = mean|diff|/sqrt(2); mae_floor_gaussian = sigma*sqrt(2/pi); sigma_robust = 1.4826*MAD(diff)/sqrt(2). Pairs are between source-level values (team rules); bootstrap resamples molecules.",
+  "cohort_molecules": 9084,
+  "molecules_with_n_sources": {
+    "1": 8773,
+    "2": 231,
+    "3": 60,
+    "4": 9,
+    "5": 8,
+    "6": 1,
+    "7": 1,
+    "10": 1
+  },
+  "molecules_with_2plus_sources": 311,
+  "all_pairs": {
+    "n_pairs": 626,
+    "sigma": 0.5765674045372937,
+    "sigma_robust": 0.07859956250648964,
+    "mae_floor": 0.23943872599210478,
+    "mae_floor_gaussian": 0.46003423034248664,
+    "median_abs_diff": 0.07532394715659704,
+    "mean_abs_diff": 0.3386174936553699,
+    "abs_diff_95pct": 1.9380403868484488,
+    "mean_diff": -0.08412304850401164,
+    "n_molecules": 311,
+    "bootstrap": {
+      "sigma": {
+        "ci95": [
+          0.46595363819446267,
+          0.7006678235239548
+        ]
+      },
+      "sigma_robust": {
+        "ci95": [
+          0.06415492360989039,
+          0.09810920194332103
+        ]
+      },
+      "mae_floor": {
+        "ci95": [
+          0.18448137754369456,
+          0.30980732577969045
+        ]
+      },
+      "mae_floor_gaussian": {
+        "ci95": [
+          0.37177721396528607,
+          0.5590520386411103
+        ]
+      }
+    }
+  },
+  "AqSolDB_vs_BigSolDB": {
+    "n_pairs": 370,
+    "sigma": 0.678664721605879,
+    "sigma_robust": 0.11865922205333675,
+    "mae_floor": 0.3156881332362729,
+    "mae_floor_gaussian": 0.5414961033309057,
+    "median_abs_diff": 0.1138607340332195,
+    "mean_abs_diff": 0.44645043950298186,
+    "abs_diff_95pct": 2.2821769596656214,
+    "mean_diff": -0.10948053340335592,
+    "n_molecules": 262,
+    "bootstrap": {
+      "sigma": {
+        "ci95": [
+          0.5447380905498337,
+          0.8005496039561419
+        ]
+      },
+      "sigma_robust": {
+        "ci95": [
+          0.08884806681874512,
+          0.16170679796311055
+        ]
+      },
+      "mae_floor": {
+        "ci95": [
+          0.2494542969294947,
+          0.3897619977523669
+        ]
+      },
+      "mae_floor_gaussian": {
+        "ci95": [
+          0.43463811213094555,
+          0.6387461691534542
+        ]
+      }
+    }
+  },
+  "BigSolDB_vs_BigSolDB": {
+    "n_pairs": 256,
+    "sigma": 0.3835933692958571,
+    "sigma_robust": 0.040577199820785614,
+    "mae_floor": 0.1292345045845179,
+    "mae_floor_gaussian": 0.30606322698751626,
+    "median_abs_diff": 0.038283091778705536,
+    "mean_abs_diff": 0.18276518910999315,
+    "abs_diff_95pct": 0.9144477737407773,
+    "mean_diff": -0.0474735586104281,
+    "n_molecules": 120,
+    "bootstrap": {
+      "sigma": {
+        "ci95": [
+          0.19309131228399254,
+          0.5768496266881754
+        ]
+      },
+      "sigma_robust": {
+        "ci95": [
+          0.025624158997811303,
+          0.05683109294592547
+        ]
+      },
+      "mae_floor": {
+        "ci95": [
+          0.076733583626319,
+          0.2126564281310756
+        ]
+      },
+      "mae_floor_gaussian": {
+        "ci95": [
+          0.1540645768965623,
+          0.4602594110393917
+        ]
+      }
+    }
+  },
+  "per_molecule_mean_abs_diff": {
+    "n_molecules": 311,
+    "mae_floor": 0.30865429546868406,
+    "median": 0.10286714760687402
+  },
+  "aqsoldb_internal_sd": {
+    "description": "AqSolDB per-molecule SD across its merged sources (Ocurrences >= 2), cohort molecules only",
+    "n_molecules": 1962,
+    "n_cohort_aqsoldb": 8710,
+    "rms_sd": 0.46053837371291906,
+    "mean_sd": 0.27203937004365353,
+    "median_sd": 0.12137342331803899
+  },
+  "primary": {
+    "estimator": "all_pairs.mae_floor",
+    "value": 0.23943872599210478,
+    "ci95": [
+      0.18448137754369456,
+      0.30980732577969045
+    ],
+    "sigma": 0.5765674045372937
+  }
+}

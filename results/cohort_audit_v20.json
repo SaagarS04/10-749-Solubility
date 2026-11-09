@@ -1,0 +1,74 @@
+{
+  "version": "v20",
+  "date": "2026-11-09",
+  "team_commit": "cc6b9c6aeee7c764eee47fbaa2e94a79abd287e2",
+  "inputs": {
+    "curated-solubility-dataset.csv": "7c47e021d03a5720f53cfddb7aef90c8911ea276a36306c839798733d8630332",
+    "BigSolDBv2.0.csv": "879f55f39db977e295c705e304d011d89d6e10da1daaa3f069181108c1de38b0"
+  },
+  "input_files": {
+    "curated-solubility-dataset.csv": "aqsoldb.csv",
+    "BigSolDBv2.0.csv": "BigSolDBv2.0.csv"
+  },
+  "team_prepare_water_audit": {
+    "AqSolDB_input_rows": 9982,
+    "AqSolDB_InChI_recoveries": 2,
+    "BigSolDB_room_temperature_water_rows": 2045,
+    "compounds": 10421,
+    "AqSolDB_unique": 9982,
+    "BigSolDB_unique": 694,
+    "overlapping_compounds": 255,
+    "BigSolDB_only": 439,
+    "overlap_median_absolute_logS_difference": 0.1307895316864654,
+    "overlap_absolute_logS_difference_95pct": 2.7408019566673953
+  },
+  "full_population": 10421,
+  "neutral_single": 9132,
+  "carbon_containing": 10095,
+  "cohort": 9044,
+  "dropped_not_neutral_single": 1289,
+  "dropped_neutral_single_but_no_carbon": 88,
+  "by_source": {
+    "AqSolDB": 8710,
+    "BigSolDB_only": 334
+  },
+  "logS": {
+    "min": -13.1719,
+    "max": 2.1376816201,
+    "mean": -2.998949030917189,
+    "std": 2.2985542455722903
+  },
+  "unique_inchikey": 9044,
+  "unique_inchikey_connectivity": 8710,
+  "n_scaffolds": 1798,
+  "acyclic": 2253,
+  "heavy_atoms": {
+    "min": 1,
+    "max": 164,
+    "median": 15.0
+  },
+  "names": {
+    "version": "v20",
+    "total": 9044,
+    "from_data": 9044,
+    "missing_before_lookup": 0,
+    "pubchem_found": 0,
+    "still_missing": 0,
+    "coverage": 1.0,
+    "by_source": {
+      "AqSolDB_Name": 8710,
+      "BigSolDB_Compound_Name": 334
+    }
+  },
+  "elapsed_seconds": 8.7,
+  "gate": {
+    "expected": 9044,
+    "observed": 9044,
+    "passed": true,
+    "problems": [],
+    "checked_against": [
+      "aqueous-count-domain-check/domain_membership.csv",
+      "aqueous-count-regression/molecules.csv"
+    ]
+  }
+}
