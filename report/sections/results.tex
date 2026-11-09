@@ -107,6 +107,9 @@ captures most of what is available.
 \LoraSixteenScaffoldMaeStd{} ($r=16$) and \LoraFourScaffoldMae\,$\pm$\,\LoraFourScaffoldMaeStd{} ($r=4$) on the scaffold
 split and \LoraSixteenRandomMae{} / \LoraFourRandomMae{} on random folds, against \HeadOnlyScaffoldMae{} /
 \HeadOnlyRandomMae{} for the frozen head-only model with the same truncation and \QwenSmilesBestScaffoldMae{} /
-\QwenSmilesBestRandomMae{} for the ridge probe. \loraVerdictPhrase. Total GPU time for the whole study was
-\totalGpuHours{} hours.
+\QwenSmilesBestRandomMae{} for the ridge probe. \loraVerdictPhrase. The same protocol applied post hoc to MolFormer
+(truncated at layer 6) gives \MolLoraSixteenScaffoldMae\,$\pm$\,\MolLoraSixteenScaffoldMaeStd{} ($r=16$) and
+\MolLoraFourScaffoldMae{} ($r=4$) on scaffold and \MolLoraSixteenRandomMae{} / \MolLoraFourRandomMae{} on random folds,
+against \MolHeadOnlyScaffoldMae{} / \MolHeadOnlyRandomMae{} head-only and \MolformerBestScaffoldMae{} /
+\MolformerBestRandomMae{} for its frozen ridge probe. Total GPU time for the whole study was \totalGpuHours{} hours.
 

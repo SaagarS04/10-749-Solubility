@@ -39,7 +39,9 @@ layer~\citep{pinto2025intermediate}, pooled as above and topped with a two-layer
 ($r\in\{4,16\}$, $\alpha=2r$, dropout 0.05) are placed on the attention projections; head and adapters are trained with
 AdamW (head $10^{-3}$, adapters $10^{-4}$), cosine schedule with 5\% warm-up, effective batch 32, at most 20 epochs with
 early stopping on inner-validation MAE (patience 3), on the scaffold and random splits. A head-only run (frozen, same
-truncation) is the matched comparison.
+truncation) is the matched comparison. The rule selected Qwen3-4B; after seeing the probe results we added the same
+protocol for MolFormer (truncated at its best layer, adapters on the attention query/key/value and output projections)
+as a post-hoc addition, so that the two pre-training regimes are compared under identical adaptation.
 
 \paragraph{Pre-registered hypotheses.} \textbf{H1} (intermediate layers): for both Qwen3-4B and MolFormer the best layer is
 not the last and beats it by more than one fold standard deviation. \textbf{H2} (structure vs.\ memorisation): on the

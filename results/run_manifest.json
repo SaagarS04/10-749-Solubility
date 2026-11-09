@@ -789,7 +789,7 @@
           "val_mae": 0.921229875087738,
           "val_mae_last": 0.9563605666160584
         },
-        "seconds": 181.8,
+        "seconds": 1284.5,
         "device": "cuda"
       },
       "qwen3-1.7b_smiles": {
@@ -802,7 +802,7 @@
           "val_mae": 0.8758071303367615,
           "val_mae_last": 0.9241405844688415
         },
-        "seconds": 692.5,
+        "seconds": 1236.4,
         "device": "cuda"
       },
       "qwen3-4b_name": {
@@ -864,6 +864,16 @@
       "profile": {
         "peak_gpu_gb": 4.5,
         "trainable_params": 4588033,
+        "profile_only": true
+      },
+      "qlora": false
+    },
+    "lora_molformer": {
+      "encoder": "molformer_smiles",
+      "best_layer": 6,
+      "profile": {
+        "peak_gpu_gb": 0.38,
+        "trainable_params": 786945,
         "profile_only": true
       },
       "qlora": false

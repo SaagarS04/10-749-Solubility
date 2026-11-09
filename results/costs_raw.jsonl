@@ -57,3 +57,6 @@
 {"model": "learning_curve_ecfp_ridge", "split": "scaffold", "seconds": 56.28, "device": "cuda", "timestamp": "2026-11-09T17:07:21"}
 {"model": "learning_curve_probe_qwen3-4b_smiles", "split": "scaffold", "seconds": 107.17, "device": "cuda", "timestamp": "2026-11-09T17:09:08"}
 {"model": "learning_curve_probe_molformer_smiles", "split": "scaffold", "seconds": 30.22, "device": "cuda", "timestamp": "2026-11-09T17:09:38"}
+{"model": "probe_mlp_qwen3-0.6b_smiles", "split": "all", "seconds": 1284.44, "device": "cuda", "timestamp": "2026-11-09T17:24:44", "n_layers": 29}
+{"model": "probe_mlp_qwen3-1.7b_smiles", "split": "all", "seconds": 1236.36, "device": "cuda", "timestamp": "2026-11-09T17:45:20", "n_layers": 29}
+{"model": "gnn", "split": "scaffold", "seconds": 2872.66, "device": "cuda", "timestamp": "2026-11-09T17:52:51", "version": "v22", "n_runs": 5, "peak_gpu_gb": 0.05}

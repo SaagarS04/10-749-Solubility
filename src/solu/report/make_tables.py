@@ -29,6 +29,7 @@ T2_ROWS = [
     ("probe_molformer-random_smiles_best", "MolFormer random weights, best layer"),
     ("mlp_qwen3-4b_smiles_best", "Qwen3-4B SMILES, MLP probe"), ("mlp_molformer_smiles_best", "MolFormer, MLP probe"),
     ("headonly", "Head-only (Qwen3-4B$_{\\le 12}$, frozen)"), ("lora_r4", "LoRA $r=4$ (Qwen3-4B$_{\\le 12}$)"), ("lora_r16", "LoRA $r=16$ (Qwen3-4B$_{\\le 12}$)"),
+    ("headonly_molformer", "Head-only (MolFormer$_{\\le 6}$, frozen)"), ("lora_r4_molformer", "LoRA $r=4$ (MolFormer$_{\\le 6}$)"), ("lora_r16_molformer", "LoRA $r=16$ (MolFormer$_{\\le 6}$)"),
 ]
 GROUPS = {"mean": "Baselines", "probe_qwen3-4b_smiles_best": "Frozen latents (ridge probes)", "mlp_qwen3-4b_smiles_best": "Frozen latents (MLP probes)", "headonly": "Adapted"}
 SPLITS = ["random", "scaffold", "size"]
@@ -115,10 +116,13 @@ def t2(main: pd.DataFrame) -> str:
 
 def t3(main: pd.DataFrame) -> str:
     own = main[main["population"] == "own_valid"].set_index(["model", "split"])
-    runs = pd.read_csv(RESULTS / "lora_runs.csv") if (RESULTS / "lora_runs.csv").exists() else pd.DataFrame()
+    run_files = [f for f in (RESULTS / "lora_runs.csv", RESULTS / "lora_runs_molformer.csv") if f.exists()]
+    runs = pd.concat([pd.read_csv(f) for f in run_files], ignore_index=True) if run_files else pd.DataFrame()
     costs = pd.read_csv(RESULTS / "costs.csv") if (RESULTS / "costs.csv").exists() else pd.DataFrame()
-    rows = [("probe_qwen3-4b_smiles_best", "Ridge probe, layer 12 (frozen)"), ("mlp_qwen3-4b_smiles_best", "MLP probe, layer 12 (frozen)"),
-            ("headonly", "Head-only, truncated at 12 (frozen)"), ("lora_r4", "LoRA $r=4$ + head"), ("lora_r16", "LoRA $r=16$ + head")]
+    rows = [("probe_qwen3-4b_smiles_best", "Qwen3-4B: ridge probe, layer 12 (frozen)"), ("mlp_qwen3-4b_smiles_best", "Qwen3-4B: MLP probe, layer 12 (frozen)"),
+            ("headonly", "Qwen3-4B$_{\\le 12}$: head-only (frozen)"), ("lora_r4", "Qwen3-4B$_{\\le 12}$: LoRA $r=4$ + head"), ("lora_r16", "Qwen3-4B$_{\\le 12}$: LoRA $r=16$ + head"),
+            ("probe_molformer_smiles_best", "MolFormer: ridge probe, layer 6 (frozen)"), ("mlp_molformer_smiles_best", "MolFormer: MLP probe, layer 6 (frozen)"),
+            ("headonly_molformer", "MolFormer$_{\\le 6}$: head-only (frozen)"), ("lora_r4_molformer", "MolFormer$_{\\le 6}$: LoRA $r=4$ + head"), ("lora_r16_molformer", "MolFormer$_{\\le 6}$: LoRA $r=16$ + head")]
     lines = []
     for m, lab in rows:
         if m not in own.index.get_level_values(0):
@@ -129,7 +133,7 @@ def t3(main: pd.DataFrame) -> str:
             params = f"{int(runs[runs['model'] == m]['trainable_params'].iloc[0]) / 1e6:.2f}\\,M"
             ep = f"{runs[runs['model'] == m]['epochs_run'].mean():.0f}"
         else:
-            params = "2{,}561" if m == "probe_qwen3-4b_smiles_best" else ("$\\approx$0.07\\,M" if m.startswith("mlp") else "--")
+            params = {"probe_qwen3-4b_smiles_best": "2{,}561", "probe_molformer_smiles_best": "769"}.get(m, "$\\approx$0.07\\,M" if m.startswith("mlp") else "--")
             ep = "--"
         gpu = "--"
         if not costs.empty and m in set(costs["model"]):
@@ -139,7 +143,8 @@ def t3(main: pd.DataFrame) -> str:
             gpu = "CPU"
         lines.append(f"{lab} & {sc} & {rd} & {params} & {ep} & {gpu} \\\\")
     return ("\\begin{table}[t]\\centering\\footnotesize\\setlength{\\tabcolsep}{4pt}\n"
-            "\\caption{Adapting the chosen encoder (T3): Qwen3-4B (SMILES input) truncated at layer 12, masked-mean pooled. MAE mean\\,$\\pm$\\,fold SD; "
+            "\\caption{Adapting the encoders (T3): Qwen3-4B (SMILES input) truncated at layer 12 (the pre-registered choice) and, as an "
+            "addition, MolFormer truncated at layer 6; both masked-mean pooled.MAE mean\\,$\\pm$\\,fold SD; "
             "random split uses repeat 0 only for the trained variants. Trainable parameters exclude the frozen encoder; epochs are the mean until early stopping; "
             "GPU-hours are wall-clock totals on one RTX 5070 Ti for all folds of both splits.}\n"
             "\\label{tab:lora}\n\\begin{tabular}{@{}lccrrr@{}}\\toprule\n Model & Scaffold & Random & Trainable & Epochs & GPU-h \\\\\\midrule\n"

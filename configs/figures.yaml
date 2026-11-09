@@ -16,6 +16,9 @@ colors:
   lora_r4: "#2a78d6"                      # inherits the encoder colour; distinguished by panel / marker
   lora_r16: "#2a78d6"
   headonly: "#2a78d6"
+  lora_r4_molformer: "#eb6834"            # MolFormer colour
+  lora_r16_molformer: "#eb6834"
+  headonly_molformer: "#eb6834"
   noise_floor: "#898781"                  # muted ink, dashed
   reference_line: "#52514e"               # secondary ink, dashed, direct-labelled
 ink:
@@ -37,6 +40,9 @@ labels:
   lora_r4: "LoRA r=4"
   lora_r16: "LoRA r=16"
   headonly: "Head-only"
+  lora_r4_molformer: "MolFormer LoRA r=4"
+  lora_r16_molformer: "MolFormer LoRA r=16"
+  headonly_molformer: "MolFormer head-only"
   mean: "Mean"
   esol_frozen: "ESOL (frozen)"
   esol_refit: "ESOL (refit)"

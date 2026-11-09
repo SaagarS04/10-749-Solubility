@@ -184,10 +184,15 @@ def train_fold(encoder_name, best_layer, rank, head_only, strings, y, train, val
 
 
 def run(encoder_name=None, ranks=None, head_only_too=True, splits=None, smoke=False, profile_only=False, version=None):
+    chosen_name = None
     if encoder_name is None:
         encoder_name, entry = choose_encoder()
     else:
         entry = json.loads((RESULTS / "best_layers.json").read_text(encoding="utf-8"))[encoder_name]
+        if (RESULTS / "lora_choice.json").exists():
+            chosen_name = json.loads((RESULTS / "lora_choice.json").read_text(encoding="utf-8"))["chosen"]
+    # A second encoder (not the pre-registered choice) gets its own labels and results file so nothing is overwritten.
+    suffix = "" if chosen_name in (None, encoder_name) else "_" + ENCODERS[encoder_name]["family"]
     best_layer = entry["best_layer"]
     cohort = load_cohort(version)
     y = cohort["logS"].to_numpy(dtype=np.float32)
@@ -205,7 +210,7 @@ def run(encoder_name=None, ranks=None, head_only_too=True, splits=None, smoke=Fa
     if prof["peak_gpu_gb"] > CFG["memory"]["qlora_threshold_gb"]:
         qlora = True
         print("[lora] -> switching to QLoRA (4-bit NF4 base)", flush=True)
-    common.update_manifest("lora", dict(encoder=encoder_name, best_layer=best_layer, profile=prof, qlora=qlora))
+    common.update_manifest("lora" + suffix, dict(encoder=encoder_name, best_layer=best_layer, profile=prof, qlora=qlora))
     if profile_only:
         return
     rows = []
@@ -215,14 +220,14 @@ def run(encoder_name=None, ranks=None, head_only_too=True, splits=None, smoke=Fa
         if smoke:
             folds = folds[:1]
         for rank, head_only in variants:
-            label = "headonly" if head_only else f"lora_r{rank}"
+            label = ("headonly" if head_only else f"lora_r{rank}") + suffix
             t0 = time.monotonic()
             for repeat, fold, train, val, test in folds:
                 print(f"[{label}] {split_name} fold {fold}", flush=True)
                 pred, info = train_fold(encoder_name, best_layer, rank, head_only, strings, y, train, val, test, qlora, max_epochs)
                 write_preds(label, split_name, fold, repeat, keys[test], y[test], pred, version=tag)
                 rows.append(dict(model=label, encoder=encoder_name, best_layer=best_layer, split=split_name, fold=fold, seed=repeat, rank=rank, **info))
-                pd.DataFrame(rows).to_csv(RESULTS / f"lora_runs{'_smoke' if smoke else ''}.csv", index=False)
+                pd.DataFrame(rows).to_csv(RESULTS / f"lora_runs{suffix}{'_smoke' if smoke else ''}.csv", index=False)
                 print(f"[{label}] {split_name} fold {fold}: val {info['val_mae']:.3f} test {info['test_mae']:.3f} ({info['epochs_run']} ep, {info['seconds']}s, {info['peak_gpu_gb']} GB)", flush=True)
             if not smoke:
                 record_cost(label, split_name, time.monotonic() - t0, "cuda", version=common.resolve_version(version), n_runs=len(folds),

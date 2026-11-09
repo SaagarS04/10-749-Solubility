@@ -36,6 +36,7 @@ LABELS = {
     "probe_molformer-random_smiles_best": "MolFormer random-weights probe (best layer)",
     "mlp_qwen3-4b_smiles_best": "Qwen3-4B SMILES MLP probe (best layer)", "mlp_molformer_smiles_best": "MolFormer MLP probe (best layer)",
     "lora_r4": "LoRA r=4", "lora_r16": "LoRA r=16", "headonly": "Head-only (frozen, truncated)",
+    "lora_r4_molformer": "MolFormer LoRA r=4", "lora_r16_molformer": "MolFormer LoRA r=16", "headonly_molformer": "MolFormer head-only (frozen, truncated)",
 }
 MAIN_ORDER = list(LABELS)
 
@@ -224,7 +225,7 @@ def main():
     hyps = dict(H1=h1(lw, best) if not lw.empty else dict(status="missing"), H2=h2(cohort), H3=h3(models), H4=h4(), H5=h5(lw, best) if not lw.empty else dict(status="missing"))
     (RESULTS / "hypotheses.json").write_text(json.dumps(hyps, indent=2, default=float) + "\n", encoding="utf-8")
     # size / coverage / noise floor on the scaffold split, main models with predictions
-    main_models = [m for m in ("gc_expanded", "ecfp_ridge", "gnn", "chemprop", "probe_qwen3-4b_smiles_best", "probe_molformer_smiles_best", "lora_r4", "lora_r16") if m in models]
+    main_models = [m for m in ("gc_expanded", "ecfp_ridge", "gnn", "chemprop", "probe_qwen3-4b_smiles_best", "probe_molformer_smiles_best", "lora_r4", "lora_r16", "lora_r16_molformer") if m in models]
     preds_scaf = {m: load_preds(m, "scaffold") for m in main_models}
     size_analysis.size_table(preds_scaf, cohort).to_csv(RESULTS / "size_analysis.csv", index=False)
     cov_path = RESULTS / f"gc_coverage_{common.MAIN_VERSION}.csv"

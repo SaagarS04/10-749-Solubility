@@ -39,3 +39,8 @@
 [gnn grid] {'layers': 5, 'hidden': 256, 'dropout': 0.2, 'lr': 0.001} fold 3: val MAE 0.655 (epoch 75, 96 run, 0.1 GB)
 [gnn grid] {'layers': 5, 'hidden': 256, 'dropout': 0.2, 'lr': 0.001} fold 4: val MAE 0.684 (epoch 49, 70 run, 0.09 GB)
 [gnn] chosen {'layers': 5, 'hidden': 128, 'dropout': 0.0, 'lr': 0.001} (val MAE 0.631)
+[gnn] scaffold fold 0: val MAE 0.748, test MAE 0.770 (104 epochs)
+[gnn] scaffold fold 1: val MAE 0.847, test MAE 0.594 (38 epochs)
+[gnn] scaffold fold 2: val MAE 0.687, test MAE 0.804 (61 epochs)
+[gnn] scaffold fold 3: val MAE 0.808, test MAE 0.864 (82 epochs)
+[gnn] scaffold fold 4: val MAE 0.810, test MAE 0.865 (40 epochs)

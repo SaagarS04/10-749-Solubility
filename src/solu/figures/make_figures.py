@@ -156,7 +156,7 @@ def f2():
 def f3():
     table = pd.read_csv(RESULTS / "h3_delta.csv")
     keep = [m for m in ("probe_qwen3-4b_smiles_best", "probe_qwen3-4b_name_best", "probe_molformer_smiles_best", "probe_molformer-random_smiles_best",
-                        "gc_expanded", "gc_element", "chemprop", "gnn", "ecfp_ridge", "esol_refit", "esol_frozen", "lora_r4", "lora_r16", "headonly", "mean") if m in set(table["model"])]
+                        "gc_expanded", "gc_element", "chemprop", "gnn", "ecfp_ridge", "esol_refit", "esol_frozen", "lora_r4", "lora_r16", "headonly", "lora_r16_molformer", "mean") if m in set(table["model"])]
     table = table[table["model"].isin(keep)].sort_values("delta")
     fig, ax = plt.subplots(figsize=(W, 0.28 * len(table) + 0.8))
     y = np.arange(len(table))
@@ -223,7 +223,7 @@ def f5():
 
 # ----------------------------------------------------------------------------- F6 parity plots
 def f6():
-    candidates = ["gc_expanded", "probe_qwen3-4b_smiles_best", "lora_r16", "chemprop", "probe_molformer_smiles_best", "lora_r4"]
+    candidates = ["gc_expanded", "probe_qwen3-4b_smiles_best", "lora_r16", "lora_r16_molformer", "chemprop", "probe_molformer_smiles_best", "lora_r4"]
     present = [m for m in candidates if not load_preds(m, "scaffold").empty][:4]
     if len(present) < 2:
         print("  F6 skipped")

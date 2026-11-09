@@ -25,6 +25,7 @@ MODEL_MACRO = {
     "probe_molformer_smiles_best": "MolformerBest", "probe_molformer_smiles_last": "MolformerLast", "probe_molformer-random_smiles_best": "MolformerRandomBest",
     "mlp_qwen3-4b_smiles_best": "MlpQwenBest", "mlp_molformer_smiles_best": "MlpMolformerBest",
     "lora_r4": "LoraFour", "lora_r16": "LoraSixteen", "headonly": "HeadOnly",
+    "lora_r4_molformer": "MolLoraFour", "lora_r16_molformer": "MolLoraSixteen", "headonly_molformer": "MolHeadOnly",
 }
 SPLIT_MACRO = {"random": "Random", "scaffold": "Scaffold", "size": "Size"}
 

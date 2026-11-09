@@ -83,6 +83,13 @@ What this says (interim; the §4 decision rules are applied by `aggregate.py`, n
 - **Deviation (efficiency only):** batch 32 × accumulation 1 instead of 16 × 2 (same effective batch 32, same
   optimiser steps and sample order; gradient checkpointing kept because 32 without it peaks at 11.9 GB, too close to the
   16 GB shared with the GNN/Chemprop/MLP jobs). Logged in `configs/lora.yaml`.
+- **Addition (team request, 2026-11-09 18:05, approved via AskUserQuestion):** the same LoRA protocol is also run on
+  MolFormer (truncated at its best layer 6; 0.79 M trainable at r=16; attention q/k/v/output adapters), labels
+  `lora_r4_molformer`, `lora_r16_molformer`, `headonly_molformer`, results in `results/lora_runs_molformer.csv`,
+  log `results/logs/stage6_lora_molformer.log`. Smoke: 1 epoch scaffold fold 0 → val 0.954, 71 s/epoch under contention,
+  peak 0.85 GB. The pre-registered choice (Qwen3-4B) stays the primary LoRA result; this is reported as a post-hoc
+  matched comparison of the two pre-training regimes. `train_lora.py --encoder X` now suffixes labels/files for any
+  encoder other than the chosen one so nothing is overwritten.
 - Revised ETA: with three jobs sharing the GPU an epoch takes ~130 s, so LoRA ends ≈ 02:00–03:00, learning curves for
   GINE/Chemprop follow, and the report draft is now expected ≈ 05:00 rather than 02:00.
 
