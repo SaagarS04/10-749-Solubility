@@ -111,3 +111,8 @@
 [qwen3-4b_name] ridge layer 22: scaffold val MAE 1.203 test MAE 1.138 (1062s)
 [qwen3-4b_name] ridge layer 23: scaffold val MAE 1.217 test MAE 1.150 (1109s)
 [qwen3-4b_name] ridge layer 24: scaffold val MAE 1.209 test MAE 1.151 (1156s)
+[qwen3-4b_name] ridge layer 25: scaffold val MAE 1.232 test MAE 1.156 (1202s)
+[qwen3-4b_name] ridge layer 26: scaffold val MAE 1.229 test MAE 1.174 (1249s)
+[qwen3-4b_name] ridge layer 27: scaffold val MAE 1.232 test MAE 1.181 (1296s)
+[qwen3-4b_name] ridge layer 28: scaffold val MAE 1.241 test MAE 1.188 (1342s)
+[qwen3-4b_name] ridge layer 29: scaffold val MAE 1.250 test MAE 1.192 (1389s)

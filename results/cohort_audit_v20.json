@@ -60,7 +60,7 @@
       "BigSolDB_Compound_Name": 334
     }
   },
-  "elapsed_seconds": 8.7,
+  "elapsed_seconds": 10.5,
   "gate": {
     "expected": 9044,
     "observed": 9044,
