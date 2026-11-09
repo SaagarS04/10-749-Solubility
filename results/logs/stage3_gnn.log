@@ -44,3 +44,5 @@
 [gnn] scaffold fold 2: val MAE 0.687, test MAE 0.804 (61 epochs)
 [gnn] scaffold fold 3: val MAE 0.808, test MAE 0.864 (82 epochs)
 [gnn] scaffold fold 4: val MAE 0.810, test MAE 0.865 (40 epochs)
+[gnn] size fold 0: val MAE 0.525, test MAE 1.472 (84 epochs)
+GNN exit=0

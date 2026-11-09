@@ -70,7 +70,7 @@ def tokenize(tokenizer, strings, template, max_length, remote):
     return enc["input_ids"], enc["attention_mask"], pool
 
 
-def build(encoder_name, best_layer, rank, head_only, qlora, y_mean, y_std):
+def build(encoder_name, best_layer, rank, head_only, qlora, y_mean, y_std, init_adapters=None):
     from transformers import AutoModel, AutoTokenizer
 
     spec = ENCODERS[encoder_name]
@@ -92,7 +92,17 @@ def build(encoder_name, best_layer, rank, head_only, qlora, y_mean, y_std):
             base.gradient_checkpointing_enable()
     if hasattr(base, "config"):
         base.config.use_cache = False
-    if head_only:
+    if init_adapters:
+        # warm start from saved adapters (e.g. the GSE physics stage); head-only keeps them frozen, LoRA keeps training them
+        from peft import PeftModel
+
+        base = PeftModel.from_pretrained(base, str(init_adapters), is_trainable=not head_only)
+        if head_only:
+            for p in base.parameters():
+                p.requires_grad_(False)
+        elif T["gradient_checkpointing"]:
+            base.enable_input_require_grads()
+    elif head_only:
         for p in base.parameters():
             p.requires_grad_(False)
     else:
@@ -126,11 +136,11 @@ def evaluate(model, ids, att, pool, y, batch):
     return pred, float(np.mean(np.abs(pred - y)))
 
 
-def train_fold(encoder_name, best_layer, rank, head_only, strings, y, train, val, test, qlora, max_epochs, profile_only=False):
+def train_fold(encoder_name, best_layer, rank, head_only, strings, y, train, val, test, qlora, max_epochs, profile_only=False, init_adapters=None):
     torch.manual_seed(T["seed"])
     np.random.seed(T["seed"])
     y_mean, y_std = float(y[train].mean()), float(y[train].std())
-    tokenizer, model, spec = build(encoder_name, best_layer, rank, head_only, qlora, y_mean, y_std)
+    tokenizer, model, spec = build(encoder_name, best_layer, rank, head_only, qlora, y_mean, y_std, init_adapters)
     ids, att, pool = tokenize(tokenizer, strings, spec["template"], T["max_length"], spec["remote"])
     yt = torch.tensor(y, dtype=torch.float32)
     head_params = list(model.head.parameters())
@@ -183,7 +193,7 @@ def train_fold(encoder_name, best_layer, rank, head_only, strings, y, train, val
     return pred, info
 
 
-def run(encoder_name=None, ranks=None, head_only_too=True, splits=None, smoke=False, profile_only=False, version=None):
+def run(encoder_name=None, ranks=None, head_only_too=True, splits=None, smoke=False, profile_only=False, version=None, init_adapters=None, label_suffix=None):
     chosen_name = None
     if encoder_name is None:
         encoder_name, entry = choose_encoder()
@@ -193,6 +203,10 @@ def run(encoder_name=None, ranks=None, head_only_too=True, splits=None, smoke=Fa
             chosen_name = json.loads((RESULTS / "lora_choice.json").read_text(encoding="utf-8"))["chosen"]
     # A second encoder (not the pre-registered choice) gets its own labels and results file so nothing is overwritten.
     suffix = "" if chosen_name in (None, encoder_name) else "_" + ENCODERS[encoder_name]["family"]
+    if label_suffix is not None:
+        suffix = label_suffix
+    if init_adapters:
+        print(f"[lora] warm start from adapters at {init_adapters} (labels '{suffix}')", flush=True)
     best_layer = entry["best_layer"]
     cohort = load_cohort(version)
     y = cohort["logS"].to_numpy(dtype=np.float32)
@@ -205,7 +219,7 @@ def run(encoder_name=None, ranks=None, head_only_too=True, splits=None, smoke=Fa
     first_split = load_split((splits or CFG["splits"])[0], version)
     _, _, tr, va, te = next(iter(iter_folds(first_split, cohort, [0])))
     qlora = False
-    _, prof = train_fold(encoder_name, best_layer, max(ranks or CFG["ranks"]), False, strings, y, tr, va, te, False, 1, profile_only=True)
+    _, prof = train_fold(encoder_name, best_layer, max(ranks or CFG["ranks"]), False, strings, y, tr, va, te, False, 1, profile_only=True, init_adapters=init_adapters)
     print(f"[lora] profile ({encoder_name}, layer {best_layer}, r={max(ranks or CFG['ranks'])}): {prof}", flush=True)
     if prof["peak_gpu_gb"] > CFG["memory"]["qlora_threshold_gb"]:
         qlora = True
@@ -224,7 +238,7 @@ def run(encoder_name=None, ranks=None, head_only_too=True, splits=None, smoke=Fa
             t0 = time.monotonic()
             for repeat, fold, train, val, test in folds:
                 print(f"[{label}] {split_name} fold {fold}", flush=True)
-                pred, info = train_fold(encoder_name, best_layer, rank, head_only, strings, y, train, val, test, qlora, max_epochs)
+                pred, info = train_fold(encoder_name, best_layer, rank, head_only, strings, y, train, val, test, qlora, max_epochs, init_adapters=init_adapters)
                 write_preds(label, split_name, fold, repeat, keys[test], y[test], pred, version=tag)
                 rows.append(dict(model=label, encoder=encoder_name, best_layer=best_layer, split=split_name, fold=fold, seed=repeat, rank=rank, **info))
                 pd.DataFrame(rows).to_csv(RESULTS / f"lora_runs{suffix}{'_smoke' if smoke else ''}.csv", index=False)
@@ -244,5 +258,7 @@ if __name__ == "__main__":
     parser.add_argument("--smoke", action="store_true")
     parser.add_argument("--profile-only", action="store_true")
     parser.add_argument("--version", default=None)
+    parser.add_argument("--init-adapters", default=None, help="directory with saved PEFT adapters to warm-start from (e.g. results/physics_adapters)")
+    parser.add_argument("--label-suffix", default=None, help="override the label/results suffix, e.g. _molformer_gse")
     args = parser.parse_args()
-    run(args.encoder, args.ranks, not args.no_head_only, args.splits, args.smoke, args.profile_only, args.version)
+    run(args.encoder, args.ranks, not args.no_head_only, args.splits, args.smoke, args.profile_only, args.version, args.init_adapters, args.label_suffix)

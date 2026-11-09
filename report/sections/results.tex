@@ -111,5 +111,17 @@ split and \LoraSixteenRandomMae{} / \LoraFourRandomMae{} on random folds, agains
 (truncated at layer 6) gives \MolLoraSixteenScaffoldMae\,$\pm$\,\MolLoraSixteenScaffoldMaeStd{} ($r=16$) and
 \MolLoraFourScaffoldMae{} ($r=4$) on scaffold and \MolLoraSixteenRandomMae{} / \MolLoraFourRandomMae{} on random folds,
 against \MolHeadOnlyScaffoldMae{} / \MolHeadOnlyRandomMae{} head-only and \MolformerBestScaffoldMae{} /
-\MolformerBestRandomMae{} for its frozen ridge probe. Total GPU time for the whole study was \totalGpuHours{} hours.
+\MolformerBestRandomMae{} for its frozen ridge probe.
+
+\paragraph{Physics-informed pre-training (Eq.~\ref{eq:gse_loss}).} The GSE-LoRA stage never sees a solubility label.
+Its $\widehat{\log S}$ head, evaluated zero-shot, reaches \GseZeroShotScaffoldMae{} on the scaffold split and
+\GseZeroShotRandomMae{} on random folds, against \GseClogpScaffoldMae{} / \GseClogpRandomMae{} for the label-free
+reference $0.5-\log P^{\mathrm{Crippen}}$ and \MeanScaffoldMae{} for the mean predictor; the gain over the reference is
+what the learned melting-point term buys. Probing the adapted latents with ridge gives \GseProbeBestScaffoldMae{} /
+\GseProbeBestRandomMae{} versus \MolformerBestScaffoldMae{} / \MolformerBestRandomMae{} for the unadapted MolFormer,
+which is the representation-level test. Warm-starting supervised LoRA from the physics adapters gives
+\GseLoraSixteenScaffoldMae\,$\pm$\,\GseLoraSixteenScaffoldMaeStd{} / \GseLoraSixteenRandomMae{} against
+\MolLoraSixteenScaffoldMae{} / \MolLoraSixteenRandomMae{} for the same LoRA from the pre-trained weights, and the frozen
+GSE-adapted encoder with a trained head gives \GseHeadOnlyScaffoldMae{} / \GseHeadOnlyRandomMae{}. Total GPU time for
+the whole study was \totalGpuHours{} hours.
 

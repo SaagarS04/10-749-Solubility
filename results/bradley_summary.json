@@ -1,0 +1,15 @@
+{
+  "rows_raw": 28645,
+  "rows_after_filters": 28170,
+  "molecules": 19850,
+  "in_cohort": 3956,
+  "usable_for_mp": 15894,
+  "mp_c": {
+    "min": -150.0,
+    "median": 107.0,
+    "max": 450.0
+  },
+  "duplicate_measurement_sd_median": 0.7071067811865476,
+  "sha256": "e8a66818609bbad6b9a67844cd98cf5d18098724b9f5fd8e0413aaf97775aa12",
+  "source": "https://doi.org/10.6084/m9.figshare.1031637.v2"
+}

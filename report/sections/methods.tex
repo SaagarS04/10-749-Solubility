@@ -43,6 +43,35 @@ truncation) is the matched comparison. The rule selected Qwen3-4B; after seeing 
 protocol for MolFormer (truncated at its best layer, adapters on the attention query/key/value and output projections)
 as a post-hoc addition, so that the two pre-training regimes are compared under identical adaptation.
 
+\paragraph{Physics-informed pre-training (GSE-LoRA).} As a second post-hoc addition we ask whether adapting the encoder
+with a \emph{solubility-shaped but label-free} objective builds a better representation than supervised LoRA. The
+objective is built on Yalkowsky's General Solubility Equation~\citep{yalkowsky1980gse,avdeef2023gse},
+$\log S = 0.5 - 0.01\,(T_m - 25) - \log P$ ($T_m$ in $^{\circ}$C), which has no fitted parameters and decomposes
+solubility into a crystal-lattice term and a hydrophobicity term. MolFormer truncated at layer 6 carries LoRA adapters
+($r=16$) and three two-layer heads on the pooled latent $z$: $\widehat{\log P}(z)$, $\widehat{T}_m(z)$ and
+$\widehat{\log S}(z)$. For a mini-batch $\mathcal{B}$ of molecules, of which the subset $\mathcal{M}\subseteq\mathcal{B}$
+has an experimental melting point, the loss is
+\begin{equation}
+\mathcal{L}=\lambda_P\,\frac{1}{|\mathcal{B}|}\sum_{i\in\mathcal{B}}\Big(\tfrac{\widehat{\log P}_i-\log P^{\mathrm{Crippen}}_i}{s_P}\Big)^2
++\lambda_M\,\frac{1}{|\mathcal{M}|}\sum_{i\in\mathcal{M}}\Big(\tfrac{\widehat{T}_{m,i}-T_{m,i}}{s_M}\Big)^2
++\lambda_G\,\frac{1}{|\mathcal{B}|}\sum_{i\in\mathcal{B}}\Big|\widehat{\log S}_i-\big(0.5-0.01(\widehat{T}_{m,i}-25)-\widehat{\log P}_i\big)\Big|,
+\label{eq:gse_loss}
+\end{equation}
+with $\lambda_P=\lambda_M=\lambda_G=1$, $s_P=2$ and $s_M=100\,^{\circ}$C. The first term supervises hydrophobicity with
+RDKit's Crippen $\log P$, computable for any molecule; the second supervises the lattice term with experimental melting
+points from the Bradley open dataset~\citep{bradley2014mp} (19{,}850 molecules after cleaning), from which every
+molecule in our cohort is removed by InChIKey so that no test molecule's melting point is used; the third is a
+PINN-style residual~\citep{raissi2019pinn,rittig2024gibbsduhem} that enforces the GSE between the model's own
+predictions at \emph{collocation molecules}, namely all Bradley molecules and the cohort's structures without any
+label. No experimental solubility value enters Eq.~\ref{eq:gse_loss}. Because the residual relates heads of the same
+latent, it is equivalent to teaching $z$ a GSE pseudo-label computed from predicted inputs, so we describe the method as
+physics-informed pseudo-supervision rather than a differential constraint. Training uses AdamW (heads $10^{-3}$, adapters
+$10^{-4}$), batch 64, at most 10 epochs with early stopping on the melting-point and $\log P$ validation error of a 10\%
+Bradley hold-out. We then evaluate (i) the $\widehat{\log S}$ head zero-shot on every split, (ii) ridge and MLP probes on
+the adapted latents, and (iii) supervised LoRA ($r=16$) and head-only training warm-started from the adapters, against
+the plain supervised MolFormer LoRA. The label-free reference $\log S=0.5-\log P^{\mathrm{Crippen}}$ (every molecule
+treated as a liquid) is reported alongside.
+
 \paragraph{Pre-registered hypotheses.} \textbf{H1} (intermediate layers): for both Qwen3-4B and MolFormer the best layer is
 not the last and beats it by more than one fold standard deviation. \textbf{H2} (structure vs.\ memorisation): on the
 scaffold split, MolFormer beats Qwen3-4B-SMILES and Qwen3-4B-name beats Qwen3-4B-SMILES, each with a paired Wilcoxon

@@ -54,3 +54,9 @@ Notes: `BigSolDBv2.2_densities.csv` is byte-identical to `BigSolDBv2.0_densities
 - GPU: NVIDIA GeForce RTX 5070 Ti (17.09 GB); nvidia-smi: NVIDIA GeForce RTX 5070 Ti, 610.60, 16303 MiB, 1527 MiB
 - Python 3.11.9, torch 2.7.1+cu128, transformers 5.12.1, rdkit 2026.09.1, numpy 2.3.1, pandas 2.3.1
 - Full package list: `results/run_manifest.json` -> `stages.acquire.packages`
+
+## Added later: Jean-Claude Bradley Open Melting Point Dataset (for the GSE physics stage, 2026-11-09)
+
+| File | Source | Licence | md5 (figshare computed) | sha256 | Rows / molecules |
+|---|---|---|---|---|---|
+| `data/raw/bradley/BradleyMeltingPointDataset.xlsx` | figshare article 1031637 v2, file 1503990 (Bradley, Williams, Lang) | CC0 | `6a4690f289e8377ef333208f846bcae1` (matches) | `e8a66818…75aa12` | 28,645 rows; 377 flagged "do not use"; 19,850 molecules after RDKit parsing, InChIKey dedup (median MP) and the [-150, 450] °C range; 3,956 are in our cohort and are **excluded** from the melting-point loss |

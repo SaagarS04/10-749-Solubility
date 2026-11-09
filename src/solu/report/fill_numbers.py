@@ -26,6 +26,8 @@ MODEL_MACRO = {
     "mlp_qwen3-4b_smiles_best": "MlpQwenBest", "mlp_molformer_smiles_best": "MlpMolformerBest",
     "lora_r4": "LoraFour", "lora_r16": "LoraSixteen", "headonly": "HeadOnly",
     "lora_r4_molformer": "MolLoraFour", "lora_r16_molformer": "MolLoraSixteen", "headonly_molformer": "MolHeadOnly",
+    "gse_clogp": "GseClogp", "gse_zeroshot": "GseZeroShot", "probe_molformer-gse_smiles_best": "GseProbeBest", "probe_molformer-gse_smiles_last": "GseProbeLast",
+    "mlp_molformer-gse_smiles_best": "GseMlpBest", "lora_r16_molformer_gse": "GseLoraSixteen", "headonly_molformer_gse": "GseHeadOnly",
 }
 SPLIT_MACRO = {"random": "Random", "scaffold": "Scaffold", "size": "Size"}
 

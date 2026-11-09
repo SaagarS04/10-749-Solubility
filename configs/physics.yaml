@@ -1,0 +1,45 @@
+# Physics-informed (GSE) LoRA pre-training of MolFormer - a post-hoc addition requested by the team on 2026-11-09.
+# No solubility label is used anywhere in this stage. The encoder is adapted with three heads whose only supervision is
+# (i) Crippen logP computed by RDKit for every molecule, (ii) experimental melting points from the Bradley open dataset
+# (molecules present in our cohort removed by InChIKey), and (iii) a residual of Yalkowsky's General Solubility Equation
+#     logS = 0.5 - 0.01 (MP - 25) - logP
+# enforced at collocation molecules (our cohort's structures, label-free, plus the Bradley molecules), PINN-style.
+bradley:
+  file: data/raw/bradley/BradleyMeltingPointDataset.xlsx
+  md5: 6a4690f289e8377ef333208f846bcae1          # figshare computed_md5, article 1031637 v2 (CC0)
+  sha256: e8a66818609bbad6b9a67844cd98cf5d18098724b9f5fd8e0413aaf97775aa12
+  source: https://doi.org/10.6084/m9.figshare.1031637.v2
+  mp_range_c: [-150, 450]                        # physically plausible range; outside -> dropped
+  drop_flagged: true                             # rows with donotuse == 'x'
+  validation_fraction: 0.10                      # Bradley molecules held out for MP/logP validation + early stopping
+  seed: 0
+encoder: molformer_smiles                        # layer from results/best_layers.json (6)
+lora:
+  rank: 16
+  alpha_multiplier: 2
+  dropout: 0.05
+heads:
+  hidden: 256
+  logp_scale: [1.5, 2.0]                         # logP_hat = 1.5 + 2.0 * h  (approximate Crippen logP mean / sd)
+  mp_scale: [100.0, 100.0]                       # MP_hat (deg C) = 100 + 100 * h
+  logs_scale: [-3.0, 3.0]                        # logS_hat = -3 + 3 * h
+loss:
+  lambda_logp: 1.0                               # MSE on standardised Crippen logP, all molecules
+  lambda_mp: 1.0                                 # MSE on standardised MP, Bradley molecules only
+  lambda_gse: 1.0                                # mean |logS_hat - GSE(MP_hat, logP_hat)| in log units, all molecules
+training:
+  batch_size: 64
+  max_length: 128
+  epochs: 10
+  patience: 2                                    # on the Bradley validation loss (MP + logP terms)
+  lr_lora: 0.0001
+  lr_head: 0.001
+  weight_decay: 0.0
+  warmup_fraction: 0.05
+  seed: 0
+outputs:
+  adapters_dir: results/physics_adapters         # PEFT adapter + heads (gitignored weights, small json kept)
+  latents_name: molformer-gse_smiles             # latents/{name}/layer_00..06.npy for the probe pipeline
+  zero_shot_model: gse_zeroshot                  # per-fold prediction files from the logS head (no labels used)
+  clogp_baseline_model: gse_clogp                # logS = 0.5 - ClogP (liquid assumption), a label-free reference
+  extract_max_length: 202

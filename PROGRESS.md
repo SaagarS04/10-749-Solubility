@@ -90,6 +90,18 @@ What this says (interim; the §4 decision rules are applied by `aggregate.py`, n
   peak 0.85 GB. The pre-registered choice (Qwen3-4B) stays the primary LoRA result; this is reported as a post-hoc
   matched comparison of the two pre-training regimes. `train_lora.py --encoder X` now suffixes labels/files for any
   encoder other than the chosen one so nothing is overwritten.
+- **Addition 2 (team request, 2026-11-09 18:30, approved via AskUserQuestion): physics-informed "GSE-LoRA" pre-training of
+  MolFormer**, label-free w.r.t. solubility. Objective = Crippen-logP head (all molecules) + melting-point head on the
+  Bradley open MP dataset (19,850 molecules after cleaning; the 3,956 that are in our cohort are excluded by InChIKey) +
+  PINN-style residual of Yalkowsky's GSE, logS = 0.5 − 0.01(MP − 25) − logP, between the model's own heads at collocation
+  molecules (Bradley ∪ cohort structures, no labels). Code: `src/solu/data/bradley.py`, `src/solu/lora/physics_pretrain.py`,
+  `configs/physics.yaml`, `tests/test_physics.py` (3 tests). Outputs: `latents/molformer-gse_smiles/` (7 layers, probed by
+  `run_probes.py`), preds `gse_zeroshot` (head, no labels), `gse_clogp` (0.5 − ClogP reference), then
+  `train_lora.py --init-adapters results/physics_adapters --label-suffix _molformer_gse` → `lora_r16_molformer_gse`,
+  `headonly_molformer_gse`. Smoke (1 epoch, 719 molecules): 4.5 s/epoch, 1.5 GB; cohort Crippen-only GSE MAE 1.478.
+  Full chain launched 18:35 (`results/logs/stage6b_*.log`). Honest framing in the paper: the residual couples heads of the
+  same latent, so it is physics-informed pseudo-supervision, not a differential constraint. Loss written out as Eq. (1)
+  in Methods. New data source pinned in `configs/data.yaml` / `data/raw/SOURCES.md` (figshare md5 matches).
 - Revised ETA: with three jobs sharing the GPU an epoch takes ~130 s, so LoRA ends ≈ 02:00–03:00, learning curves for
   GINE/Chemprop follow, and the report draft is now expected ≈ 05:00 rather than 02:00.
 

@@ -30,8 +30,12 @@ T2_ROWS = [
     ("mlp_qwen3-4b_smiles_best", "Qwen3-4B SMILES, MLP probe"), ("mlp_molformer_smiles_best", "MolFormer, MLP probe"),
     ("headonly", "Head-only (Qwen3-4B$_{\\le 12}$, frozen)"), ("lora_r4", "LoRA $r=4$ (Qwen3-4B$_{\\le 12}$)"), ("lora_r16", "LoRA $r=16$ (Qwen3-4B$_{\\le 12}$)"),
     ("headonly_molformer", "Head-only (MolFormer$_{\\le 6}$, frozen)"), ("lora_r4_molformer", "LoRA $r=4$ (MolFormer$_{\\le 6}$)"), ("lora_r16_molformer", "LoRA $r=16$ (MolFormer$_{\\le 6}$)"),
+    ("gse_clogp", "GSE with Crippen $\\log P$ only (no labels)"), ("gse_zeroshot", "GSE-LoRA MolFormer, zero-shot head (no labels)"),
+    ("probe_molformer-gse_smiles_best", "GSE-LoRA MolFormer, ridge probe"), ("mlp_molformer-gse_smiles_best", "GSE-LoRA MolFormer, MLP probe"),
+    ("headonly_molformer_gse", "GSE-LoRA MolFormer, head-only (frozen)"), ("lora_r16_molformer_gse", "GSE-LoRA MolFormer $\\to$ LoRA $r=16$"),
 ]
-GROUPS = {"mean": "Baselines", "probe_qwen3-4b_smiles_best": "Frozen latents (ridge probes)", "mlp_qwen3-4b_smiles_best": "Frozen latents (MLP probes)", "headonly": "Adapted"}
+GROUPS = {"mean": "Baselines", "probe_qwen3-4b_smiles_best": "Frozen latents (ridge probes)", "mlp_qwen3-4b_smiles_best": "Frozen latents (MLP probes)", "headonly": "Adapted (supervised)",
+          "gse_clogp": "Physics-informed (GSE) pre-training"}
 SPLITS = ["random", "scaffold", "size"]
 
 
@@ -116,13 +120,15 @@ def t2(main: pd.DataFrame) -> str:
 
 def t3(main: pd.DataFrame) -> str:
     own = main[main["population"] == "own_valid"].set_index(["model", "split"])
-    run_files = [f for f in (RESULTS / "lora_runs.csv", RESULTS / "lora_runs_molformer.csv") if f.exists()]
+    run_files = [f for f in (RESULTS / "lora_runs.csv", RESULTS / "lora_runs_molformer.csv", RESULTS / "lora_runs_molformer_gse.csv") if f.exists()]
     runs = pd.concat([pd.read_csv(f) for f in run_files], ignore_index=True) if run_files else pd.DataFrame()
     costs = pd.read_csv(RESULTS / "costs.csv") if (RESULTS / "costs.csv").exists() else pd.DataFrame()
     rows = [("probe_qwen3-4b_smiles_best", "Qwen3-4B: ridge probe, layer 12 (frozen)"), ("mlp_qwen3-4b_smiles_best", "Qwen3-4B: MLP probe, layer 12 (frozen)"),
             ("headonly", "Qwen3-4B$_{\\le 12}$: head-only (frozen)"), ("lora_r4", "Qwen3-4B$_{\\le 12}$: LoRA $r=4$ + head"), ("lora_r16", "Qwen3-4B$_{\\le 12}$: LoRA $r=16$ + head"),
             ("probe_molformer_smiles_best", "MolFormer: ridge probe, layer 6 (frozen)"), ("mlp_molformer_smiles_best", "MolFormer: MLP probe, layer 6 (frozen)"),
-            ("headonly_molformer", "MolFormer$_{\\le 6}$: head-only (frozen)"), ("lora_r4_molformer", "MolFormer$_{\\le 6}$: LoRA $r=4$ + head"), ("lora_r16_molformer", "MolFormer$_{\\le 6}$: LoRA $r=16$ + head")]
+            ("headonly_molformer", "MolFormer$_{\\le 6}$: head-only (frozen)"), ("lora_r4_molformer", "MolFormer$_{\\le 6}$: LoRA $r=4$ + head"), ("lora_r16_molformer", "MolFormer$_{\\le 6}$: LoRA $r=16$ + head"),
+            ("gse_zeroshot", "GSE-LoRA MolFormer$_{\\le 6}$: zero-shot head (no labels)"), ("probe_molformer-gse_smiles_best", "GSE-LoRA MolFormer$_{\\le 6}$: ridge probe (frozen)"),
+            ("headonly_molformer_gse", "GSE-LoRA MolFormer$_{\\le 6}$: head-only (frozen)"), ("lora_r16_molformer_gse", "GSE-LoRA MolFormer$_{\\le 6}$ $\\to$ LoRA $r=16$ + head")]
     lines = []
     for m, lab in rows:
         if m not in own.index.get_level_values(0):
@@ -133,7 +139,7 @@ def t3(main: pd.DataFrame) -> str:
             params = f"{int(runs[runs['model'] == m]['trainable_params'].iloc[0]) / 1e6:.2f}\\,M"
             ep = f"{runs[runs['model'] == m]['epochs_run'].mean():.0f}"
         else:
-            params = {"probe_qwen3-4b_smiles_best": "2{,}561", "probe_molformer_smiles_best": "769"}.get(m, "$\\approx$0.07\\,M" if m.startswith("mlp") else "--")
+            params = {"probe_qwen3-4b_smiles_best": "2{,}561", "probe_molformer_smiles_best": "769", "probe_molformer-gse_smiles_best": "769", "gse_zeroshot": "0 (labelled)"}.get(m, "$\\approx$0.07\\,M" if m.startswith("mlp") else "--")
             ep = "--"
         gpu = "--"
         if not costs.empty and m in set(costs["model"]):

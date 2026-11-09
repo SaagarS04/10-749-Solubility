@@ -815,7 +815,7 @@
           "val_mae": 1.1980076074600219,
           "val_mae_last": 1.273168134689331
         },
-        "seconds": 1839.5,
+        "seconds": 2041.2,
         "device": "cuda"
       },
       "qwen3-4b_name_last": {

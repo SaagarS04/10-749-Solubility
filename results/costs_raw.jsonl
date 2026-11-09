@@ -60,3 +60,5 @@
 {"model": "probe_mlp_qwen3-0.6b_smiles", "split": "all", "seconds": 1284.44, "device": "cuda", "timestamp": "2026-11-09T17:24:44", "n_layers": 29}
 {"model": "probe_mlp_qwen3-1.7b_smiles", "split": "all", "seconds": 1236.36, "device": "cuda", "timestamp": "2026-11-09T17:45:20", "n_layers": 29}
 {"model": "gnn", "split": "scaffold", "seconds": 2872.66, "device": "cuda", "timestamp": "2026-11-09T17:52:51", "version": "v22", "n_runs": 5, "peak_gpu_gb": 0.05}
+{"model": "gnn", "split": "size", "seconds": 981.91, "device": "cuda", "timestamp": "2026-11-09T18:09:13", "version": "v22", "n_runs": 1, "peak_gpu_gb": 0.04}
+{"model": "probe_mlp_qwen3-4b_name", "split": "all", "seconds": 2041.23, "device": "cuda", "timestamp": "2026-11-09T18:19:22", "n_layers": 37}
