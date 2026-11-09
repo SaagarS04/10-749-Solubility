@@ -1,0 +1,56 @@
+\section{Methods}
+\label{sec:methods}
+
+\paragraph{Change from the midway plan.} The midway report proposed pre-training a graph network on GDB-17 and
+fine-tuning on solubility. After the midway feedback we dropped GDB-17 pre-training in favour of probing and adapting
+frontier-model latents: it tests a sharper scientific question (where, if anywhere, solubility is encoded in models
+trained on text), reuses expensive pre-training instead of repeating a small version of it, and keeps the graph network
+as a from-scratch baseline (our GINE model) rather than the centrepiece.
+
+\paragraph{Baselines.} Mean of the training fold; ESOL frozen (RDKit re-fit coefficients~\citep{walters_esol}), ESOL with
+Delaney's original coefficients on RDKit descriptors (sensitivity), and ESOL re-fitted by least squares; the team's
+element-counts and expanded-Nannoolal GC models, called through their own functions on our folds and verified to
+reproduce their saved predictions to $10^{-12}$ (MAE \gateGc); an ECFP ridge (Morgan counts, radius 2, 2048 bits,
+$\alpha\in10^{[-2,4]}$ on inner validation); a GINE graph network~\citep{xu2019gin,hu2020gine} in PyTorch
+Geometric~\citep{fey2019pyg} with blopig-style atom and bond features, sum+mean pooling and an MLP head, with depth,
+width and dropout chosen from an 8-point grid on the random split's inner validation and then frozen; and Chemprop
+v2~\citep{heid2024chemprop} with default architecture, $\leq$100 epochs and early stopping. Following the team's
+convention, predictions outside $[-30, 3]$ or non-finite are counted as invalid, never clipped, and matched metrics use
+molecules valid for every compared model.
+
+\paragraph{Latent extraction.} For Qwen3-0.6B/1.7B/4B~\citep{yang2025qwen3} we run the bf16 base model (no chat template,
+no generation) on \texttt{"Molecule (SMILES): \{smiles\}"} and, for 4B, \texttt{"Molecule: \{name\}"}, and pool each
+layer's hidden states by the mean over the molecule's own tokens only, located through the tokenizer's offset mapping
+(template and padding tokens excluded; unit-tested). We also store last-token pooling for 4B. All $L+1$ hidden states
+(embedding output plus every block) are saved in float16. MolFormer-XL~\citep{ross2022molformer} is pooled by the
+attention-mask mean excluding special tokens; a randomly initialised copy of the same architecture (seed 0) is extracted
+identically as a control. Extraction took under five GPU-minutes in total.
+
+\paragraph{Probes and selection.} At every layer, split and fold we standardise features on the training data, fit ridge
+regression with $\alpha$ from 13 values in $10^{[-1,5]}$ chosen on the inner-validation MAE, refit on train+validation and
+predict the test fold. An MLP probe (PCA to 256 dimensions fitted on train, one hidden layer of 256, dropout 0.1, Adam
+$10^{-3}$, weight decay $10^{-4}$, early stopping) is swept over layers on the scaffold split and run at the best layer on
+all splits. The \emph{best layer} of each representation is the one with the lowest mean inner-validation MAE on the
+scaffold split; test MAE never enters the choice. The control task~\citep{hewitt2019control} refits the ridge probe at the
+best layer on labels permuted within the training fold.
+
+\paragraph{LoRA.} The encoder with the lower scaffold best-layer probe MAE (ties $\to$ MolFormer) is truncated at its best
+layer~\citep{pinto2025intermediate}, pooled as above and topped with a two-layer head. LoRA~\citep{hu2022lora} adapters
+($r\in\{4,16\}$, $\alpha=2r$, dropout 0.05) are placed on the attention projections; head and adapters are trained with
+AdamW (head $10^{-3}$, adapters $10^{-4}$), cosine schedule with 5\% warm-up, effective batch 32, at most 20 epochs with
+early stopping on inner-validation MAE (patience 3), on the scaffold and random splits. A head-only run (frozen, same
+truncation) is the matched comparison.
+
+\paragraph{Pre-registered hypotheses.} \textbf{H1} (intermediate layers): for both Qwen3-4B and MolFormer the best layer is
+not the last and beats it by more than one fold standard deviation. \textbf{H2} (structure vs.\ memorisation): on the
+scaffold split, MolFormer beats Qwen3-4B-SMILES and Qwen3-4B-name beats Qwen3-4B-SMILES, each with a paired Wilcoxon
+$p<0.05$ on per-molecule absolute errors. \textbf{H3} (robustness to scaffold shift): $\Delta=$MAE(scaffold)$-$MAE(random)
+is smaller for the best frozen-latent probe than for the GC model, our GINE and Chemprop, with non-overlapping
+fold-bootstrap 95\% CIs. \textbf{H4} (low-label regime): on scaffold learning curves the gap GC$-$best latent probe is
+larger at $\leq10\%$ of the training data than at 100\%. \textbf{H5} (scale): best-layer MAE decreases monotonically from
+0.6B to 1.7B to 4B and the 0.6B--4B difference exceeds one fold SD. The decision rules were fixed before any result was
+computed and were not changed afterwards.
+
+\paragraph{Metrics and statistics.} MAE in log10 units is primary; we also report RMSE, predictive $R^2$, and the fraction
+within tenfold ($|\text{error}|\leq1$). ``Fold SD'' is the standard deviation of per-fold MAE. Confidence intervals
+resample folds and molecules within folds (2{,}000 draws). All comparisons are paired on identical molecules and folds.

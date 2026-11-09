@@ -16,5 +16,23 @@
     "selection": "mean inner-validation MAE, scaffold split, ridge",
     "val_mae": 0.8963305473327636,
     "val_mae_last": 0.9178130984306335
+  },
+  "qwen3-0.6b_smiles": {
+    "best_layer": 2,
+    "last_layer": 28,
+    "n_layers": 29,
+    "layer_frac": 0.07142857142857142,
+    "selection": "mean inner-validation MAE, scaffold split, ridge",
+    "val_mae": 0.921229875087738,
+    "val_mae_last": 0.9563605666160584
+  },
+  "qwen3-1.7b_smiles": {
+    "best_layer": 7,
+    "last_layer": 28,
+    "n_layers": 29,
+    "layer_frac": 0.25,
+    "selection": "mean inner-validation MAE, scaffold split, ridge",
+    "val_mae": 0.8758071303367615,
+    "val_mae_last": 0.9241405844688415
   }
 }
