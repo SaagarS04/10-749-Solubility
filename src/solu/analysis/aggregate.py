@@ -16,7 +16,7 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from solu.analysis import coverage as coverage_mod, size_analysis, stats  # noqa: E402
+from solu.analysis import gc_coverage as coverage_mod, size_analysis, stats  # noqa: E402
 from solu.analysis.metrics import compute_metrics, is_valid, list_preds, load_preds, summarize  # noqa: E402
 from solu.baselines import common  # noqa: E402
 

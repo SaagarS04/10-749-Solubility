@@ -17,13 +17,13 @@ training:
   lr_lora: 0.0001
   weight_decay: 0.0
   warmup_fraction: 0.05
-  batch_size: 16
-  grad_accumulation: 2              # effective 32
+  batch_size: 32
+  grad_accumulation: 1              # effective 32 (was 16 x 2; same optimisation, fewer kernel launches)
   max_length: 128
   max_epochs: 20
   patience: 3
   seed: 0
-  gradient_checkpointing: true
+  gradient_checkpointing: true      # batch 32 without checkpointing peaks at 11.9 GB: too close to 16 GB with other jobs on the GPU
   dtype: bfloat16
 memory:
   qlora_threshold_gb: 14.5          # profile one step; above this switch to 4-bit NF4 base weights

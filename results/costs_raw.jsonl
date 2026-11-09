@@ -46,3 +46,11 @@
 {"model": "gc_expanded", "split": "scaffold", "seconds": 6.19, "device": "cpu", "timestamp": "2026-11-09T15:00:54", "version": "v22"}
 {"model": "gc_element", "split": "size", "seconds": 0.11, "device": "cpu", "timestamp": "2026-11-09T15:00:55", "version": "v22"}
 {"model": "gc_expanded", "split": "size", "seconds": 1.27, "device": "cpu", "timestamp": "2026-11-09T15:00:56", "version": "v22"}
+{"model": "probe_ridge_qwen3-4b_name", "split": "all", "seconds": 1705.3, "device": "cuda", "timestamp": "2026-11-09T15:05:58", "n_layers": 37}
+{"model": "probe_ridge_qwen3-4b_name_last", "split": "all", "seconds": 1711.69, "device": "cuda", "timestamp": "2026-11-09T15:36:43", "n_layers": 37}
+{"model": "probe_ridge_qwen3-4b_smiles", "split": "all", "seconds": 1716.81, "device": "cuda", "timestamp": "2026-11-09T16:07:37", "n_layers": 37}
+{"model": "probe_ridge_qwen3-4b_smiles_last", "split": "all", "seconds": 2618.98, "device": "cuda", "timestamp": "2026-11-09T16:53:39", "n_layers": 37}
+{"model": "probe_mlp_molformer-random_smiles", "split": "all", "seconds": 171.41, "device": "cuda", "timestamp": "2026-11-09T16:59:10", "n_layers": 13}
+{"model": "probe_mlp_molformer_smiles", "split": "all", "seconds": 248.97, "device": "cuda", "timestamp": "2026-11-09T17:03:19", "n_layers": 13}
+{"model": "gnn_grid", "split": "random", "seconds": 10674.92, "device": "cuda", "timestamp": "2026-11-09T17:04:58", "version": "v22", "n_runs": 40}
+{"model": "learning_curve_gc_expanded", "split": "scaffold", "seconds": 27.95, "device": "cuda", "timestamp": "2026-11-09T17:06:24"}

@@ -1,0 +1,34 @@
+[molformer-random_smiles] best layer 9 (val MAE 0.997); last layer 12 (val MAE 1.012)
+[molformer-random_smiles] mlp layer 00: scaffold val MAE 1.483
+[molformer-random_smiles] mlp layer 01: scaffold val MAE 0.991
+[molformer-random_smiles] mlp layer 02: scaffold val MAE 1.000
+[molformer-random_smiles] mlp layer 03: scaffold val MAE 0.990
+[molformer-random_smiles] mlp layer 04: scaffold val MAE 0.991
+[molformer-random_smiles] mlp layer 05: scaffold val MAE 0.996
+[molformer-random_smiles] mlp layer 06: scaffold val MAE 0.986
+[molformer-random_smiles] mlp layer 07: scaffold val MAE 0.985
+[molformer-random_smiles] mlp layer 08: scaffold val MAE 0.983
+[molformer-random_smiles] mlp layer 09: scaffold val MAE 0.981
+[molformer-random_smiles] mlp layer 10: scaffold val MAE 0.992
+[molformer-random_smiles] mlp layer 11: scaffold val MAE 0.998
+[molformer-random_smiles] mlp layer 12: scaffold val MAE 0.985
+[molformer_smiles] best layer 6 (val MAE 0.896); last layer 12 (val MAE 0.918)
+[molformer_smiles] mlp layer 00: scaffold val MAE 1.561
+[molformer_smiles] mlp layer 01: scaffold val MAE 0.926
+[molformer_smiles] mlp layer 02: scaffold val MAE 0.913
+[molformer_smiles] mlp layer 03: scaffold val MAE 0.901
+[molformer_smiles] mlp layer 04: scaffold val MAE 0.918
+[molformer_smiles] mlp layer 05: scaffold val MAE 0.883
+[molformer_smiles] mlp layer 06: scaffold val MAE 0.891
+[molformer_smiles] mlp layer 07: scaffold val MAE 0.880
+[molformer_smiles] mlp layer 08: scaffold val MAE 0.881
+[molformer_smiles] mlp layer 09: scaffold val MAE 0.862
+[molformer_smiles] mlp layer 10: scaffold val MAE 0.874
+[molformer_smiles] mlp layer 11: scaffold val MAE 0.861
+[molformer_smiles] mlp layer 12: scaffold val MAE 0.881
+[qwen3-0.6b_smiles] best layer 2 (val MAE 0.921); last layer 28 (val MAE 0.956)
+[qwen3-0.6b_smiles] mlp layer 00: scaffold val MAE 1.105
+[qwen3-0.6b_smiles] mlp layer 01: scaffold val MAE 0.879
+[qwen3-0.6b_smiles] mlp layer 02: scaffold val MAE 0.866
+[qwen3-0.6b_smiles] mlp layer 03: scaffold val MAE 0.857
+[qwen3-0.6b_smiles] mlp layer 04: scaffold val MAE 0.877

@@ -1,0 +1,7 @@
+[lora] choice: {'candidates': {'qwen3-4b_smiles': 0.8594555854797363, 'molformer_smiles': 0.8963305473327636}, 'chosen': 'qwen3-4b_smiles', 'rule': 'scaffold best-layer ridge inner-validation MAE (ties -> molformer_smiles)', 'best_layer': 12}
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 10780.25it/s]
+[lora] profile (qwen3-4b_smiles, layer 12, r=16): {'peak_gpu_gb': 4.5, 'trainable_params': 4588033, 'profile_only': True}
+[lora_r4] scaffold fold 0
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 10219.49it/s]
+    epoch 0: val MAE 1.2004 (133s, peak 4.5 GB)
+    epoch 1: val MAE 1.0707 (265s, peak 4.5 GB)

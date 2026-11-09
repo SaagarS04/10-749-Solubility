@@ -1,0 +1,67 @@
+{
+  "chosen": {
+    "layers": 5,
+    "hidden": 128,
+    "dropout": 0.0,
+    "lr": 0.001
+  },
+  "grid_val_mae": [
+    {
+      "layers": 5,
+      "hidden": 128,
+      "dropout": 0.0,
+      "lr": 0.001,
+      "val_mae": 0.6314708471298218
+    },
+    {
+      "layers": 5,
+      "hidden": 128,
+      "dropout": 0.2,
+      "lr": 0.001,
+      "val_mae": 0.6418946504592895
+    },
+    {
+      "layers": 3,
+      "hidden": 128,
+      "dropout": 0.0,
+      "lr": 0.001,
+      "val_mae": 0.6538574934005738
+    },
+    {
+      "layers": 3,
+      "hidden": 256,
+      "dropout": 0.0,
+      "lr": 0.001,
+      "val_mae": 0.6539118528366089
+    },
+    {
+      "layers": 5,
+      "hidden": 256,
+      "dropout": 0.2,
+      "lr": 0.001,
+      "val_mae": 0.6549681186676025
+    },
+    {
+      "layers": 5,
+      "hidden": 256,
+      "dropout": 0.0,
+      "lr": 0.001,
+      "val_mae": 0.6588893175125122
+    },
+    {
+      "layers": 3,
+      "hidden": 128,
+      "dropout": 0.2,
+      "lr": 0.001,
+      "val_mae": 0.6595448732376099
+    },
+    {
+      "layers": 3,
+      "hidden": 256,
+      "dropout": 0.2,
+      "lr": 0.001,
+      "val_mae": 0.6647748708724975
+    }
+  ],
+  "selected_on": "random split repeat 0, mean inner-validation MAE over 5 folds"
+}

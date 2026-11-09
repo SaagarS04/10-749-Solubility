@@ -1,7 +1,7 @@
 # PROGRESS.md — 10-749 frontier-model latents for aqueous solubility
 
 Agent log. Newest material at the top of each section. Spec: `AGENT_PLAN.MD`.
-Status (2026-11-09): **Stages 0–2 complete; Stage 3 (baselines) in progress.**
+Status (2026-11-09 17:15): **Stages 0–2, 4 and the ridge half of 5 complete; Stage 3 (GINE/Chemprop), 5 (MLP), 6 (LoRA) and the CPU learning curves running concurrently.**
 
 ---
 
@@ -36,6 +36,55 @@ Status (2026-11-09): **Stages 0–2 complete; Stage 3 (baselines) in progress.**
    below the 15 % threshold). Main experiments will run on v2.2, with the v2.0 reproduction as the pipeline check.
 
 ---
+
+## Stage 5 — Probes (ridge DONE 2026-11-09 16:55; MLP sweep running) · Stage 6 — LoRA (running since 17:10)
+
+Deliverables so far: `src/solu/probes/run_probes.py`, `configs/probes.yaml`, `tests/test_probes.py`, `results/probes_layerwise.csv`
+(7,440 rows: every layer × split × fold for 8 representations, ridge + permuted-label control), `results/best_layers.json`,
+prediction files `probe_{rep}_{best,last}`, `control_{rep}`. Ridge at all 13 α values via one SVD per fold; α chosen on inner
+validation, refit on train+val. Wall-clock 2 h 50 min on CPU (the 4B representations take ~40 min each: 37 layers × 2,560 d).
+
+### Best layers (selection = mean inner-validation MAE on the scaffold split; test MAE never used)
+
+| representation | best / last layer | val MAE best / last | **scaffold test** best / last (fold SD) | random test best / last | size test best / last |
+|---|---|---|---|---|---|
+| qwen3-4b SMILES, mean pool | **12** / 36 (33 %) | 0.859 / 0.905 | **0.897** / 0.888 (0.16) | **0.747** / 0.762 | **1.182** / 1.197 |
+| qwen3-4b SMILES, last token | 3 / 36 | 0.993 / 1.094 | 1.009 / 1.083 (0.20) | 0.837 / 0.886 | 1.336 / 1.412 |
+| qwen3-4b name, mean pool | 17 / 36 (47 %) | 1.198 / 1.273 | 1.155 / 1.232 (0.10) | 0.988 / 1.049 | 1.664 / 1.782 |
+| qwen3-4b name, last token | 28 / 36 | 1.222 / 1.251 | 1.189 / 1.259 | 1.021 / 1.049 | 1.736 / 1.775 |
+| qwen3-1.7b SMILES | 7 / 28 (25 %) | 0.876 / 0.924 | 0.908 / 0.888 (0.18) | 0.762 / 0.779 | 1.219 / 1.194 |
+| qwen3-0.6b SMILES | 2 / 28 (7 %) | 0.921 / 0.956 | 0.936 / 0.913 (0.17) | 0.814 / 0.816 | 1.224 / 1.276 |
+| molformer SMILES | 6 / 12 (50 %) | 0.896 / 0.918 | 1.004 / 0.966 (0.34) | 0.800 / 0.823 | 1.263 / 1.293 |
+| molformer random weights | 9 / 12 | 0.997 / 1.012 | 0.994 / 0.999 (0.11) | 0.878 / 0.883 | 1.467 / 1.517 |
+
+What this says (interim; the §4 decision rules are applied by `aggregate.py`, not by eye):
+- **Intermediate layers win on inner validation for every representation**, but on the scaffold *test* folds the
+  best-by-validation layer is not better than the last layer for Qwen3-4B (0.897 vs 0.888) or MolFormer (1.004 vs 0.966),
+  and the fold SD (0.14–0.34) dwarfs the differences. The layer profile is very flat after layer ~5 (Qwen3-4B SMILES
+  ranges 0.86–0.91 val MAE over layers 5–36). **H1 will be "not supported"** under the pre-registered rule.
+- **Name input is far worse than SMILES** (1.155 vs 0.897 scaffold), and MolFormer is *worse* than Qwen3-4B SMILES
+  (1.004 vs 0.897). Both H2 sub-claims go the wrong way: the LLM's SMILES latents encode structure, not a memorised
+  name→value lookup. The permuted-label control sits at the mean-model MAE (~1.8), so selectivity is ~0.9 log units.
+- **MolFormer pretraining adds little over random weights** on this task (1.004 vs 0.994 scaffold; 0.800 vs 0.878 random).
+- **Scale helps**: 0.6B 0.936 → 1.7B 0.908 → 4B 0.897 scaffold (monotone); random 0.814 → 0.762 → 0.747. The 0.6B–4B
+  scaffold gap (0.04) is below one fold SD (0.17), so **H5 will be "not supported"** by the pre-registered threshold
+  even though the ordering is monotone on all three splits.
+- Against baselines: on random and size splits the Qwen3-4B probe beats every model so far, including the team's GC
+  (0.747 vs 0.838 random; 1.182 vs 1.353 size — and GC is scored on its covered 89 % only). On scaffold the GC
+  (0.887, covered only) is ahead of the probe (0.897, all molecules); on the 1,818 molecules valid for every model
+  the GC is 0.93. ECFP ridge: 0.844 / 0.955 / 1.816.
+- Mean-token pooling beats last-token pooling at every layer for Qwen3-4B (SMILES and names).
+
+### Stage 6 LoRA — encoder choice and an efficiency change
+- `results/lora_choice.json`: Qwen3-4B SMILES (val 0.859) beats MolFormer (0.896) → **LoRA on Qwen3-4B truncated at
+  layer 12** (12 of 36 blocks + embeddings; 4.59 M trainable parameters at r=16, head included).
+- Smoke run (1 epoch, scaffold fold 0, r=16): val 0.969, test 1.060, 144 s, peak 4.4 GB. Full run started 17:10,
+  variants lora_r4, lora_r16, headonly × scaffold (5 folds) + random repeat 0 (5 folds) = 30 runs.
+- **Deviation (efficiency only):** batch 32 × accumulation 1 instead of 16 × 2 (same effective batch 32, same
+  optimiser steps and sample order; gradient checkpointing kept because 32 without it peaks at 11.9 GB, too close to the
+  16 GB shared with the GNN/Chemprop/MLP jobs). Logged in `configs/lora.yaml`.
+- Revised ETA: with three jobs sharing the GPU an epoch takes ~130 s, so LoRA ends ≈ 02:00–03:00, learning curves for
+  GINE/Chemprop follow, and the report draft is now expected ≈ 05:00 rather than 02:00.
 
 ## Stage 4 — Latent extraction (DONE 2026-11-09, ~4 min GPU, ran concurrently with the Stage 3 GNN grid)
 

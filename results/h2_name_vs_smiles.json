@@ -1,0 +1,57 @@
+{
+  "n_molecules": 9051,
+  "name_available": 9084,
+  "mae": {
+    "probe_molformer_smiles_best": 1.039262765321137,
+    "probe_qwen3-4b_smiles_best": 0.9118389071088132,
+    "probe_qwen3-4b_name_best": 1.1605647870182354
+  },
+  "ordering": [
+    "probe_qwen3-4b_smiles_best",
+    "probe_molformer_smiles_best",
+    "probe_qwen3-4b_name_best"
+  ],
+  "molformer_vs_qwen_smiles": {
+    "n": 9051,
+    "p_two_sided": 2.032453219724416e-31,
+    "p_a_less_than_b": 1.0,
+    "mean_a": 1.039262765321137,
+    "mean_b": 0.9118389071088132,
+    "median_diff": 0.05826008319854736
+  },
+  "qwen_name_vs_qwen_smiles": {
+    "n": 9051,
+    "p_two_sided": 3.162533716761702e-128,
+    "p_a_less_than_b": 1.0,
+    "mean_a": 1.1605647870182354,
+    "mean_b": 0.9118389071088132,
+    "median_diff": 0.1977572441101081
+  },
+  "source_breakdown": {
+    "probe_molformer_smiles_best": {
+      "AqSolDB": 1.0400447840065132,
+      "BigSolDB_only": 1.021119513628596,
+      "n": {
+        "AqSolDB": 8677,
+        "BigSolDB_only": 374
+      }
+    },
+    "probe_qwen3-4b_smiles_best": {
+      "AqSolDB": 0.9094087809396418,
+      "BigSolDB_only": 0.9682191337662983,
+      "n": {
+        "AqSolDB": 8677,
+        "BigSolDB_only": 374
+      }
+    },
+    "probe_qwen3-4b_name_best": {
+      "AqSolDB": 1.1584587372872106,
+      "BigSolDB_only": 1.209426267007814,
+      "n": {
+        "AqSolDB": 8677,
+        "BigSolDB_only": 374
+      }
+    }
+  },
+  "supported": false
+}

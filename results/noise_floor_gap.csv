@@ -23,3 +23,57 @@ ecfp_ridge,ECFP ridge,size,1.816153893613976,0.23943872599210478,1.5767151676218
 gnn,PyG GINE (ours),random,0.9987303800744931,0.23943872599210478,0.7592916540823883
 gnn,PyG GINE (ours),scaffold,1.050970415722114,0.23943872599210478,0.8115316897300092
 chemprop,Chemprop D-MPNN,scaffold,1.0632380096328966,0.23943872599210478,0.8237992836407918
+probe_qwen3-4b_smiles_best,Qwen3-4B SMILES probe (best layer),random,0.746782364002587,0.23943872599210478,0.5073436380104822
+probe_qwen3-4b_smiles_best,Qwen3-4B SMILES probe (best layer),scaffold,0.8966583185061536,0.23943872599210478,0.6572195925140488
+probe_qwen3-4b_smiles_best,Qwen3-4B SMILES probe (best layer),size,1.1822860139428781,0.23943872599210478,0.9428472879507733
+probe_qwen3-4b_smiles_last,Qwen3-4B SMILES probe (last layer),random,0.761772598796446,0.23943872599210478,0.5223338728043412
+probe_qwen3-4b_smiles_last,Qwen3-4B SMILES probe (last layer),scaffold,0.8876585700835399,0.23943872599210478,0.6482198440914351
+probe_qwen3-4b_smiles_last,Qwen3-4B SMILES probe (last layer),size,1.1970640676312383,0.23943872599210478,0.9576253416391335
+probe_qwen3-4b_smiles_last_best,"Qwen3-4B SMILES probe (last-token pooling, best layer)",random,0.8365219252063604,0.23943872599210478,0.5970831992142556
+probe_qwen3-4b_smiles_last_best,"Qwen3-4B SMILES probe (last-token pooling, best layer)",scaffold,1.0092557951051753,0.23943872599210478,0.7698170691130705
+probe_qwen3-4b_smiles_last_best,"Qwen3-4B SMILES probe (last-token pooling, best layer)",size,1.3356975183346045,0.23943872599210478,1.0962587923424998
+probe_qwen3-4b_name_best,Qwen3-4B name probe (best layer),random,0.987965729205072,0.23943872599210478,0.7485270032129672
+probe_qwen3-4b_name_best,Qwen3-4B name probe (best layer),scaffold,1.1549524074821507,0.23943872599210478,0.9155136814900459
+probe_qwen3-4b_name_best,Qwen3-4B name probe (best layer),size,1.6644816080771538,0.23943872599210478,1.4250428820850491
+probe_qwen3-4b_name_last,Qwen3-4B name probe (last layer),random,1.0489715707118663,0.23943872599210478,0.8095328447197615
+probe_qwen3-4b_name_last,Qwen3-4B name probe (last layer),scaffold,1.2318075445190335,0.23943872599210478,0.9923688185269287
+probe_qwen3-4b_name_last,Qwen3-4B name probe (last layer),size,1.781973598404989,0.23943872599210478,1.5425348724128842
+probe_qwen3-1.7b_smiles_best,Qwen3-1.7B SMILES probe (best layer),random,0.7615597272250016,0.23943872599210478,0.5221210012328968
+probe_qwen3-1.7b_smiles_best,Qwen3-1.7B SMILES probe (best layer),scaffold,0.9079774151359871,0.23943872599210478,0.6685386891438823
+probe_qwen3-1.7b_smiles_best,Qwen3-1.7B SMILES probe (best layer),size,1.219265339415301,0.23943872599210478,0.9798266134231962
+probe_qwen3-0.6b_smiles_best,Qwen3-0.6B SMILES probe (best layer),random,0.8143277159009921,0.23943872599210478,0.5748889899088873
+probe_qwen3-0.6b_smiles_best,Qwen3-0.6B SMILES probe (best layer),scaffold,0.9361815780086271,0.23943872599210478,0.6967428520165223
+probe_qwen3-0.6b_smiles_best,Qwen3-0.6B SMILES probe (best layer),size,1.2243587067499389,0.23943872599210478,0.984919980757834
+probe_molformer_smiles_best,MolFormer probe (best layer),random,0.799664012851078,0.23943872599210478,0.5602252868589732
+probe_molformer_smiles_best,MolFormer probe (best layer),scaffold,1.0036194928223605,0.23943872599210478,0.7641807668302557
+probe_molformer_smiles_best,MolFormer probe (best layer),size,1.263207311299668,0.23943872599210478,1.0237685853075633
+probe_molformer_smiles_last,MolFormer probe (last layer),random,0.8233837641938464,0.23943872599210478,0.5839450382017416
+probe_molformer_smiles_last,MolFormer probe (last layer),scaffold,0.965792268669875,0.23943872599210478,0.7263535426777702
+probe_molformer_smiles_last,MolFormer probe (last layer),size,1.293164664285896,0.23943872599210478,1.0537259382937914
+probe_molformer-random_smiles_best,MolFormer random-weights probe (best layer),random,0.8784335877389838,0.23943872599210478,0.638994861746879
+probe_molformer-random_smiles_best,MolFormer random-weights probe (best layer),scaffold,0.9941630323804688,0.23943872599210478,0.754724306388364
+probe_molformer-random_smiles_best,MolFormer random-weights probe (best layer),size,1.4670921789485312,0.23943872599210478,1.2276534529564265
+mlp_molformer_smiles_best,MolFormer MLP probe (best layer),random,0.7608056983805613,0.23943872599210478,0.5213669723884565
+mlp_molformer_smiles_best,MolFormer MLP probe (best layer),scaffold,1.113629057818591,0.23943872599210478,0.8741903318264862
+lora_r16,LoRA r=16,scaffold,1.0600347657937579,0.23943872599210478,0.8205960398016531
+mlp_molformer-random_smiles_best,mlp_molformer-random_smiles_best,random,0.8410717266936153,0.23943872599210478,0.6016330007015105
+mlp_molformer-random_smiles_best,mlp_molformer-random_smiles_best,scaffold,1.0895905467517728,0.23943872599210478,0.850151820759668
+mlp_molformer-random_smiles_best,mlp_molformer-random_smiles_best,size,1.6182690314317085,0.23943872599210478,1.3788303054396038
+probe_molformer-random_smiles_last,probe_molformer-random_smiles_last,random,0.8826442403721242,0.23943872599210478,0.6432055143800194
+probe_molformer-random_smiles_last,probe_molformer-random_smiles_last,scaffold,0.9986243561345691,0.23943872599210478,0.7591856301424643
+probe_molformer-random_smiles_last,probe_molformer-random_smiles_last,size,1.517241656519862,0.23943872599210478,1.2778029305277574
+probe_qwen3-0.6b_smiles_last,probe_qwen3-0.6b_smiles_last,random,0.816299705257811,0.23943872599210478,0.5768609792657062
+probe_qwen3-0.6b_smiles_last,probe_qwen3-0.6b_smiles_last,scaffold,0.9129847857688779,0.23943872599210478,0.6735460597767731
+probe_qwen3-0.6b_smiles_last,probe_qwen3-0.6b_smiles_last,size,1.276259613829733,0.23943872599210478,1.0368208878376284
+probe_qwen3-1.7b_smiles_last,probe_qwen3-1.7b_smiles_last,random,0.7785520852723363,0.23943872599210478,0.5391133592802315
+probe_qwen3-1.7b_smiles_last,probe_qwen3-1.7b_smiles_last,scaffold,0.8879049749449868,0.23943872599210478,0.648466248952882
+probe_qwen3-1.7b_smiles_last,probe_qwen3-1.7b_smiles_last,size,1.1942487482245998,0.23943872599210478,0.954810022232495
+probe_qwen3-4b_name_last_best,probe_qwen3-4b_name_last_best,random,1.0205688527812262,0.23943872599210478,0.7811301267891214
+probe_qwen3-4b_name_last_best,probe_qwen3-4b_name_last_best,scaffold,1.1889006258383141,0.23943872599210478,0.9494618998462093
+probe_qwen3-4b_name_last_best,probe_qwen3-4b_name_last_best,size,1.73556156300037,0.23943872599210478,1.4961228370082653
+probe_qwen3-4b_name_last_last,probe_qwen3-4b_name_last_last,random,1.0491539944247947,0.23943872599210478,0.8097152684326899
+probe_qwen3-4b_name_last_last,probe_qwen3-4b_name_last_last,scaffold,1.2587322010222297,0.23943872599210478,1.019293475030125
+probe_qwen3-4b_name_last_last,probe_qwen3-4b_name_last_last,size,1.774946529650035,0.23943872599210478,1.5355078036579304
+probe_qwen3-4b_smiles_last_last,probe_qwen3-4b_smiles_last_last,random,0.8862037823670059,0.23943872599210478,0.6467650563749011
+probe_qwen3-4b_smiles_last_last,probe_qwen3-4b_smiles_last_last,scaffold,1.082603262362753,0.23943872599210478,0.8431645363706483
+probe_qwen3-4b_smiles_last_last,probe_qwen3-4b_smiles_last_last,size,1.4121851016535134,0.23943872599210478,1.1727463756614087

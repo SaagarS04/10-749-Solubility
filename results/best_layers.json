@@ -34,5 +34,41 @@
     "selection": "mean inner-validation MAE, scaffold split, ridge",
     "val_mae": 0.8758071303367615,
     "val_mae_last": 0.9241405844688415
+  },
+  "qwen3-4b_name": {
+    "best_layer": 17,
+    "last_layer": 36,
+    "n_layers": 37,
+    "layer_frac": 0.4722222222222222,
+    "selection": "mean inner-validation MAE, scaffold split, ridge",
+    "val_mae": 1.1980076074600219,
+    "val_mae_last": 1.273168134689331
+  },
+  "qwen3-4b_name_last": {
+    "best_layer": 28,
+    "last_layer": 36,
+    "n_layers": 37,
+    "layer_frac": 0.7777777777777778,
+    "selection": "mean inner-validation MAE, scaffold split, ridge",
+    "val_mae": 1.2219772577285766,
+    "val_mae_last": 1.2511636734008789
+  },
+  "qwen3-4b_smiles": {
+    "best_layer": 12,
+    "last_layer": 36,
+    "n_layers": 37,
+    "layer_frac": 0.3333333333333333,
+    "selection": "mean inner-validation MAE, scaffold split, ridge",
+    "val_mae": 0.8594555854797363,
+    "val_mae_last": 0.9050771713256835
+  },
+  "qwen3-4b_smiles_last": {
+    "best_layer": 3,
+    "last_layer": 36,
+    "n_layers": 37,
+    "layer_frac": 0.08333333333333333,
+    "selection": "mean inner-validation MAE, scaffold split, ridge",
+    "val_mae": 0.9934733390808106,
+    "val_mae_last": 1.09432692527771
   }
 }

@@ -1,0 +1,9 @@
+{
+  "candidates": {
+    "qwen3-4b_smiles": 0.8594555854797363,
+    "molformer_smiles": 0.8963305473327636
+  },
+  "chosen": "qwen3-4b_smiles",
+  "rule": "scaffold best-layer ridge inner-validation MAE (ties -> molformer_smiles)",
+  "best_layer": 12
+}
