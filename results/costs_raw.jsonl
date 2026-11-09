@@ -19,3 +19,9 @@
 {"model": "gc_expanded", "split": "size", "seconds": 1.16, "device": "cpu", "timestamp": "2026-11-09T14:03:37", "version": "v22"}
 {"model": "gnn", "split": "scaffold", "seconds": 2.14, "device": "cuda", "timestamp": "2026-11-09T14:04:15", "version": "v22", "n_runs": 1, "peak_gpu_gb": 0.04}
 {"model": "chemprop", "split": "scaffold", "seconds": 10.47, "device": "cuda", "timestamp": "2026-11-09T14:04:28", "version": "v22", "n_runs": 1, "peak_gpu_gb": 0.08}
+{"model": "extract_molformer", "split": "all", "seconds": 10.67, "device": "cuda", "timestamp": "2026-11-09T14:16:03", "peak_gpu_gb": 1.72, "n": 9084}
+{"model": "extract_molformer-random", "split": "all", "seconds": 10.2, "device": "cuda", "timestamp": "2026-11-09T14:16:14", "peak_gpu_gb": 1.72, "n": 9084}
+{"model": "extract_qwen3-4b_smiles", "split": "all", "seconds": 68.88, "device": "cuda", "timestamp": "2026-11-09T14:17:37", "peak_gpu_gb": 10.8, "n": 9084}
+{"model": "extract_qwen3-4b_name", "split": "all", "seconds": 71.64, "device": "cuda", "timestamp": "2026-11-09T14:18:58", "peak_gpu_gb": 11.02, "n": 9084}
+{"model": "extract_qwen3-1.7b_smiles", "split": "all", "seconds": 32.59, "device": "cuda", "timestamp": "2026-11-09T14:19:36", "peak_gpu_gb": 5.29, "n": 9084}
+{"model": "extract_qwen3-0.6b_smiles", "split": "all", "seconds": 19.55, "device": "cuda", "timestamp": "2026-11-09T14:19:58", "peak_gpu_gb": 2.52, "n": 9084}

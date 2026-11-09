@@ -1,0 +1,53 @@
+# Stage 8 figures. One colour per model, used identically in every figure (dataviz skill reference palette,
+# fixed categorical slot order; validated for adjacent-pair CVD separation in light mode).
+# Qwen3 sizes are an ordinal one-hue (blue) ramp; 4B keeps its categorical colour.
+colors:
+  probe_qwen3-4b_smiles_best: "#2a78d6"   # slot 1 blue
+  probe_molformer_smiles_best: "#eb6834"  # slot 2 orange
+  gc_expanded: "#1baf7a"                  # slot 3 aqua
+  chemprop: "#eda100"                     # slot 4 yellow
+  ecfp_ridge: "#e87ba4"                   # slot 5 magenta
+  gnn: "#008300"                          # slot 6 green
+  probe_qwen3-4b_name_best: "#6250d6"     # slot 7 violet
+  probe_molformer-random_smiles_best: "#e34948"  # slot 8 red
+  qwen3-0.6b: "#9ec5f4"                   # blue ramp step 200
+  qwen3-1.7b: "#5598e7"                   # blue ramp step 350
+  qwen3-4b: "#2a78d6"                     # blue ramp step 450 (= slot 1)
+  lora_r4: "#2a78d6"                      # inherits the encoder colour; distinguished by panel / marker
+  lora_r16: "#2a78d6"
+  headonly: "#2a78d6"
+  noise_floor: "#898781"                  # muted ink, dashed
+  reference_line: "#52514e"               # secondary ink, dashed, direct-labelled
+ink:
+  primary: "#0b0b0b"
+  secondary: "#52514e"
+  muted: "#898781"
+  grid: "#e1e0d9"
+  axis: "#c3c2b7"
+  surface: "#ffffff"
+labels:
+  probe_qwen3-4b_smiles_best: "Qwen3-4B (SMILES) probe"
+  probe_qwen3-4b_name_best: "Qwen3-4B (name) probe"
+  probe_molformer_smiles_best: "MolFormer probe"
+  probe_molformer-random_smiles_best: "MolFormer, random weights"
+  gc_expanded: "Expanded Nannoolal GC"
+  chemprop: "Chemprop"
+  ecfp_ridge: "ECFP ridge"
+  gnn: "GINE (ours)"
+  lora_r4: "LoRA r=4"
+  lora_r16: "LoRA r=16"
+  headonly: "Head-only"
+  mean: "Mean"
+  esol_frozen: "ESOL (frozen)"
+  esol_refit: "ESOL (refit)"
+  gc_element: "Element counts"
+  probe_qwen3-4b_smiles_last: "Qwen3-4B (SMILES) probe, last layer"
+  probe_molformer_smiles_last: "MolFormer probe, last layer"
+  probe_qwen3-1.7b_smiles_best: "Qwen3-1.7B (SMILES) probe"
+  probe_qwen3-0.6b_smiles_best: "Qwen3-0.6B (SMILES) probe"
+layout:
+  text_width_in: 5.5          # NeurIPS text width
+  font_size: 8
+  line_width: 1.4
+  marker_size: 4
+  dpi_png: 300

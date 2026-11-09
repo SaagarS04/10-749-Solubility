@@ -1,0 +1,97 @@
+Loading weights:   0%|          | 0/207 [00:00<?, ?it/s]Loading weights: 100%|██████████| 207/207 [00:00<00:00, 13346.77it/s]
+[transformers] [1mMolformerModel LOAD REPORT[0m from: ibm-research/MoLFormer-XL-both-10pct
+Key                                | Status     |  | 
+-----------------------------------+------------+--+-
+lm_head.decoder.weight             | UNEXPECTED |  | 
+lm_head.transform.dense.weight     | UNEXPECTED |  | 
+lm_head.transform.dense.bias       | UNEXPECTED |  | 
+lm_head.transform.LayerNorm.bias   | UNEXPECTED |  | 
+lm_head.transform.LayerNorm.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[molformer] 9084 molecules, 13 layers x 768, 11s, peak 1.72 GB, truncated 1
+[molformer-random] 9084 molecules, 13 layers x 768, 10s, peak 1.72 GB, truncated 1
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 6809.27it/s]
+  first batch (32): peak GPU 8.94 GB
+  640/9084 in 5s
+  1280/9084 in 9s
+  1920/9084 in 13s
+  2560/9084 in 18s
+  3200/9084 in 23s
+  3840/9084 in 28s
+  4480/9084 in 34s
+  5120/9084 in 40s
+  5760/9084 in 47s
+  6400/9084 in 52s
+  7040/9084 in 56s
+  7680/9084 in 60s
+  8320/9084 in 64s
+  8960/9084 in 67s
+[qwen3-4b/smiles] 9084 molecules, 37 layers x 2560, 69s, peak 10.80 GB, truncated 0, empty masks 0
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 6010.01it/s]
+  first batch (32): peak GPU 8.81 GB
+  640/9084 in 4s
+  1280/9084 in 9s
+  1920/9084 in 14s
+  2560/9084 in 18s
+  3200/9084 in 24s
+  3840/9084 in 30s
+  4480/9084 in 36s
+  5120/9084 in 44s
+  5760/9084 in 50s
+  6400/9084 in 54s
+  7040/9084 in 58s
+  7680/9084 in 62s
+  8320/9084 in 66s
+  8960/9084 in 70s
+[qwen3-4b/name] 9084 molecules, 37 layers x 2560, 72s, peak 11.02 GB, truncated 0, empty masks 0
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 5714.03it/s]
+[transformers] [1mQwen3Model LOAD REPORT[0m from: Qwen/Qwen3-1.7B
+Key            | Status     |  | 
+---------------+------------+--+-
+lm_head.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+  first batch (32): peak GPU 4.02 GB
+  640/9084 in 2s
+  1280/9084 in 4s
+  1920/9084 in 6s
+  2560/9084 in 9s
+  3200/9084 in 11s
+  3840/9084 in 13s
+  4480/9084 in 16s
+  5120/9084 in 19s
+  5760/9084 in 22s
+  6400/9084 in 24s
+  7040/9084 in 26s
+  7680/9084 in 28s
+  8320/9084 in 30s
+  8960/9084 in 32s
+[qwen3-1.7b/smiles] 9084 molecules, 29 layers x 2048, 33s, peak 5.29 GB, truncated 0, empty masks 0
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 4200.09it/s]
+[transformers] [1mQwen3Model LOAD REPORT[0m from: Qwen/Qwen3-0.6B
+Key            | Status     |  | 
+---------------+------------+--+-
+lm_head.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+  first batch (32): peak GPU 1.61 GB
+  640/9084 in 1s
+  1280/9084 in 3s
+  1920/9084 in 4s
+  2560/9084 in 6s
+  3200/9084 in 7s
+  3840/9084 in 8s
+  4480/9084 in 10s
+  5120/9084 in 11s
+  5760/9084 in 13s
+  6400/9084 in 14s
+  7040/9084 in 16s
+  7680/9084 in 17s
+  8320/9084 in 18s
+  8960/9084 in 19s
+[qwen3-0.6b/smiles] 9084 molecules, 29 layers x 1024, 20s, peak 2.52 GB, truncated 0, empty masks 0
+EXTRACT exit=0
