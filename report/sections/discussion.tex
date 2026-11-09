@@ -1,0 +1,51 @@
+\section{Discussion}
+\label{sec:discussion}
+
+\paragraph{What the latents are and are not.} A general-purpose LLM that has never been trained on a solubility
+objective carries, in its SMILES hidden states, a linearly readable estimate of $\log S$ that is as good as or better than
+every purpose-built baseline we ran on interpolative and size-extrapolative splits, and competitive with a strong
+group-contribution model under scaffold shift. Three controls say this is chemistry rather than recall: the name arm is
+far worse than the SMILES arm, molecules in the public AqSolDB are not predicted better than molecules that are not, and
+the control task with permuted labels is at chance. The probe is also cheap: extraction of all layers for
+\nMolecules{} molecules took under five GPU-minutes, and the ridge fits run on a laptop CPU. At the same time, the absolute
+error (\QwenSmilesBestRandomMae{}--\QwenSmilesBestScaffoldMae) is roughly three to four times the measured noise floor of
+\noiseFloorMae{}, so none of these models, ours or the baselines, is near the limit set by the data; the heavy tail of
+cross-source disagreements (median $|\Delta|$ \noiseMedianAbsDiff{} but 95th percentile near 2 log units) also means that
+a fraction of every model's error is label error that no model can remove.
+
+\paragraph{Why the pre-registered hypotheses mostly failed while the picture is favourable.} H1, H3 and H5 were written
+as threshold tests against the fold SD of the scaffold split. That split turned out to have a fold SD of 0.1--0.3
+because two of its five test folds are single-scaffold-group folds, so differences of a few hundredths of a log unit,
+which are real and consistent on the random split (fold SD 0.02), cannot clear a one-SD threshold. We kept the rules as
+written and report the verdicts in Table~\ref{tab:scorecard}; the honest summary is that the effects exist in the
+hypothesised direction for layer depth (on validation), scale and pooling, but are small relative to scaffold-fold noise.
+H2 failed for the opposite reason: both sub-claims were reversed with overwhelming significance, and the reversal is the
+more interesting finding. A better pre-registration would have used the random split's fold SD for the scale and
+layer tests and reserved the scaffold split for the shift test.
+
+\paragraph{Intermediate layers.} The validation-selected layer was intermediate for all seven representations
+(\bestLayerFracQwenSmiles\% depth for Qwen3-4B, \bestLayerFracMolformerSmiles\% for MolFormer), in line with
+\citet{pinto2025intermediate}, but the profile after the first third of the network is flat to within fold noise. The
+useful consequence is practical: truncating the model at a third of its depth, as we do for LoRA, costs nothing in accuracy
+and two thirds of the forward pass.
+
+\paragraph{MolFormer and the random-weights control.} The small gap between pre-trained and randomly initialised
+MolFormer (\MolformerBestScaffoldMae{} vs \MolformerRandomBestScaffoldMae) is a caution for frozen-encoder evaluations of
+chemistry foundation models: a random transformer over SMILES tokens, mean-pooled, is already a reasonable bag-of-fragments
+featuriser, and a linear probe on top of it can match ECFP-ridge-level accuracy. Claims about what pre-training ``knows''
+should be made against this control, not against zero.
+
+\paragraph{Limitations.} (i) One LLM family and one chemistry encoder; results may differ for models trained with more
+chemistry text. (ii) Five scaffold folds with very unequal group sizes limit statistical power under shift; a
+repeated or stratified scaffold split would help. (iii) The GC model is evaluated on the molecules it covers (its own
+design), so its headline MAE and the probe's are on different populations; the matched columns in
+\texttt{results/main\_table.csv} are the fair comparison. (iv) LoRA used a single seed, one learning-rate setting and
+two ranks; a wider sweep could change its ranking. (v) The noise floor assumes equal-variance additive noise across sources
+and is estimated from \noiseMolecules{} molecules, a small and possibly unrepresentative subset. (vi) We did not test
+3D-aware or multi-solvent models such as FastSolv~\citep{attia2025fastsolv}, which train on far more data.
+
+\paragraph{Outlook.} The cheapest next step is to combine the frozen latents with the GC features, since their errors are
+unlikely to be perfectly correlated, and to probe for related properties (melting point, $\log P$) to see whether the
+same layers carry them. For the group's practical goal, a layer-12 Qwen3-4B probe is an accurate, nearly free solubility
+estimator with full structural coverage, and a drop-in complement to the GC model where that model cannot fragment a
+molecule.

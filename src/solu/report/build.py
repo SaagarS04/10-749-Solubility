@@ -43,7 +43,9 @@ def main():
     parser.add_argument("--max-pages", type=int, default=8)
     args = parser.parse_args()
     env = dict(os.environ, PATH=tool_path())
-    cmd = ["latexmk", "-pdf", "-interaction=nonstopmode", "-halt-on-error", "main.tex"]
+    # Windows resolves the executable against the parent's PATH, not env["PATH"], so pass the full path explicitly.
+    latexmk = shutil.which("latexmk", path=tool_path()) or "latexmk"
+    cmd = [latexmk, "-pdf", "-g", "-interaction=nonstopmode", "-halt-on-error", "main.tex"]
     print("+", " ".join(cmd), flush=True)
     proc = subprocess.run(cmd, cwd=REPORT, env=env, text=True, capture_output=True)
     (REPORT / "build.log").write_text(proc.stdout + proc.stderr, encoding="utf-8")

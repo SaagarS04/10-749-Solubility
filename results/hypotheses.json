@@ -106,18 +106,32 @@
         "probe_smaller_and_nonoverlapping": false
       },
       "gnn": {
-        "delta": 0.05224003564762092,
+        "delta": 0.41365960427853976,
         "ci": [
-          -0.0015291903871349707,
-          0.10743174730013877
+          0.3714350284433521,
+          0.45447524057772054
         ],
-        "probe_smaller_and_nonoverlapping": false
+        "probe_smaller_and_nonoverlapping": true
       }
     },
-    "supported": false
+    "supported": "mixed"
   },
   "H4": {
-    "status": "missing"
+    "gap_by_fraction": {
+      "0.01": 0.41655269078219725,
+      "0.05": 0.062217378177825466,
+      "0.10": -0.006305922682271259,
+      "0.25": -0.037504514586444326,
+      "0.50": -0.033354792553332846,
+      "1.00": -0.009444129323213923
+    },
+    "gap_low_mean": 0.1574880487592505,
+    "gap_at_100": -0.009444129323213923,
+    "probes": [
+      "probe_molformer_smiles",
+      "probe_qwen3-4b_smiles"
+    ],
+    "supported": true
   },
   "H5": {
     "table": [

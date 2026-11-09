@@ -1,5 +1,5 @@
 \documentclass{article}
-\usepackage[final]{neurips_2025}
+\usepackage[preprint]{neurips_2025}
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage{hyperref}
@@ -16,7 +16,6 @@
 \usepackage{subcaption}
 \graphicspath{{../figures/}}
 \input{numbers}
-\input{tables}
 
 \title{Do Frontier-Model Latents Encode Aqueous Solubility?\\
   Layer-wise probing of Qwen3 and MolFormer against group-contribution and graph baselines}
@@ -44,5 +43,8 @@
 
 \bibliographystyle{plainnat}
 {\small \bibliography{refs}}
+
+\appendix
+\input{sections/appendix}
 
 \end{document}

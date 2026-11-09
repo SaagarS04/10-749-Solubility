@@ -58,3 +58,193 @@ C:\Users\saaga\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n
   return f(*arrays, *other_args, **kwargs)
 C:\Users\saaga\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\scipy\_lib\_util.py:1226: LinAlgWarning: Ill-conditioned matrix (rcond=3.07483e-08): result may not be accurate.
   return f(*arrays, *other_args, **kwargs)
+C:\Users\saaga\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\scipy\_lib\_util.py:1226: LinAlgWarning: Ill-conditioned matrix (rcond=8.8446e-09): result may not be accurate.
+  return f(*arrays, *other_args, **kwargs)
+C:\Users\saaga\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\scipy\_lib\_util.py:1226: LinAlgWarning: Ill-conditioned matrix (rcond=4.44949e-08): result may not be accurate.
+  return f(*arrays, *other_args, **kwargs)
+[lc] ecfp_ridge f=0.1 seed=2 done
+C:\Users\saaga\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\scipy\_lib\_util.py:1226: LinAlgWarning: Ill-conditioned matrix (rcond=8.8569e-09): result may not be accurate.
+  return f(*arrays, *other_args, **kwargs)
+C:\Users\saaga\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\scipy\_lib\_util.py:1226: LinAlgWarning: Ill-conditioned matrix (rcond=3.8344e-08): result may not be accurate.
+  return f(*arrays, *other_args, **kwargs)
+C:\Users\saaga\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\scipy\_lib\_util.py:1226: LinAlgWarning: Ill-conditioned matrix (rcond=4.04516e-09): result may not be accurate.
+  return f(*arrays, *other_args, **kwargs)
+C:\Users\saaga\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\scipy\_lib\_util.py:1226: LinAlgWarning: Ill-conditioned matrix (rcond=1.84063e-08): result may not be accurate.
+  return f(*arrays, *other_args, **kwargs)
+C:\Users\saaga\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\scipy\_lib\_util.py:1226: LinAlgWarning: Ill-conditioned matrix (rcond=5.69887e-08): result may not be accurate.
+  return f(*arrays, *other_args, **kwargs)
+C:\Users\saaga\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\scipy\_lib\_util.py:1226: LinAlgWarning: Ill-conditioned matrix (rcond=3.8109e-09): result may not be accurate.
+  return f(*arrays, *other_args, **kwargs)
+C:\Users\saaga\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\scipy\_lib\_util.py:1226: LinAlgWarning: Ill-conditioned matrix (rcond=2.06969e-08): result may not be accurate.
+  return f(*arrays, *other_args, **kwargs)
+C:\Users\saaga\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\scipy\_lib\_util.py:1226: LinAlgWarning: Ill-conditioned matrix (rcond=3.55469e-09): result may not be accurate.
+  return f(*arrays, *other_args, **kwargs)
+C:\Users\saaga\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\scipy\_lib\_util.py:1226: LinAlgWarning: Ill-conditioned matrix (rcond=1.79883e-08): result may not be accurate.
+  return f(*arrays, *other_args, **kwargs)
+C:\Users\saaga\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\scipy\_lib\_util.py:1226: LinAlgWarning: Ill-conditioned matrix (rcond=5.11066e-08): result may not be accurate.
+  return f(*arrays, *other_args, **kwargs)
+C:\Users\saaga\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\scipy\_lib\_util.py:1226: LinAlgWarning: Ill-conditioned matrix (rcond=1.01863e-09): result may not be accurate.
+  return f(*arrays, *other_args, **kwargs)
+C:\Users\saaga\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\scipy\_lib\_util.py:1226: LinAlgWarning: Ill-conditioned matrix (rcond=1.50614e-08): result may not be accurate.
+  return f(*arrays, *other_args, **kwargs)
+[lc] ecfp_ridge f=0.25 seed=0 done
+C:\Users\saaga\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\scipy\_lib\_util.py:1226: LinAlgWarning: Ill-conditioned matrix (rcond=4.84211e-09): result may not be accurate.
+  return f(*arrays, *other_args, **kwargs)
+C:\Users\saaga\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\scipy\_lib\_util.py:1226: LinAlgWarning: Ill-conditioned matrix (rcond=3.72176e-08): result may not be accurate.
+  return f(*arrays, *other_args, **kwargs)
+C:\Users\saaga\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\scipy\_lib\_util.py:1226: LinAlgWarning: Ill-conditioned matrix (rcond=3.6939e-09): result may not be accurate.
+  return f(*arrays, *other_args, **kwargs)
+C:\Users\saaga\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\scipy\_lib\_util.py:1226: LinAlgWarning: Ill-conditioned matrix (rcond=1.39232e-08): result may not be accurate.
+  return f(*arrays, *other_args, **kwargs)
+C:\Users\saaga\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\scipy\_lib\_util.py:1226: LinAlgWarning: Ill-conditioned matrix (rcond=3.29311e-08): result may not be accurate.
+  return f(*arrays, *other_args, **kwargs)
+C:\Users\saaga\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\scipy\_lib\_util.py:1226: LinAlgWarning: Ill-conditioned matrix (rcond=1.79219e-09): result may not be accurate.
+  return f(*arrays, *other_args, **kwargs)
+C:\Users\saaga\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\scipy\_lib\_util.py:1226: LinAlgWarning: Ill-conditioned matrix (rcond=1.63043e-08): result may not be accurate.
+  return f(*arrays, *other_args, **kwargs)
+C:\Users\saaga\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\scipy\_lib\_util.py:1226: LinAlgWarning: Ill-conditioned matrix (rcond=4.8129e-08): result may not be accurate.
+  return f(*arrays, *other_args, **kwargs)
+C:\Users\saaga\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\scipy\_lib\_util.py:1226: LinAlgWarning: Ill-conditioned matrix (rcond=1.80863e-09): result may not be accurate.
+  return f(*arrays, *other_args, **kwargs)
+C:\Users\saaga\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\scipy\_lib\_util.py:1226: LinAlgWarning: Ill-conditioned matrix (rcond=1.16235e-08): result may not be accurate.
+  return f(*arrays, *other_args, **kwargs)
+C:\Users\saaga\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\scipy\_lib\_util.py:1226: LinAlgWarning: Ill-conditioned matrix (rcond=3.64306e-08): result may not be accurate.
+  return f(*arrays, *other_args, **kwargs)
+C:\Users\saaga\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\scipy\_lib\_util.py:1226: LinAlgWarning: Ill-conditioned matrix (rcond=1.00835e-09): result may not be accurate.
+  return f(*arrays, *other_args, **kwargs)
+C:\Users\saaga\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\scipy\_lib\_util.py:1226: LinAlgWarning: Ill-conditioned matrix (rcond=9.80646e-09): result may not be accurate.
+  return f(*arrays, *other_args, **kwargs)
+C:\Users\saaga\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\scipy\_lib\_util.py:1226: LinAlgWarning: Ill-conditioned matrix (rcond=4.59541e-08): result may not be accurate.
+  return f(*arrays, *other_args, **kwargs)
+[lc] ecfp_ridge f=0.25 seed=1 done
+C:\Users\saaga\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\scipy\_lib\_util.py:1226: LinAlgWarning: Ill-conditioned matrix (rcond=7.40201e-09): result may not be accurate.
+  return f(*arrays, *other_args, **kwargs)
+C:\Users\saaga\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\scipy\_lib\_util.py:1226: LinAlgWarning: Ill-conditioned matrix (rcond=3.63976e-08): result may not be accurate.
+  return f(*arrays, *other_args, **kwargs)
+C:\Users\saaga\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\scipy\_lib\_util.py:1226: LinAlgWarning: Ill-conditioned matrix (rcond=2.50737e-09): result may not be accurate.
+  return f(*arrays, *other_args, **kwargs)
+C:\Users\saaga\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\scipy\_lib\_util.py:1226: LinAlgWarning: Ill-conditioned matrix (rcond=1.12824e-08): result may not be accurate.
+  return f(*arrays, *other_args, **kwargs)
+C:\Users\saaga\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\scipy\_lib\_util.py:1226: LinAlgWarning: Ill-conditioned matrix (rcond=3.73044e-08): result may not be accurate.
+  return f(*arrays, *other_args, **kwargs)
+C:\Users\saaga\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\scipy\_lib\_util.py:1226: LinAlgWarning: Ill-conditioned matrix (rcond=1.36668e-09): result may not be accurate.
+  return f(*arrays, *other_args, **kwargs)
+C:\Users\saaga\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\scipy\_lib\_util.py:1226: LinAlgWarning: Ill-conditioned matrix (rcond=1.24054e-08): result may not be accurate.
+  return f(*arrays, *other_args, **kwargs)
+C:\Users\saaga\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\scipy\_lib\_util.py:1226: LinAlgWarning: Ill-conditioned matrix (rcond=3.97168e-08): result may not be accurate.
+  return f(*arrays, *other_args, **kwargs)
+C:\Users\saaga\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\scipy\_lib\_util.py:1226: LinAlgWarning: Ill-conditioned matrix (rcond=2.87714e-09): result may not be accurate.
+  return f(*arrays, *other_args, **kwargs)
+C:\Users\saaga\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\scipy\_lib\_util.py:1226: LinAlgWarning: Ill-conditioned matrix (rcond=1.15982e-08): result may not be accurate.
+  return f(*arrays, *other_args, **kwargs)
+C:\Users\saaga\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\scipy\_lib\_util.py:1226: LinAlgWarning: Ill-conditioned matrix (rcond=3.48733e-08): result may not be accurate.
+  return f(*arrays, *other_args, **kwargs)
+C:\Users\saaga\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\scipy\_lib\_util.py:1226: LinAlgWarning: Ill-conditioned matrix (rcond=2.47564e-09): result may not be accurate.
+  return f(*arrays, *other_args, **kwargs)
+C:\Users\saaga\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\scipy\_lib\_util.py:1226: LinAlgWarning: Ill-conditioned matrix (rcond=1.54869e-08): result may not be accurate.
+  return f(*arrays, *other_args, **kwargs)
+C:\Users\saaga\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\scipy\_lib\_util.py:1226: LinAlgWarning: Ill-conditioned matrix (rcond=5.82383e-08): result may not be accurate.
+  return f(*arrays, *other_args, **kwargs)
+[lc] ecfp_ridge f=0.25 seed=2 done
+C:\Users\saaga\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\scipy\_lib\_util.py:1226: LinAlgWarning: Ill-conditioned matrix (rcond=4.45112e-08): result may not be accurate.
+  return f(*arrays, *other_args, **kwargs)
+C:\Users\saaga\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\scipy\_lib\_util.py:1226: LinAlgWarning: Ill-conditioned matrix (rcond=3.43588e-08): result may not be accurate.
+  return f(*arrays, *other_args, **kwargs)
+C:\Users\saaga\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\scipy\_lib\_util.py:1226: LinAlgWarning: Ill-conditioned matrix (rcond=2.44245e-08): result may not be accurate.
+  return f(*arrays, *other_args, **kwargs)
+C:\Users\saaga\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\scipy\_lib\_util.py:1226: LinAlgWarning: Ill-conditioned matrix (rcond=3.05106e-08): result may not be accurate.
+  return f(*arrays, *other_args, **kwargs)
+C:\Users\saaga\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\scipy\_lib\_util.py:1226: LinAlgWarning: Ill-conditioned matrix (rcond=2.73109e-08): result may not be accurate.
+  return f(*arrays, *other_args, **kwargs)
+C:\Users\saaga\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\scipy\_lib\_util.py:1226: LinAlgWarning: Ill-conditioned matrix (rcond=2.01268e-08): result may not be accurate.
+  return f(*arrays, *other_args, **kwargs)
+C:\Users\saaga\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\scipy\_lib\_util.py:1226: LinAlgWarning: Ill-conditioned matrix (rcond=4.26301e-08): result may not be accurate.
+  return f(*arrays, *other_args, **kwargs)
+C:\Users\saaga\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\scipy\_lib\_util.py:1226: LinAlgWarning: Ill-conditioned matrix (rcond=2.87206e-08): result may not be accurate.
+  return f(*arrays, *other_args, **kwargs)
+C:\Users\saaga\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\scipy\_lib\_util.py:1226: LinAlgWarning: Ill-conditioned matrix (rcond=2.02513e-08): result may not be accurate.
+  return f(*arrays, *other_args, **kwargs)
+C:\Users\saaga\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\scipy\_lib\_util.py:1226: LinAlgWarning: Ill-conditioned matrix (rcond=4.78245e-08): result may not be accurate.
+  return f(*arrays, *other_args, **kwargs)
+[lc] ecfp_ridge f=0.5 seed=0 done
+C:\Users\saaga\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\scipy\_lib\_util.py:1226: LinAlgWarning: Ill-conditioned matrix (rcond=4.44616e-08): result may not be accurate.
+  return f(*arrays, *other_args, **kwargs)
+C:\Users\saaga\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\scipy\_lib\_util.py:1226: LinAlgWarning: Ill-conditioned matrix (rcond=2.53215e-08): result may not be accurate.
+  return f(*arrays, *other_args, **kwargs)
+C:\Users\saaga\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\scipy\_lib\_util.py:1226: LinAlgWarning: Ill-conditioned matrix (rcond=2.9466e-08): result may not be accurate.
+  return f(*arrays, *other_args, **kwargs)
+C:\Users\saaga\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\scipy\_lib\_util.py:1226: LinAlgWarning: Ill-conditioned matrix (rcond=2.8634e-08): result may not be accurate.
+  return f(*arrays, *other_args, **kwargs)
+C:\Users\saaga\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\scipy\_lib\_util.py:1226: LinAlgWarning: Ill-conditioned matrix (rcond=1.89653e-08): result may not be accurate.
+  return f(*arrays, *other_args, **kwargs)
+C:\Users\saaga\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\scipy\_lib\_util.py:1226: LinAlgWarning: Ill-conditioned matrix (rcond=4.63992e-08): result may not be accurate.
+  return f(*arrays, *other_args, **kwargs)
+C:\Users\saaga\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\scipy\_lib\_util.py:1226: LinAlgWarning: Ill-conditioned matrix (rcond=2.73804e-08): result may not be accurate.
+  return f(*arrays, *other_args, **kwargs)
+C:\Users\saaga\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\scipy\_lib\_util.py:1226: LinAlgWarning: Ill-conditioned matrix (rcond=1.86592e-08): result may not be accurate.
+  return f(*arrays, *other_args, **kwargs)
+C:\Users\saaga\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\scipy\_lib\_util.py:1226: LinAlgWarning: Ill-conditioned matrix (rcond=4.92965e-08): result may not be accurate.
+  return f(*arrays, *other_args, **kwargs)
+[lc] ecfp_ridge f=0.5 seed=1 done
+C:\Users\saaga\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\scipy\_lib\_util.py:1226: LinAlgWarning: Ill-conditioned matrix (rcond=4.46645e-08): result may not be accurate.
+  return f(*arrays, *other_args, **kwargs)
+C:\Users\saaga\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\scipy\_lib\_util.py:1226: LinAlgWarning: Ill-conditioned matrix (rcond=2.67916e-08): result may not be accurate.
+  return f(*arrays, *other_args, **kwargs)
+C:\Users\saaga\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\scipy\_lib\_util.py:1226: LinAlgWarning: Ill-conditioned matrix (rcond=2.19582e-08): result may not be accurate.
+  return f(*arrays, *other_args, **kwargs)
+C:\Users\saaga\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\scipy\_lib\_util.py:1226: LinAlgWarning: Ill-conditioned matrix (rcond=5.37575e-08): result may not be accurate.
+  return f(*arrays, *other_args, **kwargs)
+C:\Users\saaga\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\scipy\_lib\_util.py:1226: LinAlgWarning: Ill-conditioned matrix (rcond=3.05968e-08): result may not be accurate.
+  return f(*arrays, *other_args, **kwargs)
+C:\Users\saaga\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\scipy\_lib\_util.py:1226: LinAlgWarning: Ill-conditioned matrix (rcond=5.43409e-08): result may not be accurate.
+  return f(*arrays, *other_args, **kwargs)
+C:\Users\saaga\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\scipy\_lib\_util.py:1226: LinAlgWarning: Ill-conditioned matrix (rcond=2.8826e-08): result may not be accurate.
+  return f(*arrays, *other_args, **kwargs)
+C:\Users\saaga\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\scipy\_lib\_util.py:1226: LinAlgWarning: Ill-conditioned matrix (rcond=2.20449e-08): result may not be accurate.
+  return f(*arrays, *other_args, **kwargs)
+C:\Users\saaga\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\scipy\_lib\_util.py:1226: LinAlgWarning: Ill-conditioned matrix (rcond=5.15287e-08): result may not be accurate.
+  return f(*arrays, *other_args, **kwargs)
+C:\Users\saaga\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\scipy\_lib\_util.py:1226: LinAlgWarning: Ill-conditioned matrix (rcond=2.61695e-08): result may not be accurate.
+  return f(*arrays, *other_args, **kwargs)
+C:\Users\saaga\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\scipy\_lib\_util.py:1226: LinAlgWarning: Ill-conditioned matrix (rcond=4.55465e-08): result may not be accurate.
+  return f(*arrays, *other_args, **kwargs)
+[lc] ecfp_ridge f=0.5 seed=2 done
+C:\Users\saaga\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\scipy\_lib\_util.py:1226: LinAlgWarning: Ill-conditioned matrix (rcond=1.42964e-08): result may not be accurate.
+  return f(*arrays, *other_args, **kwargs)
+C:\Users\saaga\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\scipy\_lib\_util.py:1226: LinAlgWarning: Ill-conditioned matrix (rcond=4.52092e-08): result may not be accurate.
+  return f(*arrays, *other_args, **kwargs)
+[lc] ecfp_ridge f=1.0 seed=0 done
+[lc] probe_qwen3-4b_smiles (layer 12) f=0.01 seed=0 done
+[lc] probe_qwen3-4b_smiles (layer 12) f=0.01 seed=1 done
+[lc] probe_qwen3-4b_smiles (layer 12) f=0.01 seed=2 done
+[lc] probe_qwen3-4b_smiles (layer 12) f=0.05 seed=0 done
+[lc] probe_qwen3-4b_smiles (layer 12) f=0.05 seed=1 done
+[lc] probe_qwen3-4b_smiles (layer 12) f=0.05 seed=2 done
+[lc] probe_qwen3-4b_smiles (layer 12) f=0.1 seed=0 done
+[lc] probe_qwen3-4b_smiles (layer 12) f=0.1 seed=1 done
+[lc] probe_qwen3-4b_smiles (layer 12) f=0.1 seed=2 done
+[lc] probe_qwen3-4b_smiles (layer 12) f=0.25 seed=0 done
+[lc] probe_qwen3-4b_smiles (layer 12) f=0.25 seed=1 done
+[lc] probe_qwen3-4b_smiles (layer 12) f=0.25 seed=2 done
+[lc] probe_qwen3-4b_smiles (layer 12) f=0.5 seed=0 done
+[lc] probe_qwen3-4b_smiles (layer 12) f=0.5 seed=1 done
+[lc] probe_qwen3-4b_smiles (layer 12) f=0.5 seed=2 done
+[lc] probe_qwen3-4b_smiles (layer 12) f=1.0 seed=0 done
+[lc] probe_molformer_smiles (layer 6) f=0.01 seed=0 done
+[lc] probe_molformer_smiles (layer 6) f=0.01 seed=1 done
+[lc] probe_molformer_smiles (layer 6) f=0.01 seed=2 done
+[lc] probe_molformer_smiles (layer 6) f=0.05 seed=0 done
+[lc] probe_molformer_smiles (layer 6) f=0.05 seed=1 done
+[lc] probe_molformer_smiles (layer 6) f=0.05 seed=2 done
+[lc] probe_molformer_smiles (layer 6) f=0.1 seed=0 done
+[lc] probe_molformer_smiles (layer 6) f=0.1 seed=1 done
+[lc] probe_molformer_smiles (layer 6) f=0.1 seed=2 done
+[lc] probe_molformer_smiles (layer 6) f=0.25 seed=0 done
+[lc] probe_molformer_smiles (layer 6) f=0.25 seed=1 done
+[lc] probe_molformer_smiles (layer 6) f=0.25 seed=2 done
+[lc] probe_molformer_smiles (layer 6) f=0.5 seed=0 done
+[lc] probe_molformer_smiles (layer 6) f=0.5 seed=1 done
+[lc] probe_molformer_smiles (layer 6) f=0.5 seed=2 done
+[lc] probe_molformer_smiles (layer 6) f=1.0 seed=0 done
+wrote C:\Users\saaga\Downloads\10749 Project\results\learning_curves.csv
+LC_CPU exit=0

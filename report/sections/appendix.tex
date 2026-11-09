@@ -1,0 +1,25 @@
+\section{Additional figures}
+\label{sec:appendix}
+
+\begin{figure}[h]\centering
+\includegraphics[width=0.7\linewidth]{F6_parity.pdf}
+\caption{Predicted vs measured $\log S$ on the scaffold split (hexbin, all test folds pooled) for the GC model, the Qwen3-4B
+probe, LoRA $r=16$ and Chemprop; the diagonal is identity and the band is $\pm1$ log unit.}
+\label{fig:parity}
+\end{figure}
+
+\begin{figure}[h]\centering
+\begin{subfigure}[t]{0.46\linewidth}\centering\includegraphics[width=\linewidth]{F7_error_vs_size.pdf}
+\caption{Scaffold-split MAE by heavy-atom bin.}\label{fig:error_vs_size}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.52\linewidth}\centering\includegraphics[width=\linewidth]{F8_selectivity.pdf}
+\caption{Selectivity~\citep{hewitt2019control}: probe MAE at the best layer with true and with permuted
+labels.}\label{fig:selectivity}\end{subfigure}
+\caption{Size dependence and the control task on the scaffold split.}
+\end{figure}
+
+\begin{figure}[h]\centering
+\includegraphics[width=0.9\linewidth]{F1_pipeline.pdf}
+\caption{Pipeline: data acquisition with hash verification, cohort construction through the team's pipeline (v2.0 gate),
+shared splits, baselines (GC equivalence gate), latent extraction, probes, LoRA, analysis and report generation.}
+\label{fig:pipeline}
+\end{figure}

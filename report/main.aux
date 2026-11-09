@@ -1,0 +1,136 @@
+\relax 
+\providecommand\hyper@newdestlabel[2]{}
+\providecommand\HyField@AuxAddToFields[1]{}
+\providecommand\HyField@AuxAddToCoFields[2]{}
+\citation{attia2025fastsolv}
+\citation{nannoolal2004group}
+\citation{delaney2004esol}
+\citation{heid2024chemprop}
+\citation{yang2025qwen3}
+\citation{raja2026rethinking}
+\citation{ross2022molformer}
+\citation{hu2022lora,pinto2025intermediate}
+\@writefile{toc}{\contentsline {section}{\numberline {1}Introduction}{1}{section.1}\protected@file@percent }
+\citation{hewitt2019control}
+\citation{delaney2004esol}
+\citation{walters_esol}
+\citation{nannoolal2004group,fredenslund1975unifac}
+\citation{pfdsim2026}
+\citation{heid2024chemprop}
+\citation{attia2025fastsolv}
+\citation{sorkun2019aqsoldb}
+\citation{krasnov2025bigsoldb}
+\citation{ross2022molformer}
+\citation{raja2026rethinking}
+\citation{alain2016probes}
+\citation{hewitt2019control}
+\citation{pinto2025intermediate}
+\citation{pfdsim2026}
+\citation{sorkun2019aqsoldb}
+\citation{krasnov2025bigsoldb}
+\@writefile{toc}{\contentsline {section}{\numberline {2}Background and related work}{2}{section.2}\protected@file@percent }
+\newlabel{sec:background}{{2}{2}{Background and related work}{section.2}{}}
+\@writefile{toc}{\contentsline {paragraph}{Solubility prediction.}{2}{section*.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Molecular foundation models and LLMs on molecules.}{2}{section*.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Probing and intermediate layers.}{2}{section*.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{The gap.}{2}{section*.5}\protected@file@percent }
+\citation{bemis1996scaffold}
+\citation{walters_esol}
+\citation{xu2019gin,hu2020gine}
+\citation{fey2019pyg}
+\citation{heid2024chemprop}
+\citation{yang2025qwen3}
+\citation{ross2022molformer}
+\@writefile{toc}{\contentsline {section}{\numberline {3}Data}{3}{section.3}\protected@file@percent }
+\newlabel{sec:data}{{3}{3}{Data}{section.3}{}}
+\@writefile{toc}{\contentsline {paragraph}{Sources and labels.}{3}{section*.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Domain.}{3}{section*.7}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Noise floor.}{3}{section*.8}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Splits.}{3}{section*.9}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {4}Methods}{3}{section.4}\protected@file@percent }
+\newlabel{sec:methods}{{4}{3}{Methods}{section.4}{}}
+\@writefile{toc}{\contentsline {paragraph}{Change from the midway plan.}{3}{section*.10}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Baselines.}{3}{section*.11}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Latent extraction.}{3}{section*.12}\protected@file@percent }
+\citation{hewitt2019control}
+\citation{pinto2025intermediate}
+\citation{hu2022lora}
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Dataset (T1). The noise floor is the single-measurement MAE implied by the disagreement $\Delta $ between independent measurements of the same molecule; $\Delta $ is heavy-tailed, so the sample and robust $\sigma $ differ by an order of magnitude.}}{4}{table.caption.17}\protected@file@percent }
+\providecommand*\caption@xref[2]{\@setref\relax\@undefined{#1}}
+\newlabel{tab:dataset}{{1}{4}{Dataset (T1). The noise floor is the single-measurement MAE implied by the disagreement $\Delta $ between independent measurements of the same molecule; $\Delta $ is heavy-tailed, so the sample and robust $\sigma $ differ by an order of magnitude}{table.caption.17}{}}
+\@writefile{toc}{\contentsline {paragraph}{Probes and selection.}{4}{section*.13}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{LoRA.}{4}{section*.14}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Pre-registered hypotheses.}{4}{section*.15}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Metrics and statistics.}{4}{section*.16}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {5}Results}{4}{section.5}\protected@file@percent }
+\newlabel{sec:results}{{5}{4}{Results}{section.5}{}}
+\@writefile{toc}{\contentsline {paragraph}{Main comparison (Table~\ref {tab:main}, Figure~\ref {fig:random_vs_scaffold}).}{4}{section*.21}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Main results (T2): test MAE in $\log _{10}$ mol/L, mean\,$\pm $\,fold SD over 25 random folds (5$\times $5-fold), 5 scaffold folds, and the single size split (largest 20\%). \textbf  {Bold}: best per column; \underline  {underlined}: within one fold SD of the best. ``Cov.'' is the percentage of scaffold-split test molecules with a valid prediction; all other models are 100\% unless shown. $^\dagger $GC is scored on the molecules it can represent (coverage column); on the 1,818 scaffold-split molecules valid for every model its MAE is 0.93 and the other models' matched MAEs are in \texttt  {results/main\_table.csv}.}}{5}{table.caption.18}\protected@file@percent }
+\newlabel{tab:main}{{2}{5}{Main results (T2): test MAE in $\log _{10}$ mol/L, mean\,$\pm $\,fold SD over 25 random folds (5$\times $5-fold), 5 scaffold folds, and the single size split (largest 20\%). \textbf {Bold}: best per column; \underline {underlined}: within one fold SD of the best. ``Cov.'' is the percentage of scaffold-split test molecules with a valid prediction; all other models are 100\% unless shown. $^\dagger $GC is scored on the molecules it can represent (coverage column); on the 1,818 scaffold-split molecules valid for every model its MAE is 0.93 and the other models' matched MAEs are in \texttt {results/main\_table.csv}}{table.caption.18}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Adapting the chosen encoder (T3): Qwen3-4B (SMILES input) truncated at layer 12, masked-mean pooled. MAE mean\,$\pm $\,fold SD; random split uses repeat 0 only for the trained variants. Trainable parameters exclude the frozen encoder; epochs are the mean until early stopping; GPU-hours are wall-clock totals on one RTX 5070 Ti for all folds of both splits.}}{5}{table.caption.19}\protected@file@percent }
+\newlabel{tab:lora}{{3}{5}{Adapting the chosen encoder (T3): Qwen3-4B (SMILES input) truncated at layer 12, masked-mean pooled. MAE mean\,$\pm $\,fold SD; random split uses repeat 0 only for the trained variants. Trainable parameters exclude the frozen encoder; epochs are the mean until early stopping; GPU-hours are wall-clock totals on one RTX 5070 Ti for all folds of both splits}{table.caption.19}{}}
+\@writefile{toc}{\contentsline {paragraph}{Where in the network (H1; Figure~\ref {fig:layer_sweep}).}{5}{section*.23}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces Pre-registered hypothesis scorecard (T4). Decision rules are those fixed in the plan before any result existed (Section~\ref {sec:methods}); the deciding numbers are scaffold-split test MAEs unless stated.}}{6}{table.caption.20}\protected@file@percent }
+\newlabel{tab:scorecard}{{4}{6}{Pre-registered hypothesis scorecard (T4). Decision rules are those fixed in the plan before any result existed (Section~\ref {sec:methods}); the deciding numbers are scaffold-split test MAEs unless stated}{table.caption.20}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Test MAE per model on the random (open) and scaffold (filled) splits with fold-bootstrap 95\% intervals; the dashed line is the cross-source noise floor. GC is scored on the molecules it covers.}}{6}{figure.caption.22}\protected@file@percent }
+\newlabel{fig:random_vs_scaffold}{{1}{6}{Test MAE per model on the random (open) and scaffold (filled) splits with fold-bootstrap 95\% intervals; the dashed line is the cross-source noise floor. GC is scored on the molecules it covers}{figure.caption.22}{}}
+\@writefile{toc}{\contentsline {paragraph}{Structure, not memorisation (H2; Figure~\ref {fig:name_vs_smiles}).}{6}{section*.25}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Scaffold shift (H3).}{6}{section*.27}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Scaffold-split test MAE of the ridge probe at every layer (relative depth) for Qwen3-0.6B/1.7B/4B (SMILES), Qwen3-4B (name), MolFormer and randomly initialised MolFormer; shaded bands are $\pm $1 fold SD, dashed references are the GC model and the noise floor.}}{7}{figure.caption.24}\protected@file@percent }
+\newlabel{fig:layer_sweep}{{2}{7}{Scaffold-split test MAE of the ridge probe at every layer (relative depth) for Qwen3-0.6B/1.7B/4B (SMILES), Qwen3-4B (name), MolFormer and randomly initialised MolFormer; shaded bands are $\pm $1 fold SD, dashed references are the GC model and the noise floor}{figure.caption.24}{}}
+\newlabel{fig:learning_curves}{{3a}{7}{Scaffold-split learning curves (mean over folds and subsample seeds; bands $\pm $1 SD)}{figure.caption.26}{}}
+\newlabel{sub@fig:learning_curves}{{a}{7}{Scaffold-split learning curves (mean over folds and subsample seeds; bands $\pm $1 SD)}{figure.caption.26}{}}
+\newlabel{fig:name_vs_smiles}{{3b}{7}{Name vs SMILES input by data source (scaffold split)}{figure.caption.26}{}}
+\newlabel{sub@fig:name_vs_smiles}{{b}{7}{Name vs SMILES input by data source (scaffold split)}{figure.caption.26}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Data efficiency (H4) and the memorisation check (H2).}}{7}{figure.caption.26}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Low-label regime (H4; Figure~\ref {fig:learning_curves}).}{7}{section*.28}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Scale (H5).}{7}{section*.29}\protected@file@percent }
+\citation{pinto2025intermediate}
+\citation{attia2025fastsolv}
+\@writefile{toc}{\contentsline {paragraph}{Pre-training, random weights and MLP probes.}{8}{section*.30}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Adapting the encoder (Table~\ref {tab:lora}; Figure~\ref {fig:parity}, appendix).}{8}{section*.31}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {6}Discussion}{8}{section.6}\protected@file@percent }
+\newlabel{sec:discussion}{{6}{8}{Discussion}{section.6}{}}
+\@writefile{toc}{\contentsline {paragraph}{What the latents are and are not.}{8}{section*.32}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Why the pre-registered hypotheses mostly failed while the picture is favourable.}{8}{section*.33}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Intermediate layers.}{8}{section*.34}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{MolFormer and the random-weights control.}{8}{section*.35}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Limitations.}{8}{section*.36}\protected@file@percent }
+\bibstyle{plainnat}
+\bibdata{refs}
+\bibcite{alain2016probes}{{1}{2016}{{Alain and Bengio}}{{}}}
+\bibcite{attia2025fastsolv}{{2}{2025}{{Attia et~al.}}{{Attia, Burns, Doyle, and Green}}}
+\bibcite{bemis1996scaffold}{{3}{1996}{{Bemis and Murcko}}{{}}}
+\bibcite{delaney2004esol}{{4}{2004}{{Delaney}}{{}}}
+\bibcite{fey2019pyg}{{5}{2019}{{Fey and Lenssen}}{{}}}
+\bibcite{fredenslund1975unifac}{{6}{1975}{{Fredenslund et~al.}}{{Fredenslund, Jones, and Prausnitz}}}
+\bibcite{heid2024chemprop}{{7}{2024}{{Heid et~al.}}{{Heid, Greenman, Chung, Li, Graff, Vermeire, Wu, Green, and McGill}}}
+\bibcite{hewitt2019control}{{8}{2019}{{Hewitt and Liang}}{{}}}
+\bibcite{hu2022lora}{{9}{2022}{{Hu et~al.}}{{Hu, Shen, Wallis, Allen-Zhu, Li, Wang, Wang, and Chen}}}
+\bibcite{hu2020gine}{{10}{2020}{{Hu et~al.}}{{Hu, Liu, Gomes, Zitnik, Liang, Pande, and Leskovec}}}
+\@writefile{toc}{\contentsline {paragraph}{Outlook.}{9}{section*.37}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{AI-use disclosure.}{9}{section*.39}\protected@file@percent }
+\bibcite{krasnov2025bigsoldb}{{11}{2025}{{Krasnov et~al.}}{{}}}
+\bibcite{nannoolal2004group}{{12}{2004}{{Nannoolal et~al.}}{{Nannoolal, Rarey, Ramjugernath, and Cordes}}}
+\bibcite{pfdsim2026}{{13}{2026}{{pfdsim contributors (Xu, A. and Liang, M. and Shah, S.)}}{{}}}
+\bibcite{pinto2025intermediate}{{14}{2025}{{Pinto}}{{}}}
+\bibcite{raja2026rethinking}{{15}{2026}{{Raja et~al.}}{{Raja, Morris, and Chai}}}
+\bibcite{ross2022molformer}{{16}{2022}{{Ross et~al.}}{{Ross, Belgodere, Chenthamarakshan, Padhi, Mroueh, and Das}}}
+\bibcite{sorkun2019aqsoldb}{{17}{2019}{{Sorkun et~al.}}{{Sorkun, Khetan, and Er}}}
+\bibcite{walters_esol}{{18}{2018}{{Walters}}{{}}}
+\bibcite{xu2019gin}{{19}{2019}{{Xu et~al.}}{{Xu, Hu, Leskovec, and Jegelka}}}
+\bibcite{yang2025qwen3}{{20}{2025}{{Yang et~al.}}{{}}}
+\citation{hewitt2019control}
+\citation{hewitt2019control}
+\@writefile{toc}{\contentsline {section}{\numberline {A}Additional figures}{10}{appendix.A}\protected@file@percent }
+\newlabel{sec:appendix}{{A}{10}{Additional figures}{appendix.A}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Predicted vs measured $\log S$ on the scaffold split (hexbin, all test folds pooled) for the GC model, the Qwen3-4B probe, LoRA $r=16$ and Chemprop; the diagonal is identity and the band is $\pm 1$ log unit.}}{11}{figure.caption.42}\protected@file@percent }
+\newlabel{fig:parity}{{4}{11}{Predicted vs measured $\log S$ on the scaffold split (hexbin, all test folds pooled) for the GC model, the Qwen3-4B probe, LoRA $r=16$ and Chemprop; the diagonal is identity and the band is $\pm 1$ log unit}{figure.caption.42}{}}
+\newlabel{fig:error_vs_size}{{5a}{11}{Scaffold-split MAE by heavy-atom bin}{figure.caption.43}{}}
+\newlabel{sub@fig:error_vs_size}{{a}{11}{Scaffold-split MAE by heavy-atom bin}{figure.caption.43}{}}
+\newlabel{fig:selectivity}{{5b}{11}{Selectivity~\citep {hewitt2019control}: probe MAE at the best layer with true and with permuted labels}{figure.caption.43}{}}
+\newlabel{sub@fig:selectivity}{{b}{11}{Selectivity~\citep {hewitt2019control}: probe MAE at the best layer with true and with permuted labels}{figure.caption.43}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Size dependence and the control task on the scaffold split.}}{11}{figure.caption.43}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces Pipeline: data acquisition with hash verification, cohort construction through the team's pipeline (v2.0 gate), shared splits, baselines (GC equivalence gate), latent extraction, probes, LoRA, analysis and report generation.}}{12}{figure.caption.44}\protected@file@percent }
+\newlabel{fig:pipeline}{{6}{12}{Pipeline: data acquisition with hash verification, cohort construction through the team's pipeline (v2.0 gate), shared splits, baselines (GC equivalence gate), latent extraction, probes, LoRA, analysis and report generation}{figure.caption.44}{}}
+\gdef \@abspage@last{12}

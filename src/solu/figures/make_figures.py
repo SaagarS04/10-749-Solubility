@@ -216,13 +216,14 @@ def f5():
     ax.set_xticklabels([f"AqSolDB-sourced\n(n = {ns['AqSolDB']:,})", f"BigSolDB-only\n(n = {ns['BigSolDB_only']:,})"])
     ax.set_ylabel("scaffold-split MAE (log10 mol/L)")
     ax.grid(axis="x", visible=False)
-    ax.legend(loc="upper left")
+    ax.set_ylim(0, 1.45 * max(h2["source_breakdown"][m][g] for m in models for g in groups))  # headroom for the legend
+    ax.legend(loc="upper left", ncol=1)
     save(fig, "F5_name_vs_smiles")
 
 
 # ----------------------------------------------------------------------------- F6 parity plots
 def f6():
-    candidates = ["gc_expanded", "chemprop", "probe_qwen3-4b_smiles_best", "probe_molformer_smiles_best", "lora_r16", "lora_r4"]
+    candidates = ["gc_expanded", "probe_qwen3-4b_smiles_best", "lora_r16", "chemprop", "probe_molformer_smiles_best", "lora_r4"]
     present = [m for m in candidates if not load_preds(m, "scaffold").empty][:4]
     if len(present) < 2:
         print("  F6 skipped")
@@ -263,7 +264,9 @@ def f7():
     ax.set_xticklabels([f"{b}\n(n={int(c):,})" for b, c in zip(bins, counts)])
     ax.set_xlabel("heavy atoms, scaffold-split test molecules")
     ax.set_ylabel("MAE (log10 mol/L)")
-    ax.legend(loc="upper left")
+    lo, hi = ax.get_ylim()
+    ax.set_ylim(lo, lo + (hi - lo) * 1.35)  # headroom so the legend does not cover the small-molecule points
+    ax.legend(loc="upper left", ncol=2)
     save(fig, "F7_error_vs_size")
 
 
@@ -292,7 +295,7 @@ def f8():
     ax.set_yticklabels([label(f"probe_{k}_best") if f"probe_{k}_best" in LAB else k for k in table["key"]])
     ax.set_xlabel("scaffold-split MAE at the best layer (log10 mol/L)")
     ax.grid(axis="y", visible=False)
-    ax.legend(loc="lower right")
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.22), ncol=2)
     save(fig, "F8_selectivity")
 
 

@@ -21,8 +21,8 @@ ecfp_ridge,random,58.38,cpu,2026-11-09T14:59:54,v22,,,,,0.0
 ecfp_ridge,scaffold,11.47,cpu,2026-11-09T15:00:06,v22,,,,,0.0
 ecfp_ridge,size,2.28,cpu,2026-11-09T15:00:08,v22,,,,,0.0
 gc_element,random,2.66,cpu,2026-11-09T15:00:18,v22,,,,,0.0
-gc_expanded,random,30.19,cpu,2026-11-09T15:00:48,v22,,,,,0.0
 gc_element,scaffold,0.53,cpu,2026-11-09T15:00:48,v22,,,,,0.0
+gc_expanded,random,30.19,cpu,2026-11-09T15:00:48,v22,,,,,0.0
 gc_expanded,scaffold,6.19,cpu,2026-11-09T15:00:54,v22,,,,,0.0
 gc_element,size,0.11,cpu,2026-11-09T15:00:55,v22,,,,,0.0
 gc_expanded,size,1.27,cpu,2026-11-09T15:00:56,v22,,,,,0.0
@@ -32,3 +32,8 @@ probe_ridge_qwen3-4b_smiles,all,1716.81,cuda,2026-11-09T16:07:37,,,,,37.0,0.4768
 probe_ridge_qwen3-4b_smiles_last,all,2618.98,cuda,2026-11-09T16:53:39,,,,,37.0,0.7274944444444444
 probe_mlp_molformer-random_smiles,all,171.41,cuda,2026-11-09T16:59:10,,,,,13.0,0.047613888888888886
 probe_mlp_molformer_smiles,all,248.97,cuda,2026-11-09T17:03:19,,,,,13.0,0.06915833333333334
+gnn_grid,random,10674.92,cuda,2026-11-09T17:04:58,v22,40.0,,,,2.9652555555555558
+learning_curve_gc_expanded,scaffold,27.95,cuda,2026-11-09T17:06:24,,,,,,0.007763888888888889
+learning_curve_ecfp_ridge,scaffold,56.28,cuda,2026-11-09T17:07:21,,,,,,0.015633333333333332
+learning_curve_probe_qwen3-4b_smiles,scaffold,107.17,cuda,2026-11-09T17:09:08,,,,,,0.029769444444444446
+learning_curve_probe_molformer_smiles,scaffold,30.22,cuda,2026-11-09T17:09:38,,,,,,0.008394444444444444

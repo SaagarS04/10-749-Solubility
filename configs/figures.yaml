@@ -45,6 +45,8 @@ labels:
   probe_molformer_smiles_last: "MolFormer probe, last layer"
   probe_qwen3-1.7b_smiles_best: "Qwen3-1.7B (SMILES) probe"
   probe_qwen3-0.6b_smiles_best: "Qwen3-0.6B (SMILES) probe"
+  probe_qwen3-4b_smiles_last_best: "Qwen3-4B (SMILES) probe, last-token pool"
+  probe_qwen3-4b_name_last_best: "Qwen3-4B (name) probe, last-token pool"
 layout:
   text_width_in: 5.5          # NeurIPS text width
   font_size: 8

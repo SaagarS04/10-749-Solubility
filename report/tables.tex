@@ -28,19 +28,19 @@ ESOL (refit) & 1.00\,$\pm$\,0.02 & 1.02\,$\pm$\,0.10 & 1.62 & 100 \\
 Element counts (team) & 1.02\,$\pm$\,0.02 & 1.06\,$\pm$\,0.10 & 1.50 & 100 \\
 Expanded Nannoolal GC (team)$^\dagger$ & 0.84\,$\pm$\,0.02 & \textbf{0.89\,$\pm$\,0.08} & 1.35 & 89 \\
 ECFP ridge & 0.84\,$\pm$\,0.02 & \underline{0.96\,$\pm$\,0.11} & 1.82 & 100 \\
-GINE (ours) & 1.00\,$\pm$\,0.00 & 1.05\,$\pm$\,0.00 & -- & 100 \\
+GINE (ours) & \textbf{0.64\,$\pm$\,0.02} & 1.05\,$\pm$\,0.00 & -- & 100 \\
 Chemprop v2 & -- & 1.06\,$\pm$\,0.00 & -- & 94 \\
 \addlinespace[2pt]\multicolumn{5}{@{}l}{\textit{Frozen latents (ridge probes)}}\\[1pt]
-Qwen3-4B SMILES, best layer & \textbf{0.75\,$\pm$\,0.02} & \underline{0.90\,$\pm$\,0.14} & \textbf{1.18} & 100 \\
-Qwen3-4B SMILES, last layer & \underline{0.76\,$\pm$\,0.02} & \underline{0.89\,$\pm$\,0.10} & 1.20 & 100 \\
+Qwen3-4B SMILES, best layer & 0.75\,$\pm$\,0.02 & \underline{0.90\,$\pm$\,0.14} & \textbf{1.18} & 100 \\
+Qwen3-4B SMILES, last layer & 0.76\,$\pm$\,0.02 & \underline{0.89\,$\pm$\,0.10} & 1.20 & 100 \\
 Qwen3-4B SMILES, last-token pool & 0.84\,$\pm$\,0.02 & 1.01\,$\pm$\,0.18 & 1.34 & 100 \\
 Qwen3-4B name, best layer & 0.99\,$\pm$\,0.02 & 1.15\,$\pm$\,0.09 & 1.66 & 100 \\
-Qwen3-1.7B SMILES, best layer & \underline{0.76\,$\pm$\,0.02} & \underline{0.91\,$\pm$\,0.16} & 1.22 & 100 \\
+Qwen3-1.7B SMILES, best layer & 0.76\,$\pm$\,0.02 & \underline{0.91\,$\pm$\,0.16} & 1.22 & 100 \\
 Qwen3-0.6B SMILES, best layer & 0.81\,$\pm$\,0.02 & \underline{0.94\,$\pm$\,0.15} & 1.22 & 99 \\
 MolFormer, best layer & 0.80\,$\pm$\,0.02 & 1.00\,$\pm$\,0.31 & 1.26 & 100 \\
 MolFormer, last layer & 0.82\,$\pm$\,0.02 & 0.97\,$\pm$\,0.15 & 1.29 & 100 \\
 MolFormer random weights, best layer & 0.88\,$\pm$\,0.02 & 0.99\,$\pm$\,0.09 & 1.47 & 99 \\
-MolFormer, MLP probe & \underline{0.76\,$\pm$\,0.02} & 1.11\,$\pm$\,0.50 & -- & 100 \\
+MolFormer, MLP probe & 0.76\,$\pm$\,0.02 & 1.11\,$\pm$\,0.50 & 1.24 & 100 \\
 LoRA $r=16$ (Qwen3-4B$_{\le 12}$) & -- & 1.06\,$\pm$\,0.00 & -- & 100 \\
 \bottomrule\end{tabular}\end{table}
 
@@ -60,7 +60,7 @@ LoRA $r=16$ + head & 1.06\,$\pm$\,0.00 & -- & -- & -- & -- \\
  Hypothesis & Verdict & Deciding numbers \\\midrule
 H1 intermediate layers & not supported & Qwen3-4B: L12 0.897 vs L36 0.888 (fold SD 0.142); MolFormer: L6 1.004 vs L12 0.966 (fold SD 0.305) \\
 H2 structure, not memorisation & not supported & scaffold MAE on 9,051 shared molecules: MolFormer 1.039, Qwen-SMILES 0.912, Qwen-name 1.161; Wilcoxon $p$ = 1 / 1 \\
-H3 robust to scaffold shift & not supported & $\Delta$ probe 0.15 [0.05, 0.30] vs Expanded Nannoolal GC 0.05 [-0.03, 0.10], PyG GINE 0.05 [-0.00, 0.11] \\
-H4 low-label advantage & not run & -- \\
+H3 robust to scaffold shift & mixed & $\Delta$ probe 0.15 [0.05, 0.30] vs Expanded Nannoolal GC 0.05 [-0.03, 0.10], PyG GINE 0.41 [0.37, 0.45] \\
+H4 low-label advantage & \textbf{supported} & GC $-$ probe gap at $\le$10\%: 0.16; at 100\%: -0.01 \\
 H5 scale & not supported & 0.6b: 0.936, 1.7b: 0.908, 4b: 0.897; 0.6B$-$4B = 0.040 vs SD 0.148 \\
 \bottomrule\end{tabular}\end{table}

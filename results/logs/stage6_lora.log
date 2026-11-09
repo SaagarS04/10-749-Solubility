@@ -5,3 +5,8 @@
 Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 10219.49it/s]
     epoch 0: val MAE 1.2004 (133s, peak 4.5 GB)
     epoch 1: val MAE 1.0707 (265s, peak 4.5 GB)
+    epoch 2: val MAE 0.8877 (419s, peak 4.5 GB)
+    epoch 3: val MAE 0.8816 (574s, peak 4.5 GB)
+    epoch 4: val MAE 0.9333 (705s, peak 4.5 GB)
+    epoch 5: val MAE 0.8541 (837s, peak 4.5 GB)
+    epoch 6: val MAE 0.8079 (968s, peak 4.5 GB)

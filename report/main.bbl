@@ -1,0 +1,152 @@
+\begin{thebibliography}{20}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Alain and Bengio(2016)]{alain2016probes}
+Guillaume Alain and Yoshua Bengio.
+\newblock Understanding intermediate layers using linear classifier probes.
+\newblock \emph{arXiv preprint arXiv:1610.01644}, 2016.
+
+\bibitem[Attia et~al.(2025)Attia, Burns, Doyle, and Green]{attia2025fastsolv}
+Lucas Attia, Jackson~W. Burns, Patrick~S. Doyle, and William~H. Green.
+\newblock Data-driven organic solubility prediction at the limit of aleatoric
+  uncertainty.
+\newblock \emph{Nature Communications}, 16:\penalty0 7497, 2025.
+\newblock \doi{10.1038/s41467-025-62717-7}.
+
+\bibitem[Bemis and Murcko(1996)]{bemis1996scaffold}
+Guy~W. Bemis and Mark~A. Murcko.
+\newblock The properties of known drugs. 1. molecular frameworks.
+\newblock \emph{Journal of Medicinal Chemistry}, 39\penalty0 (15):\penalty0
+  2887--2893, 1996.
+\newblock \doi{10.1021/jm9602928}.
+
+\bibitem[Delaney(2004)]{delaney2004esol}
+John~S. Delaney.
+\newblock {ESOL}: Estimating aqueous solubility directly from molecular
+  structure.
+\newblock \emph{Journal of Chemical Information and Computer Sciences},
+  44\penalty0 (3):\penalty0 1000--1005, 2004.
+\newblock \doi{10.1021/ci034243x}.
+
+\bibitem[Fey and Lenssen(2019)]{fey2019pyg}
+Matthias Fey and Jan~Eric Lenssen.
+\newblock Fast graph representation learning with {PyTorch Geometric}.
+\newblock In \emph{ICLR Workshop on Representation Learning on Graphs and
+  Manifolds}, 2019.
+
+\bibitem[Fredenslund et~al.(1975)Fredenslund, Jones, and
+  Prausnitz]{fredenslund1975unifac}
+Aage Fredenslund, Russell~L. Jones, and John~M. Prausnitz.
+\newblock Group-contribution estimation of activity coefficients in nonideal
+  liquid mixtures.
+\newblock \emph{AIChE Journal}, 21\penalty0 (6):\penalty0 1086--1099, 1975.
+\newblock \doi{10.1002/aic.690210607}.
+
+\bibitem[Heid et~al.(2024)Heid, Greenman, Chung, Li, Graff, Vermeire, Wu,
+  Green, and McGill]{heid2024chemprop}
+Esther Heid, Kevin~P. Greenman, Yunsie Chung, Shih-Cheng Li, David~E. Graff,
+  Florence~H. Vermeire, Haoyang Wu, William~H. Green, and Charles~J. McGill.
+\newblock Chemprop: A machine learning package for chemical property
+  prediction.
+\newblock \emph{Journal of Chemical Information and Modeling}, 64\penalty0
+  (1):\penalty0 9--17, 2024.
+\newblock \doi{10.1021/acs.jcim.3c01250}.
+
+\bibitem[Hewitt and Liang(2019)]{hewitt2019control}
+John Hewitt and Percy Liang.
+\newblock Designing and interpreting probes with control tasks.
+\newblock In \emph{Proceedings of the 2019 Conference on Empirical Methods in
+  Natural Language Processing (EMNLP)}, pages 2733--2743, 2019.
+\newblock \doi{10.18653/v1/D19-1275}.
+
+\bibitem[Hu et~al.(2022)Hu, Shen, Wallis, Allen-Zhu, Li, Wang, Wang, and
+  Chen]{hu2022lora}
+Edward~J. Hu, Yelong Shen, Phillip Wallis, Zeyuan Allen-Zhu, Yuanzhi Li, Shean
+  Wang, Lu~Wang, and Weizhu Chen.
+\newblock {LoRA}: Low-rank adaptation of large language models.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2022.
+
+\bibitem[Hu et~al.(2020)Hu, Liu, Gomes, Zitnik, Liang, Pande, and
+  Leskovec]{hu2020gine}
+Weihua Hu, Bowen Liu, Joseph Gomes, Marinka Zitnik, Percy Liang, Vijay Pande,
+  and Jure Leskovec.
+\newblock Strategies for pre-training graph neural networks.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2020.
+
+\bibitem[Krasnov et~al.(2025)]{krasnov2025bigsoldb}
+Lev Krasnov et~al.
+\newblock {BigSolDB} 2.0, dataset of solubility values for organic compounds in
+  different solvents at various temperatures.
+\newblock \emph{Scientific Data}, 12:\penalty0 1236, 2025.
+\newblock \doi{10.1038/s41597-025-05559-8}.
+\newblock Data version 2.2: Zenodo record 22648301, doi:10.5281/zenodo.22648301
+  (2026).
+
+\bibitem[Nannoolal et~al.(2004)Nannoolal, Rarey, Ramjugernath, and
+  Cordes]{nannoolal2004group}
+Yash Nannoolal, J{\"u}rgen Rarey, Deresh Ramjugernath, and Wilfried Cordes.
+\newblock Estimation of pure component properties: Part 1. estimation of the
+  normal boiling point of non-electrolyte organic compounds via group
+  contributions and group interactions.
+\newblock \emph{Fluid Phase Equilibria}, 226:\penalty0 45--63, 2004.
+\newblock \doi{10.1016/j.fluid.2004.09.001}.
+
+\bibitem[{pfdsim contributors (Xu, A. and Liang, M. and Shah,
+  S.)}(2026)]{pfdsim2026}
+{pfdsim contributors (Xu, A. and Liang, M. and Shah, S.)}.
+\newblock pfdsim: process-flow-diagram simulator and solubility study.
+\newblock \url{https://github.com/pfdsim/pfdsim}, 2026.
+\newblock Commit cc6b9c6aeee7c764eee47fbaa2e94a79abd287e2 (2026-10-31).
+
+\bibitem[Pinto(2025)]{pinto2025intermediate}
+Luis Pinto.
+\newblock Superior molecular representations from intermediate encoder layers.
+\newblock \emph{arXiv preprint arXiv:2506.06443}, 2025.
+
+\bibitem[Raja et~al.(2026)Raja, Morris, and Chai]{raja2026rethinking}
+Arun Raja, Garrett~M. Morris, and Kian Ming~A. Chai.
+\newblock Rethinking molecular text representations for {LLMs}: An empirical
+  study.
+\newblock \emph{arXiv preprint arXiv:2606.03057}, 2026.
+
+\bibitem[Ross et~al.(2022)Ross, Belgodere, Chenthamarakshan, Padhi, Mroueh, and
+  Das]{ross2022molformer}
+Jerret Ross, Brian Belgodere, Vijil Chenthamarakshan, Inkit Padhi, Youssef
+  Mroueh, and Payel Das.
+\newblock Large-scale chemical language representations capture molecular
+  structure and properties.
+\newblock \emph{Nature Machine Intelligence}, 4:\penalty0 1256--1264, 2022.
+\newblock \doi{10.1038/s42256-022-00580-7}.
+
+\bibitem[Sorkun et~al.(2019)Sorkun, Khetan, and Er]{sorkun2019aqsoldb}
+Murat~Cihan Sorkun, Abhishek Khetan, and S{\"u}leyman Er.
+\newblock {AqSolDB}, a curated reference set of aqueous solubility and {2D}
+  descriptors for a diverse set of compounds.
+\newblock \emph{Scientific Data}, 6:\penalty0 143, 2019.
+\newblock \doi{10.1038/s41597-019-0151-1}.
+
+\bibitem[Walters(2018)]{walters_esol}
+Patrick Walters.
+\newblock solubility: {ESOL} re-fit with {RDKit} descriptors.
+\newblock \url{https://github.com/PatWalters/solubility}, 2018.
+\newblock Software; revision 9e0e55fd7040575e8427079c44759d51dc7c2216, as
+  pinned in the team repository.
+
+\bibitem[Xu et~al.(2019)Xu, Hu, Leskovec, and Jegelka]{xu2019gin}
+Keyulu Xu, Weihua Hu, Jure Leskovec, and Stefanie Jegelka.
+\newblock How powerful are graph neural networks?
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2019.
+
+\bibitem[Yang et~al.(2025)]{yang2025qwen3}
+An~Yang et~al.
+\newblock Qwen3 technical report.
+\newblock \emph{arXiv preprint arXiv:2505.09388}, 2025.
+
+\end{thebibliography}
