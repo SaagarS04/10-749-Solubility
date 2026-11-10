@@ -1,7 +1,20 @@
 # PROGRESS.md — 10-749 frontier-model latents for aqueous solubility
 
 Agent log. Newest material at the top of each section. Spec: `AGENT_PLAN.MD`.
-Status (2026-11-10 00:35): **Stages 0–5 complete; GPU jobs paused 21:20–00:34 on request (GPU needed), restarted 00:34 with fold-level resume (30 completed folds skipped): Qwen + MolFormer LoRA (6), GSE/GDB warm-started LoRA + GDB logP ablation (6b/6c), GINE/Chemprop learning curves (7).**
+Status (2026-11-10 01:05): **Report builds within the 8-page limit on partial numbers; GPU jobs running since 00:34 (resumed).** Earlier:  **Stages 0–5 complete; GPU jobs paused 21:20–00:34 on request (GPU needed), restarted 00:34 with fold-level resume (30 completed folds skipped): Qwen + MolFormer LoRA (6), GSE/GDB warm-started LoRA + GDB logP ablation (6b/6c), GINE/Chemprop learning curves (7).**
+
+### Stage 9 — report restructured to meet the 8-page limit (2026-11-10 01:05)
+Built on partial numbers to shake out the chain early. The body went 11 -> 8 pages (`page limit OK`):
+- T1 (dataset), T3 (LoRA detail) and the full 37-row T2 moved to the appendix; the body keeps a 21-row T2 and the
+  hypothesis scorecard. T2's group headers are now attached to groups, not to a named first row, so a model with no
+  predictions yet no longer swallows its heading.
+- F3 (random vs scaffold) and F5 (name vs SMILES) moved to the appendix; F2 and F4 shrunk.
+- New appendix sections: Reproducibility and Implementation details (baseline grids, GSE optimiser settings, LoRA
+  settings), so the methods section states the design and not the hyper-parameters.
+- Contributions and the AI-use disclosure now follow the bibliography.
+- Prose trimmed throughout (results H1-H5 paragraphs, discussion, intro, background, data, abstract).
+Two bugs found by building: the placeholder macros were redefining LaTeX math commands from Eq. (1), and the methods
+text printed "MAE yes" from a boolean gate macro. Both fixed and logged in `results/FAILURES.md`.
 
 ### Pause 2026-11-09 21:20 → 02:00 (user needed the GPU)
 - All five GPU jobs were killed (exit 15 in the logs), not suspended, because a suspended CUDA process keeps its VRAM.
