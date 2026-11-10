@@ -205,3 +205,5 @@
 [qwen3-4b_smiles_last] mlp layer 01: scaffold val MAE 1.022
 [qwen3-4b_smiles_last] mlp layer 02: scaffold val MAE 1.018
 [qwen3-4b_smiles_last] mlp layer 03: scaffold val MAE 1.035
+[qwen3-4b_smiles_last] mlp layer 04: scaffold val MAE 1.068
+[qwen3-4b_smiles_last] mlp layer 05: scaffold val MAE 1.082

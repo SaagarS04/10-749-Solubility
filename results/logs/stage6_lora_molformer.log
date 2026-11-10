@@ -194,3 +194,4 @@ Notes:
     epoch 5: val MAE 0.9129 (527s, peak 0.5 GB)
     epoch 6: val MAE 0.8879 (610s, peak 0.5 GB)
     epoch 7: val MAE 0.8936 (694s, peak 0.5 GB)
+    epoch 8: val MAE 0.9145 (786s, peak 0.5 GB)

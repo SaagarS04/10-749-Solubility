@@ -69,3 +69,19 @@ Notes:
     epoch 12: val MAE 0.8389 (1168s, peak 0.5 GB)
     epoch 13: val MAE 0.8750 (1252s, peak 0.5 GB)
     epoch 14: val MAE 0.8535 (1339s, peak 0.5 GB)
+    epoch 15: val MAE 0.8526 (1436s, peak 0.5 GB)
+[lora_r16_molformer_gse] scaffold fold 1: val 0.839 test 0.647 (16 ep, 1442.2s, 0.74 GB)
+[lora_r16_molformer_gse] scaffold fold 2
+Loading weights:   0%|          | 0/207 [00:00<?, ?it/s]Loading weights: 100%|██████████| 207/207 [00:00<00:00, 9846.45it/s]
+[transformers] [1mMolformerModel LOAD REPORT[0m from: ibm-research/MoLFormer-XL-both-10pct
+Key                                | Status     |  | 
+-----------------------------------+------------+--+-
+lm_head.transform.LayerNorm.weight | UNEXPECTED |  | 
+lm_head.decoder.weight             | UNEXPECTED |  | 
+lm_head.transform.dense.bias       | UNEXPECTED |  | 
+lm_head.transform.LayerNorm.bias   | UNEXPECTED |  | 
+lm_head.transform.dense.weight     | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[transformers] You are using an old version of the checkpointing format that is deprecated (We will also silently ignore `gradient_checkpointing_kwargs` in case you passed it).Please update to the new format on your modeling file. To use the new format, you need to completely remove the definition of the method `_set_gradient_checkpointing` in your model.

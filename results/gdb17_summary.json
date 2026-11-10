@@ -1,0 +1,25 @@
+{
+  "file": "data/raw/gdb17/GDB17.50000000LL.smi.gz",
+  "sha256": "52d1b2d8adfa0a1cdc42f9bc6bf8d879067718d050c7d32126926554db8fcd6d",
+  "lines_total": 11487778,
+  "sampled": 200000,
+  "rdkit_failures": 0,
+  "joback_failures_or_out_of_range": 36215,
+  "molecules": 163785,
+  "heavy_atoms": {
+    "min": 10,
+    "median": 17.0,
+    "max": 17
+  },
+  "joback_tm_c": {
+    "min": -103.92999999999998,
+    "median": 228.88,
+    "max": 450.0
+  },
+  "clogp": {
+    "median": 1.903
+  },
+  "seed": 0,
+  "seconds": 182.0,
+  "citation": "Ruddigkeit, van Deursen, Blum, Reymond, J. Chem. Inf. Model. 52, 2864 (2012). Terms - no redistribution, no patents."
+}
