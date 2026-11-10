@@ -12,5 +12,11 @@ on the largest 20\% of molecules, the best of all models on that extrapolation. 
 beats name input by \hTwoMedianDiffName{} log units per molecule ($p=\hTwoPTwoName$), with no advantage on molecules that
 appear in the public AqSolDB. Intermediate layers win on inner validation for every model, but the profile is flat and the
 test gain is within fold noise; accuracy improves monotonically from 0.6B to 4B by less than one fold SD; pre-training buys
-MolFormer little over a randomly initialised copy; and LoRA \loraVerdictPhrase. Every number here is generated from saved
-predictions by one command.
+MolFormer little over a randomly initialised copy; and LoRA \loraVerdictPhrase. Finally, we adapt MolFormer with a
+label-free objective built on Yalkowsky's General Solubility Equation, a parameter-free identity relating solubility to
+melting point and $\log P$, enforced as a physics-informed residual between three heads of the same latent. Without a
+single solubility label it improves the frozen representation from \MolformerBestScaffoldMae{} to
+\GseProbeBestScaffoldMae{} under scaffold shift, and a supervised LoRA warm-started from it
+(\GseLoraSixteenScaffoldMae) beats the same LoRA from the pre-trained weights (\MolLoraSixteenScaffoldMae); a variant
+using no experimental data at all, Joback melting points on GDB-17, recovers most of that gain
+(\GdbProbeBestScaffoldMae). Every number here is generated from saved predictions by one command.

@@ -127,6 +127,9 @@ GSE-adapted encoder with a trained head gives \GseHeadOnlyScaffoldMae{} / \GseHe
 structure-derived variant, pre-trained on GDB-17 with Joback melting points and no cohort molecule, gives a zero-shot
 head at \GdbZeroShotScaffoldMae{} / \GdbZeroShotRandomMae{}, a ridge probe at \GdbProbeBestScaffoldMae{} /
 \GdbProbeBestRandomMae{} (its $\log P$-only ablation: \GdbLogpProbeBestScaffoldMae{} / \GdbLogpProbeBestRandomMae{}), and
-warm-started LoRA at \GdbLoraSixteenScaffoldMae{} / \GdbLoraSixteenRandomMae{}. Total GPU time for the whole study was
+warm-started LoRA at \GdbLoraSixteenScaffoldMae{} / \GdbLoraSixteenRandomMae{}. Read as a ladder of supervision, the
+ordering is monotone in how much information the objective carries and holds at every rung: the plain encoder is worst,
+structure-derived physics recovers most of the gap, experimental melting points recover the rest, and the adapted
+encoder remains ahead of the same LoRA trained from the pre-trained weights. Total GPU time for the whole study was
 \totalGpuHours{} hours.
 

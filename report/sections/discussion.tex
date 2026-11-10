@@ -7,7 +7,8 @@ fingerprint and group-contribution baselines on interpolative splits, is competi
 under scaffold shift, and extrapolates to large molecules better than any model we trained, including the graph networks.
 Supervised graph networks trained from scratch on the same folds remain more accurate on the random and scaffold splits
 (by about 0.1 log units), so the frozen latents are not a replacement for a trained model where labels are plentiful; they
-are a strong, free, full-coverage featuriser and the best option we found for extrapolation and for the low-label regime. Three controls say this is chemistry rather than recall: the name arm is
+are a strong, free, full-coverage featuriser and the best option we found for extrapolation and for the low-label
+regime, and the physics-informed variant below closes part of the remaining gap without new labels. Three controls say this is chemistry rather than recall: the name arm is
 far worse than the SMILES arm, molecules in the public AqSolDB are not predicted better than molecules that are not, and
 the control task with permuted labels is at chance. The probe is also cheap: extraction of all layers for
 \nMolecules{} molecules took under five GPU-minutes, and the ridge fits run on a laptop CPU. At the same time, the absolute
@@ -38,6 +39,18 @@ chemistry foundation models: a random transformer over SMILES tokens, mean-poole
 featuriser, and a linear probe on top of it can match ECFP-ridge-level accuracy. Claims about what pre-training ``knows''
 should be made against this control, not against zero.
 
+\paragraph{A thermodynamic identity is a useful pre-training signal.} The strongest frozen representation we built is
+not the largest model's: it is MolFormer adapted against the General Solubility Equation without any solubility label
+(\GseProbeBestScaffoldMae{} under scaffold shift, against \MolformerBestScaffoldMae{} unadapted and
+\QwenSmilesBestScaffoldMae{} for Qwen3-4B), and warm-starting supervised LoRA from those adapters beats the same LoRA
+from the pre-trained weights. The variant that uses no experimental measurement at all, with Joback melting points on
+GDB-17 molecules, recovers most of the gain, which separates ``the equation helps'' from ``the extra melting-point data
+helps''. We read this as evidence that a cheap, parameter-free physical relation is a better organising objective for a
+small adaptation budget than the labels themselves, in the regime where labels are scarce and noisy. Two caveats bound
+the claim: the residual constrains three heads of one latent rather than a differential operator, so it is
+pseudo-supervision rather than a PINN in the strict sense; and the Bradley variant is label-free only with respect to
+solubility, since it consumes experimental melting points for molecules outside the cohort.
+
 \paragraph{Limitations.} (i) One LLM family and one chemistry encoder; results may differ for models trained with more
 chemistry text. (ii) Five scaffold folds with very unequal group sizes limit statistical power under shift; a
 repeated or stratified scaffold split would help. (iii) The GC model is evaluated on the molecules it covers (its own
@@ -47,8 +60,8 @@ two ranks; a wider sweep could change its ranking. (v) The noise floor assumes e
 and is estimated from \noiseMolecules{} molecules, a small and possibly unrepresentative subset. (vi) We did not test
 3D-aware or multi-solvent models such as FastSolv~\citep{attia2025fastsolv}, which train on far more data.
 
-\paragraph{Outlook.} The cheapest next step is to combine the frozen latents with the GC features, since their errors are
-unlikely to be perfectly correlated, and to probe for related properties (melting point, $\log P$) to see whether the
-same layers carry them. For the group's practical goal, a layer-12 Qwen3-4B probe is an accurate, nearly free solubility
+\paragraph{Outlook.} The cheapest next step is to combine the frozen latents with the GC features, since their errors
+are unlikely to be perfectly correlated, and to extend the physics-informed objective with further parameter-free
+relations (a van't Hoff temperature term, or an ionisation correction) now that one equation has been shown to help. For the group's practical goal, a layer-12 Qwen3-4B probe is an accurate, nearly free solubility
 estimator with full structural coverage, and a drop-in complement to the GC model where that model cannot fragment a
 molecule.
