@@ -260,9 +260,13 @@ LaTeX Warning: `h' float specifier changed to `ht'.
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
 ) [11] [12] [13 <../figures/F3_random_vs_scaffold.pdf>] [14 <../figures/F5_name
-_vs_smiles.pdf> <../figures/F6_parity.pdf>] [15 <../figures/F7_error_vs_size.pd
-f> <../figures/F8_selectivity.pdf> <../figures/F1_pipeline.pdf>] (main.aux)
+_vs_smiles.pdf> <../figures/F9_physics_ablation.pdf>] [15 <../figures/F6_parity
+.pdf> <../figures/F7_error_vs_size.pdf> <../figures/F8_selectivity.pdf>]
+[16 <../figures/F1_pipeline.pdf>] (main.aux)
 
 LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
 
@@ -293,7 +297,7 @@ a/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/symbols/msbm7.pfb><C:/Users
 /saaga/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmb8a.pfb><C:/Users
 /saaga/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmr8a.pfb><C:/Users
 /saaga/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmri8a.pfb>
-Output written on main.pdf (15 pages, 504618 bytes).
+Output written on main.pdf (16 pages, 536567 bytes).
 Transcript written on main.log.
 Latexmk: Getting log file 'main.log'
 Latexmk: Examining 'main.fls'
@@ -559,9 +563,13 @@ LaTeX Warning: `h' float specifier changed to `ht'.
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
 ) [11] [12] [13 <../figures/F3_random_vs_scaffold.pdf>] [14 <../figures/F5_name
-_vs_smiles.pdf> <../figures/F6_parity.pdf>] [15 <../figures/F7_error_vs_size.pd
-f> <../figures/F8_selectivity.pdf> <../figures/F1_pipeline.pdf>] (main.aux) )
+_vs_smiles.pdf> <../figures/F9_physics_ablation.pdf>] [15 <../figures/F6_parity
+.pdf> <../figures/F7_error_vs_size.pdf> <../figures/F8_selectivity.pdf>]
+[16 <../figures/F1_pipeline.pdf>] (main.aux) )
 (see the transcript file for additional information) <C:\Users\saaga\AppData\Lo
 cal\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ectt0900.pk> <C:\Users\saaga\AppD
 ata\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ectt1000.pk><C:/Users/saaga
@@ -588,7 +596,7 @@ a/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/symbols/msbm7.pfb><C:/Users
 /saaga/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmb8a.pfb><C:/Users
 /saaga/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmr8a.pfb><C:/Users
 /saaga/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmri8a.pfb>
-Output written on main.pdf (15 pages, 504618 bytes).
+Output written on main.pdf (16 pages, 536567 bytes).
 Transcript written on main.log.
 Latexmk: Getting log file 'main.log'
 Latexmk: Examining 'main.fls'

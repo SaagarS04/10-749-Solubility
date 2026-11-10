@@ -13,3 +13,8 @@ Notes:
 [physics:gdb17_gse] encoder molformer_smiles layer 6, r=16, lambda {'logp': 1.0, 'mp': 1.0, 'gse': 1.0}, trainable 1,181,187; train 147,258 molecules (147,258 with MP), val 16,527
     epoch 0: train logP 0.048 MP 0.229 GSE 0.108 | val MP MAE 27.2 C, logP MAE 0.282, residual 0.081 (1028.7s)
     epoch 1: train logP 0.029 MP 0.115 GSE 0.047 | val MP MAE 24.5 C, logP MAE 0.242, residual 0.029 (2058.1s)
+    epoch 2: train logP 0.024 MP 0.092 GSE 0.030 | val MP MAE 22.5 C, logP MAE 0.223, residual 0.017 (2946.1s)
+    epoch 3: train logP 0.022 MP 0.078 GSE 0.016 | val MP MAE 20.1 C, logP MAE 0.217, residual 0.010 (3861.4s)
+    epoch 4: train logP 0.021 MP 0.073 GSE 0.008 | val MP MAE 20.6 C, logP MAE 0.213, residual 0.007 (4771.1s)
+[physics:gdb17_gse] done in 4771s, peak 0.67 GB; cohort zero-shot MAE 1.170 (Crippen-only GSE 1.478); latents -> C:\Users\saaga\Downloads\10749 Project\latents\molformer-gdb_smiles
+PHYSICS_GDB exit=0

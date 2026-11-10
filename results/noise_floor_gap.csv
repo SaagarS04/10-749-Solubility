@@ -21,8 +21,11 @@ ecfp_ridge,ECFP ridge,random,0.8437179034688193,0.23943872599210478,0.6042791774
 ecfp_ridge,ECFP ridge,scaffold,0.9552140492713335,0.23943872599210478,0.7157753232792287
 ecfp_ridge,ECFP ridge,size,1.816153893613976,0.23943872599210478,1.5767151676218714
 gnn,PyG GINE (ours),random,0.6373108114435743,0.23943872599210478,0.39787208545146946
-gnn,PyG GINE (ours),scaffold,1.050970415722114,0.23943872599210478,0.8115316897300092
-chemprop,Chemprop D-MPNN,scaffold,1.0632380096328966,0.23943872599210478,0.8237992836407918
+gnn,PyG GINE (ours),scaffold,0.7784453345464964,0.23943872599210478,0.5390066085543916
+gnn,PyG GINE (ours),size,1.4723298850484154,0.23943872599210478,1.2328911590563107
+chemprop,Chemprop D-MPNN,random,0.6525238310824715,0.23943872599210478,0.41308510509036667
+chemprop,Chemprop D-MPNN,scaffold,0.8136861878685778,0.23943872599210478,0.574247461876473
+chemprop,Chemprop D-MPNN,size,1.2015311581871473,0.23943872599210478,0.9620924321950425
 probe_qwen3-4b_smiles_best,Qwen3-4B SMILES probe (best layer),random,0.746782364002587,0.23943872599210478,0.5073436380104822
 probe_qwen3-4b_smiles_best,Qwen3-4B SMILES probe (best layer),scaffold,0.8966583185061536,0.23943872599210478,0.6572195925140488
 probe_qwen3-4b_smiles_best,Qwen3-4B SMILES probe (best layer),size,1.1822860139428781,0.23943872599210478,0.9428472879507733
@@ -53,13 +56,85 @@ probe_molformer_smiles_last,MolFormer probe (last layer),size,1.293164664285896,
 probe_molformer-random_smiles_best,MolFormer random-weights probe (best layer),random,0.8784335877389838,0.23943872599210478,0.638994861746879
 probe_molformer-random_smiles_best,MolFormer random-weights probe (best layer),scaffold,0.9941630323804688,0.23943872599210478,0.754724306388364
 probe_molformer-random_smiles_best,MolFormer random-weights probe (best layer),size,1.4670921789485312,0.23943872599210478,1.2276534529564265
+mlp_qwen3-4b_smiles_best,Qwen3-4B SMILES MLP probe (best layer),random,0.7166682806603326,0.23943872599210478,0.4772295546682278
+mlp_qwen3-4b_smiles_best,Qwen3-4B SMILES MLP probe (best layer),scaffold,0.8919010775060491,0.23943872599210478,0.6524623515139443
+mlp_qwen3-4b_smiles_best,Qwen3-4B SMILES MLP probe (best layer),size,1.1993630301303666,0.23943872599210478,0.9599243041382618
 mlp_molformer_smiles_best,MolFormer MLP probe (best layer),random,0.7608056983805613,0.23943872599210478,0.5213669723884565
 mlp_molformer_smiles_best,MolFormer MLP probe (best layer),scaffold,1.113629057818591,0.23943872599210478,0.8741903318264862
 mlp_molformer_smiles_best,MolFormer MLP probe (best layer),size,1.2384445251498206,0.23943872599210478,0.9990057991577158
-lora_r16,LoRA r=16,scaffold,1.0600347657937579,0.23943872599210478,0.8205960398016531
+lora_r4,LoRA r=4,random,0.6859397309569187,0.23943872599210478,0.44650100496481393
+lora_r4,LoRA r=4,scaffold,0.9147273114172758,0.23943872599210478,0.675288585425171
+lora_r16,LoRA r=16,random,0.6831433844951299,0.23943872599210478,0.4437046585030251
+lora_r16,LoRA r=16,scaffold,0.8398492864398429,0.23943872599210478,0.6004105604477381
+headonly,"Head-only (frozen, truncated)",scaffold,0.891410862981959,0.23943872599210478,0.6519721369898542
+lora_r4_molformer,MolFormer LoRA r=4,random,0.7225146775959231,0.23943872599210478,0.48307595160381833
+lora_r4_molformer,MolFormer LoRA r=4,scaffold,0.9123179404666137,0.23943872599210478,0.6728792144745089
+lora_r16_molformer,MolFormer LoRA r=16,random,0.7069741975107018,0.23943872599210478,0.467535471518597
+lora_r16_molformer,MolFormer LoRA r=16,scaffold,0.8720925767969719,0.23943872599210478,0.6326538508048671
+headonly_molformer,"MolFormer head-only (frozen, truncated)",random,0.710417807738383,0.23943872599210478,0.4709790817462782
+headonly_molformer,"MolFormer head-only (frozen, truncated)",scaffold,0.8990992786896801,0.23943872599210478,0.6596605526975753
+gse_clogp,GSE with Crippen logP only (label-free),random,1.440299483790568,0.23943872599210478,1.2008607577984634
+gse_clogp,GSE with Crippen logP only (label-free),scaffold,1.463712182176113,0.23943872599210478,1.2242734561840083
+gse_clogp,GSE with Crippen logP only (label-free),size,2.0389595201760615,0.23943872599210478,1.7995207941839568
+gse_zeroshot,"GSE-LoRA MolFormer, zero-shot logS head (label-free)",random,1.090630522662964,0.23943872599210478,0.8511917966708592
+gse_zeroshot,"GSE-LoRA MolFormer, zero-shot logS head (label-free)",scaffold,1.079301349705422,0.23943872599210478,0.8398626237133172
+gse_zeroshot,"GSE-LoRA MolFormer, zero-shot logS head (label-free)",size,1.6271087679918597,0.23943872599210478,1.387670041999755
+probe_molformer-gse_smiles_best,GSE-LoRA MolFormer probe (best layer),random,0.7504432242743815,0.23943872599210478,0.5110044982822767
+probe_molformer-gse_smiles_best,GSE-LoRA MolFormer probe (best layer),scaffold,0.8390001168134524,0.23943872599210478,0.5995613908213476
+probe_molformer-gse_smiles_best,GSE-LoRA MolFormer probe (best layer),size,1.245979512418914,0.23943872599210478,1.0065407864268092
+probe_molformer-gse_smiles_last,GSE-LoRA MolFormer probe (last layer),random,0.7504432242743815,0.23943872599210478,0.5110044982822767
+probe_molformer-gse_smiles_last,GSE-LoRA MolFormer probe (last layer),scaffold,0.8390001168134524,0.23943872599210478,0.5995613908213476
+probe_molformer-gse_smiles_last,GSE-LoRA MolFormer probe (last layer),size,1.245979512418914,0.23943872599210478,1.0065407864268092
+mlp_molformer-gse_smiles_best,GSE-LoRA MolFormer MLP probe (best layer),random,0.7360047745508114,0.23943872599210478,0.49656604855870656
+mlp_molformer-gse_smiles_best,GSE-LoRA MolFormer MLP probe (best layer),scaffold,0.900405732709473,0.23943872599210478,0.6609670067173682
+mlp_molformer-gse_smiles_best,GSE-LoRA MolFormer MLP probe (best layer),size,1.2083446878015207,0.23943872599210478,0.9689059618094159
+lora_r16_molformer_gse,"MolFormer LoRA r=16, warm-started from GSE adapters",random,0.7054719398606668,0.23943872599210478,0.466033213868562
+lora_r16_molformer_gse,"MolFormer LoRA r=16, warm-started from GSE adapters",scaffold,0.7962777677175213,0.23943872599210478,0.5568390417254165
+headonly_molformer_gse,MolFormer head-only on GSE-adapted encoder,random,0.6814286472175125,0.23943872599210478,0.4419899212254077
+headonly_molformer_gse,MolFormer head-only on GSE-adapted encoder,scaffold,0.8206883496448928,0.23943872599210478,0.581249623652788
+gse_gdb_zeroshot,"GSE-LoRA MolFormer (GDB-17, structure-only), zero-shot logS head",random,1.1700987027672098,0.23943872599210478,0.930659976775105
+gse_gdb_zeroshot,"GSE-LoRA MolFormer (GDB-17, structure-only), zero-shot logS head",scaffold,1.1640746542463787,0.23943872599210478,0.9246359282542739
+gse_gdb_zeroshot,"GSE-LoRA MolFormer (GDB-17, structure-only), zero-shot logS head",size,1.6067193283560548,0.23943872599210478,1.36728060236395
+probe_molformer-gdb_smiles_best,GSE-LoRA MolFormer (GDB-17) probe (best layer),random,0.7768615019484842,0.23943872599210478,0.5374227759563794
+probe_molformer-gdb_smiles_best,GSE-LoRA MolFormer (GDB-17) probe (best layer),scaffold,0.8908808523352965,0.23943872599210478,0.6514421263431917
+probe_molformer-gdb_smiles_best,GSE-LoRA MolFormer (GDB-17) probe (best layer),size,1.2421211321327177,0.23943872599210478,1.002682406140613
+mlp_molformer-gdb_smiles_best,GSE-LoRA MolFormer (GDB-17) MLP probe,random,0.7577250172828264,0.23943872599210478,0.5182862912907216
+mlp_molformer-gdb_smiles_best,GSE-LoRA MolFormer (GDB-17) MLP probe,scaffold,0.9775575868858526,0.23943872599210478,0.7381188608937478
+mlp_molformer-gdb_smiles_best,GSE-LoRA MolFormer (GDB-17) MLP probe,size,1.245423555064559,0.23943872599210478,1.0059848290724542
+lora_r16_molformer_gdb,"MolFormer LoRA r=16, warm-started from GDB-17 GSE adapters",random,0.6882023377931727,0.23943872599210478,0.44876361180106794
+lora_r16_molformer_gdb,"MolFormer LoRA r=16, warm-started from GDB-17 GSE adapters",scaffold,0.8186235975892997,0.23943872599210478,0.5791848715971949
+headonly_molformer_gdb,MolFormer head-only on GDB-17 GSE-adapted encoder,random,0.7396874201043878,0.23943872599210478,0.500248694112283
+headonly_molformer_gdb,MolFormer head-only on GDB-17 GSE-adapted encoder,scaffold,0.839206878388366,0.23943872599210478,0.5997681523962612
+probe_molformer-gdblogp_smiles_best,logP-only LoRA MolFormer (GDB-17) probe (ablation),random,0.767859477425185,0.23943872599210478,0.5284207514330802
+probe_molformer-gdblogp_smiles_best,logP-only LoRA MolFormer (GDB-17) probe (ablation),scaffold,0.8740050109308342,0.23943872599210478,0.6345662849387294
+probe_molformer-gdblogp_smiles_best,logP-only LoRA MolFormer (GDB-17) probe (ablation),size,1.187846692124188,0.23943872599210478,0.9484079661320831
+mlp_molformer-gdblogp_smiles_best,logP-only LoRA MolFormer (GDB-17) MLP probe (ablation),random,0.7396390315505795,0.23943872599210478,0.5002003055584747
+mlp_molformer-gdblogp_smiles_best,logP-only LoRA MolFormer (GDB-17) MLP probe (ablation),scaffold,0.9074197917881446,0.23943872599210478,0.6679810657960398
+mlp_molformer-gdblogp_smiles_best,logP-only LoRA MolFormer (GDB-17) MLP probe (ablation),size,1.1646210698735833,0.23943872599210478,0.9251823438814785
 mlp_molformer-random_smiles_best,mlp_molformer-random_smiles_best,random,0.8410717266936153,0.23943872599210478,0.6016330007015105
 mlp_molformer-random_smiles_best,mlp_molformer-random_smiles_best,scaffold,1.0895905467517728,0.23943872599210478,0.850151820759668
 mlp_molformer-random_smiles_best,mlp_molformer-random_smiles_best,size,1.6182690314317085,0.23943872599210478,1.3788303054396038
+mlp_qwen3-0.6b_smiles_best,mlp_qwen3-0.6b_smiles_best,random,0.7519714813475634,0.23943872599210478,0.5125327553554586
+mlp_qwen3-0.6b_smiles_best,mlp_qwen3-0.6b_smiles_best,scaffold,0.9418723718785097,0.23943872599210478,0.7024336458864049
+mlp_qwen3-0.6b_smiles_best,mlp_qwen3-0.6b_smiles_best,size,1.1395952438009953,0.23943872599210478,0.9001565178088905
+mlp_qwen3-1.7b_smiles_best,mlp_qwen3-1.7b_smiles_best,random,0.7198484398215099,0.23943872599210478,0.4804097138294051
+mlp_qwen3-1.7b_smiles_best,mlp_qwen3-1.7b_smiles_best,scaffold,0.9184102542640588,0.23943872599210478,0.678971528271954
+mlp_qwen3-1.7b_smiles_best,mlp_qwen3-1.7b_smiles_best,size,1.2213497373962803,0.23943872599210478,0.9819110114041755
+mlp_qwen3-4b_name_best,mlp_qwen3-4b_name_best,random,0.9245791205931596,0.23943872599210478,0.6851403946010548
+mlp_qwen3-4b_name_best,mlp_qwen3-4b_name_best,scaffold,1.1884109264563059,0.23943872599210478,0.948972200464201
+mlp_qwen3-4b_name_best,mlp_qwen3-4b_name_best,size,1.6242423003655282,0.23943872599210478,1.3848035743734235
+mlp_qwen3-4b_name_last_best,mlp_qwen3-4b_name_last_best,random,0.9828076585880204,0.23943872599210478,0.7433689325959156
+mlp_qwen3-4b_name_last_best,mlp_qwen3-4b_name_last_best,scaffold,1.2629268245379748,0.23943872599210478,1.02348809854587
+mlp_qwen3-4b_name_last_best,mlp_qwen3-4b_name_last_best,size,1.7342296657767886,0.23943872599210478,1.494790939784684
+mlp_qwen3-4b_smiles_last_best,mlp_qwen3-4b_smiles_last_best,random,0.8558715885472242,0.23943872599210478,0.6164328625551194
+mlp_qwen3-4b_smiles_last_best,mlp_qwen3-4b_smiles_last_best,scaffold,1.075421099502794,0.23943872599210478,0.8359823735106892
+mlp_qwen3-4b_smiles_last_best,mlp_qwen3-4b_smiles_last_best,size,1.3921769913521749,0.23943872599210478,1.1527382653600702
+probe_molformer-gdb_smiles_last,probe_molformer-gdb_smiles_last,random,0.7855793893082424,0.23943872599210478,0.5461406633161376
+probe_molformer-gdb_smiles_last,probe_molformer-gdb_smiles_last,scaffold,0.90703943804748,0.23943872599210478,0.6676007120553752
+probe_molformer-gdb_smiles_last,probe_molformer-gdb_smiles_last,size,1.3679988278802864,0.23943872599210478,1.1285601018881817
+probe_molformer-gdblogp_smiles_last,probe_molformer-gdblogp_smiles_last,random,0.767859477425185,0.23943872599210478,0.5284207514330802
+probe_molformer-gdblogp_smiles_last,probe_molformer-gdblogp_smiles_last,scaffold,0.8740050109308342,0.23943872599210478,0.6345662849387294
+probe_molformer-gdblogp_smiles_last,probe_molformer-gdblogp_smiles_last,size,1.187846692124188,0.23943872599210478,0.9484079661320831
 probe_molformer-random_smiles_last,probe_molformer-random_smiles_last,random,0.8826442403721242,0.23943872599210478,0.6432055143800194
 probe_molformer-random_smiles_last,probe_molformer-random_smiles_last,scaffold,0.9986243561345691,0.23943872599210478,0.7591856301424643
 probe_molformer-random_smiles_last,probe_molformer-random_smiles_last,size,1.517241656519862,0.23943872599210478,1.2778029305277574

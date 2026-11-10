@@ -1,0 +1,19 @@
+[molformer-gdblogp_smiles] ridge layer 00: scaffold val MAE 1.400 test MAE 1.652 (17s)
+[molformer-gdblogp_smiles] ridge layer 01: scaffold val MAE 0.928 test MAE 0.996 (32s)
+[molformer-gdblogp_smiles] ridge layer 02: scaffold val MAE 0.927 test MAE 0.931 (47s)
+[molformer-gdblogp_smiles] ridge layer 03: scaffold val MAE 0.890 test MAE 0.922 (63s)
+[molformer-gdblogp_smiles] ridge layer 04: scaffold val MAE 0.896 test MAE 0.949 (76s)
+[molformer-gdblogp_smiles] ridge layer 05: scaffold val MAE 0.880 test MAE 0.881 (88s)
+[molformer-gdblogp_smiles] ridge layer 06: scaffold val MAE 0.869 test MAE 0.874 (100s)
+[molformer-gdblogp_smiles] best layer 6 (val MAE 0.869); last layer 6 (val MAE 0.869)
+[molformer-gdblogp_smiles] mlp layer 00: scaffold val MAE 1.509
+[molformer-gdblogp_smiles] mlp layer 01: scaffold val MAE 0.934
+[molformer-gdblogp_smiles] mlp layer 02: scaffold val MAE 0.943
+[molformer-gdblogp_smiles] mlp layer 03: scaffold val MAE 0.890
+[molformer-gdblogp_smiles] mlp layer 04: scaffold val MAE 0.889
+[molformer-gdblogp_smiles] mlp layer 05: scaffold val MAE 0.878
+[molformer-gdblogp_smiles] mlp layer 06: scaffold val MAE 0.848
+PROBES_GDBLOGP exit=0
+GDB_CHAIN_R done
+PROBES_GDBLOGP exit=0
+GDB_CHAIN_R done

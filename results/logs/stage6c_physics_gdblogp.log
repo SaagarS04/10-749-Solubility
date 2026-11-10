@@ -1,0 +1,21 @@
+Loading weights:   0%|          | 0/207 [00:00<?, ?it/s]Loading weights: 100%|██████████| 207/207 [00:00<00:00, 7576.56it/s]
+[transformers] [1mMolformerModel LOAD REPORT[0m from: ibm-research/MoLFormer-XL-both-10pct
+Key                                | Status     |  | 
+-----------------------------------+------------+--+-
+lm_head.transform.dense.weight     | UNEXPECTED |  | 
+lm_head.transform.LayerNorm.bias   | UNEXPECTED |  | 
+lm_head.transform.dense.bias       | UNEXPECTED |  | 
+lm_head.decoder.weight             | UNEXPECTED |  | 
+lm_head.transform.LayerNorm.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[physics:gdb17_logp] encoder molformer_smiles layer 6, r=16, lambda {'logp': 1.0, 'mp': 0.0, 'gse': 0.0}, trainable 1,181,187; train 147,258 molecules (147,258 with MP), val 16,527
+    epoch 0: train logP 0.030 MP 2.610 GSE 1.112 | val MP MAE 136.4 C, logP MAE 0.198, residual 1.137 (125.8s)
+    epoch 1: train logP 0.016 MP 2.661 GSE 1.090 | val MP MAE 137.1 C, logP MAE 0.171, residual 1.122 (250.1s)
+    epoch 2: train logP 0.013 MP 2.686 GSE 1.094 | val MP MAE 138.4 C, logP MAE 0.176, residual 1.188 (555.4s)
+    epoch 3: train logP 0.011 MP 2.705 GSE 1.097 | val MP MAE 138.7 C, logP MAE 0.145, residual 1.116 (1186.3s)
+    epoch 4: train logP 0.010 MP 2.709 GSE 1.099 | val MP MAE 138.8 C, logP MAE 0.144, residual 1.115 (1818.3s)
+[physics:gdb17_logp] done in 1818s, peak 0.67 GB; cohort zero-shot MAE n/a (Crippen-only GSE 1.478); latents -> C:\Users\saaga\Downloads\10749 Project\latents\molformer-gdblogp_smiles
+PHYSICS_GDBLOGP exit=0
+PHYSICS_GDBLOGP exit=0

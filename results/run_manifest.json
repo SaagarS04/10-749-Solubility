@@ -950,6 +950,19 @@
         },
         "seconds": 892.9,
         "device": "cuda"
+      },
+      "molformer-gdblogp_smiles": {
+        "best": {
+          "best_layer": 6,
+          "last_layer": 6,
+          "n_layers": 7,
+          "layer_frac": 1.0,
+          "selection": "mean inner-validation MAE, scaffold split, ridge",
+          "val_mae": 0.869090449810028,
+          "val_mae_last": 0.869090449810028
+        },
+        "seconds": 585.6,
+        "device": "cuda"
       }
     },
     "lora": {
@@ -1104,6 +1117,67 @@
         "profile_only": true
       },
       "qlora": false
+    },
+    "physics_gdb17_logp": {
+      "variant": "gdb17_logp",
+      "config": {
+        "source": "gdb17",
+        "collocate_cohort": false,
+        "lambda": {
+          "logp": 1.0,
+          "mp": 0.0,
+          "gse": 0.0
+        },
+        "epochs": 5,
+        "latents_name": "molformer-gdblogp_smiles",
+        "adapters_dir": "results/physics_adapters_gdblogp",
+        "zero_shot_model": null,
+        "lora_suffix": "_molformer_gdblogp"
+      },
+      "encoder": "molformer_smiles",
+      "best_layer": 6,
+      "rank": 16,
+      "trainable_params": 1181187,
+      "n_train": 147258,
+      "n_train_with_mp": 147258,
+      "n_val": 16527,
+      "epochs_run": 5,
+      "best_val_loss": 0.07222220301628113,
+      "seconds": 1818.4,
+      "peak_gpu_gb": 0.67,
+      "cohort_zero_shot_mae": null,
+      "cohort_clogp_only_mae": 1.4780935049057007,
+      "cohort_pred_mp_c": {
+        "mean": 103.40011596679688,
+        "sd": 5.94555139541626
+      },
+      "cohort_pred_logp_vs_crippen_mae": 0.8000657987218851,
+      "heads": {
+        "hidden": 256,
+        "logp_scale": [
+          1.5,
+          2.0
+        ],
+        "mp_scale": [
+          100.0,
+          100.0
+        ],
+        "logs_scale": [
+          -3.0,
+          3.0
+        ]
+      },
+      "training": {
+        "batch_size": 64,
+        "max_length": 128,
+        "patience": 2,
+        "lr_lora": 0.0001,
+        "lr_head": 0.001,
+        "weight_decay": 0.0,
+        "warmup_fraction": 0.05,
+        "seed": 0
+      },
+      "smoke": false
     }
   }
 }

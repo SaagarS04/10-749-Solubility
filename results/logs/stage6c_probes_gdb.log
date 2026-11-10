@@ -1,0 +1,16 @@
+[molformer-gdb_smiles] ridge layer 00: scaffold val MAE 1.400 test MAE 1.652 (18s)
+[molformer-gdb_smiles] ridge layer 01: scaffold val MAE 0.950 test MAE 0.938 (35s)
+[molformer-gdb_smiles] ridge layer 02: scaffold val MAE 0.910 test MAE 0.914 (52s)
+[molformer-gdb_smiles] ridge layer 03: scaffold val MAE 0.924 test MAE 0.959 (70s)
+[molformer-gdb_smiles] ridge layer 04: scaffold val MAE 0.904 test MAE 0.970 (86s)
+[molformer-gdb_smiles] ridge layer 05: scaffold val MAE 0.887 test MAE 0.891 (102s)
+[molformer-gdb_smiles] ridge layer 06: scaffold val MAE 0.897 test MAE 0.907 (119s)
+[molformer-gdb_smiles] best layer 5 (val MAE 0.887); last layer 6 (val MAE 0.897)
+[molformer-gdb_smiles] mlp layer 00: scaffold val MAE 1.509
+[molformer-gdb_smiles] mlp layer 01: scaffold val MAE 0.939
+[molformer-gdb_smiles] mlp layer 02: scaffold val MAE 0.920
+[molformer-gdb_smiles] mlp layer 03: scaffold val MAE 0.904
+[molformer-gdb_smiles] mlp layer 04: scaffold val MAE 0.900
+[molformer-gdb_smiles] mlp layer 05: scaffold val MAE 0.895
+[molformer-gdb_smiles] mlp layer 06: scaffold val MAE 0.877
+PROBES_GDB exit=0

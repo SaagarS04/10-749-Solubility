@@ -1,0 +1,118 @@
+{
+  "variant": "gdb17_gse",
+  "config": {
+    "source": "gdb17",
+    "collocate_cohort": false,
+    "lambda": {
+      "logp": 1.0,
+      "mp": 1.0,
+      "gse": 1.0
+    },
+    "epochs": 5,
+    "latents_name": "molformer-gdb_smiles",
+    "adapters_dir": "results/physics_adapters_gdb",
+    "zero_shot_model": "gse_gdb_zeroshot",
+    "lora_suffix": "_molformer_gdb"
+  },
+  "encoder": "molformer_smiles",
+  "best_layer": 6,
+  "rank": 16,
+  "trainable_params": 1181187,
+  "n_train": 147258,
+  "n_train_with_mp": 147258,
+  "n_val": 16527,
+  "epochs_run": 5,
+  "best_val_loss": 0.30949263215065004,
+  "history": [
+    {
+      "epoch": 0,
+      "train_logp": 0.047958261199340754,
+      "train_mp": 0.22900671362692726,
+      "train_gse": 0.10844084752585474,
+      "mp_mae_c": 27.18253517150879,
+      "logp_mae": 0.28215867280960083,
+      "gse_residual": 0.08077914267778397,
+      "val_loss": 0.4129046881198883,
+      "seconds": 1028.7
+    },
+    {
+      "epoch": 1,
+      "train_logp": 0.02908452988041965,
+      "train_mp": 0.11510965296839927,
+      "train_gse": 0.04720928500285129,
+      "mp_mae_c": 24.45840072631836,
+      "logp_mae": 0.24233822524547577,
+      "gse_residual": 0.028623413294553757,
+      "val_loss": 0.3657531198859215,
+      "seconds": 2058.1
+    },
+    {
+      "epoch": 2,
+      "train_logp": 0.024466872069404396,
+      "train_mp": 0.09161156012997393,
+      "train_gse": 0.030352268120998904,
+      "mp_mae_c": 22.527780532836914,
+      "logp_mae": 0.22293983399868011,
+      "gse_residual": 0.017423275858163834,
+      "val_loss": 0.3367477223277092,
+      "seconds": 2946.1
+    },
+    {
+      "epoch": 3,
+      "train_logp": 0.022137617039948678,
+      "train_mp": 0.0782584986420016,
+      "train_gse": 0.016434262061601174,
+      "mp_mae_c": 20.115245819091797,
+      "logp_mae": 0.2166803479194641,
+      "gse_residual": 0.010226063430309296,
+      "val_loss": 0.30949263215065004,
+      "seconds": 3861.4
+    },
+    {
+      "epoch": 4,
+      "train_logp": 0.021240044312059097,
+      "train_mp": 0.07259821810062943,
+      "train_gse": 0.007650838962730711,
+      "mp_mae_c": 20.59142303466797,
+      "logp_mae": 0.21312101185321808,
+      "gse_residual": 0.006896188948303461,
+      "val_loss": 0.3124747362732887,
+      "seconds": 4771.1
+    }
+  ],
+  "seconds": 4771.3,
+  "peak_gpu_gb": 0.67,
+  "cohort_zero_shot_mae": 1.170153260231018,
+  "cohort_clogp_only_mae": 1.4780935049057007,
+  "cohort_pred_mp_c": {
+    "mean": 175.91168212890625,
+    "sd": 136.21131896972656
+  },
+  "cohort_pred_logp_vs_crippen_mae": 0.8475603486817407,
+  "heads": {
+    "hidden": 256,
+    "logp_scale": [
+      1.5,
+      2.0
+    ],
+    "mp_scale": [
+      100.0,
+      100.0
+    ],
+    "logs_scale": [
+      -3.0,
+      3.0
+    ]
+  },
+  "training": {
+    "batch_size": 64,
+    "max_length": 128,
+    "patience": 2,
+    "lr_lora": 0.0001,
+    "lr_head": 0.001,
+    "weight_decay": 0.0,
+    "warmup_fraction": 0.05,
+    "seed": 0
+  },
+  "smoke": false
+}

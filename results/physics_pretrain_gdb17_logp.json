@@ -1,0 +1,118 @@
+{
+  "variant": "gdb17_logp",
+  "config": {
+    "source": "gdb17",
+    "collocate_cohort": false,
+    "lambda": {
+      "logp": 1.0,
+      "mp": 0.0,
+      "gse": 0.0
+    },
+    "epochs": 5,
+    "latents_name": "molformer-gdblogp_smiles",
+    "adapters_dir": "results/physics_adapters_gdblogp",
+    "zero_shot_model": null,
+    "lora_suffix": "_molformer_gdblogp"
+  },
+  "encoder": "molformer_smiles",
+  "best_layer": 6,
+  "rank": 16,
+  "trainable_params": 1181187,
+  "n_train": 147258,
+  "n_train_with_mp": 147258,
+  "n_val": 16527,
+  "epochs_run": 5,
+  "best_val_loss": 0.07222220301628113,
+  "history": [
+    {
+      "epoch": 0,
+      "train_logp": 0.029587331801039896,
+      "train_mp": 2.609530329621713,
+      "train_gse": 1.1119437142491178,
+      "mp_mae_c": 136.41397094726562,
+      "logp_mae": 0.19797617197036743,
+      "gse_residual": 1.137412190437317,
+      "val_loss": 0.09898808598518372,
+      "seconds": 125.8
+    },
+    {
+      "epoch": 1,
+      "train_logp": 0.016219384354280053,
+      "train_mp": 2.6605998495572596,
+      "train_gse": 1.0899980061422954,
+      "mp_mae_c": 137.12928771972656,
+      "logp_mae": 0.17144638299942017,
+      "gse_residual": 1.1220729351043701,
+      "val_loss": 0.08572319149971008,
+      "seconds": 250.1
+    },
+    {
+      "epoch": 2,
+      "train_logp": 0.012902405972395628,
+      "train_mp": 2.6858363290465084,
+      "train_gse": 1.0941318991950726,
+      "mp_mae_c": 138.3778076171875,
+      "logp_mae": 0.17644569277763367,
+      "gse_residual": 1.1875075101852417,
+      "val_loss": 0.08822284638881683,
+      "seconds": 555.4
+    },
+    {
+      "epoch": 3,
+      "train_logp": 0.011153813917702116,
+      "train_mp": 2.7046122231881293,
+      "train_gse": 1.0967791901691166,
+      "mp_mae_c": 138.67770385742188,
+      "logp_mae": 0.14539870619773865,
+      "gse_residual": 1.1157385110855103,
+      "val_loss": 0.07269935309886932,
+      "seconds": 1186.3
+    },
+    {
+      "epoch": 4,
+      "train_logp": 0.010199588545270978,
+      "train_mp": 2.7093169046284706,
+      "train_gse": 1.0986299965741668,
+      "mp_mae_c": 138.81727600097656,
+      "logp_mae": 0.14444440603256226,
+      "gse_residual": 1.1145503520965576,
+      "val_loss": 0.07222220301628113,
+      "seconds": 1818.3
+    }
+  ],
+  "seconds": 1818.4,
+  "peak_gpu_gb": 0.67,
+  "cohort_zero_shot_mae": null,
+  "cohort_clogp_only_mae": 1.4780935049057007,
+  "cohort_pred_mp_c": {
+    "mean": 103.40011596679688,
+    "sd": 5.94555139541626
+  },
+  "cohort_pred_logp_vs_crippen_mae": 0.8000657987218851,
+  "heads": {
+    "hidden": 256,
+    "logp_scale": [
+      1.5,
+      2.0
+    ],
+    "mp_scale": [
+      100.0,
+      100.0
+    ],
+    "logs_scale": [
+      -3.0,
+      3.0
+    ]
+  },
+  "training": {
+    "batch_size": 64,
+    "max_length": 128,
+    "patience": 2,
+    "lr_lora": 0.0001,
+    "lr_head": 0.001,
+    "weight_decay": 0.0,
+    "warmup_fraction": 0.05,
+    "seed": 0
+  },
+  "smoke": false
+}

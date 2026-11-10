@@ -3,6 +3,26 @@
 Agent log. Newest material at the top of each section. Spec: `AGENT_PLAN.MD`.
 Status (2026-11-10 07:10): **The GSE ablation overturned a claim: most of the physics gain is the cheap logP auxiliary task, not the equation, which pays off only with measured melting points. Abstract, intro, results, discussion and slides corrected; report back to 8 body pages; 68 tests pass.** GPU work continues in two streams after the 05:53 driver reset: Qwen head-only scaffold folds 2-4 close the last body-text gap, everything after that fills appendix cells and the learning-curve figure.
 
+### Stream B complete, learning curves closed (2026-11-10 10:42)
+
+All four stream B jobs exited 0: GSE, MolFormer and GDB random folds, then the graph learning
+curves. The Chemprop f=1.00 job was the last, at 4421 s.
+
+Learning curves are now complete and consistent: 3 subsample seeds x 5 folds at every fraction
+below 1.0, 5 folds at 1.0. Graph models cover 0.05 to 1.0, the probes and the cheap baselines
+0.01 to 1.0, because the graph models do not train reliably on a 1% subsample. That is now stated
+in the F4 caption rather than left for the reader to wonder about.
+
+H4 is unchanged with the full curve: gap 0.16 at <=10% against -0.01 at 100%, still supported.
+No other verdict moved. Chemprop and GINE finish best at 100% (0.80), GC 0.89, Qwen probe 0.90,
+which is the crossing the data-efficiency claim depends on and it is now drawn, not asserted.
+
+Regenerated the whole chain: learning_curves, aggregate, figures, numbers (1228 macros), tables,
+report. 8 body pages, 69 tests pass.
+
+Stream A is the only job left: Qwen r=16 random fold 1 of 5 in progress, then head-only random,
+about nine folds. These fill appendix cells only; every scaffold number in the body is final.
+
 ### Figures catch up with the physics arms (2026-11-10 10:30)
 
 The analysis was current but the figure set was not: every PNG dated from 11-09 17:15, before any

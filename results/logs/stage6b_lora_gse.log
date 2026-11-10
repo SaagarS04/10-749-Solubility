@@ -136,3 +136,673 @@ Notes:
     epoch 0: val MAE 1.0405 (100s, peak 0.5 GB)
     epoch 1: val MAE 0.9290 (198s, peak 0.5 GB)
     epoch 2: val MAE 0.8377 (295s, peak 0.5 GB)
+    epoch 3: val MAE 0.8359 (381s, peak 0.5 GB)
+    epoch 4: val MAE 0.8333 (469s, peak 0.5 GB)
+    epoch 5: val MAE 0.8308 (556s, peak 0.5 GB)
+    epoch 6: val MAE 0.8734 (643s, peak 0.5 GB)
+    epoch 7: val MAE 0.8012 (729s, peak 0.5 GB)
+    epoch 8: val MAE 0.7832 (816s, peak 0.5 GB)
+    epoch 9: val MAE 0.8107 (903s, peak 0.5 GB)
+    epoch 10: val MAE 0.8365 (990s, peak 0.5 GB)
+    epoch 11: val MAE 0.8148 (1076s, peak 0.5 GB)
+[lora_r16_molformer_gse] scaffold fold 4: val 0.783 test 0.776 (12 ep, 1080.2s, 0.73 GB)
+[headonly_molformer_gse] scaffold fold 0
+Loading weights:   0%|          | 0/207 [00:00<?, ?it/s]Loading weights: 100%|██████████| 207/207 [00:00<00:00, 10609.41it/s]
+[transformers] [1mMolformerModel LOAD REPORT[0m from: ibm-research/MoLFormer-XL-both-10pct
+Key                                | Status     |  | 
+-----------------------------------+------------+--+-
+lm_head.transform.LayerNorm.weight | UNEXPECTED |  | 
+lm_head.decoder.weight             | UNEXPECTED |  | 
+lm_head.transform.dense.bias       | UNEXPECTED |  | 
+lm_head.transform.LayerNorm.bias   | UNEXPECTED |  | 
+lm_head.transform.dense.weight     | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[transformers] You are using an old version of the checkpointing format that is deprecated (We will also silently ignore `gradient_checkpointing_kwargs` in case you passed it).Please update to the new format on your modeling file. To use the new format, you need to completely remove the definition of the method `_set_gradient_checkpointing` in your model.
+    epoch 0: val MAE 0.8660 (65s, peak 0.5 GB)
+    epoch 1: val MAE 0.8400 (124s, peak 0.5 GB)
+    epoch 2: val MAE 0.8500 (191s, peak 0.5 GB)
+    epoch 3: val MAE 0.8383 (260s, peak 0.5 GB)
+    epoch 4: val MAE 0.7921 (328s, peak 0.5 GB)
+    epoch 5: val MAE 0.8405 (397s, peak 0.5 GB)
+    epoch 6: val MAE 0.8125 (465s, peak 0.5 GB)
+    epoch 7: val MAE 0.8295 (533s, peak 0.5 GB)
+[headonly_molformer_gse] scaffold fold 0: val 0.792 test 0.946 (8 ep, 538.6s, 0.84 GB)
+[headonly_molformer_gse] scaffold fold 1
+Loading weights:   0%|          | 0/207 [00:00<?, ?it/s]Loading weights: 100%|██████████| 207/207 [00:00<00:00, 12146.35it/s]
+[transformers] [1mMolformerModel LOAD REPORT[0m from: ibm-research/MoLFormer-XL-both-10pct
+Key                                | Status     |  | 
+-----------------------------------+------------+--+-
+lm_head.transform.LayerNorm.weight | UNEXPECTED |  | 
+lm_head.decoder.weight             | UNEXPECTED |  | 
+lm_head.transform.dense.bias       | UNEXPECTED |  | 
+lm_head.transform.LayerNorm.bias   | UNEXPECTED |  | 
+lm_head.transform.dense.weight     | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[transformers] You are using an old version of the checkpointing format that is deprecated (We will also silently ignore `gradient_checkpointing_kwargs` in case you passed it).Please update to the new format on your modeling file. To use the new format, you need to completely remove the definition of the method `_set_gradient_checkpointing` in your model.
+    epoch 0: val MAE 1.0008 (74s, peak 0.5 GB)
+    epoch 1: val MAE 0.9211 (148s, peak 0.5 GB)
+    epoch 2: val MAE 0.9049 (223s, peak 0.5 GB)
+    epoch 3: val MAE 0.9634 (297s, peak 0.5 GB)
+    epoch 4: val MAE 0.9814 (372s, peak 0.5 GB)
+    epoch 5: val MAE 0.8800 (449s, peak 0.5 GB)
+    epoch 6: val MAE 0.8806 (524s, peak 0.5 GB)
+    epoch 7: val MAE 0.8770 (598s, peak 0.5 GB)
+    epoch 8: val MAE 0.8908 (673s, peak 0.5 GB)
+    epoch 9: val MAE 0.8528 (748s, peak 0.5 GB)
+    epoch 10: val MAE 0.8678 (823s, peak 0.5 GB)
+    epoch 11: val MAE 0.8819 (898s, peak 0.5 GB)
+    epoch 12: val MAE 0.8451 (972s, peak 0.5 GB)
+    epoch 13: val MAE 0.8696 (1047s, peak 0.5 GB)
+    epoch 14: val MAE 0.8571 (1113s, peak 0.5 GB)
+    epoch 15: val MAE 0.8414 (1186s, peak 0.5 GB)
+    epoch 16: val MAE 0.8513 (1261s, peak 0.5 GB)
+    epoch 17: val MAE 0.8566 (1335s, peak 0.5 GB)
+    epoch 18: val MAE 0.8531 (1410s, peak 0.5 GB)
+[headonly_molformer_gse] scaffold fold 1: val 0.841 test 0.654 (19 ep, 1414.3s, 0.73 GB)
+[headonly_molformer_gse] scaffold fold 2
+Loading weights:   0%|          | 0/207 [00:00<?, ?it/s]Loading weights: 100%|██████████| 207/207 [00:00<00:00, 10200.20it/s]
+[transformers] [1mMolformerModel LOAD REPORT[0m from: ibm-research/MoLFormer-XL-both-10pct
+Key                                | Status     |  | 
+-----------------------------------+------------+--+-
+lm_head.transform.LayerNorm.weight | UNEXPECTED |  | 
+lm_head.decoder.weight             | UNEXPECTED |  | 
+lm_head.transform.dense.bias       | UNEXPECTED |  | 
+lm_head.transform.LayerNorm.bias   | UNEXPECTED |  | 
+lm_head.transform.dense.weight     | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[transformers] You are using an old version of the checkpointing format that is deprecated (We will also silently ignore `gradient_checkpointing_kwargs` in case you passed it).Please update to the new format on your modeling file. To use the new format, you need to completely remove the definition of the method `_set_gradient_checkpointing` in your model.
+    epoch 0: val MAE 0.7979 (88s, peak 0.5 GB)
+    epoch 1: val MAE 0.8308 (176s, peak 0.5 GB)
+    epoch 2: val MAE 0.7816 (254s, peak 0.5 GB)
+    epoch 3: val MAE 0.7270 (328s, peak 0.5 GB)
+    epoch 4: val MAE 0.7347 (403s, peak 0.5 GB)
+    epoch 5: val MAE 0.6606 (477s, peak 0.5 GB)
+    epoch 6: val MAE 0.7263 (551s, peak 0.5 GB)
+    epoch 7: val MAE 0.7848 (625s, peak 0.5 GB)
+    epoch 8: val MAE 0.7656 (700s, peak 0.5 GB)
+[headonly_molformer_gse] scaffold fold 2: val 0.661 test 0.854 (9 ep, 703.5s, 0.72 GB)
+[headonly_molformer_gse] scaffold fold 3
+Loading weights:   0%|          | 0/207 [00:00<?, ?it/s]Loading weights: 100%|██████████| 207/207 [00:00<00:00, 11956.82it/s]
+[transformers] [1mMolformerModel LOAD REPORT[0m from: ibm-research/MoLFormer-XL-both-10pct
+Key                                | Status     |  | 
+-----------------------------------+------------+--+-
+lm_head.transform.LayerNorm.weight | UNEXPECTED |  | 
+lm_head.decoder.weight             | UNEXPECTED |  | 
+lm_head.transform.dense.bias       | UNEXPECTED |  | 
+lm_head.transform.LayerNorm.bias   | UNEXPECTED |  | 
+lm_head.transform.dense.weight     | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[transformers] You are using an old version of the checkpointing format that is deprecated (We will also silently ignore `gradient_checkpointing_kwargs` in case you passed it).Please update to the new format on your modeling file. To use the new format, you need to completely remove the definition of the method `_set_gradient_checkpointing` in your model.
+    epoch 0: val MAE 0.9505 (75s, peak 0.5 GB)
+    epoch 1: val MAE 0.9504 (149s, peak 0.5 GB)
+    epoch 2: val MAE 0.8913 (224s, peak 0.5 GB)
+    epoch 3: val MAE 0.9081 (298s, peak 0.5 GB)
+    epoch 4: val MAE 0.8654 (382s, peak 0.5 GB)
+LORA_GSE exit=15
+PHYS_CHAIN done
+=== RESUMED 2026-11-10 00:34:35 (paused 21:20 for GPU, folds with saved rows are skipped) ===
+[lora] warm start from adapters at results/physics_adapters (labels '_molformer_gse')
+Loading weights:   0%|          | 0/207 [00:00<?, ?it/s]Loading weights: 100%|██████████| 207/207 [00:00<00:00, 8250.93it/s]
+[transformers] [1mMolformerModel LOAD REPORT[0m from: ibm-research/MoLFormer-XL-both-10pct
+Key                                | Status     |  | 
+-----------------------------------+------------+--+-
+lm_head.transform.LayerNorm.bias   | UNEXPECTED |  | 
+lm_head.transform.LayerNorm.weight | UNEXPECTED |  | 
+lm_head.transform.dense.weight     | UNEXPECTED |  | 
+lm_head.transform.dense.bias       | UNEXPECTED |  | 
+lm_head.decoder.weight             | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[transformers] You are using an old version of the checkpointing format that is deprecated (We will also silently ignore `gradient_checkpointing_kwargs` in case you passed it).Please update to the new format on your modeling file. To use the new format, you need to completely remove the definition of the method `_set_gradient_checkpointing` in your model.
+C:\Users\saaga\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\torch\_dynamo\eval_frame.py:838: UserWarning: torch.utils.checkpoint: the use_reentrant parameter should be passed explicitly. In version 2.5 we will raise an exception if use_reentrant is not passed. use_reentrant=False is recommended, but if you need to preserve the current default behavior, you can pass use_reentrant=True. Refer to docs for more details on the differences between the two variants.
+  return fn(*args, **kwargs)
+[lora] profile (molformer_smiles, layer 6, r=16): {'peak_gpu_gb': 0.38, 'trainable_params': 786945, 'profile_only': True}
+[lora] resuming: 8 completed fold(s) found in lora_runs_molformer_gse.csv; folds with a saved row and prediction file are skipped
+[lora_r16_molformer_gse] scaffold fold 0: already done, skipped
+[lora_r16_molformer_gse] scaffold fold 1: already done, skipped
+[lora_r16_molformer_gse] scaffold fold 2: already done, skipped
+[lora_r16_molformer_gse] scaffold fold 3: already done, skipped
+[lora_r16_molformer_gse] scaffold fold 4: already done, skipped
+[headonly_molformer_gse] scaffold fold 0: already done, skipped
+[headonly_molformer_gse] scaffold fold 1: already done, skipped
+[headonly_molformer_gse] scaffold fold 2: already done, skipped
+[headonly_molformer_gse] scaffold fold 3
+Loading weights:   0%|          | 0/207 [00:00<?, ?it/s]Loading weights: 100%|██████████| 207/207 [00:00<00:00, 9406.31it/s]
+[transformers] [1mMolformerModel LOAD REPORT[0m from: ibm-research/MoLFormer-XL-both-10pct
+Key                                | Status     |  | 
+-----------------------------------+------------+--+-
+lm_head.transform.LayerNorm.bias   | UNEXPECTED |  | 
+lm_head.transform.LayerNorm.weight | UNEXPECTED |  | 
+lm_head.transform.dense.weight     | UNEXPECTED |  | 
+lm_head.transform.dense.bias       | UNEXPECTED |  | 
+lm_head.decoder.weight             | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[transformers] You are using an old version of the checkpointing format that is deprecated (We will also silently ignore `gradient_checkpointing_kwargs` in case you passed it).Please update to the new format on your modeling file. To use the new format, you need to completely remove the definition of the method `_set_gradient_checkpointing` in your model.
+C:\Users\saaga\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\torch\_dynamo\eval_frame.py:838: UserWarning: torch.utils.checkpoint: the use_reentrant parameter should be passed explicitly. In version 2.5 we will raise an exception if use_reentrant is not passed. use_reentrant=False is recommended, but if you need to preserve the current default behavior, you can pass use_reentrant=True. Refer to docs for more details on the differences between the two variants.
+  return fn(*args, **kwargs)
+    epoch 0: val MAE 0.9505 (64s, peak 0.5 GB)
+    epoch 1: val MAE 0.9504 (142s, peak 0.5 GB)
+    epoch 2: val MAE 0.8913 (222s, peak 0.5 GB)
+    epoch 3: val MAE 0.9081 (300s, peak 0.5 GB)
+    epoch 4: val MAE 0.8654 (379s, peak 0.5 GB)
+    epoch 5: val MAE 0.8635 (457s, peak 0.5 GB)
+    epoch 6: val MAE 0.9257 (533s, peak 0.5 GB)
+    epoch 7: val MAE 0.8630 (610s, peak 0.5 GB)
+    epoch 8: val MAE 0.8742 (686s, peak 0.5 GB)
+    epoch 9: val MAE 0.9029 (763s, peak 0.5 GB)
+    epoch 10: val MAE 0.8630 (839s, peak 0.5 GB)
+[headonly_molformer_gse] scaffold fold 3: val 0.863 test 0.863 (11 ep, 842.8s, 0.72 GB)
+[headonly_molformer_gse] scaffold fold 4
+Loading weights:   0%|          | 0/207 [00:00<?, ?it/s]Loading weights: 100%|██████████| 207/207 [00:00<00:00, 12167.97it/s]
+[transformers] [1mMolformerModel LOAD REPORT[0m from: ibm-research/MoLFormer-XL-both-10pct
+Key                                | Status     |  | 
+-----------------------------------+------------+--+-
+lm_head.transform.LayerNorm.bias   | UNEXPECTED |  | 
+lm_head.transform.LayerNorm.weight | UNEXPECTED |  | 
+lm_head.transform.dense.weight     | UNEXPECTED |  | 
+lm_head.transform.dense.bias       | UNEXPECTED |  | 
+lm_head.decoder.weight             | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[transformers] You are using an old version of the checkpointing format that is deprecated (We will also silently ignore `gradient_checkpointing_kwargs` in case you passed it).Please update to the new format on your modeling file. To use the new format, you need to completely remove the definition of the method `_set_gradient_checkpointing` in your model.
+    epoch 0: val MAE 1.0650 (76s, peak 0.5 GB)
+    epoch 1: val MAE 0.9241 (152s, peak 0.5 GB)
+    epoch 2: val MAE 0.8563 (227s, peak 0.5 GB)
+    epoch 3: val MAE 0.8484 (303s, peak 0.5 GB)
+    epoch 4: val MAE 0.8636 (378s, peak 0.5 GB)
+    epoch 5: val MAE 0.8313 (454s, peak 0.5 GB)
+    epoch 6: val MAE 0.8536 (529s, peak 0.5 GB)
+    epoch 7: val MAE 0.8009 (605s, peak 0.5 GB)
+    epoch 8: val MAE 0.7836 (680s, peak 0.5 GB)
+    epoch 9: val MAE 0.8127 (756s, peak 0.5 GB)
+    epoch 10: val MAE 0.8446 (832s, peak 0.5 GB)
+    epoch 11: val MAE 0.7944 (907s, peak 0.5 GB)
+[headonly_molformer_gse] scaffold fold 4: val 0.784 test 0.786 (12 ep, 910.6s, 0.72 GB)
+[lora_r16_molformer_gse] random fold 0
+Loading weights:   0%|          | 0/207 [00:00<?, ?it/s]Loading weights: 100%|██████████| 207/207 [00:00<00:00, 10885.83it/s]
+[transformers] [1mMolformerModel LOAD REPORT[0m from: ibm-research/MoLFormer-XL-both-10pct
+Key                                | Status     |  | 
+-----------------------------------+------------+--+-
+lm_head.transform.LayerNorm.bias   | UNEXPECTED |  | 
+lm_head.transform.LayerNorm.weight | UNEXPECTED |  | 
+lm_head.transform.dense.weight     | UNEXPECTED |  | 
+lm_head.transform.dense.bias       | UNEXPECTED |  | 
+lm_head.decoder.weight             | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[transformers] You are using an old version of the checkpointing format that is deprecated (We will also silently ignore `gradient_checkpointing_kwargs` in case you passed it).Please update to the new format on your modeling file. To use the new format, you need to completely remove the definition of the method `_set_gradient_checkpointing` in your model.
+C:\Users\saaga\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\torch\_dynamo\eval_frame.py:838: UserWarning: torch.utils.checkpoint: the use_reentrant parameter should be passed explicitly. In version 2.5 we will raise an exception if use_reentrant is not passed. use_reentrant=False is recommended, but if you need to preserve the current default behavior, you can pass use_reentrant=True. Refer to docs for more details on the differences between the two variants.
+  return fn(*args, **kwargs)
+    epoch 0: val MAE 0.8217 (72s, peak 0.5 GB)
+    epoch 1: val MAE 0.7829 (160s, peak 0.5 GB)
+    epoch 2: val MAE 0.7325 (249s, peak 0.5 GB)
+    epoch 3: val MAE 0.7207 (338s, peak 0.5 GB)
+    epoch 4: val MAE 0.7349 (427s, peak 0.5 GB)
+    epoch 5: val MAE 0.7290 (516s, peak 0.5 GB)
+    epoch 6: val MAE 0.7087 (605s, peak 0.5 GB)
+    epoch 7: val MAE 0.6685 (693s, peak 0.5 GB)
+    epoch 8: val MAE 0.6651 (782s, peak 0.5 GB)
+    epoch 9: val MAE 0.6717 (870s, peak 0.5 GB)
+    epoch 10: val MAE 0.6547 (959s, peak 0.5 GB)
+    epoch 11: val MAE 0.6709 (1048s, peak 0.5 GB)
+    epoch 12: val MAE 0.6331 (1122s, peak 0.5 GB)
+    epoch 13: val MAE 0.6507 (1210s, peak 0.5 GB)
+    epoch 14: val MAE 0.6490 (1298s, peak 0.5 GB)
+    epoch 15: val MAE 0.6473 (1386s, peak 0.5 GB)
+[lora_r16_molformer_gse] random fold 0: val 0.633 test 0.675 (16 ep, 1390.9s, 0.75 GB)
+[lora_r16_molformer_gse] random fold 1
+Loading weights:   0%|          | 0/207 [00:00<?, ?it/s]Loading weights: 100%|██████████| 207/207 [00:00<00:00, 6561.33it/s]
+[transformers] [1mMolformerModel LOAD REPORT[0m from: ibm-research/MoLFormer-XL-both-10pct
+Key                                | Status     |  | 
+-----------------------------------+------------+--+-
+lm_head.transform.LayerNorm.bias   | UNEXPECTED |  | 
+lm_head.transform.LayerNorm.weight | UNEXPECTED |  | 
+lm_head.transform.dense.weight     | UNEXPECTED |  | 
+lm_head.transform.dense.bias       | UNEXPECTED |  | 
+lm_head.decoder.weight             | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[transformers] You are using an old version of the checkpointing format that is deprecated (We will also silently ignore `gradient_checkpointing_kwargs` in case you passed it).Please update to the new format on your modeling file. To use the new format, you need to completely remove the definition of the method `_set_gradient_checkpointing` in your model.
+    epoch 0: val MAE 0.8589 (89s, peak 0.5 GB)
+    epoch 1: val MAE 0.8223 (178s, peak 0.5 GB)
+    epoch 2: val MAE 0.7972 (266s, peak 0.5 GB)
+    epoch 3: val MAE 0.7595 (354s, peak 0.5 GB)
+    epoch 4: val MAE 0.7708 (443s, peak 0.5 GB)
+    epoch 5: val MAE 0.7436 (532s, peak 0.5 GB)
+    epoch 6: val MAE 0.7535 (620s, peak 0.5 GB)
+    epoch 7: val MAE 0.7214 (709s, peak 0.5 GB)
+    epoch 8: val MAE 0.7217 (797s, peak 0.5 GB)
+    epoch 9: val MAE 0.7226 (885s, peak 0.5 GB)
+    epoch 10: val MAE 0.7037 (974s, peak 0.5 GB)
+    epoch 11: val MAE 0.7247 (1063s, peak 0.5 GB)
+    epoch 12: val MAE 0.7237 (1152s, peak 0.5 GB)
+    epoch 13: val MAE 0.7107 (1241s, peak 0.5 GB)
+[lora_r16_molformer_gse] random fold 1: val 0.704 test 0.675 (14 ep, 1245.6s, 0.74 GB)
+[lora_r16_molformer_gse] random fold 2
+Loading weights:   0%|          | 0/207 [00:00<?, ?it/s]Loading weights: 100%|██████████| 207/207 [00:00<00:00, 11065.78it/s]
+[transformers] [1mMolformerModel LOAD REPORT[0m from: ibm-research/MoLFormer-XL-both-10pct
+Key                                | Status     |  | 
+-----------------------------------+------------+--+-
+lm_head.transform.LayerNorm.bias   | UNEXPECTED |  | 
+lm_head.transform.LayerNorm.weight | UNEXPECTED |  | 
+lm_head.transform.dense.weight     | UNEXPECTED |  | 
+lm_head.transform.dense.bias       | UNEXPECTED |  | 
+lm_head.decoder.weight             | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[transformers] You are using an old version of the checkpointing format that is deprecated (We will also silently ignore `gradient_checkpointing_kwargs` in case you passed it).Please update to the new format on your modeling file. To use the new format, you need to completely remove the definition of the method `_set_gradient_checkpointing` in your model.
+    epoch 0: val MAE 0.8441 (90s, peak 0.5 GB)
+    epoch 1: val MAE 0.8164 (179s, peak 0.5 GB)
+    epoch 2: val MAE 0.8009 (268s, peak 0.5 GB)
+    epoch 3: val MAE 0.7586 (342s, peak 0.5 GB)
+    epoch 4: val MAE 0.7414 (431s, peak 0.5 GB)
+    epoch 5: val MAE 0.7430 (521s, peak 0.5 GB)
+    epoch 6: val MAE 0.7450 (610s, peak 0.5 GB)
+    epoch 7: val MAE 0.7418 (699s, peak 0.5 GB)
+[lora_r16_molformer_gse] random fold 2: val 0.741 test 0.697 (8 ep, 703.1s, 0.74 GB)
+[lora_r1[lora] warm start from adapters Loading weights:   0%|          | 0/207 [00:00<?, ?it/Loading weights:   0%|          | 0/207 [00:00<?, ?it/s]Loading weights: 100%|██████████| 207/207 [00:00<00:00, 7850.81it/s]
+[transformers] [1mMolformerModel LOAD REPORT[0m from: ibm-research/MoLFormer-XL-both-10pct
+Key                                | Status     |  | 
+-----------------------------------+------------+--+-
+lm_head.transform.dense.weight     | UNEXPECTED |  | 
+lm_head.transform.LayerNorm.weight | UNEXPECTED |  | 
+lm_head.transform.dense.bias       | UNEXPECTED |  | 
+lm_head.transform.LayerNorm.bias   | UNEXPECTED |  | 
+lm_head.decoder.weight             | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[transformers] You are using an old version of the checkpointing format that is deprecated (We will also silently ignore `gradient_checkpointing_kwargs` in case you passed it).Please update to the new format on your modeling file. To use the new format, you need to completely remove the definition of th    epoch 0: val MAE 0.8657 (163s, peak 0.5 GB)
+    epoch 1: val MAE 0.7750 (324s, peak 0.5 GB)
+    epoch 2: val MAE 0.7528 (475s, peak 0.5 GB)
+    epoch 3: val MAE 0.7207 (643s, peak 0.5 GB)
+    epoch 4: val MAE 0.7211 (777s, peak 0.5 GB)
+    epoch 5: val MAE 0.8376 (898s, peak 0.5 GB)
+    epoch 6: val MAE 0.7400 (1102s, peak 0.5 GB)
+[lora_r16_molformer_gse] random fold 3: val 0.721 test 0.745 (7 ep, 1115.8s, 0.75 GB)
+[lora_r16_molformer_gse] random fold 4
+Loading weights:   0%|          | 0/207 [00:00<?, ?it/s]Loading weights: 100%|██████████| 207/207 [00:00<00:00, 10895.39it/s]
+[transformers] [1mMolformerModel LOAD REPORT[0m from: ibm-research/MoLFormer-XL-both-10pct
+Key                                | Status     |  | 
+-----------------------------------+------------+--+-
+lm_head.transform.LayerNorm.bias   | UNEXPECTED |  | 
+lm_head.transform.LayerNorm.weight | UNEXPECTED |  | 
+lm_head.transform.dense.weight     | UNEXPECTED |  | 
+lm_head.transform.dense.bias       | UNEXPECTED |  | 
+lm_head.decoder.weight             | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[transformers] You are using an old version of the checkpointing format that is deprecated (We will also silently ignore `gradient_checkpointing_kwargs` in case you passed it).Please update to the new format on your modeling file. To use the new format, you need to completely remove the definition of the method `_set_gradient_checkpointing` in your model.
+    epoch 0: val MAE 0.8993 (228s, peak 0.5 GB)
+    epoch 1: val MAE 0.8728 (435s, peak 0.5 GB)
+    epoch 2: val MAE 0.8274 (553s, peak 0.5 GB)
+    epoch 3: val MAE 0.7887 (683s, peak 0.5 GB)
+    epoch 4: val MAE 0.8268 (819s, peak 0.5 GB)
+    epoch 5: val MAE 0.7954 (974s, peak 0.5 GB)
+    epoch 6: val MAE 0.8231 (1107s, peak 0.5 GB)
+[lora_r16_molformer_gse] random fold 4: val 0.789 test 0.735 (7 ep, 1119.5s, 0.75 GB)
+[headonly_molformer_gse] random fold 0
+Loading weights:   0%|          | 0/207 [00:00<?, ?it/s]Loading weights: 100%|██████████| 207/207 [00:00<00:00, 6359.89it/s]
+[transformers] [1mMolformerModel LOAD REPORT[0m from: ibm-research/MoLFormer-XL-both-10pct
+Key                                | Status     |  | 
+-----------------------------------+------------+--+-
+lm_head.transform.LayerNorm.bias   | UNEXPECTED |  | 
+lm_head.transform.LayerNorm.weight | UNEXPECTED |  | 
+lm_head.transform.dense.weight     | UNEXPECTED |  | 
+lm_head.transform.dense.bias       | UNEXPECTED |  | 
+lm_head.decoder.weight             | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[transformers] You are using an old version of the checkpointing format that is deprecated (We will also silently ignore `gradient_checkpointing_kwargs` in case you passed it).Please update to the new format on your modeling file. To use the new format, you need to completely remove the definition of the method `_set_gradient_checkpointing` in your model.
+    epoch 0: val MAE 0.7996 (198s, peak 0.5 GB)
+    epoch 1: val MAE 0.7910 (395s, peak 0.5 GB)
+    epoch 2: val MAE 0.7364 (525s, peak 0.5 GB)
+    epoch 3: val MAE 0.7390 (697s, peak 0.5 GB)
+    epoch 4: val MAE 0.7230 (939s, peak 0.5 GB)
+    epoch 5: val MAE 0.7305 (1182s, peak 0.5 GB)
+    epoch 6: val MAE 0.7017 (1429s, peak 0.5 GB)
+    epoch 7: val MAE 0.6751 (1679s, peak 0.5 GB)
+    epoch 8: val MAE 0.6800 (1931s, peak 0.5 GB)
+    epoch 9: val MAE 0.6766 (2185s, peak 0.5 GB)
+    epoch 10: val MAE 0.6609 (2441s, peak 0.5 GB)
+    epoch 11: val MAE 0.6680 (2694s, peak 0.5 GB)
+    epoch 12: val MAE 0.6567 (2948s, peak 0.5 GB)
+    epoch 13: val MAE 0.6699 (3199s, peak 0.5 GB)
+    epoch 14: val MAE 0.6460 (3451s, peak 0.5 GB)
+    epoch 15: val MAE 0.6717 (3708s, peak 0.5 GB)
+    epoch 16: val MAE 0.6523 (3970s, peak 0.5 GB)
+    epoch 17: val MAE 0.6646 (4234s, peak 0.5 GB)
+[headonly_molformer_gse] random fold 0: val 0.646 test 0.677 (18 ep, 4252.3s, 0.74 GB)
+[headonly_molformer_gse] random fold 1
+Loading weights:   0%|          | 0/207 [00:00<?, ?it/s]Loading weights: 100%|██████████| 207/207 [00:00<00:00, 12168.65it/s]
+[transformers] [1mMolformerModel LOAD REPORT[0m from: ibm-research/MoLFormer-XL-both-10pct
+Key                                | Status     |  | 
+-----------------------------------+------------+--+-
+lm_head.transform.LayerNorm.bias   | UNEXPECTED |  | 
+lm_head.transform.LayerNorm.weight | UNEXPECTED |  | 
+lm_head.transform.dense.weight     | UNEXPECTED |  | 
+lm_head.transform.dense.bias       | UNEXPECTED |  | 
+lm_head.decoder.weight             | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[transformers] You are using an old version of the checkpointing format that is deprecated (We will also silently ignore `gradient_checkpointing_kwargs` in case you passed it).Please update to the new format on your modeling file. To use the new format, you need to completely remove the definition of the method `_set_gradient_checkpointing` in your model.
+    epoch 0: val MAE 0.8857 (260s, peak 0.5 GB)
+    epoch 1: val MAE 0.8007 (522s, peak 0.5 GB)
+    epoch 2: val MAE 0.8101 (784s, peak 0.5 GB)
+    epoch 3: val MAE 0.7574 (1044s, peak 0.5 GB)
+    epoch 4: val MAE 0.7736 (1305s, peak 0.5 GB)
+    epoch 5: val MAE 0.7637 (1567s, peak 0.5 GB)
+    epoch 6: val MAE 0.7544 (1830s, peak 0.5 GB)
+    epoch 7: val MAE 0.7224 (2095s, peak 0.5 GB)
+    epoch 8: val MAE 0.7367 (2357s, peak 0.5 GB)
+    epoch 9: val MAE 0.7269 (2621s, peak 0.5 GB)
+    epoch 10: val MAE 0.7011 (2888s, peak 0.5 GB)
+    epoch 11: val MAE 0.7158 (3156s, peak 0.5 GB)
+    epoch 12: val MAE 0.7300 (3420s, peak 0.5 GB)
+    epoch 13: val MAE 0.7092 (3679s, peak 0.5 GB)
+[headonly_molformer_gse] random fold 1: val 0.701 test 0.673 (14 ep, 3688.2s, 0.73 GB)
+[headonly_molformer_gse] random fold 2
+Loading weights:   0%|          | 0/207 [00:00<?, ?it/s]Loading weights: 100%|██████████| 207/207 [00:00<00:00, 6325.10it/s]
+[transformers] [1mMolformerModel LOAD REPORT[0m from: ibm-research/MoLFormer-XL-both-10pct
+Key                                | Status     |  | 
+-----------------------------------+------------+--+-
+lm_head.transform.LayerNorm.bias   | UNEXPECTED |  | 
+lm_head.transform.LayerNorm.weight | UNEXPECTED |  | 
+lm_head.transform.dense.weight     | UNEXPECTED |  | 
+lm_head.transform.dense.bias       | UNEXPECTED |  | 
+lm_head.decoder.weight             | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[transformers] You are using an old version of the checkpointing format that is deprecated (We will also silently ignore `gradient_checkpointing_kwargs` in case you passed it).Please update to the new format on your modeling file. To use the new format, you need to completely remove the definition of the method `_set_gradient_checkpointing` in your model.
+    epoch 0: val MAE 0.8480 (167s, peak 0.5 GB)
+    epoch 1: val MAE 0.8312 (419s, peak 0.5 GB)
+    epoch 2: val MAE 0.8251 (674s, peak 0.5 GB)
+    epoch 3: val MAE 0.7928 (924s, peak 0.5 GB)
+    epoch 4: val MAE 0.7330 (1175s, peak 0.5 GB)
+    epoch 5: val MAE 0.7338 (1432s, peak 0.5 GB)
+    epoch 6: val MAE 0.7470 (1683s, peak 0.5 GB)
+    epoch 7: val MAE 0.7309 (1888s, peak 0.5 GB)
+    epoch 8: val MAE 0.7576 (2007s, peak 0.5 GB)
+    epoch 9: val MAE 0.7028 (2141s, peak 0.5 GB)
+    epoch 10: val MAE 0.7023 (2274s, peak 0.5 GB)
+    epoch 11: val MAE 0.7222 (2408s, peak 0.5 GB)
+    epoch 12: val MAE 0.6923 (2534s, peak 0.5 GB)
+    epoch 13: val MAE 0.7283 (2664s, peak 0.5 GB)
+    epoch 14: val MAE 0.6953 (2783s, peak 0.5 GB)
+    epoch 15: val MAE 0.7065 (2899s, peak 0.5 GB)
+[headonly_molformer_gse] random fold 2: val 0.692 test 0.695 (16 ep, 2905.8s, 0.74 GB)
+[headonly_molformer_gse] random fold 3
+Loading weights:   0%|          | 0/207 [00:00<?, ?it/s]Loading weights: 100%|██████████| 207/207 [00:00<00:00, 5912.02it/s]
+[transformers] [1mMolformerModel LOAD REPORT[0m from: ibm-research/MoLFormer-XL-both-10pct
+Key                                | Status     |  | 
+-----------------------------------+------------+--+-
+lm_head.transform.LayerNorm.bias   | UNEXPECTED |  | 
+lm_head.transform.LayerNorm.weight | UNEXPECTED |  | 
+lm_head.transform.dense.weight     | UNEXPECTED |  | 
+lm_head.transform.dense.bias       | UNEXPECTED |  | 
+lm_head.decoder.weight             | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[transformers] You are using an old version of the checkpointing format that is deprecated (We will also silently ignore `gradient_checkpointing_kwargs` in case you passed it).Please update to the new format on your modeling file. To use the new format, you need to completely remove the definition of the method `_set_gradient_checkpointing` in your model.
+    epoch 0: val MAE 0.8664 (189s, peak 0.5 GB)
+    epoch 1: val MAE 0.7882 (300s, peak 0.5 GB)
+    epoch 2: val MAE 0.7547 (412s, peak 0.5 GB)
+    epoch 3: val MAE 0.7506 (589s, peak 0.5 GB)
+    epoch 4: val MAE 0.7391 (760s, peak 0.5 GB)
+Traceback (most recent call last):
+  File "C:\Users\saaga\Downloads\10749 Project\src\solu\lora\train_lora.py", line 273, in <module>
+    run(args.encoder, args.ranks, not args.no_head_only, args.splits, args.smoke, args.profile_only, args.version, args.init_adapters, args.label_suffix, args.fresh)
+  File "C:\Users\saaga\Downloads\10749 Project\src\solu\lora\train_lora.py", line 247, in run
+    pred, info = train_fold(encoder_name, best_layer, rank, head_only, strings, y, train, val, test, qlora, max_epochs, init_adapters=init_adapters)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\saaga\Downloads\10749 Project\src\solu\lora\train_lora.py", line 166, in train_fold
+    pred = model(ids[idx].to(DEVICE), att[idx].to(DEVICE), pool[idx].to(DEVICE))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\saaga\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\torch\nn\modules\module.py", line 1751, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\saaga\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\torch\nn\modules\module.py", line 1762, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\saaga\Downloads\10749 Project\src\solu\lora\model.py", line 45, in forward
+    out = self.encoder(input_ids=input_ids, attention_mask=attention_mask, output_hidden_states=True)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\saaga\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\torch\nn\modules\module.py", line 1751, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\saaga\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\torch\nn\modules\module.py", line 1762, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\saaga\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\peft\peft_model.py", line 945, in forward
+    return self.get_base_model()(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\saaga\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\torch\nn\modules\module.py", line 1751, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\saaga\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\torch\nn\modules\module.py", line 1762, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\saaga\.cache\huggingface\modules\transformers_modules\ibm_hyphen_research\MoLFormer_hyphen_XL_hyphen_both_hyphen_10pct\361063d0ad524ef77cf39b08469f6be770dc550f\modeling_molformer.py", line 639, in forward
+    encoder_outputs = self.encoder(
+                      ^^^^^^^^^^^^^
+  File "C:\Users\saaga\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\torch\nn\modules\module.py", line 1751, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\saaga\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\torch\nn\modules\module.py", line 1762, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\saaga\.cache\huggingface\modules\transformers_modules\ibm_hyphen_research\MoLFormer_hyphen_XL_hyphen_both_hyphen_10pct\361063d0ad524ef77cf39b08469f6be770dc550f\modeling_molformer.py", line 386, in forward
+    layer_outputs = torch.utils.checkpoint.checkpoint(
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\saaga\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\torch\_compile.py", line 51, in inner
+    return disable_fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\saaga\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\torch\_dynamo\eval_frame.py", line 838, in _fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\saaga\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\torch\utils\checkpoint.py", line 488, in checkpoint
+    return CheckpointFunction.apply(function, preserve, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\saaga\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\torch\autograd\function.py", line 575, in apply
+    return super().apply(*args, **kwargs)  # type: ignore[misc]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\saaga\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\torch\utils\checkpoint.py", line 263, in forward
+    outputs = run_function(*args)
+              ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\saaga\.cache\huggingface\modules\transformers_modules\ibm_hyphen_research\MoLFormer_hyphen_XL_hyphen_both_hyphen_10pct\361063d0ad524ef77cf39b08469f6be770dc550f\modeling_molformer.py", line 382, in custom_forward
+    return module(*inputs, output_attentions)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\saaga\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\torch\nn\modules\module.py", line 1751, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\saaga\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\torch\nn\modules\module.py", line 1762, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\saaga\.cache\huggingface\modules\transformers_modules\ibm_hyphen_research\MoLFormer_hyphen_XL_hyphen_both_hyphen_10pct\361063d0ad524ef77cf39b08469f6be770dc550f\modeling_molformer.py", line 333, in forward
+    self_attention_outputs = self.attention(
+                             ^^^^^^^^^^^^^^^
+  File "C:\Users\saaga\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\torch\nn\modules\module.py", line 1751, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\saaga\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\torch\nn\modules\module.py", line 1762, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\saaga\.cache\huggingface\modules\transformers_modules\ibm_hyphen_research\MoLFormer_hyphen_XL_hyphen_both_hyphen_10pct\361063d0ad524ef77cf39b08469f6be770dc550f\modeling_molformer.py", line 275, in forward
+    self_outputs = self.self(
+                   ^^^^^^^^^^
+  File "C:\Users\saaga\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\torch\nn\modules\module.py", line 1751, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\saaga\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\torch\nn\modules\module.py", line 1762, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\saaga\.cache\huggingface\modules\transformers_modules\ibm_hyphen_research\MoLFormer_hyphen_XL_hyphen_both_hyphen_10pct\361063d0ad524ef77cf39b08469f6be770dc550f\modeling_molformer.py", line 223, in forward
+    key_value = torch.matmul(key_layer.transpose(-1, -2), value_layer)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: CUDA error: unknown error
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+
+e\local-packages\Python311\site-packages\torch\utils\checkpoint.py", line 263, in forward
+    outputs = run_function(*args)
+              ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\saaga\.cache\huggingface\modules\transformers_modules\ibm_hyphen_research\MoLFormer_hyphen_XL_hyphen_both_hyphen_10pct\361063d0ad524ef77cf39b08469f6be770dc550f\modeling_molformer.py", line 382, in custom_forward
+    return module(*inputs, output_attentions)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\saaga\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\torch\nn\modules\module.py", line 1751, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\saaga\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\torch\nn\modules\module.py", line 1762, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\saaga\.cache\huggingface\modules\transformers_modules\ibm_hyphen_research\MoLFormer_hyphen_XL_hyphen_both_hyphen_10pct\361063d0ad524ef77cf39b08469f6be770dc550f\modeling_molformer.py", line 333, in forward
+    self_attention_outputs = self.attention(
+                             ^^^^^^^^^^^^^^^
+  File "C:\Users\saaga\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\torch\nn\modules\module.py", line 1751, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\saaga\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\torch\nn\modules\module.py", line 1762, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\saaga\.cache\huggingface\modules\transformers_modules\ibm_hyphen_research\MoLFormer_hyphen_XL_hyphen_both_hyphen_10pct\361063d0ad524ef77cf39b08469f6be770dc550f\modeling_molformer.py", line 275, in forward
+    self_outputs = self.self(
+                   ^^^^^^^^^^
+  File "C:\Users\saaga\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\torch\nn\modules\module.py", line 1751, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\saaga\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\torch\nn\modules\module.py", line 1762, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\saaga\.cache\huggingface\modules\transformers_modules\ibm_hyphen_research\MoLFormer_hyphen_XL_hyphen_both_hyphen_10pct\361063d0ad524ef77cf39b08469f6be770dc550f\modeling_molformer.py", line 216, in forward
+    raise ValueError(
+ValueError: MolformerSelfAttention does not support arbitrary 3D attention. attention_mask must be 2D (i.e., [batch size, sequence length])
+LORA_GSE_R exit=1
+PHYS_CHAIN_R done
+LORA_GSE_R exit=1
+PHYS_CHAIN_R done
+=== RESUMED 2026-11-10 05:59:04 after driver reset at 05:53; done folds are skipped ===
+--- STREAM_B_GSE attempt 1 2026-11-10 06:35:05 ---
+[lora] warm start from adapters at results/physics_adapters (labels '_molformer_gse')
+Loading weights:   0%|          | 0/207 [00:00<?, ?it/s]Loading weights: 100%|██████████| 207/207 [00:00<00:00, 6883.16it/s]
+[transformers] [1mMolformerModel LOAD REPORT[0m from: ibm-research/MoLFormer-XL-both-10pct
+Key                                | Status     |  | 
+-----------------------------------+------------+--+-
+lm_head.transform.dense.bias       | UNEXPECTED |  | 
+lm_head.decoder.weight             | UNEXPECTED |  | 
+lm_head.transform.LayerNorm.bias   | UNEXPECTED |  | 
+lm_head.transform.dense.weight     | UNEXPECTED |  | 
+lm_head.transform.LayerNorm.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[transformers] You are using an old version of the checkpointing format that is deprecated (We will also silently ignore `gradient_checkpointing_kwargs` in case you passed it).Please update to the new format on your modeling file. To use the new format, you need to completely remove the definition of the method `_set_gradient_checkpointing` in your model.
+C:\Users\saaga\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\torch\_dynamo\eval_frame.py:838: UserWarning: torch.utils.checkpoint: the use_reentrant parameter should be passed explicitly. In version 2.5 we will raise an exception if use_reentrant is not passed. use_reentrant=False is recommended, but if you need to preserve the current default behavior, you can pass use_reentrant=True. Refer to docs for more details on the differences between the two variants.
+  return fn(*args, **kwargs)
+[lora] profile (molformer_smiles, layer 6, r=16): {'peak_gpu_gb': 0.38, 'trainable_params': 786945, 'profile_only': True}
+[lora] resuming: 18 completed fold(s) found in lora_runs_molformer_gse.csv; folds with a saved row and prediction file are skipped
+[lora_r16_molformer_gse] scaffold fold 0: already done, skipped
+[lora_r16_molformer_gse] scaffold fold 1: already done, skipped
+[lora_r16_molformer_gse] scaffold fold 2: already done, skipped
+[lora_r16_molformer_gse] scaffold fold 3: already done, skipped
+[lora_r16_molformer_gse] scaffold fold 4: already done, skipped
+[headonly_molformer_gse] scaffold fold 0: already done, skipped
+[headonly_molformer_gse] scaffold fold 1: already done, skipped
+[headonly_molformer_gse] scaffold fold 2: already done, skipped
+[headonly_molformer_gse] scaffold fold 3: already done, skipped
+[headonly_molformer_gse] scaffold fold 4: already done, skipped
+[lora_r16_molformer_gse] random fold 0: already done, skipped
+[lora_r16_molformer_gse] random fold 1: already done, skipped
+[lora_r16_molformer_gse] random fold 2: already done, skipped
+[lora_r16_molformer_gse] random fold 3: already done, skipped
+[lora_r16_molformer_gse] random fold 4: already done, skipped
+[headonly_molformer_gse] random fold 0: already done, skipped
+[headonly_molformer_gse] random fold 1: already done, skipped
+[headonly_molformer_gse] random fold 2: already done, skipped
+[headonly_molformer_gse] random fold 3
+Loading weights:   0%|          | 0/207 [00:00<?, ?it/s]Loading weights: 100%|██████████| 207/207 [00:00<00:00, 13137.35it/s]
+[transformers] [1mMolformerModel LOAD REPORT[0m from: ibm-research/MoLFormer-XL-both-10pct
+Key                                | Status     |  | 
+-----------------------------------+------------+--+-
+lm_head.transform.dense.bias       | UNEXPECTED |  | 
+lm_head.decoder.weight             | UNEXPECTED |  | 
+lm_head.transform.LayerNorm.bias   | UNEXPECTED |  | 
+lm_head.transform.dense.weight     | UNEXPECTED |  | 
+lm_head.transform.LayerNorm.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[transformers] You are using an old version of the checkpointing format that is deprecated (We will also silently ignore `gradient_checkpointing_kwargs` in case you passed it).Please update to the new format on your modeling file. To use the new format, you need to completely remove the definition of the method `_set_gradient_checkpointing` in your model.
+C:\Users\saaga\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\torch\_dynamo\eval_frame.py:838: UserWarning: torch.utils.checkpoint: the use_reentrant parameter should be passed explicitly. In version 2.5 we will raise an exception if use_reentrant is not passed. use_reentrant=False is recommended, but if you need to preserve the current default behavior, you can pass use_reentrant=True. Refer to docs for more details on the differences between the two variants.
+  return fn(*args, **kwargs)
+    epoch 0: val MAE 0.8664 (36s, peak 0.5 GB)
+    epoch 1: val MAE 0.7882 (73s, peak 0.5 GB)
+    epoch 2: val MAE 0.7547 (110s, peak 0.5 GB)
+    epoch 3: val MAE 0.7506 (148s, peak 0.5 GB)
+    epoch 4: val MAE 0.7391 (184s, peak 0.5 GB)
+    epoch 5: val MAE 0.7889 (221s, peak 0.5 GB)
+    epoch 6: val MAE 0.7353 (258s, peak 0.5 GB)
+    epoch 7: val MAE 0.7112 (294s, peak 0.5 GB)
+    epoch 8: val MAE 0.7149 (331s, peak 0.5 GB)
+    epoch 9: val MAE 0.6894 (369s, peak 0.5 GB)
+    epoch 10: val MAE 0.6920 (406s, peak 0.5 GB)
+    epoch 11: val MAE 0.6980 (443s, peak 0.5 GB)
+    epoch 12: val MAE 0.6822 (479s, peak 0.5 GB)
+    epoch 13: val MAE 0.6804 (516s, peak 0.5 GB)
+    epoch 14: val MAE 0.6933 (552s, peak 0.5 GB)
+    epoch 15: val MAE 0.6846 (589s, peak 0.5 GB)
+    epoch 16: val MAE 0.6825 (626s, peak 0.5 GB)
+[headonly_molformer_gse] random fold 3: val 0.680 test 0.694 (17 ep, 628.2s, 0.74 GB)
+[headonly_molformer_gse] random fold 4
+Loading weights:   0%|          | 0/207 [00:00<?, ?it/s]Loading weights: 100%|██████████| 207/207 [00:00<00:00, 14558.18it/s]
+[transformers] [1mMolformerModel LOAD REPORT[0m from: ibm-research/MoLFormer-XL-both-10pct
+Key                                | Status     |  | 
+-----------------------------------+------------+--+-
+lm_head.transform.dense.bias       | UNEXPECTED |  | 
+lm_head.decoder.weight             | UNEXPECTED |  | 
+lm_head.transform.LayerNorm.bias   | UNEXPECTED |  | 
+lm_head.transform.dense.weight     | UNEXPECTED |  | 
+lm_head.transform.LayerNorm.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[transformers] You are using an old version of the checkpointing format that is deprecated (We will also silently ignore `gradient_checkpointing_kwargs` in case you passed it).Please update to the new format on your modeling file. To use the new format, you need to completely remove the definition of the method `_set_gradient_checkpointing` in your model.
+    epoch 0: val MAE 0.8983 (37s, peak 0.5 GB)
+    epoch 1: val MAE 0.8393 (73s, peak 0.5 GB)
+    epoch 2: val MAE 0.8199 (110s, peak 0.5 GB)
+    epoch 3: val MAE 0.8211 (146s, peak 0.5 GB)
+    epoch 4: val MAE 0.8427 (183s, peak 0.5 GB)
+    epoch 5: val MAE 0.7770 (219s, peak 0.5 GB)
+    epoch 6: val MAE 0.8039 (255s, peak 0.5 GB)
+    epoch 7: val MAE 0.7583 (291s, peak 0.5 GB)
+    epoch 8: val MAE 0.7631 (328s, peak 0.5 GB)
+    epoch 9: val MAE 0.7427 (365s, peak 0.5 GB)
+    epoch 10: val MAE 0.7544 (401s, peak 0.5 GB)
+    epoch 11: val MAE 0.7281 (438s, peak 0.5 GB)
+    epoch 12: val MAE 0.7295 (461s, peak 0.5 GB)
+    epoch 13: val MAE 0.7210 (496s, peak 0.5 GB)
+    epoch 14: val MAE 0.7333 (532s, peak 0.5 GB)
+    epoch 15: val MAE 0.7327 (568s, peak 0.5 GB)
+    epoch 16: val MAE 0.7233 (605s, peak 0.5 GB)
+[headonly_molformer_gse] random fold 4: val 0.721 test 0.668 (17 ep, 607.0s, 0.74 GB)
+STREAM_B_GSE attempt=1 exit=0
