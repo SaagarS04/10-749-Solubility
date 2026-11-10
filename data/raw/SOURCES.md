@@ -1,4 +1,4 @@
-# Data sources (Stage 0, acquired 2026-11-09)
+# Data sources (Stage 0, acquired 2026-11-10)
 
 All hashes are of the files as stored in `data/raw/`. Every file is byte-identical to its public
 original (md5 cross-checked against Harvard Dataverse / Zenodo where the API was reachable).
@@ -55,14 +55,14 @@ Notes: `BigSolDBv2.2_densities.csv` is byte-identical to `BigSolDBv2.0_densities
 - Python 3.11.9, torch 2.7.1+cu128, transformers 5.12.1, rdkit 2026.09.1, numpy 2.3.1, pandas 2.3.1
 - Full package list: `results/run_manifest.json` -> `stages.acquire.packages`
 
-## Added later: Jean-Claude Bradley Open Melting Point Dataset (for the GSE physics stage, 2026-11-09)
+## Added for experimental melting points in the GSE physics stage: Jean-Claude Bradley Open Melting Point Dataset
 
-| File | Source | Licence | md5 (figshare computed) | sha256 | Rows / molecules |
-|---|---|---|---|---|---|
-| `data/raw/bradley/BradleyMeltingPointDataset.xlsx` | figshare article 1031637 v2, file 1503990 (Bradley, Williams, Lang) | CC0 | `6a4690f289e8377ef333208f846bcae1` (matches) | `e8a66818…75aa12` | 28,645 rows; 377 flagged "do not use"; 19,850 molecules after RDKit parsing, InChIKey dedup (median MP) and the [-150, 450] °C range; 3,956 are in our cohort and are **excluded** from the melting-point loss |
+| File | Source | Terms | sha256 | md5 | Bytes | Derived |
+|---|---|---|---|---|---:|---|
+| `data/raw/bradley/BradleyMeltingPointDataset.xlsx` | [figshare article 1031637 v2, file 1503990 (Bradley, Williams, Lang)](https://doi.org/10.6084/m9.figshare.1031637.v2) | CC0 (figshare) | `e8a66818609bbad6b9a67844cd98cf5d18098724b9f5fd8e0413aaf97775aa12` | `6a4690f289e8377ef333208f846bcae1` | 2,225,265 | 28,645 measurements, 28,170 after dropping the rows flagged "do not use" and melting points outside the configured range; 19,850 molecules after RDKit parsing and InChIKey dedup (median melting point); 3,956 are in our cohort and are excluded from the melting-point loss, leaving 15,894 labelled molecules |
 
-## Added later: GDB-17 lead-like set (for the structure-only GSE pre-training variant, 2026-11-09)
+## Added for the structure-only GSE pre-training variant: GDB-17 lead-like set
 
-| File | Source | Terms | sha256 | Use |
-|---|---|---|---|---|
-| `data/raw/gdb17/GDB17.50000000LL.smi.gz` (77,829,822 bytes) | Reymond group, Zenodo record 5172018 (GDB-17 lead-like subset, 100-350 MW, 1-3 cLogP, ~11 M dearomatised SMILES) | free download; cite Ruddigkeit, van Deursen, Blum & Reymond, *J. Chem. Inf. Model.* 52, 2864 (2012); **no redistribution**, not for patents | `52d1b2d8…8fcd6d` | a 200,000-molecule random sample (seed 0) with RDKit Crippen logP and Joback melting-point estimates (`data/interim/gdb17_sample.parquet`, gitignored; counts in `results/gdb17_summary.json`). No cohort molecule is used. |
+| File | Source | Terms | sha256 | md5 | Bytes | Derived |
+|---|---|---|---|---|---:|---|
+| `data/raw/gdb17/GDB17.50000000LL.smi.gz` | [Reymond group, Zenodo record 5172018 (lead-like subset: MW 100-350, cLogP 1-3)](https://zenodo.org/record/5172018) | free download; cite Ruddigkeit et al. 2012; no redistribution; not for patents. Only a 200k random sample (seed 0) is used and kept locally. | `52d1b2d8adfa0a1cdc42f9bc6bf8d879067718d050c7d32126926554db8fcd6d` | `6e2222dd95391d2e1bddf9f2414fe75e` | 77,829,822 | 11,487,778 SMILES in the file; a 200,000-molecule random sample (seed 0) with RDKit Crippen logP and Joback melting-point estimates, of which 163,785 are usable. No cohort molecule is used. |

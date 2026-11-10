@@ -297,7 +297,75 @@
         "torch_geometric": null,
         "chemprop": null
       },
-      "wall_clock_seconds": 19.5
+      "wall_clock_seconds": 19.5,
+      "physics_data": [
+        {
+          "key": "bradley_melting_points",
+          "present": true,
+          "path": "data/raw/bradley/BradleyMeltingPointDataset.xlsx",
+          "url": "https://ndownloader.figshare.com/files/1503990",
+          "source": "https://doi.org/10.6084/m9.figshare.1031637.v2",
+          "sha256": "e8a66818609bbad6b9a67844cd98cf5d18098724b9f5fd8e0413aaf97775aa12",
+          "md5": "6a4690f289e8377ef333208f846bcae1",
+          "bytes": 2225265,
+          "pinned_md5": "6a4690f289e8377ef333208f846bcae1",
+          "terms": "CC0 (figshare)",
+          "derived_summary": "bradley_summary.json",
+          "derived": {
+            "rows_raw": 28645,
+            "rows_after_filters": 28170,
+            "molecules": 19850,
+            "in_cohort": 3956,
+            "usable_for_mp": 15894,
+            "mp_c": {
+              "min": -150.0,
+              "median": 107.0,
+              "max": 450.0
+            },
+            "duplicate_measurement_sd_median": 0.7071067811865476,
+            "sha256": "e8a66818609bbad6b9a67844cd98cf5d18098724b9f5fd8e0413aaf97775aa12",
+            "source": "https://doi.org/10.6084/m9.figshare.1031637.v2"
+          }
+        },
+        {
+          "key": "gdb17_leadlike",
+          "present": true,
+          "path": "data/raw/gdb17/GDB17.50000000LL.smi.gz",
+          "url": "https://zenodo.org/record/5172018/files/GDB17.50000000LL.smi.gz?download=1",
+          "source": "https://zenodo.org/record/5172018",
+          "sha256": "52d1b2d8adfa0a1cdc42f9bc6bf8d879067718d050c7d32126926554db8fcd6d",
+          "md5": "6e2222dd95391d2e1bddf9f2414fe75e",
+          "bytes": 77829822,
+          "pinned_md5": null,
+          "terms": "free download; cite Ruddigkeit et al. 2012; no redistribution; not for patents. Only a 200k random sample (seed 0) is used and kept locally.",
+          "derived_summary": "gdb17_summary.json",
+          "derived": {
+            "file": "data/raw/gdb17/GDB17.50000000LL.smi.gz",
+            "sha256": "52d1b2d8adfa0a1cdc42f9bc6bf8d879067718d050c7d32126926554db8fcd6d",
+            "lines_total": 11487778,
+            "sampled": 200000,
+            "rdkit_failures": 0,
+            "joback_failures_or_out_of_range": 36215,
+            "molecules": 163785,
+            "heavy_atoms": {
+              "min": 10,
+              "median": 17.0,
+              "max": 17
+            },
+            "joback_tm_c": {
+              "min": -103.92999999999998,
+              "median": 228.88,
+              "max": 450.0
+            },
+            "clogp": {
+              "median": 1.903
+            },
+            "seed": 0,
+            "seconds": 182.0,
+            "citation": "Ruddigkeit, van Deursen, Blum, Reymond, J. Chem. Inf. Model. 52, 2864 (2012). Terms - no redistribution, no patents."
+          }
+        }
+      ]
     },
     "data": {
       "timestamp": "2026-11-09T14:58:03",
@@ -869,6 +937,19 @@
         },
         "seconds": 830.0,
         "device": "cuda"
+      },
+      "molformer-gdb_smiles": {
+        "best": {
+          "best_layer": 5,
+          "last_layer": 6,
+          "n_layers": 7,
+          "layer_frac": 0.8333333333333334,
+          "selection": "mean inner-validation MAE, scaffold split, ridge",
+          "val_mae": 0.8871217727661133,
+          "val_mae_last": 0.8968757510185241
+        },
+        "seconds": 892.9,
+        "device": "cuda"
       }
     },
     "lora": {
@@ -944,6 +1025,77 @@
       "smoke": false
     },
     "lora_molformer_gse": {
+      "encoder": "molformer_smiles",
+      "best_layer": 6,
+      "profile": {
+        "peak_gpu_gb": 0.38,
+        "trainable_params": 786945,
+        "profile_only": true
+      },
+      "qlora": false
+    },
+    "physics_gdb17_gse": {
+      "variant": "gdb17_gse",
+      "config": {
+        "source": "gdb17",
+        "collocate_cohort": false,
+        "lambda": {
+          "logp": 1.0,
+          "mp": 1.0,
+          "gse": 1.0
+        },
+        "epochs": 5,
+        "latents_name": "molformer-gdb_smiles",
+        "adapters_dir": "results/physics_adapters_gdb",
+        "zero_shot_model": "gse_gdb_zeroshot",
+        "lora_suffix": "_molformer_gdb"
+      },
+      "encoder": "molformer_smiles",
+      "best_layer": 6,
+      "rank": 16,
+      "trainable_params": 1181187,
+      "n_train": 147258,
+      "n_train_with_mp": 147258,
+      "n_val": 16527,
+      "epochs_run": 5,
+      "best_val_loss": 0.30949263215065004,
+      "seconds": 4771.3,
+      "peak_gpu_gb": 0.67,
+      "cohort_zero_shot_mae": 1.170153260231018,
+      "cohort_clogp_only_mae": 1.4780935049057007,
+      "cohort_pred_mp_c": {
+        "mean": 175.91168212890625,
+        "sd": 136.21131896972656
+      },
+      "cohort_pred_logp_vs_crippen_mae": 0.8475603486817407,
+      "heads": {
+        "hidden": 256,
+        "logp_scale": [
+          1.5,
+          2.0
+        ],
+        "mp_scale": [
+          100.0,
+          100.0
+        ],
+        "logs_scale": [
+          -3.0,
+          3.0
+        ]
+      },
+      "training": {
+        "batch_size": 64,
+        "max_length": 128,
+        "patience": 2,
+        "lr_lora": 0.0001,
+        "lr_head": 0.001,
+        "weight_decay": 0.0,
+        "warmup_fraction": 0.05,
+        "seed": 0
+      },
+      "smoke": false
+    },
+    "lora_molformer_gdb": {
       "encoder": "molformer_smiles",
       "best_layer": 6,
       "profile": {

@@ -170,6 +170,38 @@ def step_dataverse(cfg, offline):
     return result
 
 
+def step_physics_data(cfg, offline):
+    """Verify (and if needed download) the two datasets added for the GSE physics stage.
+
+    Both are optional for the main pipeline: only configs/physics.yaml uses them. They are
+    checked by sha256; the derived counts come from the summaries written by the builders.
+    """
+    out = []
+    for key in ("bradley_melting_points", "gdb17_leadlike"):
+        item = cfg.get(key)
+        if item is None:
+            continue
+        dest = ROOT / item["path"]
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        if not dest.exists() or digest(dest, "sha256") != item["sha256"]:
+            if offline:
+                out.append(dict(key=key, present=False, note="missing/mismatched and --offline given"))
+                continue
+            print(f"  downloading {item['path']}", flush=True)
+            download(item["url"], dest)
+        got = digest(dest, "sha256")
+        if got != item["sha256"]:
+            raise SystemExit(f"{dest}: sha256 {got} != pinned {item['sha256']}")
+        summary_name = {"bradley_melting_points": "bradley_summary.json", "gdb17_leadlike": "gdb17_summary.json"}[key]
+        summary_path = RESULTS / summary_name
+        summary = json.loads(summary_path.read_text(encoding="utf-8")) if summary_path.exists() else {}
+        out.append(dict(key=key, present=True, path=item["path"], url=item["url"], source=item.get("source", item["url"]),
+                        sha256=got, md5=digest(dest, "md5"), bytes=dest.stat().st_size,
+                        pinned_md5=item.get("figshare_md5"), terms=item.get("terms", "CC0 (figshare)"),
+                        derived_summary=summary_name if summary else None, derived=summary))
+    return out
+
+
 def step_team_tests(cfg):
     repo = cfg["team_repo"]
     started = time.monotonic()
@@ -304,6 +336,33 @@ def write_sources_md(report):
         f"rdkit {pk.get('rdkit')}, numpy {pk.get('numpy')}, pandas {pk.get('pandas')}",
         "- Full package list: `results/run_manifest.json` -> `stages.acquire.packages`", "",
     ]
+    for item in report.get("physics_data", []):
+        if not item.get("present"):
+            lines += ["", f"## {item['key']}: not present ({item.get('note')})", ""]
+            continue
+        bradley = item["key"] == "bradley_melting_points"
+        title = "Jean-Claude Bradley Open Melting Point Dataset" if bradley else "GDB-17 lead-like set"
+        label = ("figshare article 1031637 v2, file 1503990 (Bradley, Williams, Lang)" if bradley
+                 else "Reymond group, Zenodo record 5172018 (lead-like subset: MW 100-350, cLogP 1-3)")
+        why = "experimental melting points in the GSE physics stage" if bradley else "the structure-only GSE pre-training variant"
+        d = item.get("derived") or {}
+        if not d:
+            derived = f"see `results/{item['key'].split('_')[0]}_summary.json`"
+        elif bradley:
+            derived = (f"{d['rows_raw']:,} measurements, {d['rows_after_filters']:,} after dropping the rows flagged "
+                       f"\"do not use\" and melting points outside the configured range; {d['molecules']:,} molecules after "
+                       f"RDKit parsing and InChIKey dedup (median melting point); {d['in_cohort']:,} are in our cohort and "
+                       f"are excluded from the melting-point loss, leaving {d['usable_for_mp']:,} labelled molecules")
+        else:
+            derived = (f"{d['lines_total']:,} SMILES in the file; a {d['sampled']:,}-molecule random sample (seed {d['seed']}) "
+                       f"with RDKit Crippen logP and Joback melting-point estimates, of which {d['molecules']:,} are usable. "
+                       f"No cohort molecule is used.")
+        lines += [
+            f"## Added for {why}: {title}", "",
+            "| File | Source | Terms | sha256 | md5 | Bytes | Derived |", "|---|---|---|---|---|---:|---|",
+            f"| `{item['path']}` | [{label}]({item['source']}) | {item['terms']} | `{item['sha256']}` | "
+            f"`{item['md5']}` | {item['bytes']:,} | {derived} |", "",
+        ]
     (RAW / "SOURCES.md").write_text("\n".join(lines), encoding="utf-8")
 
 
@@ -328,22 +387,24 @@ def main():
     cfg = yaml.safe_load(CONFIG.read_text(encoding="utf-8"))
     report = dict(date=TODAY, timestamp=dt.datetime.now().isoformat(timespec="seconds"),
                   python=sys.version.split()[0], platform=platform.platform())
-    print("[1/7] team repo", flush=True)
+    print("[1/8] team repo", flush=True)
     report["team_repo"] = step_team_repo(cfg, args.offline)
-    print("[2/7] team data files", flush=True)
+    print("[2/8] team data files", flush=True)
     report["team_files"] = step_team_files(cfg)
-    print("[3/7] Zenodo downloads", flush=True)
+    print("[3/8] Zenodo downloads", flush=True)
     report["zenodo"] = step_zenodo(cfg, args.offline)
-    print("[4/7] Dataverse cross-check", flush=True)
+    print("[4/8] Dataverse cross-check", flush=True)
     report["dataverse"] = step_dataverse(cfg, args.offline)
-    print("[5/7] team tests", flush=True)
+    print("[5/8] physics-stage datasets (Bradley, GDB-17)", flush=True)
+    report["physics_data"] = step_physics_data(cfg, args.offline)
+    print("[6/8] team tests", flush=True)
     if args.skip_tests:
         report["team_tests"] = dict(skipped=True, passed=None, summary="skipped", command="")
     else:
         report["team_tests"] = step_team_tests(cfg)
-    print("[6/7] GPU", flush=True)
+    print("[7/8] GPU", flush=True)
     report["gpu"] = step_gpu()
-    print("[7/7] models", flush=True)
+    print("[8/8] models", flush=True)
     report["models"] = dict(skipped=True, models=[]) if args.skip_models else step_models(cfg, args.offline)
     report["packages"] = step_packages()
     report["wall_clock_seconds"] = round(time.monotonic() - started, 1)

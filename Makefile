@@ -3,9 +3,9 @@
 PY ?= python
 export PYTHONUTF8 = 1
 
-.PHONY: all acquire data splits baselines extract probes lora analysis figures report test
+.PHONY: all acquire data splits baselines extract probes lora physdata physics analysis figures report test
 
-all: acquire data splits baselines extract probes lora analysis figures report
+all: acquire data splits baselines extract probes lora physdata physics analysis figures report
 
 acquire:
 	$(PY) src/solu/data/acquire.py
@@ -35,6 +35,23 @@ probes:
 
 lora:
 	$(PY) src/solu/lora/train_lora.py
+	$(PY) src/solu/lora/train_lora.py --encoder molformer_smiles
+
+# Post-hoc team additions: physics-informed (GSE) pre-training. physdata builds the two
+# interim tables; physics runs the three variants and everything that reads their adapters.
+physdata:
+	$(PY) src/solu/data/bradley.py
+	$(PY) src/solu/data/gdb17.py
+
+physics:
+	$(PY) src/solu/lora/physics_pretrain.py --variant bradley
+	$(PY) src/solu/probes/run_probes.py --latents molformer-gse_smiles --probe all
+	$(PY) src/solu/lora/train_lora.py --encoder molformer_smiles --ranks 16 --init-adapters results/physics_adapters --label-suffix _molformer_gse
+	$(PY) src/solu/lora/physics_pretrain.py --variant gdb17_gse
+	$(PY) src/solu/probes/run_probes.py --latents molformer-gdb_smiles --probe all
+	$(PY) src/solu/lora/train_lora.py --encoder molformer_smiles --ranks 16 --init-adapters results/physics_adapters_gdb --label-suffix _molformer_gdb
+	$(PY) src/solu/lora/physics_pretrain.py --variant gdb17_logp
+	$(PY) src/solu/probes/run_probes.py --latents molformer-gdblogp_smiles --probe all
 
 analysis:
 	$(PY) src/solu/analysis/learning_curves.py

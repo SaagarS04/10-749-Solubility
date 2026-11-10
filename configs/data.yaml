@@ -107,6 +107,7 @@ bradley_melting_points:
 gdb17_leadlike:
   path: data/raw/gdb17/GDB17.50000000LL.smi.gz
   url: https://zenodo.org/record/5172018/files/GDB17.50000000LL.smi.gz?download=1
+  source: https://zenodo.org/record/5172018
   sha256: 52d1b2d8adfa0a1cdc42f9bc6bf8d879067718d050c7d32126926554db8fcd6d
   size_bytes: 77829822
   terms: free download; cite Ruddigkeit et al. 2012; no redistribution; not for patents. Only a 200k random sample (seed 0) is used and kept locally.
