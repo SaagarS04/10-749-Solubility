@@ -1,5 +1,56 @@
-\section{Additional figures}
+\section{Reproducibility}
+\label{sec:reproducibility}
+
+\texttt{make all} (or \texttt{python make.py all} on Windows) reproduces every number in this report from the public
+data: it downloads the inputs and verifies their hashes, builds the cohort (with the \nMoleculesVtwenty-molecule v2.0
+gate), the splits (verified against the team's saved folds), the baselines (GC equivalence gate), the latents, probes,
+LoRA runs, the physics-informed pre-training, analyses and figures, and compiles this document with every number
+injected from \texttt{results/summary.json}. Per-molecule predictions for every model, split and fold are saved under
+\texttt{results/preds/}, and all metrics in this paper are recomputed from those files. The long GPU stages resume at
+fold granularity, so an interrupted run continues where it stopped.
+
+\section{Implementation details}
+\label{sec:implementation}
+
+\paragraph{Baselines.} ESOL is used in three forms: Delaney's published coefficients on RDKit descriptors, the
+RDKit re-fit of~\citet{walters_esol}, and a least-squares re-fit on each training fold. The ECFP ridge uses Morgan
+count fingerprints (radius 2, 2048 bits) with $\alpha$ chosen from $10^{[-2,4]}$ on inner validation. The GINE
+network's depth, width and dropout come from an 8-point grid on the random split's inner validation, then frozen for
+all splits; Chemprop v2 runs with its default architecture, at most 100 epochs and early stopping.
+
+\paragraph{GSE pre-training.} AdamW with $10^{-3}$ for the heads and $10^{-4}$ for the adapters, batch 64, cosine
+schedule with 5\% warm-up, at most 10 epochs (5 for the GDB-17 variants), early stopping on the melting-point and
+$\log P$ error of a 10\% held-out split of the pre-training pool. The Bradley variant uses 19{,}850 molecules after
+cleaning, of which 15{,}894 remain once cohort molecules are removed by InChIKey; its collocation set adds the cohort's
+structures with no label attached, which makes it transductive in structure though not in labels. The GDB-17 variants
+use a random 200{,}000-molecule sample (seed 0) of the lead-like set and contain no cohort molecule, so they are a pure
+pre-train-then-transfer test; Joback melting points carry a typical error of 30--90\,K. The label-free reference
+$\log S=0.5-\log P^{\mathrm{Crippen}}$ treats every molecule as a liquid and is reported alongside the zero-shot head.
+
+\paragraph{Supervised LoRA.} Adapters on the attention projections ($r\in\{4,16\}$, $\alpha=2r$, dropout 0.05), AdamW
+(head $10^{-3}$, adapters $10^{-4}$), cosine schedule with 5\% warm-up, effective batch 32 with gradient checkpointing,
+at most 20 epochs with early stopping on inner-validation MAE (patience 3). Warm-started runs load the physics adapters
+and continue training them; head-only runs freeze them.
+
+\section{Additional tables and figures}
 \label{sec:appendix}
+
+\input{tables_appendix}
+
+\begin{figure}[h]\centering
+\includegraphics[width=0.74\linewidth]{F3_random_vs_scaffold.pdf}
+\caption{Test MAE per model on the random (open) and scaffold (filled) splits with fold-bootstrap 95\% intervals; the
+dashed line is the cross-source noise floor. GC is scored on the molecules it covers. This is Table~\ref{tab:main}
+drawn; the ordering discussion in Section~\ref{sec:results} refers to it.}
+\label{fig:random_vs_scaffold}
+\end{figure}
+
+\begin{figure}[h]\centering
+\includegraphics[width=0.52\linewidth]{F5_name_vs_smiles.pdf}
+\caption{Memorisation check (H2): name vs SMILES input, by data source, on the scaffold split. Molecules that appear in
+the public AqSolDB are not predicted better than those that do not.}
+\label{fig:name_vs_smiles}
+\end{figure}
 
 \begin{figure}[h]\centering
 \includegraphics[width=0.7\linewidth]{F6_parity.pdf}

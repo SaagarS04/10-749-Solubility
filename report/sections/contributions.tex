@@ -2,17 +2,12 @@
 
 \textbf{Anthony Xu:} [TEAM TO FILL]. \textbf{Michael Liang:} [TEAM TO FILL]. \textbf{Saagar Shah:} [TEAM TO FILL].
 
-\paragraph{AI-use disclosure.} A Claude Code agent (Claude Fable 5.1) implemented the data pipeline, models, analyses,
-figures and this draft under a written plan authored by the team, with the pre-registered hypotheses and decision rules
-fixed in that plan before any result was computed. The team reviewed the plan, approved each stage, and verified the code,
-the saved results and the citations. [TEAM TO FILL: edit this paragraph so that it is accurate.] We thank the course staff
-for the suggestion to study frontier-model latents.
+\paragraph{AI-use disclosure.} A Claude Code agent implemented the data pipeline, models, analyses, figures and this
+draft under a written plan authored by the team, with the pre-registered hypotheses and decision rules fixed in that
+plan before any result was computed. The team reviewed the plan, approved each stage, and verified the code, the saved
+results and the citations. [TEAM TO FILL: edit this paragraph so that it is accurate.] We thank the course staff for
+the suggestion to study frontier-model latents.
 
-\section*{Code and reproducibility}
-
-Code, configuration files, split definitions and all saved results are at \texttt{[TEAM TO FILL: repository URL]}.
-\texttt{make all} (or \texttt{python make.py all} on Windows) reproduces every number in this report from the public data:
-it downloads the inputs and verifies their hashes, builds the cohort (with the \nMoleculesVtwenty-molecule v2.0 gate),
-the splits (verified against the team's folds), the baselines (GC equivalence gate), the latents, probes, LoRA runs,
-analyses and figures, and compiles this document with every number injected from \texttt{results/summary.json}.
-Total GPU time was \totalGpuHours{} hours on one 16\,GB RTX 5070 Ti.
+\paragraph{Code and reproducibility.} Code, configurations, split definitions and all saved results are at
+\texttt{[TEAM TO FILL: repository URL]}; \texttt{make all} reproduces every number in this report from the public data
+(Appendix~\ref{sec:reproducibility}). Total GPU time was \totalGpuHours{} hours on one 16\,GB RTX 5070 Ti.

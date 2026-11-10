@@ -3,11 +3,10 @@
 
 \paragraph{Sources and labels.} We reuse our team's label pipeline unchanged~\citep{pfdsim2026}: AqSolDB's curated
 value~\citep{sorkun2019aqsoldb} is taken for every molecule it contains; BigSolDB~\citep{krasnov2025bigsoldb} water rows
-at 293.15--303.15\,K contribute $\log S$ (mol/L) for additional molecules, taking the median per (molecule, source,
-temperature), the temperatures nearest 298.15\,K per source, and the median across sources. The midway report used
-BigSolDB 2.0; here we use the current release 2.2 (Zenodo 22648301). As a pipeline check we first reproduced the midway
-cohort on v2.0 exactly (\nMoleculesVtwenty{} molecules, identical row by row to the team's saved domain membership); v2.2
-adds 40 BigSolDB-only molecules under the identical rules.
+at 293.15--303.15\,K contribute $\log S$ for additional molecules, taking the median per (molecule, source,
+temperature), the temperatures nearest 298.15\,K per source, and the median across sources. We use release 2.2 (Zenodo
+22648301); as a pipeline check we first reproduced the midway cohort on v2.0 exactly (\nMoleculesVtwenty{} molecules,
+row by row against the team's saved domain membership), and v2.2 adds 40 BigSolDB-only molecules under identical rules.
 
 \paragraph{Domain.} Molecular identity is the standard InChI. We keep neutral, single-component, carbon-containing
 structures, giving \nMolecules{} molecules (\nAqsoldb{} AqSolDB-sourced, \nBigsoldbOnly{} BigSolDB-only) from a full
@@ -16,18 +15,17 @@ counts have median \heavyMedian{} (max \heavyMax). Every molecule has a name fro
 (\nameCoverage\% coverage), so the ``name'' arm uses the whole cohort. There are \nScaffolds{} Bemis--Murcko
 scaffolds~\citep{bemis1996scaffold}; \nAcyclic{} acyclic molecules share the empty scaffold.
 
-\paragraph{Noise floor.} \noiseMolecules{} molecules have measurements from two or more distinct sources (AqSolDB vs
-BigSolDB, or different BigSolDB articles), giving \noisePairs{} source-level pairs. Under equal-variance additive noise,
+\paragraph{Noise floor.} \noiseMolecules{} molecules have measurements from two or more distinct sources, giving
+\noisePairs{} source-level pairs. Under equal-variance additive noise,
 $\sigma=\mathrm{sd}(\Delta)/\sqrt2=\noiseSigma$ and the single-measurement MAE floor is
 $\mathbb{E}|\Delta|/\sqrt2=\noiseFloorMae$ log units (molecule-bootstrap 95\% CI [\noiseFloorLo, \noiseFloorHi]). The
-distribution is heavy-tailed: the median $|\Delta|$ is only \noiseMedianAbsDiff{}, the robust (MAD) $\sigma$ is
-\noiseSigmaRobust, and the Gaussian-implied MAE would be \noiseMaeGaussian. We quote \noiseFloorMae{} as the floor and the
-other two as its plausible range.
+distribution is heavy-tailed (median $|\Delta|$ \noiseMedianAbsDiff, robust $\sigma$ \noiseSigmaRobust,
+Gaussian-implied MAE \noiseMaeGaussian), so we quote \noiseFloorMae{} as the floor and those as its plausible range.
 
 \paragraph{Splits.} All splits are computed once and shared by every model (Table~\ref{tab:dataset}). \emph{Random}:
 five-fold molecule CV repeated five times, built exactly as our team's folds (verified against their saved
-\texttt{folds.json}). \emph{Scaffold}: scaffold groups assigned greedily, largest first, to the smallest fold; folds are
-scaffold-disjoint. Because the two largest groups (acyclic molecules and the benzene scaffold) each fill one fold, two of
-the five scaffold test folds are single-group folds, which makes this a demanding distribution shift with large fold
-variance. \emph{Size}: the largest 20\% by heavy-atom count ($\geq 22$) is the test set. Within each training fold a
-10\% inner-validation subset of the same split type is held out for all early stopping and hyper-parameter choices.
+\texttt{folds.json}). \emph{Scaffold}: scaffold groups assigned greedily, largest first, to the smallest fold, so folds
+are scaffold-disjoint; because the two largest groups (acyclic molecules and benzene) each fill one fold, two of the
+five test folds are single-group folds, a demanding shift with large fold variance. \emph{Size}: the largest 20\% by
+heavy-atom count ($\geq 22$) is the test set. Within each training fold a 10\% inner-validation subset of the same split
+type is held out for all early stopping and hyper-parameter choices.

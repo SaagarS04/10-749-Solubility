@@ -1,4 +1,4 @@
-\begin{thebibliography}{20}
+\begin{thebibliography}{27}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -17,12 +17,25 @@ Lucas Attia, Jackson~W. Burns, Patrick~S. Doyle, and William~H. Green.
 \newblock \emph{Nature Communications}, 16:\penalty0 7497, 2025.
 \newblock \doi{10.1038/s41467-025-62717-7}.
 
+\bibitem[Avdeef(2023)]{avdeef2023gse}
+Alex Avdeef.
+\newblock Mechanistically transparent models for predicting aqueous solubility
+  of rigid, slightly flexible, and very flexible drugs ({MW}$<$2000).
+\newblock \emph{ADMET and DMPK}, 11\penalty0 (3):\penalty0 317--330, 2023.
+\newblock \doi{10.5599/admet.1879}.
+
 \bibitem[Bemis and Murcko(1996)]{bemis1996scaffold}
 Guy~W. Bemis and Mark~A. Murcko.
 \newblock The properties of known drugs. 1. molecular frameworks.
 \newblock \emph{Journal of Medicinal Chemistry}, 39\penalty0 (15):\penalty0
   2887--2893, 1996.
 \newblock \doi{10.1021/jm9602928}.
+
+\bibitem[Bradley et~al.(2014)Bradley, Williams, and Lang]{bradley2014mp}
+Jean-Claude Bradley, Antony Williams, and Andrew Lang.
+\newblock Jean-{C}laude {B}radley open melting point dataset.
+\newblock figshare, \url{https://doi.org/10.6084/m9.figshare.1031637.v2}, 2014.
+\newblock CC0; 28,645 measurements.
 
 \bibitem[Delaney(2004)]{delaney2004esol}
 John~S. Delaney.
@@ -79,6 +92,13 @@ Weihua Hu, Bowen Liu, Joseph Gomes, Marinka Zitnik, Percy Liang, Vijay Pande,
 \newblock In \emph{International Conference on Learning Representations
   (ICLR)}, 2020.
 
+\bibitem[Joback and Reid(1987)]{joback1987gc}
+Kevin~G. Joback and Robert~C. Reid.
+\newblock Estimation of pure-component properties from group-contributions.
+\newblock \emph{Chemical Engineering Communications}, 57\penalty0
+  (1-6):\penalty0 233--243, 1987.
+\newblock \doi{10.1080/00986448708960487}.
+
 \bibitem[Krasnov et~al.(2025)]{krasnov2025bigsoldb}
 Lev Krasnov et~al.
 \newblock {BigSolDB} 2.0, dataset of solubility values for organic compounds in
@@ -109,11 +129,29 @@ Luis Pinto.
 \newblock Superior molecular representations from intermediate encoder layers.
 \newblock \emph{arXiv preprint arXiv:2506.06443}, 2025.
 
+\bibitem[Raissi et~al.(2019)Raissi, Perdikaris, and
+  Karniadakis]{raissi2019pinn}
+Maziar Raissi, Paris Perdikaris, and George~E. Karniadakis.
+\newblock Physics-informed neural networks: A deep learning framework for
+  solving forward and inverse problems involving nonlinear partial differential
+  equations.
+\newblock \emph{Journal of Computational Physics}, 378:\penalty0 686--707,
+  2019.
+\newblock \doi{10.1016/j.jcp.2018.10.045}.
+
 \bibitem[Raja et~al.(2026)Raja, Morris, and Chai]{raja2026rethinking}
 Arun Raja, Garrett~M. Morris, and Kian Ming~A. Chai.
 \newblock Rethinking molecular text representations for {LLMs}: An empirical
   study.
 \newblock \emph{arXiv preprint arXiv:2606.03057}, 2026.
+
+\bibitem[Rittig et~al.(2023)Rittig, Felton, Lapkin, and
+  Mitsos]{rittig2024gibbsduhem}
+Jan~G. Rittig, Kobi~C. Felton, Alexei~A. Lapkin, and Alexander Mitsos.
+\newblock Gibbs--{D}uhem-informed neural networks for binary activity
+  coefficient prediction.
+\newblock \emph{Digital Discovery}, 2\penalty0 (6):\penalty0 1752--1767, 2023.
+\newblock \doi{10.1039/D3DD00103B}.
 
 \bibitem[Ross et~al.(2022)Ross, Belgodere, Chenthamarakshan, Padhi, Mroueh, and
   Das]{ross2022molformer}
@@ -123,6 +161,15 @@ Jerret Ross, Brian Belgodere, Vijil Chenthamarakshan, Inkit Padhi, Youssef
   structure and properties.
 \newblock \emph{Nature Machine Intelligence}, 4:\penalty0 1256--1264, 2022.
 \newblock \doi{10.1038/s42256-022-00580-7}.
+
+\bibitem[Ruddigkeit et~al.(2012)Ruddigkeit, van Deursen, Blum, and
+  Reymond]{ruddigkeit2012gdb17}
+Lars Ruddigkeit, Ruud van Deursen, Lorenz~C. Blum, and Jean-Louis Reymond.
+\newblock Enumeration of 166 billion organic small molecules in the chemical
+  universe database {GDB}-17.
+\newblock \emph{Journal of Chemical Information and Modeling}, 52\penalty0
+  (11):\penalty0 2864--2875, 2012.
+\newblock \doi{10.1021/ci300415d}.
 
 \bibitem[Sorkun et~al.(2019)Sorkun, Khetan, and Er]{sorkun2019aqsoldb}
 Murat~Cihan Sorkun, Abhishek Khetan, and S{\"u}leyman Er.
@@ -143,6 +190,14 @@ Keyulu Xu, Weihua Hu, Jure Leskovec, and Stefanie Jegelka.
 \newblock How powerful are graph neural networks?
 \newblock In \emph{International Conference on Learning Representations
   (ICLR)}, 2019.
+
+\bibitem[Yalkowsky and Valvani(1980)]{yalkowsky1980gse}
+Samuel~H. Yalkowsky and Shri~C. Valvani.
+\newblock Solubility and partitioning {I}: Solubility of nonelectrolytes in
+  water.
+\newblock \emph{Journal of Pharmaceutical Sciences}, 69\penalty0 (8):\penalty0
+  912--922, 1980.
+\newblock \doi{10.1002/jps.2600690814}.
 
 \bibitem[Yang et~al.(2025)]{yang2025qwen3}
 An~Yang et~al.

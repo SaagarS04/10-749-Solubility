@@ -33,8 +33,10 @@ def body_pages(pdf: Path) -> tuple[int, int]:
     for i, page in enumerate(reader.pages):
         text = (page.extract_text() or "").replace("\n", " ")
         if i >= 1 and "References" in text:
-            # the page on which the References heading appears still counts as body (conservative)
-            return i + 1, total
+            # If the heading opens the page, the body ended on the previous page. If body text runs
+            # above it, that page is shared and still counts as body (conservative).
+            shared = text.strip().find("References") > 40
+            return i + 1 if shared else i, total
     return total, total
 
 

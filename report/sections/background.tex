@@ -1,17 +1,18 @@
 \section{Background and related work}
 \label{sec:background}
 
-\paragraph{Solubility prediction.} ESOL~\citep{delaney2004esol} regresses $\log S$ on four descriptors (cLogP, molecular
-weight, rotatable bonds, aromatic proportion) and is still a standard reference; we use the frozen RDKit re-fit of
-\citet{walters_esol}. Group-contribution methods assign counts of structural fragments and fit additive
-contributions~\citep{nannoolal2004group,fredenslund1975unifac}; our team's midway work extended the Nannoolal fragmenter
-with study-only groups to raise structural coverage from 80.5\% to 91.0\% of our cohort at an MAE of 0.835 log units
-under random molecule cross-validation~\citep{pfdsim2026}. Learned graph models dominate recent benchmarks: Chemprop's
-directed message passing~\citep{heid2024chemprop} and its descendants trained on BigSolDB reach the estimated aleatoric
-limit of 0.5--1 log units~\citep{attia2025fastsolv}. Datasets are the bottleneck: AqSolDB~\citep{sorkun2019aqsoldb} merges
-nine sources of aqueous data; BigSolDB~\citep{krasnov2025bigsoldb} collects temperature-resolved solubilities in organic
-solvents and water from the literature. Both are public and almost certainly present in LLM pre-training corpora, which is
-why memorisation controls matter in our setting.
+\paragraph{Solubility prediction.} ESOL~\citep{delaney2004esol} regresses $\log S$ on four descriptors and is still a
+standard reference; we use the frozen RDKit re-fit of \citet{walters_esol}. Group-contribution methods assign counts of
+structural fragments and fit additive contributions~\citep{nannoolal2004group,fredenslund1975unifac}; our team's midway
+work extended the Nannoolal fragmenter with study-only groups to raise structural coverage from 80.5\% to 91.0\% of our
+cohort at an MAE of 0.835 log units under random molecule cross-validation~\citep{pfdsim2026}. Learned graph models
+dominate recent benchmarks: Chemprop's directed message passing~\citep{heid2024chemprop} and its descendants trained on
+BigSolDB reach the estimated aleatoric limit of 0.5--1 log units~\citep{attia2025fastsolv}. Datasets are the
+bottleneck: AqSolDB~\citep{sorkun2019aqsoldb} merges nine sources of aqueous data and
+BigSolDB~\citep{krasnov2025bigsoldb} collects temperature-resolved solubilities from the literature. Both are public and
+almost certainly present in LLM pre-training corpora, which is why memorisation controls matter here. Yalkowsky's
+General Solubility Equation~\citep{yalkowsky1980gse,avdeef2023gse} relates $\log S$ to melting point and $\log P$
+without fitted parameters and remains a useful mechanistic reference; we turn it into a training objective.
 
 \paragraph{Molecular foundation models and LLMs on molecules.} MolFormer-XL~\citep{ross2022molformer} is a 12-layer
 transformer pre-trained with masked language modelling on 1.1B SMILES; its pooled embeddings transfer to property
@@ -19,15 +20,18 @@ prediction with a light head. General LLMs can also read SMILES and IUPAC names.
 sixteen LLM configurations on molecular tasks and probe Qwen3-4B mechanistically, finding that the choice of text
 representation matters; we adopt the same open model so our layer profiles are comparable to theirs.
 
-\paragraph{Probing and intermediate layers.} Linear probes~\citep{alain2016probes} measure how linearly decodable a
-quantity is from each layer. Because a sufficiently expressive probe can fit anything, \citet{hewitt2019control} propose
-control tasks (the same probe fitted to random labels) and report \emph{selectivity}, the gap between real and control
-accuracy. For molecular encoders, \citet{pinto2025intermediate} show that intermediate layers often give better
-downstream representations than the final layer, and that fine-tuning a truncated encoder can beat the full one; this is
-the design we follow for LoRA.
+\paragraph{Probing, intermediate layers and physics-informed training.} Linear probes~\citep{alain2016probes} measure
+how linearly decodable a quantity is from each layer; because an expressive probe can fit anything,
+\citet{hewitt2019control} propose control tasks (the same probe on random labels) and report \emph{selectivity}, the gap
+between real and control accuracy. For molecular encoders, \citet{pinto2025intermediate} show that intermediate layers
+often give better downstream representations than the final layer and that fine-tuning a truncated encoder can beat the
+full one; this is the design we follow for LoRA. Physics-informed neural networks~\citep{raissi2019pinn} add a residual
+of a governing equation to the loss, and \citet{rittig2024gibbsduhem} apply the idea to thermodynamics by enforcing the
+Gibbs--Duhem relation on activity-coefficient predictions; our GSE objective is the same device applied to a
+parameter-free solubility identity.
 
 \paragraph{The gap.} Prior work either benchmarks LLM \emph{outputs} on molecular tasks or probes encoders on
-classification suites. We know of no study that (i) probes a general LLM layer by layer for an experimentally measured
-physical property, (ii) controls for memorisation with name-versus-SMILES inputs on the public portion of the data, and
-(iii) compares the result against a bit-exact reproduction of a strong GC baseline and from-scratch graph models on
-scaffold and size splits with a measured noise floor.
+classification suites. We know of no study that probes a general LLM layer by layer for an experimentally measured
+physical property, controls for memorisation with name-versus-SMILES inputs on the public portion of the data, and
+compares the result against a bit-exact reproduction of a strong GC baseline and from-scratch graph models on scaffold
+and size splits with a measured noise floor.

@@ -148,6 +148,10 @@ def main():
             lines += [macro(f"hFive{tag}Mae", row["mae"]), macro(f"hFive{tag}Std", row["fold_std"]), macro(f"hFive{tag}Layer", row["best_layer"])]
         lines += [macro("hFiveGap", h5["gap_0p6b_minus_4b"]), macro("hFiveThreshold", h5["fold_std_threshold"]), macro("hFiveMonotone", h5["monotone_decreasing"])]
     lines += [macro("totalGpuHours", s["costs"]["total_gpu_hours"], "{:.1f}"), macro("gateCohort", s["gates"]["cohort_v20"]), macro("gateFolds", s["gates"]["folds"]), macro("gateGc", s["gates"]["gc"])]
+    gate = json.loads((RESULTS / "gc_equivalence_gate.json").read_text(encoding="utf-8"))
+    lines += [macro("gateGcMae", gate["gc_expanded"]["our_mae_valid_all_repeats"], "{:.3f}"),
+              macro("gateGcElementMae", gate["gc_element"]["our_mae_valid_all_repeats"], "{:.3f}"),
+              macro("gateGcMaxPredDiff", gate["gc_expanded"]["max_abs_pred_diff_vs_team"], "{:.0e}")]
     lora = json.loads((RESULTS / "lora_choice.json").read_text(encoding="utf-8")) if (RESULTS / "lora_choice.json").exists() else {}
     if lora:
         lines += [macro("loraEncoder", {"qwen3-4b_smiles": "Qwen3-4B (SMILES)", "molformer_smiles": "MolFormer"}.get(lora["chosen"], lora["chosen"])), macro("loraLayer", lora["best_layer"])]
@@ -160,11 +164,16 @@ def main():
     latex_cmds = {"section", "paragraph", "label", "ref", "cite", "citep", "citet", "textbf", "emph", "input", "includegraphics", "caption", "begin", "end",
                   "linewidth", "centering", "hfill", "item", "setlength", "itemsep", "texttt", "log", "sqrt", "mathrm", "mathbb", "Delta", "sigma", "alpha",
                   "leq", "geq", "approx", "times", "quad", "left", "right", "frac", "text", "subfigure", "footnotesize", "small", "midrule", "toprule",
-                  "bottomrule", "textit", "underline", "addlinespace", "multicolumn", "newcommand", "sim", "ldots", "dots", "noindent", "vspace", "hspace"}
+                  "bottomrule", "textit", "underline", "addlinespace", "multicolumn", "newcommand", "sim", "ldots", "dots", "noindent", "vspace", "hspace",
+                  "lambda", "mathcal", "widehat", "tfrac", "circ", "subseteq", "Big", "Bigg", "big", "mathcal", "operatorname", "nolimits", "colon",
+                  "appendix", "bibliography", "bibliographystyle", "providecommand", "renewcommand", "textwidth", "columnwidth", "parbox", "raisebox"}
     missing = sorted(used - defined - latex_cmds)
     missing = [m for m in missing if m[0].islower() and m not in {"url", "href", "textsc", "textsuperscript", "newline", "pm"} or m[:1].isupper() and m.endswith(("Mae", "MaeStd", "Cov", "Rmse", "Rtwo", "WithinTen", "Invalid", "MatchedMae", "MatchedN"))]
     for m in missing:
-        lines.append(macro(m, None))
+        # providecommand, not newcommand: if the name turns out to be a real LaTeX or package
+        # command (\lambda, \widehat, ... from the loss equation), this is a no-op instead of
+        # either an "already defined" error or a silently broken formula.
+        lines.append(macro(m, None).replace("newcommand", "providecommand", 1))
     if missing:
         print(f"[fill_numbers] {len(missing)} macros used in sections but not yet available (set to --): {' '.join(missing)}")
     OUT.parent.mkdir(exist_ok=True)

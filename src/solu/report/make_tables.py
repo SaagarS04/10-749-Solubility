@@ -15,30 +15,52 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[3]
 RESULTS = ROOT / "results"
 OUT = ROOT / "report" / "tables.tex"
+OUT_APPENDIX = ROOT / "report" / "tables_appendix.tex"
 sys.path.insert(0, str(ROOT / "src"))
 from solu.analysis.aggregate import LABELS  # noqa: E402
 
 # T2 rows in the order of AGENT_PLAN section 7 item 1, with short labels for the two-column page.
-T2_ROWS = [
-    ("mean", "Mean"), ("esol_frozen", "ESOL (frozen)"), ("esol_refit", "ESOL (refit)"), ("gc_element", "Element counts (team)"),
-    ("gc_expanded", "Expanded Nannoolal GC (team)$^\\dagger$"), ("ecfp_ridge", "ECFP ridge"), ("gnn", "GINE (ours)"), ("chemprop", "Chemprop v2"),
-    ("probe_qwen3-4b_smiles_best", "Qwen3-4B SMILES, best layer"), ("probe_qwen3-4b_smiles_last", "Qwen3-4B SMILES, last layer"),
-    ("probe_qwen3-4b_smiles_last_best", "Qwen3-4B SMILES, last-token pool"), ("probe_qwen3-4b_name_best", "Qwen3-4B name, best layer"),
-    ("probe_qwen3-1.7b_smiles_best", "Qwen3-1.7B SMILES, best layer"), ("probe_qwen3-0.6b_smiles_best", "Qwen3-0.6B SMILES, best layer"),
-    ("probe_molformer_smiles_best", "MolFormer, best layer"), ("probe_molformer_smiles_last", "MolFormer, last layer"),
-    ("probe_molformer-random_smiles_best", "MolFormer random weights, best layer"),
-    ("mlp_qwen3-4b_smiles_best", "Qwen3-4B SMILES, MLP probe"), ("mlp_molformer_smiles_best", "MolFormer, MLP probe"),
-    ("headonly", "Head-only (Qwen3-4B$_{\\le 12}$, frozen)"), ("lora_r4", "LoRA $r=4$ (Qwen3-4B$_{\\le 12}$)"), ("lora_r16", "LoRA $r=16$ (Qwen3-4B$_{\\le 12}$)"),
-    ("headonly_molformer", "Head-only (MolFormer$_{\\le 6}$, frozen)"), ("lora_r4_molformer", "LoRA $r=4$ (MolFormer$_{\\le 6}$)"), ("lora_r16_molformer", "LoRA $r=16$ (MolFormer$_{\\le 6}$)"),
-    ("gse_clogp", "GSE with Crippen $\\log P$ only (no labels)"), ("gse_zeroshot", "GSE-LoRA MolFormer, zero-shot head (no labels)"),
-    ("probe_molformer-gse_smiles_best", "GSE-LoRA MolFormer, ridge probe"), ("mlp_molformer-gse_smiles_best", "GSE-LoRA MolFormer, MLP probe"),
-    ("headonly_molformer_gse", "GSE-LoRA MolFormer, head-only (frozen)"), ("lora_r16_molformer_gse", "GSE-LoRA MolFormer $\\to$ LoRA $r=16$"),
-    ("gse_gdb_zeroshot", "GSE-LoRA on GDB-17 (structure only), zero-shot head"), ("probe_molformer-gdb_smiles_best", "GSE-LoRA on GDB-17, ridge probe"),
-    ("probe_molformer-gdblogp_smiles_best", "logP-only LoRA on GDB-17, ridge probe (ablation)"),
-    ("headonly_molformer_gdb", "GSE-LoRA on GDB-17, head-only (frozen)"), ("lora_r16_molformer_gdb", "GSE-LoRA on GDB-17 $\\to$ LoRA $r=16$"),
+# (group, model, label, in_body): the body table keeps one row per distinct claim; every row
+# appears in the full version in the appendix. Group headers are emitted before the first row of
+# each group that is actually present, so a missing model never swallows its heading.
+T2_SPEC = [
+    ("Baselines", "mean", "Mean", True),
+    ("Baselines", "esol_frozen", "ESOL (frozen)", True),
+    ("Baselines", "esol_refit", "ESOL (refit)", False),
+    ("Baselines", "gc_element", "Element counts (team)", False),
+    ("Baselines", "gc_expanded", "Expanded Nannoolal GC (team)$^\\dagger$", True),
+    ("Baselines", "ecfp_ridge", "ECFP ridge", True),
+    ("Baselines", "gnn", "GINE (ours)", True),
+    ("Baselines", "chemprop", "Chemprop v2", True),
+    ("Frozen latents (ridge probes)", "probe_qwen3-4b_smiles_best", "Qwen3-4B SMILES, best layer", True),
+    ("Frozen latents (ridge probes)", "probe_qwen3-4b_smiles_last", "Qwen3-4B SMILES, last layer", False),
+    ("Frozen latents (ridge probes)", "probe_qwen3-4b_smiles_last_best", "Qwen3-4B SMILES, last-token pool", False),
+    ("Frozen latents (ridge probes)", "probe_qwen3-4b_name_best", "Qwen3-4B name, best layer", True),
+    ("Frozen latents (ridge probes)", "probe_qwen3-1.7b_smiles_best", "Qwen3-1.7B SMILES, best layer", False),
+    ("Frozen latents (ridge probes)", "probe_qwen3-0.6b_smiles_best", "Qwen3-0.6B SMILES, best layer", False),
+    ("Frozen latents (ridge probes)", "probe_molformer_smiles_best", "MolFormer, best layer", True),
+    ("Frozen latents (ridge probes)", "probe_molformer_smiles_last", "MolFormer, last layer", False),
+    ("Frozen latents (ridge probes)", "probe_molformer-random_smiles_best", "MolFormer random weights, best layer", True),
+    ("Frozen latents (MLP probes)", "mlp_qwen3-4b_smiles_best", "Qwen3-4B SMILES, MLP probe", False),
+    ("Frozen latents (MLP probes)", "mlp_molformer_smiles_best", "MolFormer, MLP probe", False),
+    ("Adapted (supervised)", "headonly", "Head-only (Qwen3-4B$_{\\le 12}$, frozen)", False),
+    ("Adapted (supervised)", "lora_r4", "LoRA $r=4$ (Qwen3-4B$_{\\le 12}$)", False),
+    ("Adapted (supervised)", "lora_r16", "LoRA $r=16$ (Qwen3-4B$_{\\le 12}$)", True),
+    ("Adapted (supervised)", "headonly_molformer", "Head-only (MolFormer$_{\\le 6}$, frozen)", True),
+    ("Adapted (supervised)", "lora_r4_molformer", "LoRA $r=4$ (MolFormer$_{\\le 6}$)", False),
+    ("Adapted (supervised)", "lora_r16_molformer", "LoRA $r=16$ (MolFormer$_{\\le 6}$)", True),
+    ("Physics-informed (GSE) pre-training", "gse_clogp", "GSE with Crippen $\\log P$ only (no labels)", True),
+    ("Physics-informed (GSE) pre-training", "gse_zeroshot", "GSE-LoRA MolFormer, zero-shot head (no labels)", True),
+    ("Physics-informed (GSE) pre-training", "probe_molformer-gse_smiles_best", "GSE-LoRA MolFormer, ridge probe", True),
+    ("Physics-informed (GSE) pre-training", "mlp_molformer-gse_smiles_best", "GSE-LoRA MolFormer, MLP probe", False),
+    ("Physics-informed (GSE) pre-training", "headonly_molformer_gse", "GSE-LoRA MolFormer, head-only (frozen)", False),
+    ("Physics-informed (GSE) pre-training", "lora_r16_molformer_gse", "GSE-LoRA MolFormer $\\to$ LoRA $r=16$", True),
+    ("Physics-informed (GSE) pre-training", "gse_gdb_zeroshot", "GSE-LoRA on GDB-17 (structure only), zero-shot head", True),
+    ("Physics-informed (GSE) pre-training", "probe_molformer-gdb_smiles_best", "GSE-LoRA on GDB-17, ridge probe", True),
+    ("Physics-informed (GSE) pre-training", "probe_molformer-gdblogp_smiles_best", "logP-only LoRA on GDB-17, ridge probe (ablation)", True),
+    ("Physics-informed (GSE) pre-training", "headonly_molformer_gdb", "GSE-LoRA on GDB-17, head-only (frozen)", False),
+    ("Physics-informed (GSE) pre-training", "lora_r16_molformer_gdb", "GSE-LoRA on GDB-17 $\\to$ LoRA $r=16$", True),
 ]
-GROUPS = {"mean": "Baselines", "probe_qwen3-4b_smiles_best": "Frozen latents (ridge probes)", "mlp_qwen3-4b_smiles_best": "Frozen latents (MLP probes)", "headonly": "Adapted (supervised)",
-          "gse_clogp": "Physics-informed (GSE) pre-training"}
 SPLITS = ["random", "scaffold", "size"]
 
 
@@ -75,10 +97,12 @@ def t1(s: dict) -> str:
             "\\label{tab:dataset}\n\\begin{tabular}{@{}lr@{}}\\toprule\n" + body + "\n\\bottomrule\\end{tabular}\\end{table}\n")
 
 
-def t2(main: pd.DataFrame) -> str:
+def t2(main: pd.DataFrame, body: bool = True) -> str:
     own = main[main["population"] == "own_valid"].set_index(["model", "split"])
     matched = main[main["population"] == "matched"].set_index(["model", "split"])
-    present = [(m, lab) for m, lab in T2_ROWS if m in own.index.get_level_values(0)]
+    have = set(own.index.get_level_values(0))
+    spec = [(g, m, lab) for g, m, lab, in_body in T2_SPEC if m in have and (in_body or not body)]
+    present = [(m, lab) for _, m, lab in spec]
     # bold best / underline within one fold SD of the best, per split, among own-valid rows
     best = {}
     for split in SPLITS:
@@ -86,10 +110,11 @@ def t2(main: pd.DataFrame) -> str:
         if vals:
             b = min(vals, key=vals.get)
             best[split] = (b, vals[b], own.loc[(b, split), "mae_std"])
-    lines = []
-    for m, lab in present:
-        if m in GROUPS:
-            lines.append(f"\\addlinespace[2pt]\\multicolumn{{5}}{{@{{}}l}}{{\\textit{{{GROUPS[m]}}}}}\\\\[1pt]")
+    lines, seen_groups = [], set()
+    for group, m, lab in spec:
+        if group not in seen_groups:
+            seen_groups.add(group)
+            lines.append(f"\\addlinespace[2pt]\\multicolumn{{5}}{{@{{}}l}}{{\\textit{{{group}}}}}\\\\[1pt]")
         cells = []
         for split in SPLITS:
             if (m, split) not in own.index:
@@ -113,11 +138,18 @@ def t2(main: pd.DataFrame) -> str:
         gm = matched.loc[("gc_expanded", "scaffold")]
         gc_note = (f" $^\\dagger$GC is scored on the molecules it can represent (coverage column); on the {int(gm['n_molecules_matched']):,} scaffold-split molecules "
                    f"valid for every model its MAE is {gm['mae_mean']:.2f} and the other models' matched MAEs are in \\texttt{{results/main\\_table.csv}}.")
+    caption = ("Main results (T2): test MAE in $\\log_{10}$ mol/L, mean\\,$\\pm$\\,fold SD over 25 random folds (5$\\times$5-fold), 5 scaffold folds, "
+               "and the single size split (largest 20\\%). \\textbf{Bold}: best per column; \\underline{underlined}: within one fold SD of the best. "
+               "``Cov.'' is the percentage of scaffold-split test molecules with a valid prediction; all other models are 100\\% unless shown. "
+               "Ablation rows (other layers and poolings, both model scales, MLP probes, $r=4$ adapters) are in "
+               "Table~\\ref{tab:main_full}." + gc_note)
+    if not body:
+        caption = ("Main results, every row (T2, full version of Table~\\ref{tab:main}): test MAE in $\\log_{10}$ mol/L, "
+                   "mean\\,$\\pm$\\,fold SD. Conventions as in Table~\\ref{tab:main}." + gc_note)
     return ("\\begin{table}[t]\\centering\\footnotesize\\setlength{\\tabcolsep}{4pt}\n"
-            "\\caption{Main results (T2): test MAE in $\\log_{10}$ mol/L, mean\\,$\\pm$\\,fold SD over 25 random folds (5$\\times$5-fold), 5 scaffold folds, "
-            "and the single size split (largest 20\\%). \\textbf{Bold}: best per column; \\underline{underlined}: within one fold SD of the best. "
-            "``Cov.'' is the percentage of scaffold-split test molecules with a valid prediction; all other models are 100\\% unless shown." + gc_note + "}\n"
-            "\\label{tab:main}\n\\begin{tabular}{@{}lcccr@{}}\\toprule\n Model & Random & Scaffold & Size & Cov.\\,\\% \\\\\\midrule\n"
+            f"\\caption{{{caption}}}\n"
+            f"\\label{{tab:{'main' if body else 'main_full'}}}\n"
+            "\\begin{tabular}{@{}lcccr@{}}\\toprule\n Model & Random & Scaffold & Size & Cov.\\,\\% \\\\\\midrule\n"
             + "\n".join(lines) + "\n\\bottomrule\\end{tabular}\\end{table}\n")
 
 
@@ -210,9 +242,11 @@ def t4(h: dict) -> str:
 def main():
     s = json.loads((RESULTS / "summary.json").read_text(encoding="utf-8"))
     main_tab = pd.read_csv(RESULTS / "main_table.csv")
-    text = "% Generated by src/solu/report/make_tables.py from results/. Do not edit by hand.\n" + "\n".join([t1(s), t2(main_tab), t3(main_tab), t4(s["hypotheses"])])
-    OUT.write_text(text, encoding="utf-8")
-    print(f"wrote {OUT}")
+    header = "% Generated by src/solu/report/make_tables.py from results/. Do not edit by hand.\n"
+    OUT.write_text(header + "\n".join([t2(main_tab, body=True), t4(s["hypotheses"])]), encoding="utf-8")
+    # T3 and the full T2 live in the appendix: the body has an eight-page limit.
+    OUT_APPENDIX.write_text(header + "\n".join([t1(s), t2(main_tab, body=False), t3(main_tab)]), encoding="utf-8")
+    print(f"wrote {OUT} and {OUT_APPENDIX}")
 
 
 if __name__ == "__main__":

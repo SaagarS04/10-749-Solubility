@@ -15,21 +15,18 @@ We extract per-layer hidden states for \nMolecules{} neutral, single-fragment or
 2.2 water measurements, curated with our team's exact pipeline) from a general open-weight LLM, Qwen3-4B
 \citep{yang2025qwen3}---the same model probed by \citet{raja2026rethinking}---together with Qwen3-0.6B/1.7B for a size
 sweep, and from MolFormer-XL, a chemistry SMILES encoder~\citep{ross2022molformer}. We train ridge and MLP probes from
-every layer, fine-tune the better encoder with LoRA at its best layer~\citep{hu2022lora,pinto2025intermediate}, and compare
-against our group's expanded-Nannoolal GC model (which we reproduce bit-for-bit), ESOL, an ECFP ridge, a GINE graph
-network we built, and Chemprop, on random, scaffold and size-stratified splits.
+every layer, fine-tune with LoRA at the best layer~\citep{hu2022lora,pinto2025intermediate}, and compare against our
+group's expanded-Nannoolal GC model (which we reproduce bit-for-bit), ESOL, an ECFP ridge, a GINE graph network we
+built, and Chemprop, on random, scaffold and size-stratified splits. Five hypotheses were pre-registered with decision
+rules before any result was seen (\S\ref{sec:methods}); we report whatever the data said.
 
-Five hypotheses were pre-registered with decision rules before any result was seen (\S\ref{sec:methods}); we report
-whatever the data said. Our contributions are:
-\begin{itemize}\setlength{\itemsep}{1pt}
-  \item A reproducible, leakage-controlled benchmark on \nMolecules{} molecules with a measured aleatoric noise floor
-    (MAE $\approx$ \noiseFloorMae{} log units from \noisePairs{} cross-source pairs), three split types and matched
-    comparisons; every number in this paper is generated from saved results.
-  \item Layer-wise probing curves for four representations and three LLM sizes (H1, H5), with a random-weights control
-    and a permuted-label control task~\citep{hewitt2019control}.
-  \item A name-versus-SMILES test (H2) that separates structural encoding from memorised facts, broken down by whether a
-    molecule appears in the public AqSolDB.
-  \item Head-to-head results against GC and graph baselines under scaffold shift (H3) and at low label counts (H4),
-    plus LoRA fine-tuning at the best layer, with GPU-hours reported for every model.
-\end{itemize}
-The headline findings are stated in \S\ref{sec:results} and summarised in the hypothesis scorecard (Table~\ref{tab:scorecard}).
+Our contributions are a reproducible, leakage-controlled benchmark on \nMolecules{} molecules with a measured aleatoric
+noise floor (MAE $\approx$ \noiseFloorMae{} log units from \noisePairs{} cross-source pairs), three split types and
+matched comparisons, with every number generated from saved predictions; layer-wise probing curves for four
+representations and three model sizes (H1, H5) with a random-weights control and a permuted-label control
+task~\citep{hewitt2019control}; a name-versus-SMILES test (H2) that separates structural encoding from memorised facts,
+broken down by whether a molecule appears in the public AqSolDB; head-to-head results against GC and graph baselines
+under scaffold shift (H3) and at low label counts (H4); and a label-free, physics-informed adaptation of the chemistry
+encoder, built on the General Solubility Equation, that improves the frozen representation and the fine-tuned model
+without using a single solubility measurement. The findings are summarised in the hypothesis scorecard
+(Table~\ref{tab:scorecard}).

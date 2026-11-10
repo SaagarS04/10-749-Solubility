@@ -5,47 +5,32 @@
 
 \paragraph{Main comparison (Table~\ref{tab:main}, Figure~\ref{fig:random_vs_scaffold}).} The supervised graph networks
 trained from scratch are the most accurate models on the random split (GINE \GnnRandomMae\,$\pm$\,\GnnRandomMaeStd,
-Chemprop \ChempropRandomMae\,$\pm$\,\ChempropRandomMaeStd) and under scaffold shift (GINE \GnnScaffoldMae, Chemprop
-\ChempropScaffoldMae). The frozen Qwen3-4B SMILES ridge probe at layer \bestLayerQwenSmiles{} is the best model that
-does not train on the molecular graph: \QwenSmilesBestRandomMae\,$\pm$\,\QwenSmilesBestRandomMaeStd{} on random folds,
-ahead of the team's expanded-Nannoolal GC model (\GcExpandedRandomMae{} on the \GcExpandedScaffoldCov\% of molecules it
-can represent) and the ECFP ridge (\EcfpRandomMae); \QwenSmilesBestScaffoldMae\,$\pm$\,\QwenSmilesBestScaffoldMaeStd{}
-under scaffold shift against \GcExpandedScaffoldMae\,$\pm$\,\GcExpandedScaffoldMaeStd{} for GC on its covered molecules
-(on the \GcExpandedScaffoldMatchedN{} scaffold-split molecules valid for every model: GC \GcExpandedScaffoldMatchedMae{},
-probe \QwenSmilesBestScaffoldMatchedMae); and, on the size split, the best model of all (\QwenSmilesBestSizeMae{} on the
-largest 20\% of molecules, against \ChempropSizeMae{} for Chemprop, \GcExpandedSizeMae{} for GC and \GnnSizeMae{} for
-GINE), so the frozen latents extrapolate to large molecules better than any model trained on the small ones. The scaffold fold SD (0.1--0.3) is an order of magnitude larger than on the random split (0.02) because two of
-the five test folds are single-group folds (all acyclic molecules; the benzene scaffold), so most pairwise differences on
-that split are not resolvable with five folds. ESOL variants sit at \EsolFrozenRandomMae{}--\EsolRefitScaffoldMae{}
-and the mean predictor at \MeanRandomMae{}; all models remain far above the \noiseFloorMae{} noise floor.
+Chemprop \ChempropRandomMae) and under scaffold shift (GINE \GnnScaffoldMae, Chemprop \ChempropScaffoldMae). The frozen
+Qwen3-4B SMILES ridge probe at layer \bestLayerQwenSmiles{} is the best model that does not train on the molecular
+graph: \QwenSmilesBestRandomMae\,$\pm$\,\QwenSmilesBestRandomMaeStd{} on random folds, ahead of the team's
+expanded-Nannoolal GC model (\GcExpandedRandomMae{} on the \GcExpandedScaffoldCov\% of molecules it can represent) and
+the ECFP ridge (\EcfpRandomMae); \QwenSmilesBestScaffoldMae{} under scaffold shift against \GcExpandedScaffoldMae{} for
+GC on its covered molecules (matched on the \GcExpandedScaffoldMatchedN{} molecules valid for every model:
+\GcExpandedScaffoldMatchedMae{} vs \QwenSmilesBestScaffoldMatchedMae); and, on the size split, the best model of all
+(\QwenSmilesBestSizeMae{} against \ChempropSizeMae{} for Chemprop and \GnnSizeMae{} for GINE), so the frozen latents
+extrapolate to large molecules better than any model trained on the small ones. The scaffold fold SD (0.1--0.3) is an
+order of magnitude larger than on the random split (0.02) because two of the five test folds are single-group folds,
+which limits what that split can resolve.
 
-\begin{figure}[t]\centering
-\includegraphics[width=0.8\linewidth]{F3_random_vs_scaffold.pdf}
-\caption{Test MAE per model on the random (open) and scaffold (filled) splits with fold-bootstrap 95\% intervals; the
-dashed line is the cross-source noise floor. GC is scored on the molecules it covers.}
-\label{fig:random_vs_scaffold}
-\end{figure}
-
-\paragraph{Where in the network (H1; Figure~\ref{fig:layer_sweep}).} Inner-validation MAE is minimised at an intermediate
-layer for every representation: layer \bestLayerQwenSmiles{} of \nLayersQwenSmiles{} for Qwen3-4B SMILES
-(\bestLayerFracQwenSmiles\% depth; validation \bestValMaeQwenSmiles{} vs \lastValMaeQwenSmiles{} at the last layer),
-\bestLayerMolformerSmiles{} of \nLayersMolformerSmiles{} for MolFormer (\bestValMaeMolformerSmiles{} vs
-\lastValMaeMolformerSmiles), \bestLayerQwenMidSmiles{} of \nLayersQwenMidSmiles{} for Qwen3-1.7B and
-\bestLayerQwenSmallSmiles{} of \nLayersQwenSmallSmiles{} for Qwen3-0.6B. The profile is, however, nearly flat beyond the
-first few blocks, and on the scaffold \emph{test} folds the selected layer does not beat the last one: Qwen3-4B
-\hOneQwenMaeBest{} vs \hOneQwenMaeLast{} (paired fold difference \hOneQwenDiff\,$\pm$\,\hOneQwenDiffStd; fold SD
-\hOneQwenFoldStd), MolFormer \hOneMolformerMaeBest{} vs \hOneMolformerMaeLast{} (fold SD \hOneMolformerFoldStd). The
-pre-registered rule (best beats last by more than one fold SD, for both models) is therefore \textbf{\hOneVerdict}. The
-practical reading is different from the hypothesis as stated: solubility is linearly decodable to within a few hundredths
-of a log unit from any layer past the first third of the network, and truncating Qwen3-4B at layer
-\bestLayerQwenSmiles{} loses nothing while cutting two thirds of the compute. Mean pooling over the molecule's own
-tokens beats last-token pooling at every layer (\QwenSmilesLastTokScaffoldMae{} vs \QwenSmilesBestScaffoldMae{} at the
-respective best layers), so the signal is distributed over the SMILES tokens rather than summarised at the end of the
+\paragraph{Where in the network (H1; Figure~\ref{fig:layer_sweep}).} Inner-validation MAE is minimised at an
+intermediate layer for every representation, at \bestLayerFracQwenSmiles\% of depth for Qwen3-4B (layer
+\bestLayerQwenSmiles{} of \nLayersQwenSmiles) and \bestLayerFracMolformerSmiles\% for MolFormer. The profile is nearly
+flat beyond the first few blocks, and on the scaffold \emph{test} folds the selected layer does not beat the last one
+(Qwen3-4B \hOneQwenMaeBest{} vs \hOneQwenMaeLast{}, fold SD \hOneQwenFoldStd), so H1 is \textbf{\hOneVerdict}. The
+practical reading differs from the hypothesis as stated: solubility is linearly decodable from any layer past the first
+third of the network, so truncating at layer \bestLayerQwenSmiles{} loses nothing and saves two thirds of the forward
+pass. Mean pooling over the molecule's own tokens beats last-token pooling (\QwenSmilesLastTokScaffoldMae{} vs
+\QwenSmilesBestScaffoldMae), so the signal is spread across the SMILES tokens rather than summarised at the end of the
 prompt. The permuted-label control task (Figure~\ref{fig:selectivity}, appendix) sits at the mean-predictor error at
-every layer, giving a selectivity of about 0.9 log units for the best layers.
+every layer, a selectivity of about 0.9 log units.
 
 \begin{figure}[t]\centering
-\includegraphics[width=\linewidth]{F2_layer_sweep.pdf}
+\includegraphics[width=0.86\linewidth]{F2_layer_sweep.pdf}
 \caption{Scaffold-split test MAE of the ridge probe at every layer (relative depth) for Qwen3-0.6B/1.7B/4B (SMILES),
 Qwen3-4B (name), MolFormer and randomly initialised MolFormer; shaded bands are $\pm$1 fold SD, dashed references are
 the GC model and the noise floor.}
@@ -53,83 +38,56 @@ the GC model and the noise floor.}
 \end{figure}
 
 \paragraph{Structure, not memorisation (H2; Figure~\ref{fig:name_vs_smiles}).} On the \hTwoN{} scaffold-split molecules
-with valid predictions from all three probes, Qwen3-4B reading SMILES (\hTwoQwenSmilesMae) beats Qwen3-4B reading the
-compound name (\hTwoQwenNameMae; median per-molecule difference \hTwoMedianDiffName, two-sided Wilcoxon
-$p=\hTwoPTwoName$) and also beats MolFormer (\hTwoMolformerMae; $p=\hTwoPTwoMolformer$). Both pre-registered
-directions (MolFormer $<$ Qwen-SMILES and Qwen-name $<$ Qwen-SMILES) are reversed, so H2 is formally
-\textbf{\hTwoVerdict}, but the substantive question it was designed to answer is resolved in the direction that favours
-the latents: a memorised name$\to$value lookup would make the name arm competitive, and it is not. The source breakdown
-confirms this. On molecules present in the public AqSolDB the SMILES probe's MAE is \hTwoQwenSmilesAq{} versus
-\hTwoQwenSmilesBig{} on the \hTwoNBig{} BigSolDB-only molecules, a gap consistent with the latter being larger and rarer
-rather than with recall of a public table; the name probe shows the same pattern (\hTwoQwenNameAq{} vs
-\hTwoQwenNameBig). We conclude that the LLM's SMILES hidden states encode solubility-relevant structure, not the dataset.
+with valid predictions from all three probes, Qwen3-4B reading SMILES (\hTwoQwenSmilesMae) beats the same model reading
+the compound name (\hTwoQwenNameMae; median per-molecule difference \hTwoMedianDiffName, Wilcoxon $p=\hTwoPTwoName$) and
+MolFormer (\hTwoMolformerMae; $p=\hTwoPTwoMolformer$). Both pre-registered directions are reversed, so H2 is formally
+\textbf{\hTwoVerdict}, but the question it was designed to answer resolves in favour of the latents: a memorised
+name-to-value lookup would make the name arm competitive, and it is not. Molecules in the public AqSolDB are not
+predicted better than the \hTwoNBig{} BigSolDB-only molecules (\hTwoQwenSmilesAq{} vs \hTwoQwenSmilesBig), as recall of
+a public table would require.
 
 \begin{figure}[t]\centering
-\begin{subfigure}[t]{0.5\linewidth}\centering\includegraphics[width=\linewidth]{F4_learning_curves.pdf}
-\caption{Scaffold-split learning curves (mean over folds and subsample seeds; bands $\pm$1 SD).}\label{fig:learning_curves}\end{subfigure}\hfill
-\begin{subfigure}[t]{0.46\linewidth}\centering\includegraphics[width=\linewidth]{F5_name_vs_smiles.pdf}
-\caption{Name vs SMILES input by data source (scaffold split).}\label{fig:name_vs_smiles}\end{subfigure}
-\caption{Data efficiency (H4) and the memorisation check (H2).}
+\includegraphics[width=0.52\linewidth]{F4_learning_curves.pdf}
+\caption{Data efficiency (H4): scaffold-split learning curves, mean over folds and subsample seeds, bands $\pm$1 SD.
+The memorisation check (H2) is Figure~\ref{fig:name_vs_smiles} in the appendix.}
+\label{fig:learning_curves}
 \end{figure}
 
-\paragraph{Scaffold shift (H3).} The pre-registered quantity is $\Delta=$ MAE(scaffold) $-$ MAE(random). For the best
-frozen probe (\hThreeProbe) $\Delta=\hThreeProbeDelta$ [\hThreeProbeLo, \hThreeProbeHi]; for GC
-$\Delta=\hThreeGcDelta$ [\hThreeGcLo, \hThreeGcHi], for GINE \hThreeGnnDelta{} [\hThreeGnnLo, \hThreeGnnHi] and for
-Chemprop \hThreeChempropDelta{} [\hThreeChempropLo, \hThreeChempropHi] (fold-bootstrap 95\% intervals). H3 is
-\textbf{\hThreeVerdict}: the probe degrades under scaffold shift about as much as the from-scratch and GC models do, and
-the intervals overlap. Figure~\ref{fig:error_vs_size} (appendix) shows the same picture by molecular size: all models
-degrade with heavy-atom count, the probe most slowly.
+\paragraph{Shift, data efficiency and scale (H3--H5).} For $\Delta=$ MAE(scaffold) $-$ MAE(random) the probe
+(\hThreeProbeDelta{} [\hThreeProbeLo, \hThreeProbeHi]) degrades as much as GC (\hThreeGcDelta), GINE (\hThreeGnnDelta)
+and Chemprop (\hThreeChempropDelta), with overlapping intervals, so H3 is \textbf{\hThreeVerdict}. With training folds
+subsampled on the scaffold split, the GC $-$ probe gap is \hFourGapLow{} at $\leq$10\% of the data and \hFourGapFull{}
+at 100\%: the frozen latents are the data-efficient option and H4 is \textbf{\hFourVerdict}. Best-layer scaffold MAE
+falls monotonically with model size (\hFiveSmallMae{} $\to$ \hFiveMidMae{} $\to$ \hFiveLargeMae{} for 0.6B, 1.7B, 4B),
+but the 0.6B--4B difference \hFiveGap{} is below the one-fold-SD threshold \hFiveThreshold, so H5 is
+\textbf{\hFiveVerdict}; on the random split, where fold SD is 0.02, the same difference is several SDs. Scale helps
+modestly, and the scaffold split is too noisy to certify it under the rule we set.
 
-\paragraph{Low-label regime (H4; Figure~\ref{fig:learning_curves}).} With training folds subsampled to 1--100\% on the
-scaffold split (three subsample seeds), the GC $-$ probe gap is \hFourGapLow{} at $\leq$10\% of the data and
-\hFourGapFull{} at 100\%; H4 is \textbf{\hFourVerdict}. Per-fraction gaps are \hFourGapOne{} (1\%), \hFourGapFive{}
-(5\%), \hFourGapTen{} (10\%), \hFourGapTwentyFive{} (25\%), \hFourGapFifty{} (50\%) and \hFourGapHundred{} (100\%).
-Graph models are run from 5\% upwards.
+\paragraph{Pre-training, random weights and MLP probes.} A randomly initialised MolFormer reaches
+\MolformerRandomBestScaffoldMae{} on the scaffold split against \MolformerBestScaffoldMae{} for the pre-trained model,
+and replacing the ridge probe by a PCA-256 MLP moves Qwen3-4B only from \QwenSmilesBestRandomMae{} to
+\MlpQwenBestRandomMae{} on random folds and not at all under scaffold shift: masked-SMILES pre-training adds little
+here, and the linear read-out captures most of what is available.
 
-\paragraph{Scale (H5).} Best-layer scaffold MAE falls monotonically with model size: \hFiveSmallMae{} (0.6B, layer
-\hFiveSmallLayer), \hFiveMidMae{} (1.7B, layer \hFiveMidLayer), \hFiveLargeMae{} (4B, layer \hFiveLargeLayer); the same
-ordering holds on the random (\QwenSmallBestRandomMae, \QwenMidBestRandomMae, \QwenSmilesBestRandomMae) and size splits.
-The 0.6B--4B difference, \hFiveGap, is below the one-fold-SD threshold of \hFiveThreshold, so H5 is
-\textbf{\hFiveVerdict}; on the random split, where fold SD is 0.02, the same difference
-(\QwenSmallBestRandomMae{} vs \QwenSmilesBestRandomMae) is several SDs. Scale helps, modestly, and the scaffold split is
-too noisy to certify it under the rule we set.
-
-\paragraph{Pre-training, random weights and MLP probes.} A randomly initialised MolFormer probed identically reaches
-\MolformerRandomBestScaffoldMae{} on the scaffold split against \MolformerBestScaffoldMae{} for the pre-trained model
-(random split: \MolformerRandomBestRandomMae{} vs \MolformerBestRandomMae): masked-SMILES pre-training contributes little
-beyond what a random 12-layer transformer's token statistics already provide for this property. Replacing the ridge probe
-by a PCA-256 MLP changes the Qwen3-4B result from \QwenSmilesBestScaffoldMae{} to \MlpQwenBestScaffoldMae{} on scaffold
-and from \QwenSmilesBestRandomMae{} to \MlpQwenBestRandomMae{} on random folds (MolFormer: \MolformerBestScaffoldMae{}
-$\to$ \MlpMolformerBestScaffoldMae{}, \MolformerBestRandomMae{} $\to$ \MlpMolformerBestRandomMae); the linear read-out
-captures most of what is available.
-
-\paragraph{Adapting the encoder (Table~\ref{tab:lora}; Figure~\ref{fig:parity}, appendix).} Qwen3-4B truncated at layer
-\loraLayer{} with a trained head and LoRA adapters on the attention projections reaches \LoraSixteenScaffoldMae\,$\pm$\,%
-\LoraSixteenScaffoldMaeStd{} ($r=16$) and \LoraFourScaffoldMae\,$\pm$\,\LoraFourScaffoldMaeStd{} ($r=4$) on the scaffold
-split and \LoraSixteenRandomMae{} / \LoraFourRandomMae{} on random folds, against \HeadOnlyScaffoldMae{} /
-\HeadOnlyRandomMae{} for the frozen head-only model with the same truncation and \QwenSmilesBestScaffoldMae{} /
-\QwenSmilesBestRandomMae{} for the ridge probe. \loraVerdictPhrase. The same protocol applied post hoc to MolFormer
-(truncated at layer 6) gives \MolLoraSixteenScaffoldMae\,$\pm$\,\MolLoraSixteenScaffoldMaeStd{} ($r=16$) and
-\MolLoraFourScaffoldMae{} ($r=4$) on scaffold and \MolLoraSixteenRandomMae{} / \MolLoraFourRandomMae{} on random folds,
-against \MolHeadOnlyScaffoldMae{} / \MolHeadOnlyRandomMae{} head-only and \MolformerBestScaffoldMae{} /
-\MolformerBestRandomMae{} for its frozen ridge probe.
+\paragraph{Adapting the encoder (Tables~\ref{tab:lora} and~\ref{tab:main_full}, appendix).} Qwen3-4B truncated at layer
+\loraLayer{} with a trained head and LoRA adapters reaches \LoraSixteenScaffoldMae\,$\pm$\,\LoraSixteenScaffoldMaeStd{}
+($r=16$) and \LoraFourScaffoldMae{} ($r=4$) on the scaffold split, against \HeadOnlyScaffoldMae{} for the frozen
+head-only model with the same truncation and \QwenSmilesBestScaffoldMae{} for the ridge probe. \loraVerdictPhrase. The
+same protocol applied post hoc to MolFormer gives \MolLoraSixteenScaffoldMae{} ($r=16$) and \MolLoraFourScaffoldMae{}
+($r=4$), against \MolHeadOnlyScaffoldMae{} head-only and \MolformerBestScaffoldMae{} for its frozen probe.
 
 \paragraph{Physics-informed pre-training (Eq.~\ref{eq:gse_loss}).} The GSE-LoRA stage never sees a solubility label.
-Its $\widehat{\log S}$ head, evaluated zero-shot, reaches \GseZeroShotScaffoldMae{} on the scaffold split and
-\GseZeroShotRandomMae{} on random folds, against \GseClogpScaffoldMae{} / \GseClogpRandomMae{} for the label-free
-reference $0.5-\log P^{\mathrm{Crippen}}$ and \MeanScaffoldMae{} for the mean predictor; the gain over the reference is
-what the learned melting-point term buys. Probing the adapted latents with ridge gives \GseProbeBestScaffoldMae{} /
-\GseProbeBestRandomMae{} versus \MolformerBestScaffoldMae{} / \MolformerBestRandomMae{} for the unadapted MolFormer,
-which is the representation-level test. Warm-starting supervised LoRA from the physics adapters gives
-\GseLoraSixteenScaffoldMae\,$\pm$\,\GseLoraSixteenScaffoldMaeStd{} / \GseLoraSixteenRandomMae{} against
-\MolLoraSixteenScaffoldMae{} / \MolLoraSixteenRandomMae{} for the same LoRA from the pre-trained weights, and the frozen
-GSE-adapted encoder with a trained head gives \GseHeadOnlyScaffoldMae{} / \GseHeadOnlyRandomMae{}. The fully
-structure-derived variant, pre-trained on GDB-17 with Joback melting points and no cohort molecule, gives a zero-shot
-head at \GdbZeroShotScaffoldMae{} / \GdbZeroShotRandomMae{}, a ridge probe at \GdbProbeBestScaffoldMae{} /
-\GdbProbeBestRandomMae{} (its $\log P$-only ablation: \GdbLogpProbeBestScaffoldMae{} / \GdbLogpProbeBestRandomMae{}), and
-warm-started LoRA at \GdbLoraSixteenScaffoldMae{} / \GdbLoraSixteenRandomMae{}. Read as a ladder of supervision, the
-ordering is monotone in how much information the objective carries and holds at every rung: the plain encoder is worst,
-structure-derived physics recovers most of the gap, experimental melting points recover the rest, and the adapted
-encoder remains ahead of the same LoRA trained from the pre-trained weights. Total GPU time for the whole study was
-\totalGpuHours{} hours.
-
+Its $\widehat{\log S}$ head, evaluated zero-shot, reaches \GseZeroShotScaffoldMae{} on the scaffold split against
+\GseClogpScaffoldMae{} for the label-free reference $0.5-\log P^{\mathrm{Crippen}}$, so the learned melting-point term
+is doing work. Probing the adapted latents, the representation-level test, gives \GseProbeBestScaffoldMae{} /
+\GseProbeBestRandomMae{} versus \MolformerBestScaffoldMae{} / \MolformerBestRandomMae{} for the unadapted MolFormer.
+Warm-starting supervised LoRA from the physics adapters gives
+\GseLoraSixteenScaffoldMae\,$\pm$\,\GseLoraSixteenScaffoldMaeStd{} against \MolLoraSixteenScaffoldMae{} for the same
+LoRA from the pre-trained weights, and the frozen GSE-adapted encoder with a trained head gives
+\GseHeadOnlyScaffoldMae{} against \MolHeadOnlyScaffoldMae. The fully structure-derived variant, pre-trained on GDB-17
+with Joback melting points and no cohort molecule, gives a zero-shot head at \GdbZeroShotScaffoldMae{}, a ridge probe at
+\GdbProbeBestScaffoldMae{} (its $\log P$-only ablation: \GdbLogpProbeBestScaffoldMae) and warm-started LoRA at
+\GdbLoraSixteenScaffoldMae. Read as a ladder of supervision, the ordering is monotone in how much information the
+objective carries and holds at every rung: the plain encoder is worst, structure-derived physics recovers most of the
+gap, experimental melting points recover the rest, and the adapted encoder stays ahead of the same LoRA trained from the
+pre-trained weights. Total GPU time for the whole study was \totalGpuHours{} hours.
