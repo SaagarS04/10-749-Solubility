@@ -132,3 +132,5 @@
 {"model": "learning_curve_probe_molformer_smiles", "split": "scaffold", "seconds": 21.72, "device": "cuda", "timestamp": "2026-11-10T10:49:11"}
 {"model": "learning_curve_gnn", "split": "scaffold", "seconds": 5.98, "device": "cuda", "timestamp": "2026-11-10T10:49:17"}
 {"model": "learning_curve_chemprop", "split": "scaffold", "seconds": 0.02, "device": "cuda", "timestamp": "2026-11-10T10:49:17"}
+{"model": "lora_r16", "split": "random", "seconds": 7794.3, "device": "cuda", "timestamp": "2026-11-10T12:06:56", "version": "v22", "n_runs": 5, "peak_gpu_gb": 4.5, "trainable_params": 4588033, "encoder": "qwen3-4b_smiles"}
+{"model": "headonly", "split": "random", "seconds": 14450.4, "device": "cuda", "timestamp": "2026-11-10T16:08:06", "version": "v22", "n_runs": 5, "peak_gpu_gb": 4.33, "trainable_params": 655873, "encoder": "qwen3-4b_smiles"}

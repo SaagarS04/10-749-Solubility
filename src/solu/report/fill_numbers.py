@@ -67,7 +67,18 @@ def lora_phrase(main: dict) -> str:
         vs_probe = f"and {probe - best:.2f} below the frozen ridge probe, within one fold SD"
     else:
         vs_probe = f"but {best - probe:.2f} above the frozen ridge probe, so adapting the encoder did not beat the linear read-out"
-    return f"The better rank ({rank}) is {vs_head} {vs_probe}"
+    phrase = f"The better rank ({rank}) is {vs_head} {vs_probe}"
+    try:
+        r_probe = main["probe_qwen3-4b_smiles_best"]["random"]["mae_mean"]
+        r_head = main["headonly"]["random"]["mae_mean"]
+        r_best = main[best_name]["random"]["mae_mean"]
+        r_sd = main["probe_qwen3-4b_smiles_best"]["random"]["mae_std"]
+    except KeyError:
+        return phrase
+    if r_best < min(r_head, r_probe) - r_sd:
+        phrase += (f"; the random split, whose fold SD is {r_sd:.2f}, separates them "
+                   f"({r_best:.2f} against {r_head:.2f} head-only and {r_probe:.2f} probe)")
+    return phrase
 
 
 def main():

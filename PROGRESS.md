@@ -1,7 +1,37 @@
 # PROGRESS.md — 10-749 frontier-model latents for aqueous solubility
 
 Agent log. Newest material at the top of each section. Spec: `AGENT_PLAN.MD`.
-Status (2026-11-10 07:10): **The GSE ablation overturned a claim: most of the physics gain is the cheap logP auxiliary task, not the equation, which pays off only with measured melting points. Abstract, intro, results, discussion and slides corrected; report back to 8 body pages; 68 tests pass.** GPU work continues in two streams after the 05:53 driver reset: Qwen head-only scaffold folds 2-4 close the last body-text gap, everything after that fills appendix cells and the learning-curve figure.
+Status (2026-11-10 16:20): **Stream A is done and every provisional cell in the report is filled. The LoRA matrix is complete on both splits, and the random split changes the LoRA reading: adapters do beat the frozen read-out where the folds can resolve it. Report at 8 body pages, 69 tests pass.** Only the GDB-17 probe chain is still running; it touches appendix physics rows, not the body.
+
+### Stream A lands: the LoRA matrix closes on both splits (2026-11-10 16:20)
+
+`STREAM_A done 16:08`, exit 0. The last nine folds landed: Qwen `lora_r4` random, `lora_r16`
+random and `headonly` random, five folds each. Full chain re-run — aggregate, fill_numbers,
+make_tables, figures, build. Verdicts unchanged (H1-H3, H5 false; H4 true).
+
+**The three provisional appendix cells are now real numbers**, so no `--` remains in the Qwen
+adapted rows of T2/T3: Qwen head-only random 0.76 +/- 0.04, `lora_r16` random 0.68 +/- 0.01, and
+`\totalGpuHours` 45.9 -> 52.1.
+
+**One finding changed, and it argues against the scaffold-only reading.** On the scaffold split
+LoRA r=16 (0.84) sits 0.05 ahead of the head-only control and 0.06 under the probe, inside a fold
+SD of 0.11 — hence the old "adapting buys little". The random split, fold SD 0.02, separates the
+same three arms cleanly: 0.68 LoRA against 0.76 head-only and 0.75 probe. That is the same
+pattern as H5 — a real effect drowned by the two single-group scaffold folds — so I extended
+`lora_phrase()` in `fill_numbers.py` to generate the random-split clause rather than let the body
+quote only the noisy split. Still generated, no typed numbers.
+
+Also fixed by completion rather than by hand: the random-split **matched** N was 1,610 (one fold),
+because the incomplete head-only arm dragged the all-model intersection down to the folds it had.
+It is now 8,050, which is the GC-coverage limit as intended. The body quotes only the scaffold
+matched N (7,673), so no body text was affected.
+
+Cost: two lines of Discussion spilled to page 9 after the new clause. Recovered by compressing
+three phrases that restate Results/Methods (the laptop-CPU aside, "far worse than the SMILES arm",
+the equal-variance caveat already in Data). Back to 8, "page limit OK".
+
+Note: `pytest -q` from the repo root sweeps `external/` and fails collection. The project command
+is `pytest tests/ -q` (make.py target `test`) — 69 pass.
 
 ### Stream B complete, learning curves closed (2026-11-10 10:42)
 

@@ -9,9 +9,9 @@ probe_ridge_molformer-random_smiles,all,46.98,cuda,2026-11-09T14:21:49,,,,,13.0,
 probe_ridge_molformer_smiles,all,46.16,cuda,2026-11-09T14:22:47,,,,,13.0,,,0.012822222222222221
 probe_ridge_qwen3-0.6b_smiles,all,164.39,cuda,2026-11-09T14:25:42,,,,,29.0,,,0.045663888888888886
 probe_ridge_qwen3-1.7b_smiles,all,627.55,cuda,2026-11-09T14:36:27,,,,,29.0,,,0.17431944444444444
+mean,size,0.0,cpu,2026-11-09T14:58:45,v22,,,,,,,0.0
 mean,random,0.16,cpu,2026-11-09T14:58:45,v22,,,,,,,0.0
 mean,scaffold,0.03,cpu,2026-11-09T14:58:45,v22,,,,,,,0.0
-mean,size,0.0,cpu,2026-11-09T14:58:45,v22,,,,,,,0.0
 esol,random,0.34,cpu,2026-11-09T14:58:54,v22,,,,,,,0.0
 esol,scaffold,0.09,cpu,2026-11-09T14:58:54,v22,,,,,,,0.0
 esol,size,0.02,cpu,2026-11-09T14:58:54,v22,,,,,,,0.0
@@ -57,10 +57,10 @@ lora_r16_molformer_gse,scaffold,4977.0,cuda,2026-11-10T06:35:16,v22,5.0,0.85,,,1
 headonly_molformer_gse,scaffold,4409.8,cuda,2026-11-10T06:35:16,v22,5.0,0.84,,,197121.0,molformer_smiles,1.2249444444444444
 lora_r16_molformer_gse,random,5574.9,cuda,2026-11-10T06:35:16,v22,5.0,0.75,,,197121.0,molformer_smiles,1.5485833333333332
 headonly_molformer_gse,random,12081.5,cuda,2026-11-10T06:55:55,v22,5.0,0.74,,,197121.0,molformer_smiles,3.3559722222222224
-headonly_molformer,scaffold,3380.4,cuda,2026-11-10T06:56:45,v22,5.0,0.84,,,786945.0,molformer_smiles,0.9390000000000001
-lora_r4_molformer,random,10708.8,cuda,2026-11-10T06:56:45,v22,5.0,0.74,,,786945.0,molformer_smiles,2.9746666666666663
 lora_r4_molformer,scaffold,3965.2,cuda,2026-11-10T06:56:45,v22,5.0,0.84,,,786945.0,molformer_smiles,1.1014444444444444
 lora_r16_molformer,scaffold,5688.5,cuda,2026-11-10T06:56:45,v22,5.0,0.85,,,786945.0,molformer_smiles,1.580138888888889
+headonly_molformer,scaffold,3380.4,cuda,2026-11-10T06:56:45,v22,5.0,0.84,,,786945.0,molformer_smiles,0.9390000000000001
+lora_r4_molformer,random,10708.8,cuda,2026-11-10T06:56:45,v22,5.0,0.74,,,786945.0,molformer_smiles,2.9746666666666663
 lora_r16_molformer,random,6094.6,cuda,2026-11-10T07:28:47,v22,5.0,0.75,,,786945.0,molformer_smiles,1.6929444444444446
 headonly,scaffold,8746.3,cuda,2026-11-10T07:37:42,v22,5.0,4.35,,,655873.0,qwen3-4b_smiles,2.4295277777777775
 headonly_molformer,random,2428.9,cuda,2026-11-10T08:09:22,v22,5.0,0.74,,,197121.0,molformer_smiles,0.6746944444444445
@@ -75,3 +75,5 @@ learning_curve_probe_qwen3-4b_smiles,scaffold,96.23,cuda,2026-11-10T10:48:50,,,,
 learning_curve_probe_molformer_smiles,scaffold,21.72,cuda,2026-11-10T10:49:11,,,,,,,,0.006033333333333333
 learning_curve_gnn,scaffold,5.98,cuda,2026-11-10T10:49:17,,,,,,,,0.0016611111111111113
 learning_curve_chemprop,scaffold,0.02,cuda,2026-11-10T10:49:17,,,,,,,,5.555555555555556e-06
+lora_r16,random,7794.3,cuda,2026-11-10T12:06:56,v22,5.0,4.5,,,4588033.0,qwen3-4b_smiles,2.1650833333333335
+headonly,random,14450.4,cuda,2026-11-10T16:08:06,v22,5.0,4.33,,,655873.0,qwen3-4b_smiles,4.014

@@ -393,3 +393,139 @@ LORA_R exit=1
     epoch 5: val MAE 0.7983 (744s, peak 4.5 GB)
     epoch 6: val MAE 0.7067 (891s, peak 4.5 GB)
     epoch 7: val MAE 0.7038 (1031s, peak 4.5 GB)
+    epoch 8: val MAE 0.8036 (1146s, peak 4.5 GB)
+    epoch 9: val MAE 0.7109 (1261s, peak 4.5 GB)
+    epoch 10: val MAE 0.7119 (1376s, peak 4.5 GB)
+[lora_r16] random fold 1: val 0.704 test 0.646 (11 ep, 1385.2s, 4.5 GB)
+[lora_r16] random fold 2
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 7504.10it/s]
+    epoch 0: val MAE 1.0229 (115s, peak 4.5 GB)
+    epoch 1: val MAE 0.9482 (230s, peak 4.5 GB)
+    epoch 2: val MAE 0.8374 (344s, peak 4.5 GB)
+    epoch 3: val MAE 0.7827 (459s, peak 4.5 GB)
+    epoch 4: val MAE 0.7541 (574s, peak 4.5 GB)
+    epoch 5: val MAE 0.7274 (689s, peak 4.5 GB)
+    epoch 6: val MAE 0.7125 (804s, peak 4.5 GB)
+    epoch 7: val MAE 0.6923 (919s, peak 4.5 GB)
+    epoch 8: val MAE 0.6967 (1033s, peak 4.5 GB)
+    epoch 9: val MAE 0.7147 (1148s, peak 4.5 GB)
+    epoch 10: val MAE 0.7413 (1263s, peak 4.5 GB)
+[lora_r16] random fold 2: val 0.692 test 0.682 (11 ep, 1272.4s, 4.5 GB)
+[lora_r16] random fold 3
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 12592.56it/s]
+    epoch 0: val MAE 0.9582 (115s, peak 4.5 GB)
+    epoch 1: val MAE 0.8994 (230s, peak 4.5 GB)
+    epoch 2: val MAE 0.7733 (345s, peak 4.5 GB)
+    epoch 3: val MAE 0.7296 (461s, peak 4.5 GB)
+    epoch 4: val MAE 0.7276 (576s, peak 4.5 GB)
+    epoch 5: val MAE 0.7436 (691s, peak 4.5 GB)
+    epoch 6: val MAE 0.6688 (807s, peak 4.5 GB)
+    epoch 7: val MAE 0.7321 (922s, peak 4.5 GB)
+    epoch 8: val MAE 0.6984 (1037s, peak 4.5 GB)
+    epoch 9: val MAE 0.6696 (1153s, peak 4.5 GB)
+[lora_r16] random fold 3: val 0.669 test 0.684 (10 ep, 1162.1s, 4.5 GB)
+[lora_r16] random fold 4
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 13518.62it/s]
+    epoch 0: val MAE 1.3628 (116s, peak 4.5 GB)
+    epoch 1: val MAE 0.9345 (231s, peak 4.5 GB)
+    epoch 2: val MAE 0.8450 (346s, peak 4.5 GB)
+    epoch 3: val MAE 0.7826 (461s, peak 4.5 GB)
+    epoch 4: val MAE 0.8015 (576s, peak 4.5 GB)
+    epoch 5: val MAE 0.7519 (690s, peak 4.5 GB)
+    epoch 6: val MAE 0.7514 (805s, peak 4.5 GB)
+    epoch 7: val MAE 0.7221 (920s, peak 4.5 GB)
+    epoch 8: val MAE 0.7308 (1035s, peak 4.5 GB)
+    epoch 9: val MAE 0.7207 (1150s, peak 4.5 GB)
+    epoch 10: val MAE 0.6982 (1265s, peak 4.5 GB)
+    epoch 11: val MAE 0.7027 (1380s, peak 4.5 GB)
+    epoch 12: val MAE 0.7071 (1529s, peak 4.5 GB)
+    epoch 13: val MAE 0.6999 (1758s, peak 4.5 GB)
+[lora_r16] random fold 4: val 0.698 test 0.682 (14 ep, 1777.4s, 4.5 GB)
+[headonly] random fold 0
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 13044.52it/s]
+    epoch 0: val MAE 1.0565 (203s, peak 4.3 GB)
+    epoch 1: val MAE 0.8823 (406s, peak 4.3 GB)
+    epoch 2: val MAE 0.8324 (608s, peak 4.3 GB)
+    epoch 3: val MAE 0.8899 (811s, peak 4.3 GB)
+    epoch 4: val MAE 0.8179 (1013s, peak 4.3 GB)
+    epoch 5: val MAE 0.8196 (1215s, peak 4.3 GB)
+    epoch 6: val MAE 0.8713 (1418s, peak 4.3 GB)
+    epoch 7: val MAE 0.7729 (1620s, peak 4.3 GB)
+    epoch 8: val MAE 0.7334 (1821s, peak 4.3 GB)
+    epoch 9: val MAE 0.7561 (2023s, peak 4.3 GB)
+    epoch 10: val MAE 0.7381 (2226s, peak 4.3 GB)
+    epoch 11: val MAE 0.7266 (2429s, peak 4.3 GB)
+    epoch 12: val MAE 0.7147 (2632s, peak 4.3 GB)
+    epoch 13: val MAE 0.7453 (2834s, peak 4.3 GB)
+    epoch 14: val MAE 0.7375 (3037s, peak 4.3 GB)
+    epoch 15: val MAE 0.6992 (3239s, peak 4.3 GB)
+    epoch 16: val MAE 0.6916 (3440s, peak 4.3 GB)
+    epoch 17: val MAE 0.6885 (3642s, peak 4.3 GB)
+    epoch 18: val MAE 0.6875 (3844s, peak 4.3 GB)
+    epoch 19: val MAE 0.6875 (4046s, peak 4.3 GB)
+[headonly] random fold 0: val 0.687 test 0.717 (20 ep, 4064.3s, 4.33 GB)
+[headonly] random fold 1
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 13046.25it/s]
+    epoch 0: val MAE 1.0226 (202s, peak 4.3 GB)
+    epoch 1: val MAE 0.9636 (404s, peak 4.3 GB)
+    epoch 2: val MAE 0.8822 (606s, peak 4.3 GB)
+    epoch 3: val MAE 0.9891 (808s, peak 4.3 GB)
+    epoch 4: val MAE 0.9579 (1010s, peak 4.3 GB)
+    epoch 5: val MAE 0.8654 (1212s, peak 4.3 GB)
+    epoch 6: val MAE 0.9004 (1413s, peak 4.3 GB)
+    epoch 7: val MAE 0.9607 (1615s, peak 4.3 GB)
+    epoch 8: val MAE 0.8071 (1817s, peak 4.3 GB)
+    epoch 9: val MAE 0.7950 (2019s, peak 4.3 GB)
+    epoch 10: val MAE 0.7961 (2222s, peak 4.3 GB)
+    epoch 11: val MAE 0.8163 (2425s, peak 4.3 GB)
+    epoch 12: val MAE 0.8023 (2627s, peak 4.3 GB)
+[headonly] random fold 1: val 0.795 test 0.767 (13 ep, 2644.1s, 4.32 GB)
+[headonly] random fold 2
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 13135.67it/s]
+    epoch 0: val MAE 0.9814 (202s, peak 4.3 GB)
+    epoch 1: val MAE 0.9309 (404s, peak 4.3 GB)
+    epoch 2: val MAE 1.0997 (605s, peak 4.3 GB)
+    epoch 3: val MAE 0.8909 (809s, peak 4.3 GB)
+    epoch 4: val MAE 0.8946 (1012s, peak 4.3 GB)
+    epoch 5: val MAE 0.8674 (1214s, peak 4.3 GB)
+    epoch 6: val MAE 0.9186 (1416s, peak 4.3 GB)
+    epoch 7: val MAE 0.8209 (1618s, peak 4.3 GB)
+    epoch 8: val MAE 0.9232 (1820s, peak 4.3 GB)
+    epoch 9: val MAE 0.8039 (2021s, peak 4.3 GB)
+    epoch 10: val MAE 0.8265 (2223s, peak 4.3 GB)
+    epoch 11: val MAE 0.9223 (2426s, peak 4.3 GB)
+    epoch 12: val MAE 0.7916 (2630s, peak 4.3 GB)
+    epoch 13: val MAE 0.7751 (2831s, peak 4.3 GB)
+    epoch 14: val MAE 0.7696 (3034s, peak 4.3 GB)
+    epoch 15: val MAE 0.7627 (3237s, peak 4.3 GB)
+    epoch 16: val MAE 0.7460 (3440s, peak 4.3 GB)
+    epoch 17: val MAE 0.7423 (3642s, peak 4.3 GB)
+    epoch 18: val MAE 0.7406 (3845s, peak 4.3 GB)
+    epoch 19: val MAE 0.7399 (4048s, peak 4.3 GB)
+[headonly] random fold 2: val 0.740 test 0.713 (20 ep, 4064.7s, 4.33 GB)
+[headonly] random fold 3
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 10940.49it/s]
+    epoch 0: val MAE 1.3180 (202s, peak 4.3 GB)
+    epoch 1: val MAE 1.0385 (405s, peak 4.3 GB)
+    epoch 2: val MAE 1.0742 (607s, peak 4.3 GB)
+    epoch 3: val MAE 0.8692 (809s, peak 4.3 GB)
+    epoch 4: val MAE 1.3968 (1013s, peak 4.3 GB)
+    epoch 5: val MAE 0.8526 (1216s, peak 4.3 GB)
+    epoch 6: val MAE 0.8970 (1417s, peak 4.3 GB)
+    epoch 7: val MAE 0.8651 (1620s, peak 4.3 GB)
+    epoch 8: val MAE 0.7886 (1822s, peak 4.3 GB)
+    epoch 9: val MAE 0.7961 (2024s, peak 4.3 GB)
+    epoch 10: val MAE 0.8019 (2226s, peak 4.3 GB)
+    epoch 11: val MAE 0.7963 (2428s, peak 4.3 GB)
+[headonly] random fold 3: val 0.789 test 0.784 (12 ep, 2445.7s, 4.33 GB)
+[headonly] random fold 4
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 13480.41it/s]
+    epoch 0: val MAE 1.6584 (201s, peak 4.3 GB)
+    epoch 1: val MAE 1.0158 (404s, peak 4.3 GB)
+    epoch 2: val MAE 0.9243 (607s, peak 4.3 GB)
+    epoch 3: val MAE 0.9649 (810s, peak 4.3 GB)
+    epoch 4: val MAE 0.9872 (1012s, peak 4.3 GB)
+    epoch 5: val MAE 0.9480 (1214s, peak 4.3 GB)
+[headonly] random fold 4: val 0.924 test 0.811 (6 ep, 1231.6s, 4.33 GB)
+STREAM_A_QWEN attempt=1 exit=0
+STREAM_A done 2026-11-10 16:08:07
