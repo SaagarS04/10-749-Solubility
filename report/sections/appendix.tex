@@ -53,6 +53,17 @@ the public AqSolDB are not predicted better than those that do not.}
 \end{figure}
 
 \begin{figure}[h]\centering
+\includegraphics[width=\linewidth]{F9_physics_ablation.pdf}
+\caption{The physics arms against the $\lambda_M=\lambda_G=0$ ablation (dashed), frozen ridge probes at each adapted
+encoder's best layer; bars are $\pm1$ fold SD. The $\log P$ auxiliary task alone covers most of the distance from the
+unadapted encoder, and adding the GSE residual on \emph{Joback} melting points does not improve on it: the ablation is
+ahead under shift (\ablGdbVsLogpScaffoldDelta{} log units for the GSE arm, two-sided $p=\ablGdbVsLogpScaffoldP$, paired
+over \ablGdbVsLogpScaffoldN{} molecules). With \emph{measured} melting points the identity does pay
+(\ablBradleyVsLogpScaffoldDelta{} log units, $p=\ablBradleyVsLogpScaffoldP$).}
+\label{fig:physics_ablation}
+\end{figure}
+
+\begin{figure}[h]\centering
 \includegraphics[width=0.7\linewidth]{F6_parity.pdf}
 \caption{Predicted vs measured $\log S$ on the scaffold split (hexbin, all test folds pooled) for the GC model, the Qwen3-4B
 probe, Qwen3-4B LoRA $r=16$ and MolFormer LoRA $r=16$; the diagonal is identity and the band is $\pm1$ log unit.}

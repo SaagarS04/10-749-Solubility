@@ -25,13 +25,19 @@ colors:
   mlp_molformer-gse_smiles_best: "#6250d6"
   lora_r16_molformer_gse: "#6250d6"
   headonly_molformer_gse: "#6250d6"
-  gse_gdb_zeroshot: "#008300"              # GDB-17 structure-only GSE family: green
-  probe_molformer-gdb_smiles_best: "#008300"
-  mlp_molformer-gdb_smiles_best: "#008300"
-  lora_r16_molformer_gdb: "#008300"
-  headonly_molformer_gdb: "#008300"
-  probe_molformer-gdblogp_smiles_best: "#eda100"   # ablation: yellow
-  mlp_molformer-gdblogp_smiles_best: "#eda100"
+  gse_gdb_zeroshot: "#eda100"              # GDB-17 structure-only GSE family: yellow
+  probe_molformer-gdb_smiles_best: "#eda100"
+  mlp_molformer-gdb_smiles_best: "#eda100"
+  lora_r16_molformer_gdb: "#eda100"
+  headonly_molformer_gdb: "#eda100"
+  probe_molformer-gdblogp_smiles_best: "#1baf7a"   # ablation: aqua. The four-arm set
+  mlp_molformer-gdblogp_smiles_best: "#1baf7a"     # (orange, aqua, yellow, violet) passes
+                                                   # validate_palette.py in light mode; the
+                                                   # ablation-vs-Joback pair, the one the
+                                                   # reader must compare, separates at dE 22.9
+                                                   # normal / 9.1 CVD. Physics arms reuse
+                                                   # baseline hues, which only ever share a
+                                                   # figure with label-identified rows.
   noise_floor: "#898781"                  # muted ink, dashed
   reference_line: "#52514e"               # secondary ink, dashed, direct-labelled
 ink:

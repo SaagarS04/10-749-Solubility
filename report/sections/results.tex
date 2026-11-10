@@ -75,7 +75,8 @@ head-only model with the same truncation and \QwenSmilesBestScaffoldMae{} for th
 same protocol applied post hoc to MolFormer gives \MolLoraSixteenScaffoldMae{} ($r=16$) and \MolLoraFourScaffoldMae{}
 ($r=4$), against \MolHeadOnlyScaffoldMae{} head-only and \MolformerBestScaffoldMae{} for its frozen probe.
 
-\paragraph{Physics-informed pre-training (Eq.~\ref{eq:gse_loss}).} The GSE-LoRA stage never sees a solubility label.
+\paragraph{Physics-informed pre-training (Eq.~\ref{eq:gse_loss}, Fig.~\ref{fig:physics_ablation}).} The GSE-LoRA stage
+never sees a solubility label.
 Its $\widehat{\log S}$ head, evaluated zero-shot, reaches \GseZeroShotScaffoldMae{} on the scaffold split against
 \GseClogpScaffoldMae{} for the label-free reference $0.5-\log P^{\mathrm{Crippen}}$, so the learned melting-point term
 is doing work. Probing the adapted latents, the representation-level test, gives \GseProbeBestScaffoldMae{} /
@@ -91,8 +92,8 @@ budget already reaches \ablLogpOnlyScaffoldMae{} (scaffold) and \ablLogpOnlyRand
 \ablPlainScaffoldMae{} and \ablPlainRandomMae{} unadapted, a paired improvement of \ablLogpVsPlainScaffoldDelta{} log
 units over \ablLogpVsPlainScaffoldN{} molecules ($p=\ablLogpVsPlainScaffoldP$). Adding the melting-point head and the
 residual on top of \emph{Joback} estimates does not improve on that ablation and is slightly behind it
-(\ablGdbGseScaffoldMae, paired \ablGdbVsLogpScaffoldDelta{} log units, $p=\ablGdbVsLogpScaffoldP$; same direction on the
-random split). The identity pays only with \emph{experimental} melting points: the Bradley variant beats the ablation by
+(\ablGdbGseScaffoldMae, paired \ablGdbVsLogpScaffoldDelta{} log units, two-sided $p=\ablGdbVsLogpScaffoldP$; same
+direction on the random split). The identity pays only with \emph{experimental} melting points: the Bradley variant beats the ablation by
 \ablBradleyVsLogpScaffoldDelta{} log units under shift ($p=\ablBradleyVsLogpScaffoldP$) and
 \ablBradleyVsLogpRandomDelta{} on random folds ($p=\ablBradleyVsLogpRandomP$). Most of what the physics stage buys is
 therefore the cheap auxiliary property rather than the equation. Total GPU time for the whole study was

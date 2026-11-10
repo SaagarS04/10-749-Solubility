@@ -156,7 +156,7 @@ def f2():
 def f3():
     table = pd.read_csv(RESULTS / "h3_delta.csv")
     keep = [m for m in ("probe_qwen3-4b_smiles_best", "probe_qwen3-4b_name_best", "probe_molformer_smiles_best", "probe_molformer-random_smiles_best",
-                        "gc_expanded", "gc_element", "chemprop", "gnn", "ecfp_ridge", "esol_refit", "esol_frozen", "lora_r4", "lora_r16", "headonly", "lora_r16_molformer", "mean") if m in set(table["model"])]
+                        "probe_molformer-gse_smiles_best", "gc_expanded", "gc_element", "chemprop", "gnn", "ecfp_ridge", "esol_refit", "esol_frozen", "lora_r4", "lora_r16", "headonly", "lora_r16_molformer", "mean") if m in set(table["model"])]
     table = table[table["model"].isin(keep)].sort_values("delta")
     fig, ax = plt.subplots(figsize=(W, 0.28 * len(table) + 0.8))
     y = np.arange(len(table))
@@ -299,7 +299,46 @@ def f8():
     save(fig, "F8_selectivity")
 
 
-FIGS = dict(F1=f1, F2=f2, F3=f3, F4=f4, F5=f5, F6=f6, F7=f7, F8=f8)
+# ----------------------------------------------------------------------------- F9 physics ablation
+def f9():
+    """The four physics arms. Does the GSE residual buy anything beyond the logP term inside it?
+
+    Arms are identified by their row label, so colour is secondary; the dashed line is the
+    lambda_M = lambda_G = 0 ablation, which is the reference every other arm is judged against.
+    """
+    table = pd.read_csv(RESULTS / "physics_ablation.csv")
+    order = ["plain", "logp_only", "gdb_gse", "bradley_gse"]
+    key = {"plain": "probe_molformer_smiles_best", "logp_only": "probe_molformer-gdblogp_smiles_best",
+           "gdb_gse": "probe_molformer-gdb_smiles_best", "bradley_gse": "probe_molformer-gse_smiles_best"}
+    name = {"plain": "MolFormer, unadapted", "logp_only": "+ logP auxiliary only (ablation)",
+            "gdb_gse": "+ GSE, Joback melting points", "bradley_gse": "+ GSE, measured melting points"}
+    fig, axes = plt.subplots(1, 2, figsize=(W, 1.75), sharey=True)
+    for panel, (ax, split) in enumerate(zip(axes, ("scaffold", "random"))):
+        sub = table[table["split"] == split].set_index("arm")
+        if sub.empty:
+            continue
+        ax.axvline(sub.loc["logp_only", "mae_mean"], color=COL["reference_line"], linestyle=(0, (4, 3)),
+                   linewidth=0.9, zorder=1)
+        for i, arm in enumerate(order):
+            if arm not in sub.index:
+                continue
+            row, color = sub.loc[arm], COL[key[arm]]
+            ax.errorbar(row["mae_mean"], i, xerr=row["fold_std"], color=color, ecolor=color, elinewidth=1.0,
+                        capsize=2, marker="o", markersize=LAY["marker_size"] + 1, markeredgecolor="white",
+                        markeredgewidth=0.8, zorder=3)
+            ax.annotate(f"{row['mae_mean']:.3f}", (row["mae_mean"], i), textcoords="offset points",
+                        xytext=(0, -11), ha="center", fontsize=LAY["font_size"] - 2, color=INK["secondary"],
+                        bbox=dict(facecolor=INK["surface"], edgecolor="none", pad=0.8), zorder=4)
+        ax.set_yticks(range(len(order)))
+        ax.set_yticklabels([name[a] for a in order])
+        ax.set_ylim(len(order) - 0.4, -0.75)
+        ax.grid(axis="y", visible=False)
+        ax.set_xlabel(f"{split}-split test MAE (log10 mol/L)")
+        ax.text(0.02, 0.98, "(a)" if panel == 0 else "(b)", transform=ax.transAxes, va="top", fontweight="bold")
+    save(fig, "F9_physics_ablation")
+
+
+FIGS = dict(F1=f1, F2=f2, F3=f3, F4=f4, F5=f5, F6=f6, F7=f7, F8=f8, F9=f9)
 
 
 def main():

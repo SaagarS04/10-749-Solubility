@@ -60,7 +60,7 @@ points from the Bradley open dataset~\citep{bradley2014mp}, from which every mol
 InChIKey; the third is a PINN-style residual~\citep{raissi2019pinn,rittig2024gibbsduhem} enforcing the GSE between the
 model's own predictions at \emph{collocation molecules}. No experimental solubility value enters
 Eq.~\ref{eq:gse_loss}. Because the residual relates heads of the same latent, it is physics-informed
-pseudo-supervision rather than a differential constraint. Three variants give a ladder of supervision: structure only
+pseudo-supervision rather than a differential constraint. Three variants isolate what the equation contributes: structure only
 (Joback melting points~\citep{joback1987gc} on 200{,}000 GDB-17 molecules~\citep{ruddigkeit2012gdb17}, no cohort
 molecule), experimental melting points (Bradley), and a $\log P$-only ablation ($\lambda_M=\lambda_G=0$) that isolates
 what the equation contributes. We evaluate the $\widehat{\log S}$ head zero-shot, probes on the adapted latents, and
