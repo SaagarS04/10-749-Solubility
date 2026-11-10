@@ -82,8 +82,9 @@ limitations, takeaway). Each member also answers questions on their own slides.
   General Solubility Equation, logS = 0.5 − 0.01 (T_m − 25) − logP, has no fitted parameters.
 - Three heads on MolFormer's pooled latent (logP, T_m, logS) + LoRA; loss = Crippen-logP regression + melting-point
   regression + a PINN-style residual that forces the three heads to satisfy the equation. No solubility value is used.
-- Three variants = a ladder of supervision: structure-only (Joback T_m on 200k GDB-17 molecules, no experimental data
-  at all) → experimental melting points (Bradley, cohort molecules removed by InChIKey) → supervised LoRA.
+- Four arms: a logP-only ablation (λ_M = λ_G = 0, dropping the melting-point head and the residual) → structure-only
+  (Joback T_m on 200k GDB-17 molecules, no experimental data at all) → experimental melting points (Bradley, cohort
+  molecules removed by InChIKey) → supervised LoRA warm-started from the adapters.
 - Notes: this is our own addition, not in the midway plan; the honest framing is "physics-informed pseudo-supervision",
   since the residual ties heads of the same latent rather than a differential operator.
 
@@ -94,8 +95,14 @@ limitations, takeaway). Each member also answers questions on their own slides.
   helps the adapted model too, not just the frozen read-out.
 - The GSE logS head zero-shot (never sees a label) is 1.11, against 1.48 for the equation with Crippen logP and no
   melting-point model — so the encoder is learning the lattice term, not just re-deriving logP.
-- logP-only ablation **[UPDATE: running]** isolates how much the equation itself contributes.
-- Notes: best single result in the project, and it is the cheapest arm to run (one pre-training, then probes).
+- **The ablation changes the story.** logP-only (λ_M = λ_G = 0) reaches **0.874** scaffold / **0.768** random, which is
+  *better* than the full objective on Joback melting points (0.891 / 0.777; paired p = 3.9e-6 and 0.065). Most of the
+  gain is the cheap logP auxiliary task, not the equation.
+- The identity pays only with *measured* melting points: Bradley beats the ablation by 0.040 scaffold (p = 1.7e-5) and
+  0.016 random (p = 3.8e-3). Why: the GSE assigns 0.01 log units per degree, so Joback's 30–90 K error injects
+  0.3–0.9 log units of noise into the residual — several times the 0.24 noise floor.
+- Notes: still the best frozen representation in the project and the cheapest arm to run; the ablation is what makes the
+  claim defensible, and it is the slide a sharp reviewer will ask for.
 
 ## 14. Everything vs everything (Saagar) — Table T2
 - Random: GINE 0.64 and Chemprop 0.65 lead; our best frozen latent (GSE-adapted MolFormer) 0.75 and Qwen3-4B 0.75 beat
@@ -109,13 +116,16 @@ limitations, takeaway). Each member also answers questions on their own slides.
 - One LLM family; five unequal scaffold folds (power); GC scored on its covered subset; LoRA single seed/lr; noise floor
   from 311 molecules; no 3D / multi-solvent models (FastSolv).
 - Physics arm: the Bradley variant uses experimental melting points, so it is label-free only for *solubility*; its
-  collocation set includes the cohort's structures (transductive, though no labels); Joback T_m is crude (30–90 K).
+  collocation set includes the cohort's structures (transductive, though no labels); Joback T_m is crude (30–90 K), and
+  the ablation shows that crudeness is exactly why the structure-only residual adds nothing over logP alone.
 - What we would pre-register differently: random-split fold SD for the scale and layer tests.
 
 ## 16. Two takeaways (Saagar)
 - "A linear read-out from a frozen general LLM is an accurate, nearly free, full-coverage solubility estimator — it
   encodes structure, not the dataset — and it is the most data-efficient model we tested, though a trained graph network
   is still more accurate where labels are plentiful."
-- "And you can do better without any solubility label: pre-training the same encoder against a parameter-free
-  thermodynamic identity beats both the plain encoder and supervised LoRA on it."
+- "And you can do better without any solubility label: pre-training the same encoder against a cheap computable
+  property — Crippen logP — beats both the plain encoder and supervised LoRA on it. Wrapping that in a parameter-free
+  thermodynamic identity adds more, but only when the melting points the identity consumes are measured rather than
+  estimated."
 - Reproducibility: `make all` regenerates every number; three hard gates (cohort, folds, GC equivalence) passed.

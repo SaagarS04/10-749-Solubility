@@ -1,0 +1,9 @@
+split,arm,model,mae_mean,fold_std,n_folds
+scaffold,plain,probe_molformer_smiles_best,1.0036194928223605,0.3052774814666299,5
+scaffold,logp_only,probe_molformer-gdblogp_smiles_best,0.8740050109308342,0.12073758355546865,5
+scaffold,gdb_gse,probe_molformer-gdb_smiles_best,0.8908808523352965,0.10909691861478128,5
+scaffold,bradley_gse,probe_molformer-gse_smiles_best,0.8390001168134524,0.0897073293438316,5
+random,plain,probe_molformer_smiles_best,0.799664012851078,0.022483980700098456,25
+random,logp_only,probe_molformer-gdblogp_smiles_best,0.767859477425185,0.019524015299917073,25
+random,gdb_gse,probe_molformer-gdb_smiles_best,0.7768615019484842,0.01995463996387965,25
+random,bradley_gse,probe_molformer-gse_smiles_best,0.7504432242743815,0.02072412763594325,25

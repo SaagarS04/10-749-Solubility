@@ -58,3 +58,37 @@ def test_bradley_filters(monkeypatch, tmp_path):
     assert table["n_measurements"].iloc[0] == 2 and abs(table["mp_c"].iloc[0] + 115.0) < 1e-9
     assert bool(table["in_cohort"].iloc[0]) is True
     assert np.isfinite(table["clogp"].iloc[0])
+
+
+def test_physics_ablation_orders_arms_and_signs_the_paired_deltas(monkeypatch, tmp_path):
+    """The ablation verdict must follow the paired comparison, not the arm order in the dict."""
+    from solu.analysis import aggregate as agg
+
+    n = 60
+    keys = [f"MOL{i:04d}-UHFFFAOYSA-N" for i in range(n)]
+    rng = np.random.default_rng(0)
+    y = rng.normal(-3.0, 2.0, n)
+    # constant per-arm error so the ranking is unambiguous: logp_only is the best arm,
+    # gdb_gse is worse than it, bradley_gse is better than it.
+    offsets = {"probe_molformer_smiles_best": 1.0, "probe_molformer-gdblogp_smiles_best": 0.5,
+               "probe_molformer-gdb_smiles_best": 0.7, "probe_molformer-gse_smiles_best": 0.3}
+
+    def fake_load_preds(model, split):
+        return pd.DataFrame(dict(inchikey=keys, y_true=y, y_pred=y + offsets[model],
+                                 seed=0, fold=[i % 2 for i in range(n)]))
+
+    monkeypatch.setattr(agg, "load_preds", fake_load_preds)
+    monkeypatch.setattr(agg, "RESULTS", tmp_path)
+    out = agg.physics_ablation()
+
+    arms = out["arms"]["scaffold"]
+    assert abs(arms["logp_only"]["mae_mean"] - 0.5) < 1e-6
+    assert arms["logp_only"]["mae_mean"] < arms["gdb_gse"]["mae_mean"] < arms["plain"]["mae_mean"]
+    pairs = out["pairs"]["scaffold"]
+    # Delta is reported as mean_b - mean_a, so a positive delta must mean the candidate won
+    assert pairs["logp_only_vs_plain"]["mean_b"] - pairs["logp_only_vs_plain"]["mean_a"] > 0
+    assert pairs["logp_only_vs_plain"]["candidate_better"] is True
+    assert pairs["gdb_gse_vs_logp_only"]["candidate_better"] is False
+    assert pairs["bradley_gse_vs_logp_only"]["candidate_better"] is True
+    assert out["gse_beyond_logp"]["scaffold"] == dict(structure_only=False, experimental_mp=True)
+    assert (tmp_path / "physics_ablation.csv").exists()

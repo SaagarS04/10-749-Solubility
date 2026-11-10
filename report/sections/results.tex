@@ -21,16 +21,15 @@ which limits what that split can resolve.
 intermediate layer for every representation, at \bestLayerFracQwenSmiles\% of depth for Qwen3-4B (layer
 \bestLayerQwenSmiles{} of \nLayersQwenSmiles) and \bestLayerFracMolformerSmiles\% for MolFormer. The profile is nearly
 flat beyond the first few blocks, and on the scaffold \emph{test} folds the selected layer does not beat the last one
-(Qwen3-4B \hOneQwenMaeBest{} vs \hOneQwenMaeLast{}, fold SD \hOneQwenFoldStd), so H1 is \textbf{\hOneVerdict}. The
-practical reading differs from the hypothesis as stated: solubility is linearly decodable from any layer past the first
-third of the network, so truncating at layer \bestLayerQwenSmiles{} loses nothing and saves two thirds of the forward
-pass. Mean pooling over the molecule's own tokens beats last-token pooling (\QwenSmilesLastTokScaffoldMae{} vs
+(Qwen3-4B \hOneQwenMaeBest{} vs \hOneQwenMaeLast{}, fold SD \hOneQwenFoldStd), so H1 is \textbf{\hOneVerdict}. Practically,
+solubility is linearly decodable from any layer past the first third, so truncating at layer \bestLayerQwenSmiles{}
+loses nothing and saves two thirds of the forward pass. Mean pooling over the molecule's own tokens beats last-token pooling (\QwenSmilesLastTokScaffoldMae{} vs
 \QwenSmilesBestScaffoldMae), so the signal is spread across the SMILES tokens rather than summarised at the end of the
 prompt. The permuted-label control task (Figure~\ref{fig:selectivity}, appendix) sits at the mean-predictor error at
 every layer, a selectivity of about 0.9 log units.
 
 \begin{figure}[t]\centering
-\includegraphics[width=0.86\linewidth]{F2_layer_sweep.pdf}
+\includegraphics[width=0.74\linewidth]{F2_layer_sweep.pdf}
 \caption{Scaffold-split test MAE of the ridge probe at every layer (relative depth) for Qwen3-0.6B/1.7B/4B (SMILES),
 Qwen3-4B (name), MolFormer and randomly initialised MolFormer; shaded bands are $\pm$1 fold SD, dashed references are
 the GC model and the noise floor.}
@@ -86,8 +85,15 @@ Warm-starting supervised LoRA from the physics adapters gives
 LoRA from the pre-trained weights, and the frozen GSE-adapted encoder with a trained head gives
 \GseHeadOnlyScaffoldMae{} against \MolHeadOnlyScaffoldMae. The fully structure-derived variant, pre-trained on GDB-17
 with Joback melting points and no cohort molecule, gives a zero-shot head at \GdbZeroShotScaffoldMae{}, a ridge probe at
-\GdbProbeBestScaffoldMae{} (its $\log P$-only ablation: \GdbLogpProbeBestScaffoldMae) and warm-started LoRA at
-\GdbLoraSixteenScaffoldMae. Read as a ladder of supervision, the ordering is monotone in how much information the
-objective carries and holds at every rung: the plain encoder is worst, structure-derived physics recovers most of the
-gap, experimental melting points recover the rest, and the adapted encoder stays ahead of the same LoRA trained from the
-pre-trained weights. Total GPU time for the whole study was \totalGpuHours{} hours.
+\GdbProbeBestScaffoldMae{} and warm-started LoRA at \GdbLoraSixteenScaffoldMae. The $\lambda_M=\lambda_G=0$ ablation
+locates the effect, and not where we expected it. A plain $\log P$ auxiliary task on the same pool, architecture and
+budget already reaches \ablLogpOnlyScaffoldMae{} (scaffold) and \ablLogpOnlyRandomMae{} (random) against
+\ablPlainScaffoldMae{} and \ablPlainRandomMae{} unadapted, a paired improvement of \ablLogpVsPlainScaffoldDelta{} log
+units over \ablLogpVsPlainScaffoldN{} molecules ($p=\ablLogpVsPlainScaffoldP$). Adding the melting-point head and the
+residual on top of \emph{Joback} estimates does not improve on that ablation and is slightly behind it
+(\ablGdbGseScaffoldMae, paired \ablGdbVsLogpScaffoldDelta{} log units, $p=\ablGdbVsLogpScaffoldP$; same direction on the
+random split). The identity pays only with \emph{experimental} melting points: the Bradley variant beats the ablation by
+\ablBradleyVsLogpScaffoldDelta{} log units under shift ($p=\ablBradleyVsLogpScaffoldP$) and
+\ablBradleyVsLogpRandomDelta{} on random folds ($p=\ablBradleyVsLogpRandomP$). Most of what the physics stage buys is
+therefore the cheap auxiliary property rather than the equation. Total GPU time for the whole study was
+\totalGpuHours{} hours.

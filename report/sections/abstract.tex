@@ -15,6 +15,8 @@ less than one fold SD; and pre-training buys MolFormer little over a randomly in
 MolFormer with a label-free objective built on Yalkowsky's General Solubility Equation, enforced as a physics-informed
 residual between three heads of one latent, improves the frozen representation from \MolformerBestScaffoldMae{} to
 \GseProbeBestScaffoldMae{} under scaffold shift without a single solubility label, and a supervised LoRA warm-started
-from it (\GseLoraSixteenScaffoldMae) beats the same LoRA from the pre-trained weights (\MolLoraSixteenScaffoldMae); a
-variant using no experimental data at all recovers most of that gain (\GdbProbeBestScaffoldMae). Every number here is
-generated from saved predictions by one command.
+from it (\GseLoraSixteenScaffoldMae) beats the same LoRA from the pre-trained weights (\MolLoraSixteenScaffoldMae). An
+ablation ($\lambda_M=\lambda_G=0$) attributes most of that gain to the cheap $\log P$ auxiliary task inside the
+objective rather than to the equation, which helps only when the melting points entering it are measured
+(\ablBradleyGseScaffoldMae) and not estimated (\ablGdbGseScaffoldMae{} against \ablLogpOnlyScaffoldMae{} for the
+ablation). Every number here is generated from saved predictions by one command.

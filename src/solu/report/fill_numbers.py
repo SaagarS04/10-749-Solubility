@@ -156,6 +156,26 @@ def main():
     if lora:
         lines += [macro("loraEncoder", {"qwen3-4b_smiles": "Qwen3-4B (SMILES)", "molformer_smiles": "MolFormer"}.get(lora["chosen"], lora["chosen"])), macro("loraLayer", lora["best_layer"])]
     lines.append(macro("loraVerdictPhrase", lora_phrase(s["main"])))
+    phys = s.get("physics_ablation", {})
+    ABL_TAG = {"logp_only_vs_plain": "LogpVsPlain", "gdb_gse_vs_logp_only": "GdbVsLogp",
+               "bradley_gse_vs_logp_only": "BradleyVsLogp", "bradley_gse_vs_gdb_gse": "BradleyVsGdb"}
+    ARM_TAG = {"plain": "Plain", "logp_only": "LogpOnly", "gdb_gse": "GdbGse", "bradley_gse": "BradleyGse"}
+    for split, arms in phys.get("arms", {}).items():
+        if "status" in arms:
+            continue
+        for arm, e in arms.items():
+            lines += [macro(f"abl{ARM_TAG[arm]}{SPLIT_MACRO[split]}Mae", e["mae_mean"], "{:.3f}"),
+                      macro(f"abl{ARM_TAG[arm]}{SPLIT_MACRO[split]}FoldStd", e["fold_std"], "{:.3f}")]
+    for split, pairs in phys.get("pairs", {}).items():
+        for key, test in pairs.items():
+            tag = f"abl{ABL_TAG[key]}{SPLIT_MACRO[split]}"
+            lines += [macro(f"{tag}Delta", test["mean_b"] - test["mean_a"], "{:.3f}"),
+                      macro(f"{tag}MedianDiff", test["median_diff"], "{:.3f}"),
+                      macro(f"{tag}P", test["p_two_sided"], "{:.1e}"),
+                      macro(f"{tag}Better", test["candidate_better"]), macro(f"{tag}N", test["n_molecules"])]
+    for split, v in phys.get("gse_beyond_logp", {}).items():
+        lines += [macro(f"gseBeyondLogpStructure{SPLIT_MACRO[split]}", v["structure_only"]),
+                  macro(f"gseBeyondLogpExperimental{SPLIT_MACRO[split]}", v["experimental_mp"])]
     # Any macro the sections use that has no value yet (a stage still running) is defined as "--" so the draft builds.
     used = set()
     for tex in (ROOT / "report" / "sections").glob("*.tex"):

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-09T17:11:32",
+  "generated": "2026-11-10T06:39:13",
   "dataset": {
     "version": "v22",
     "molecules": 9084,
@@ -313,25 +313,55 @@
         "label": "PyG GINE (ours)"
       },
       "scaffold": {
-        "mae_mean": 1.050970415722114,
+        "mae_mean": 0.7784453345464964,
+        "mae_std": 0.09921681337514128,
+        "rmse_mean": 1.0693527159269802,
+        "r2_mean": 0.7413025021224744,
+        "within10x_mean": 0.72673142708799,
+        "n": 9084,
+        "n_invalid": 4,
+        "label": "PyG GINE (ours)"
+      },
+      "size": {
+        "mae_mean": 1.4723298850484154,
         "mae_std": 0.0,
-        "rmse_mean": 1.3800103460648232,
-        "r2_mean": 0.6195854233656087,
-        "within10x_mean": 0.5886775762936753,
-        "n": 2261,
+        "rmse_mean": 2.3905185254219985,
+        "r2_mean": -0.22911988825362495,
+        "within10x_mean": 0.5239405613648872,
+        "n": 1817,
         "n_invalid": 0,
         "label": "PyG GINE (ours)"
       }
     },
     "chemprop": {
+      "random": {
+        "mae_mean": 0.6525238310824715,
+        "mae_std": 0.022543150162575548,
+        "rmse_mean": 0.9297970799915729,
+        "r2_mean": 0.8354129234684102,
+        "within10x_mean": 0.7948786179250995,
+        "n": 9084,
+        "n_invalid": 6,
+        "label": "Chemprop D-MPNN"
+      },
       "scaffold": {
-        "mae_mean": 1.0632380096328966,
+        "mae_mean": 0.8136861878685778,
+        "mae_std": 0.08714484627359288,
+        "rmse_mean": 1.095029949941403,
+        "r2_mean": 0.7250019938460149,
+        "within10x_mean": 0.7045098341660984,
+        "n": 9084,
+        "n_invalid": 51,
+        "label": "Chemprop D-MPNN"
+      },
+      "size": {
+        "mae_mean": 1.2015311581871473,
         "mae_std": 0.0,
-        "rmse_mean": 1.3594202278511733,
-        "r2_mean": 0.6216631292429103,
-        "within10x_mean": 0.5632346027268453,
-        "n": 2261,
-        "n_invalid": 134,
+        "rmse_mean": 1.5321916788780756,
+        "r2_mean": 0.4950641369050559,
+        "within10x_mean": 0.49972482113373695,
+        "n": 1817,
+        "n_invalid": 0,
         "label": "Chemprop D-MPNN"
       }
     },
@@ -655,6 +685,38 @@
         "label": "MolFormer random-weights probe (best layer)"
       }
     },
+    "mlp_qwen3-4b_smiles_best": {
+      "random": {
+        "mae_mean": 0.7166682806603326,
+        "mae_std": 0.013428632458969466,
+        "rmse_mean": 0.9830588745943497,
+        "r2_mean": 0.8163255261966537,
+        "within10x_mean": 0.7578859298362268,
+        "n": 45420,
+        "n_invalid": 29,
+        "label": "Qwen3-4B SMILES MLP probe (best layer)"
+      },
+      "scaffold": {
+        "mae_mean": 0.8919010775060491,
+        "mae_std": 0.14348538104277128,
+        "rmse_mean": 1.1720120455320746,
+        "r2_mean": 0.6794147401232651,
+        "within10x_mean": 0.6549250929887815,
+        "n": 9084,
+        "n_invalid": 71,
+        "label": "Qwen3-4B SMILES MLP probe (best layer)"
+      },
+      "size": {
+        "mae_mean": 1.1993630301303666,
+        "mae_std": 0.0,
+        "rmse_mean": 1.5512291090262404,
+        "r2_mean": 0.4824385627331319,
+        "within10x_mean": 0.5173362685745735,
+        "n": 1817,
+        "n_invalid": 0,
+        "label": "Qwen3-4B SMILES MLP probe (best layer)"
+      }
+    },
     "mlp_molformer_smiles_best": {
       "random": {
         "mae_mean": 0.7608056983805613,
@@ -687,16 +749,494 @@
         "label": "MolFormer MLP probe (best layer)"
       }
     },
+    "lora_r4": {
+      "scaffold": {
+        "mae_mean": 0.9147273114172758,
+        "mae_std": 0.2575389912020005,
+        "rmse_mean": 1.1927803086339872,
+        "r2_mean": 0.6651898541244915,
+        "within10x_mean": 0.6533839099905916,
+        "n": 9084,
+        "n_invalid": 0,
+        "label": "LoRA r=4"
+      }
+    },
     "lora_r16": {
       "scaffold": {
-        "mae_mean": 1.0600347657937579,
-        "mae_std": 0.0,
-        "rmse_mean": 1.3695276007596884,
-        "r2_mean": 0.6253428341498172,
-        "within10x_mean": 0.5785050862450243,
-        "n": 2261,
+        "mae_mean": 0.8398492864398429,
+        "mae_std": 0.11442121639886844,
+        "rmse_mean": 1.1097451529258517,
+        "r2_mean": 0.7190012788924401,
+        "within10x_mean": 0.6878499580914774,
+        "n": 9084,
         "n_invalid": 0,
         "label": "LoRA r=16"
+      }
+    },
+    "headonly": {
+      "scaffold": {
+        "mae_mean": 0.9192189439942283,
+        "mae_std": 0.15303924898492208,
+        "rmse_mean": 1.2014417417444008,
+        "r2_mean": 0.6374901616742417,
+        "within10x_mean": 0.6480995552558064,
+        "n": 5693,
+        "n_invalid": 17,
+        "label": "Head-only (frozen, truncated)"
+      }
+    },
+    "lora_r4_molformer": {
+      "random": {
+        "mae_mean": 0.7225146775959231,
+        "mae_std": 0.03937392513866096,
+        "rmse_mean": 0.9869397262646038,
+        "r2_mean": 0.8150042750086213,
+        "within10x_mean": 0.7564780920418633,
+        "n": 9084,
+        "n_invalid": 0,
+        "label": "MolFormer LoRA r=4"
+      },
+      "scaffold": {
+        "mae_mean": 0.9123179404666137,
+        "mae_std": 0.2163921455309509,
+        "rmse_mean": 1.1881526260745336,
+        "r2_mean": 0.6674950170988303,
+        "within10x_mean": 0.6477435592833309,
+        "n": 9084,
+        "n_invalid": 0,
+        "label": "MolFormer LoRA r=4"
+      }
+    },
+    "lora_r16_molformer": {
+      "random": {
+        "mae_mean": 0.6819773152912207,
+        "mae_std": 0.007757621705719142,
+        "rmse_mean": 0.9518210800477658,
+        "r2_mean": 0.8289739979462332,
+        "within10x_mean": 0.7781924868794664,
+        "n": 3638,
+        "n_invalid": 0,
+        "label": "MolFormer LoRA r=16"
+      },
+      "scaffold": {
+        "mae_mean": 0.8720925767969719,
+        "mae_std": 0.14540402044721568,
+        "rmse_mean": 1.1465457140692135,
+        "r2_mean": 0.6984635895000079,
+        "within10x_mean": 0.6729752303030796,
+        "n": 9084,
+        "n_invalid": 0,
+        "label": "MolFormer LoRA r=16"
+      }
+    },
+    "headonly_molformer": {
+      "scaffold": {
+        "mae_mean": 0.8990992786896801,
+        "mae_std": 0.16878895348569306,
+        "rmse_mean": 1.1715072118135716,
+        "r2_mean": 0.6798694246983958,
+        "within10x_mean": 0.6566610914974159,
+        "n": 9084,
+        "n_invalid": 0,
+        "label": "MolFormer head-only (frozen, truncated)"
+      }
+    },
+    "gse_clogp": {
+      "random": {
+        "mae_mean": 1.440299483790568,
+        "mae_std": 0.018828334691026988,
+        "rmse_mean": 1.8903032071797878,
+        "r2_mean": 0.3172284817580076,
+        "within10x_mean": 0.42351670254056245,
+        "n": 45420,
+        "n_invalid": 485,
+        "label": "GSE with Crippen logP only (label-free)"
+      },
+      "scaffold": {
+        "mae_mean": 1.463712182176113,
+        "mae_std": 0.28354025915772935,
+        "rmse_mean": 1.8810510598381818,
+        "r2_mean": 0.19574007125301163,
+        "within10x_mean": 0.41077707289803866,
+        "n": 9084,
+        "n_invalid": 97,
+        "label": "GSE with Crippen logP only (label-free)"
+      },
+      "size": {
+        "mae_mean": 2.0389595201760615,
+        "mae_std": 0.0,
+        "rmse_mean": 2.672739304087543,
+        "r2_mean": -0.6306746607210187,
+        "within10x_mean": 0.2867523756288429,
+        "n": 1817,
+        "n_invalid": 28,
+        "label": "GSE with Crippen logP only (label-free)"
+      }
+    },
+    "gse_zeroshot": {
+      "random": {
+        "mae_mean": 1.090630522662964,
+        "mae_std": 0.025732564219764546,
+        "rmse_mean": 1.5214739911257065,
+        "r2_mean": 0.5590004661899775,
+        "within10x_mean": 0.5712156333424584,
+        "n": 45420,
+        "n_invalid": 200,
+        "label": "GSE-LoRA MolFormer, zero-shot logS head (label-free)"
+      },
+      "scaffold": {
+        "mae_mean": 1.079301349705422,
+        "mae_std": 0.14825067457229374,
+        "rmse_mean": 1.4794822930260731,
+        "r2_mean": 0.5019214304055168,
+        "within10x_mean": 0.5744982691347966,
+        "n": 9084,
+        "n_invalid": 40,
+        "label": "GSE-LoRA MolFormer, zero-shot logS head (label-free)"
+      },
+      "size": {
+        "mae_mean": 1.6271087679918597,
+        "mae_std": 0.0,
+        "rmse_mean": 2.3020539461934155,
+        "r2_mean": -0.1951127668310031,
+        "within10x_mean": 0.4161559888579387,
+        "n": 1817,
+        "n_invalid": 22,
+        "label": "GSE-LoRA MolFormer, zero-shot logS head (label-free)"
+      }
+    },
+    "probe_molformer-gse_smiles_best": {
+      "random": {
+        "mae_mean": 0.7504432242743815,
+        "mae_std": 0.02072412763594325,
+        "rmse_mean": 1.013839216618877,
+        "r2_mean": 0.8047957815360388,
+        "within10x_mean": 0.7371954249627969,
+        "n": 45420,
+        "n_invalid": 1,
+        "label": "GSE-LoRA MolFormer probe (best layer)"
+      },
+      "scaffold": {
+        "mae_mean": 0.8390001168134524,
+        "mae_std": 0.0897073293438316,
+        "rmse_mean": 1.1123142726140434,
+        "r2_mean": 0.7159324175375963,
+        "within10x_mean": 0.6815446011049844,
+        "n": 9084,
+        "n_invalid": 2,
+        "label": "GSE-LoRA MolFormer probe (best layer)"
+      },
+      "size": {
+        "mae_mean": 1.245979512418914,
+        "mae_std": 0.0,
+        "rmse_mean": 1.6300984508458087,
+        "r2_mean": 0.4284717681916963,
+        "within10x_mean": 0.5057787561915245,
+        "n": 1817,
+        "n_invalid": 0,
+        "label": "GSE-LoRA MolFormer probe (best layer)"
+      }
+    },
+    "probe_molformer-gse_smiles_last": {
+      "random": {
+        "mae_mean": 0.7504432242743815,
+        "mae_std": 0.02072412763594325,
+        "rmse_mean": 1.013839216618877,
+        "r2_mean": 0.8047957815360388,
+        "within10x_mean": 0.7371954249627969,
+        "n": 45420,
+        "n_invalid": 1,
+        "label": "GSE-LoRA MolFormer probe (last layer)"
+      },
+      "scaffold": {
+        "mae_mean": 0.8390001168134524,
+        "mae_std": 0.0897073293438316,
+        "rmse_mean": 1.1123142726140434,
+        "r2_mean": 0.7159324175375963,
+        "within10x_mean": 0.6815446011049844,
+        "n": 9084,
+        "n_invalid": 2,
+        "label": "GSE-LoRA MolFormer probe (last layer)"
+      },
+      "size": {
+        "mae_mean": 1.245979512418914,
+        "mae_std": 0.0,
+        "rmse_mean": 1.6300984508458087,
+        "r2_mean": 0.4284717681916963,
+        "within10x_mean": 0.5057787561915245,
+        "n": 1817,
+        "n_invalid": 0,
+        "label": "GSE-LoRA MolFormer probe (last layer)"
+      }
+    },
+    "mlp_molformer-gse_smiles_best": {
+      "random": {
+        "mae_mean": 0.7360047745508114,
+        "mae_std": 0.019710290215517044,
+        "rmse_mean": 1.0023342401830098,
+        "r2_mean": 0.809217802545164,
+        "within10x_mean": 0.7447632371961661,
+        "n": 45420,
+        "n_invalid": 4,
+        "label": "GSE-LoRA MolFormer MLP probe (best layer)"
+      },
+      "scaffold": {
+        "mae_mean": 0.900405732709473,
+        "mae_std": 0.10521177811354349,
+        "rmse_mean": 1.1784410869617221,
+        "r2_mean": 0.678358147734176,
+        "within10x_mean": 0.6508806957301723,
+        "n": 9084,
+        "n_invalid": 4,
+        "label": "GSE-LoRA MolFormer MLP probe (best layer)"
+      },
+      "size": {
+        "mae_mean": 1.2083446878015207,
+        "mae_std": 0.0,
+        "rmse_mean": 1.5678476262101917,
+        "r2_mean": 0.4712897569841388,
+        "within10x_mean": 0.5052283984589984,
+        "n": 1817,
+        "n_invalid": 0,
+        "label": "GSE-LoRA MolFormer MLP probe (best layer)"
+      }
+    },
+    "lora_r16_molformer_gse": {
+      "random": {
+        "mae_mean": 0.7054719398606668,
+        "mae_std": 0.029590913543638356,
+        "rmse_mean": 0.9721351223163623,
+        "r2_mean": 0.8206651218553546,
+        "within10x_mean": 0.7655085916392518,
+        "n": 9084,
+        "n_invalid": 0,
+        "label": "MolFormer LoRA r=16, warm-started from GSE adapters"
+      },
+      "scaffold": {
+        "mae_mean": 0.7962777677175213,
+        "mae_std": 0.08063114934891442,
+        "rmse_mean": 1.056573675501644,
+        "r2_mean": 0.74418768683721,
+        "within10x_mean": 0.7093955976609984,
+        "n": 9084,
+        "n_invalid": 0,
+        "label": "MolFormer LoRA r=16, warm-started from GSE adapters"
+      }
+    },
+    "headonly_molformer_gse": {
+      "random": {
+        "mae_mean": 0.6814352838835229,
+        "mae_std": 0.009564037219759224,
+        "rmse_mean": 0.9516357147155152,
+        "r2_mean": 0.8286275229647756,
+        "within10x_mean": 0.7788199187314019,
+        "n": 5457,
+        "n_invalid": 0,
+        "label": "MolFormer head-only on GSE-adapted encoder"
+      },
+      "scaffold": {
+        "mae_mean": 0.8206883496448928,
+        "mae_std": 0.09751506139245145,
+        "rmse_mean": 1.0947384742423383,
+        "r2_mean": 0.7251992804981102,
+        "within10x_mean": 0.699396126205061,
+        "n": 9084,
+        "n_invalid": 0,
+        "label": "MolFormer head-only on GSE-adapted encoder"
+      }
+    },
+    "gse_gdb_zeroshot": {
+      "random": {
+        "mae_mean": 1.1700987027672098,
+        "mae_std": 0.02233591412085679,
+        "rmse_mean": 1.5234901416493845,
+        "r2_mean": 0.5595058465651662,
+        "within10x_mean": 0.5339299904550598,
+        "n": 45420,
+        "n_invalid": 0,
+        "label": "GSE-LoRA MolFormer (GDB-17, structure-only), zero-shot logS head"
+      },
+      "scaffold": {
+        "mae_mean": 1.1640746542463787,
+        "mae_std": 0.11935683040844418,
+        "rmse_mean": 1.5044921544349699,
+        "r2_mean": 0.47738983739723595,
+        "within10x_mean": 0.5342041492784725,
+        "n": 9084,
+        "n_invalid": 0,
+        "label": "GSE-LoRA MolFormer (GDB-17, structure-only), zero-shot logS head"
+      },
+      "size": {
+        "mae_mean": 1.6067193283560548,
+        "mae_std": 0.0,
+        "rmse_mean": 1.9845367631315387,
+        "r2_mean": 0.15291241678250656,
+        "within10x_mean": 0.372041827187672,
+        "n": 1817,
+        "n_invalid": 0,
+        "label": "GSE-LoRA MolFormer (GDB-17, structure-only), zero-shot logS head"
+      }
+    },
+    "probe_molformer-gdb_smiles_best": {
+      "random": {
+        "mae_mean": 0.7768615019484842,
+        "mae_std": 0.01995463996387965,
+        "rmse_mean": 1.0420252660696503,
+        "r2_mean": 0.7937863045461857,
+        "within10x_mean": 0.7218991817840771,
+        "n": 45420,
+        "n_invalid": 3,
+        "label": "GSE-LoRA MolFormer (GDB-17) probe (best layer)"
+      },
+      "scaffold": {
+        "mae_mean": 0.8908808523352965,
+        "mae_std": 0.10909691861478128,
+        "rmse_mean": 1.1652453123562818,
+        "r2_mean": 0.6865241649759157,
+        "within10x_mean": 0.652063408547807,
+        "n": 9084,
+        "n_invalid": 2,
+        "label": "GSE-LoRA MolFormer (GDB-17) probe (best layer)"
+      },
+      "size": {
+        "mae_mean": 1.2421211321327177,
+        "mae_std": 0.0,
+        "rmse_mean": 1.5991727603961,
+        "r2_mean": 0.44995175172741975,
+        "within10x_mean": 0.500275178866263,
+        "n": 1817,
+        "n_invalid": 0,
+        "label": "GSE-LoRA MolFormer (GDB-17) probe (best layer)"
+      }
+    },
+    "mlp_molformer-gdb_smiles_best": {
+      "random": {
+        "mae_mean": 0.7577250172828264,
+        "mae_std": 0.023685802745002295,
+        "rmse_mean": 1.0241235328477267,
+        "r2_mean": 0.8006782431312489,
+        "within10x_mean": 0.7317762655983809,
+        "n": 45420,
+        "n_invalid": 13,
+        "label": "GSE-LoRA MolFormer (GDB-17) MLP probe"
+      },
+      "scaffold": {
+        "mae_mean": 0.9775575868858526,
+        "mae_std": 0.18887199573406654,
+        "rmse_mean": 1.2696210828516066,
+        "r2_mean": 0.6190014659041657,
+        "within10x_mean": 0.6142795040374163,
+        "n": 9084,
+        "n_invalid": 2,
+        "label": "GSE-LoRA MolFormer (GDB-17) MLP probe"
+      },
+      "size": {
+        "mae_mean": 1.245423555064559,
+        "mae_std": 0.0,
+        "rmse_mean": 1.5943582770181652,
+        "r2_mean": 0.45325872627038566,
+        "within10x_mean": 0.5090809025866814,
+        "n": 1817,
+        "n_invalid": 0,
+        "label": "GSE-LoRA MolFormer (GDB-17) MLP probe"
+      }
+    },
+    "lora_r16_molformer_gdb": {
+      "random": {
+        "mae_mean": 0.6685351371780449,
+        "mae_std": 0.0004955526710808122,
+        "rmse_mean": 0.9393691279080605,
+        "r2_mean": 0.833414220422386,
+        "within10x_mean": 0.7839631038354422,
+        "n": 3638,
+        "n_invalid": 0,
+        "label": "MolFormer LoRA r=16, warm-started from GDB-17 GSE adapters"
+      },
+      "scaffold": {
+        "mae_mean": 0.8186235975892997,
+        "mae_std": 0.06283906771247495,
+        "rmse_mean": 1.092516951037919,
+        "r2_mean": 0.7232912770467681,
+        "within10x_mean": 0.6961101019481312,
+        "n": 9084,
+        "n_invalid": 0,
+        "label": "MolFormer LoRA r=16, warm-started from GDB-17 GSE adapters"
+      }
+    },
+    "headonly_molformer_gdb": {
+      "scaffold": {
+        "mae_mean": 0.839206878388366,
+        "mae_std": 0.0439363431881084,
+        "rmse_mean": 1.1164227652290295,
+        "r2_mean": 0.7075544281514304,
+        "within10x_mean": 0.6848270026200394,
+        "n": 9084,
+        "n_invalid": 0,
+        "label": "MolFormer head-only on GDB-17 GSE-adapted encoder"
+      }
+    },
+    "probe_molformer-gdblogp_smiles_best": {
+      "random": {
+        "mae_mean": 0.767859477425185,
+        "mae_std": 0.019524015299917073,
+        "rmse_mean": 1.030628325491568,
+        "r2_mean": 0.7983635150753683,
+        "within10x_mean": 0.7249101622946666,
+        "n": 45420,
+        "n_invalid": 0,
+        "label": "logP-only LoRA MolFormer (GDB-17) probe (ablation)"
+      },
+      "scaffold": {
+        "mae_mean": 0.8740050109308342,
+        "mae_std": 0.12073758355546865,
+        "rmse_mean": 1.1642721282290494,
+        "r2_mean": 0.6880208511007276,
+        "within10x_mean": 0.6755955204636793,
+        "n": 9084,
+        "n_invalid": 2,
+        "label": "logP-only LoRA MolFormer (GDB-17) probe (ablation)"
+      },
+      "size": {
+        "mae_mean": 1.187846692124188,
+        "mae_std": 0.0,
+        "rmse_mean": 1.5189973789264515,
+        "r2_mean": 0.5037230920483531,
+        "within10x_mean": 0.5173362685745735,
+        "n": 1817,
+        "n_invalid": 0,
+        "label": "logP-only LoRA MolFormer (GDB-17) probe (ablation)"
+      }
+    },
+    "mlp_molformer-gdblogp_smiles_best": {
+      "random": {
+        "mae_mean": 0.7396390315505795,
+        "mae_std": 0.017686039706042708,
+        "rmse_mean": 1.0025847915215849,
+        "r2_mean": 0.8091138584482047,
+        "within10x_mean": 0.7434082743835263,
+        "n": 45420,
+        "n_invalid": 7,
+        "label": "logP-only LoRA MolFormer (GDB-17) MLP probe (ablation)"
+      },
+      "scaffold": {
+        "mae_mean": 0.9074197917881446,
+        "mae_std": 0.11483494747257066,
+        "rmse_mean": 1.1890746330737152,
+        "r2_mean": 0.6718346251948752,
+        "within10x_mean": 0.6491343727068897,
+        "n": 9084,
+        "n_invalid": 28,
+        "label": "logP-only LoRA MolFormer (GDB-17) MLP probe (ablation)"
+      },
+      "size": {
+        "mae_mean": 1.1646210698735833,
+        "mae_std": 0.0,
+        "rmse_mean": 1.493607113467454,
+        "r2_mean": 0.5201751177626461,
+        "within10x_mean": 0.5288937809576224,
+        "n": 1817,
+        "n_invalid": 0,
+        "label": "logP-only LoRA MolFormer (GDB-17) MLP probe (ablation)"
       }
     },
     "mlp_molformer-random_smiles_best": {
@@ -729,6 +1269,230 @@
         "n": 1817,
         "n_invalid": 0,
         "label": "mlp_molformer-random_smiles_best"
+      }
+    },
+    "mlp_qwen3-0.6b_smiles_best": {
+      "random": {
+        "mae_mean": 0.7519714813475634,
+        "mae_std": 0.01673546798907896,
+        "rmse_mean": 1.0341717894464066,
+        "r2_mean": 0.7964735574138021,
+        "within10x_mean": 0.739525615681766,
+        "n": 45420,
+        "n_invalid": 53,
+        "label": "mlp_qwen3-0.6b_smiles_best"
+      },
+      "scaffold": {
+        "mae_mean": 0.9418723718785097,
+        "mae_std": 0.15897158807452785,
+        "rmse_mean": 1.2760358539926944,
+        "r2_mean": 0.6130090801568009,
+        "within10x_mean": 0.6405620069864939,
+        "n": 9084,
+        "n_invalid": 78,
+        "label": "mlp_qwen3-0.6b_smiles_best"
+      },
+      "size": {
+        "mae_mean": 1.1395952438009953,
+        "mae_std": 0.0,
+        "rmse_mean": 1.4662238095132503,
+        "r2_mean": 0.5376077420020204,
+        "within10x_mean": 0.531095211887727,
+        "n": 1817,
+        "n_invalid": 0,
+        "label": "mlp_qwen3-0.6b_smiles_best"
+      }
+    },
+    "mlp_qwen3-1.7b_smiles_best": {
+      "random": {
+        "mae_mean": 0.7198484398215099,
+        "mae_std": 0.018315246238645475,
+        "rmse_mean": 0.9902558709166728,
+        "r2_mean": 0.81348375329169,
+        "within10x_mean": 0.7565939922599598,
+        "n": 45420,
+        "n_invalid": 40,
+        "label": "mlp_qwen3-1.7b_smiles_best"
+      },
+      "scaffold": {
+        "mae_mean": 0.9184102542640588,
+        "mae_std": 0.1236384709883197,
+        "rmse_mean": 1.210071595546623,
+        "r2_mean": 0.6532043002728638,
+        "within10x_mean": 0.6467752996702465,
+        "n": 9084,
+        "n_invalid": 78,
+        "label": "mlp_qwen3-1.7b_smiles_best"
+      },
+      "size": {
+        "mae_mean": 1.2213497373962803,
+        "mae_std": 0.0,
+        "rmse_mean": 1.5794593865317434,
+        "r2_mean": 0.4634293109363494,
+        "within10x_mean": 0.5151348376444689,
+        "n": 1817,
+        "n_invalid": 0,
+        "label": "mlp_qwen3-1.7b_smiles_best"
+      }
+    },
+    "mlp_qwen3-4b_name_best": {
+      "random": {
+        "mae_mean": 0.9245791205931596,
+        "mae_std": 0.025067015373642237,
+        "rmse_mean": 1.2657699465013355,
+        "r2_mean": 0.6954825613243739,
+        "within10x_mean": 0.6574473430215035,
+        "n": 45420,
+        "n_invalid": 36,
+        "label": "mlp_qwen3-4b_name_best"
+      },
+      "scaffold": {
+        "mae_mean": 1.1884109264563059,
+        "mae_std": 0.11784920358476325,
+        "rmse_mean": 1.5331545679423082,
+        "r2_mean": 0.45903605183966256,
+        "within10x_mean": 0.5181643318569539,
+        "n": 9084,
+        "n_invalid": 3,
+        "label": "mlp_qwen3-4b_name_best"
+      },
+      "size": {
+        "mae_mean": 1.6242423003655282,
+        "mae_std": 0.0,
+        "rmse_mean": 2.0392988790687325,
+        "r2_mean": 0.10551764107907491,
+        "within10x_mean": 0.3786461199779857,
+        "n": 1817,
+        "n_invalid": 0,
+        "label": "mlp_qwen3-4b_name_best"
+      }
+    },
+    "mlp_qwen3-4b_name_last_best": {
+      "random": {
+        "mae_mean": 0.9828076585880204,
+        "mae_std": 0.016445374042962375,
+        "rmse_mean": 1.3404611387576078,
+        "r2_mean": 0.6589392958284247,
+        "within10x_mean": 0.6270377590595251,
+        "n": 45420,
+        "n_invalid": 7,
+        "label": "mlp_qwen3-4b_name_last_best"
+      },
+      "scaffold": {
+        "mae_mean": 1.2629268245379748,
+        "mae_std": 0.1668972957477221,
+        "rmse_mean": 1.6251212834081747,
+        "r2_mean": 0.39875763833462585,
+        "within10x_mean": 0.493818824846808,
+        "n": 9084,
+        "n_invalid": 0,
+        "label": "mlp_qwen3-4b_name_last_best"
+      },
+      "size": {
+        "mae_mean": 1.7342296657767886,
+        "mae_std": 0.0,
+        "rmse_mean": 2.1714970059741137,
+        "r2_mean": -0.017076006350138284,
+        "within10x_mean": 0.34691629955947134,
+        "n": 1817,
+        "n_invalid": 1,
+        "label": "mlp_qwen3-4b_name_last_best"
+      }
+    },
+    "mlp_qwen3-4b_smiles_last_best": {
+      "random": {
+        "mae_mean": 0.8558715885472242,
+        "mae_std": 0.018919910002164697,
+        "rmse_mean": 1.1669341991279474,
+        "r2_mean": 0.7413244464652456,
+        "within10x_mean": 0.684524340156603,
+        "n": 45420,
+        "n_invalid": 18,
+        "label": "mlp_qwen3-4b_smiles_last_best"
+      },
+      "scaffold": {
+        "mae_mean": 1.075421099502794,
+        "mae_std": 0.1396463902616921,
+        "rmse_mean": 1.422690783543619,
+        "r2_mean": 0.5291887884847922,
+        "within10x_mean": 0.577193130100413,
+        "n": 9084,
+        "n_invalid": 32,
+        "label": "mlp_qwen3-4b_smiles_last_best"
+      },
+      "size": {
+        "mae_mean": 1.3921769913521749,
+        "mae_std": 0.0,
+        "rmse_mean": 1.7900468428287182,
+        "r2_mean": 0.3108102485662868,
+        "within10x_mean": 0.44193725921849203,
+        "n": 1817,
+        "n_invalid": 0,
+        "label": "mlp_qwen3-4b_smiles_last_best"
+      }
+    },
+    "probe_molformer-gdb_smiles_last": {
+      "random": {
+        "mae_mean": 0.7855793893082424,
+        "mae_std": 0.021253472302634926,
+        "rmse_mean": 1.0502848567221743,
+        "r2_mean": 0.7904834978901089,
+        "within10x_mean": 0.7195349028563989,
+        "n": 45420,
+        "n_invalid": 7,
+        "label": "probe_molformer-gdb_smiles_last"
+      },
+      "scaffold": {
+        "mae_mean": 0.90703943804748,
+        "mae_std": 0.12164074876332553,
+        "rmse_mean": 1.2007298904737924,
+        "r2_mean": 0.6665207189083018,
+        "within10x_mean": 0.649738499151517,
+        "n": 9084,
+        "n_invalid": 3,
+        "label": "probe_molformer-gdb_smiles_last"
+      },
+      "size": {
+        "mae_mean": 1.3679988278802864,
+        "mae_std": 0.0,
+        "rmse_mean": 1.7529546560188143,
+        "r2_mean": 0.3390762120254306,
+        "within10x_mean": 0.4589983489268024,
+        "n": 1817,
+        "n_invalid": 0,
+        "label": "probe_molformer-gdb_smiles_last"
+      }
+    },
+    "probe_molformer-gdblogp_smiles_last": {
+      "random": {
+        "mae_mean": 0.767859477425185,
+        "mae_std": 0.019524015299917073,
+        "rmse_mean": 1.030628325491568,
+        "r2_mean": 0.7983635150753683,
+        "within10x_mean": 0.7249101622946666,
+        "n": 45420,
+        "n_invalid": 0,
+        "label": "probe_molformer-gdblogp_smiles_last"
+      },
+      "scaffold": {
+        "mae_mean": 0.8740050109308342,
+        "mae_std": 0.12073758355546865,
+        "rmse_mean": 1.1642721282290494,
+        "r2_mean": 0.6880208511007276,
+        "within10x_mean": 0.6755955204636793,
+        "n": 9084,
+        "n_invalid": 2,
+        "label": "probe_molformer-gdblogp_smiles_last"
+      },
+      "size": {
+        "mae_mean": 1.187846692124188,
+        "mae_std": 0.0,
+        "rmse_mean": 1.5189973789264515,
+        "r2_mean": 0.5037230920483531,
+        "within10x_mean": 0.5173362685745735,
+        "n": 1817,
+        "n_invalid": 0,
+        "label": "probe_molformer-gdblogp_smiles_last"
       }
     },
     "probe_molformer-random_smiles_last": {
@@ -927,453 +1691,862 @@
   "matched": {
     "mean": {
       "random": {
-        "mae_mean": 1.8143600873209564,
-        "mae_std": 0.03437007907858585,
-        "n_molecules": 8141
+        "mae_mean": 1.8039324730131772,
+        "mae_std": 0.03784438588511063,
+        "n_molecules": 3235
       },
       "scaffold": {
-        "mae_mean": 2.243171664758503,
-        "mae_std": 0.0,
-        "n_molecules": 1818
+        "mae_mean": 1.8893237024208691,
+        "mae_std": 0.4635202488795807,
+        "n_molecules": 4894
       },
       "size": {
-        "mae_mean": 2.493794759649003,
+        "mae_mean": 2.4922723367803536,
         "mae_std": 0.0,
-        "n_molecules": 1558
+        "n_molecules": 1542
       }
     },
     "esol_frozen": {
       "random": {
-        "mae_mean": 1.0049357342439311,
-        "mae_std": 0.020585718701985327,
-        "n_molecules": 8141
+        "mae_mean": 1.004594733714987,
+        "mae_std": 0.006177679957590222,
+        "n_molecules": 3235
       },
       "scaffold": {
-        "mae_mean": 1.1041538253622338,
-        "mae_std": 0.0,
-        "n_molecules": 1818
+        "mae_mean": 0.9645042342610508,
+        "mae_std": 0.15181605836803586,
+        "n_molecules": 4894
       },
       "size": {
-        "mae_mean": 1.5448983537766894,
+        "mae_mean": 1.5471448674144155,
         "mae_std": 0.0,
-        "n_molecules": 1558
+        "n_molecules": 1542
       }
     },
     "esol_delaney": {
       "random": {
-        "mae_mean": 0.9715616975282166,
-        "mae_std": 0.02841033975739168,
-        "n_molecules": 8141
+        "mae_mean": 0.9759297789159791,
+        "mae_std": 0.007576892691018189,
+        "n_molecules": 3235
       },
       "scaffold": {
-        "mae_mean": 0.9998889644234383,
-        "mae_std": 0.0,
-        "n_molecules": 1818
+        "mae_mean": 0.9330269224003999,
+        "mae_std": 0.14953317876629557,
+        "n_molecules": 4894
       },
       "size": {
-        "mae_mean": 1.2731202940755284,
+        "mae_mean": 1.274026365736411,
         "mae_std": 0.0,
-        "n_molecules": 1558
+        "n_molecules": 1542
       }
     },
     "esol_refit": {
       "random": {
-        "mae_mean": 0.9831013589745019,
-        "mae_std": 0.03117919986353519,
-        "n_molecules": 8141
+        "mae_mean": 0.9924072815878873,
+        "mae_std": 0.011941642323952395,
+        "n_molecules": 3235
       },
       "scaffold": {
-        "mae_mean": 1.0418838697598176,
-        "mae_std": 0.0,
-        "n_molecules": 1818
+        "mae_mean": 0.9823331774636753,
+        "mae_std": 0.12102510792630174,
+        "n_molecules": 4894
       },
       "size": {
-        "mae_mean": 1.5074864828098653,
+        "mae_mean": 1.511569721819346,
         "mae_std": 0.0,
-        "n_molecules": 1558
+        "n_molecules": 1542
       }
     },
     "gc_element": {
       "random": {
-        "mae_mean": 1.0201453255350426,
-        "mae_std": 0.03624437238483027,
-        "n_molecules": 8141
+        "mae_mean": 1.034347561451942,
+        "mae_std": 0.015481403977428032,
+        "n_molecules": 3235
       },
       "scaffold": {
-        "mae_mean": 1.1746072467297621,
-        "mae_std": 0.0,
-        "n_molecules": 1818
+        "mae_mean": 1.0471600857025933,
+        "mae_std": 0.13641187008263028,
+        "n_molecules": 4894
       },
       "size": {
-        "mae_mean": 1.4560349926196319,
+        "mae_mean": 1.4621318100965934,
         "mae_std": 0.0,
-        "n_molecules": 1558
+        "n_molecules": 1542
       }
     },
     "gc_expanded": {
       "random": {
-        "mae_mean": 0.8356208750245372,
-        "mae_std": 0.029145998242003094,
-        "n_molecules": 8141
+        "mae_mean": 0.8409651113794883,
+        "mae_std": 0.008978486638788086,
+        "n_molecules": 3235
       },
       "scaffold": {
-        "mae_mean": 0.9297316115226301,
-        "mae_std": 0.0,
-        "n_molecules": 1818
+        "mae_mean": 0.8679822454983152,
+        "mae_std": 0.09583129432762454,
+        "n_molecules": 4894
       },
       "size": {
-        "mae_mean": 1.343018591129886,
+        "mae_mean": 1.3419558413771124,
         "mae_std": 0.0,
-        "n_molecules": 1558
+        "n_molecules": 1542
       }
     },
     "ecfp_ridge": {
       "random": {
-        "mae_mean": 0.8325511518091794,
-        "mae_std": 0.022669653819270948,
-        "n_molecules": 8141
+        "mae_mean": 0.8322586206768949,
+        "mae_std": 0.0014872476777129662,
+        "n_molecules": 3235
       },
       "scaffold": {
-        "mae_mean": 1.0405797500814828,
-        "mae_std": 0.0,
-        "n_molecules": 1818
+        "mae_mean": 0.9367860066543434,
+        "mae_std": 0.1309745811707073,
+        "n_molecules": 4894
       },
       "size": {
-        "mae_mean": 1.7334340417398033,
+        "mae_mean": 1.7424828866048199,
         "mae_std": 0.0,
-        "n_molecules": 1558
+        "n_molecules": 1542
       }
     },
     "gnn": {
       "random": {
-        "mae_mean": 0.6232780826326382,
-        "mae_std": 0.020464473717966537,
-        "n_molecules": 8141
+        "mae_mean": 0.6117967480389064,
+        "mae_std": 0.003077168732643021,
+        "n_molecules": 3235
       },
       "scaffold": {
-        "mae_mean": 1.043530081139316,
+        "mae_mean": 0.7109788772150668,
+        "mae_std": 0.08916089054938268,
+        "n_molecules": 4894
+      },
+      "size": {
+        "mae_mean": 1.3996677461953595,
         "mae_std": 0.0,
-        "n_molecules": 1818
+        "n_molecules": 1542
+      }
+    },
+    "chemprop": {
+      "random": {
+        "mae_mean": 0.6199644505725705,
+        "mae_std": 0.01863542512634825,
+        "n_molecules": 3235
+      },
+      "scaffold": {
+        "mae_mean": 0.7596080370745817,
+        "mae_std": 0.09315222694537843,
+        "n_molecules": 4894
+      },
+      "size": {
+        "mae_mean": 1.2009819838279996,
+        "mae_std": 0.0,
+        "n_molecules": 1542
       }
     },
     "probe_qwen3-4b_smiles_best": {
       "random": {
-        "mae_mean": 0.726797596534791,
-        "mae_std": 0.011689688090245008,
-        "n_molecules": 8141
+        "mae_mean": 0.7306978448833745,
+        "mae_std": 0.0063146992243587885,
+        "n_molecules": 3235
       },
       "scaffold": {
-        "mae_mean": 1.1555838465372488,
-        "mae_std": 0.0,
-        "n_molecules": 1818
+        "mae_mean": 0.9223919482437868,
+        "mae_std": 0.18401839905298464,
+        "n_molecules": 4894
       },
       "size": {
-        "mae_mean": 1.1552072962882316,
+        "mae_mean": 1.1546338475858926,
         "mae_std": 0.0,
-        "n_molecules": 1558
+        "n_molecules": 1542
       }
     },
     "probe_qwen3-4b_smiles_last": {
       "random": {
-        "mae_mean": 0.7436062612994249,
-        "mae_std": 0.012242924438757137,
-        "n_molecules": 8141
+        "mae_mean": 0.7406883227357874,
+        "mae_std": 0.003030923933057761,
+        "n_molecules": 3235
       },
       "scaffold": {
-        "mae_mean": 1.00516308964142,
-        "mae_std": 0.0,
-        "n_molecules": 1818
+        "mae_mean": 0.8841700609170687,
+        "mae_std": 0.12249890926678195,
+        "n_molecules": 4894
       },
       "size": {
-        "mae_mean": 1.159745370290112,
+        "mae_mean": 1.1577948225220005,
         "mae_std": 0.0,
-        "n_molecules": 1558
+        "n_molecules": 1542
       }
     },
     "probe_qwen3-4b_smiles_last_best": {
       "random": {
-        "mae_mean": 0.8141688475078448,
-        "mae_std": 0.024737849765212004,
-        "n_molecules": 8141
+        "mae_mean": 0.8203514114044574,
+        "mae_std": 0.021932771165723064,
+        "n_molecules": 3235
       },
       "scaffold": {
-        "mae_mean": 1.2685920151113967,
-        "mae_std": 0.0,
-        "n_molecules": 1818
+        "mae_mean": 1.0044085214662586,
+        "mae_std": 0.20696539483498175,
+        "n_molecules": 4894
       },
       "size": {
-        "mae_mean": 1.3110758612226499,
+        "mae_mean": 1.3104786079753814,
         "mae_std": 0.0,
-        "n_molecules": 1558
+        "n_molecules": 1542
       }
     },
     "probe_qwen3-4b_name_best": {
       "random": {
-        "mae_mean": 0.959316097662429,
-        "mae_std": 0.0276581977738251,
-        "n_molecules": 8141
+        "mae_mean": 0.9554049957753816,
+        "mae_std": 0.017307632976241438,
+        "n_molecules": 3235
       },
       "scaffold": {
-        "mae_mean": 1.2049010999885472,
-        "mae_std": 0.0,
-        "n_molecules": 1818
+        "mae_mean": 1.13837789961874,
+        "mae_std": 0.11206240335116764,
+        "n_molecules": 4894
       },
       "size": {
-        "mae_mean": 1.6053137446326875,
+        "mae_mean": 1.6044259502995764,
         "mae_std": 0.0,
-        "n_molecules": 1558
+        "n_molecules": 1542
       }
     },
     "probe_qwen3-4b_name_last": {
       "random": {
-        "mae_mean": 1.0242399957174064,
-        "mae_std": 0.021258239682888473,
-        "n_molecules": 8141
+        "mae_mean": 1.0207372197772555,
+        "mae_std": 0.011425648829122337,
+        "n_molecules": 3235
       },
       "scaffold": {
-        "mae_mean": 1.3585291169745166,
-        "mae_std": 0.0,
-        "n_molecules": 1818
+        "mae_mean": 1.2200133239066842,
+        "mae_std": 0.15760805434206623,
+        "n_molecules": 4894
       },
       "size": {
-        "mae_mean": 1.7267600214646817,
+        "mae_mean": 1.728817163474964,
         "mae_std": 0.0,
-        "n_molecules": 1558
+        "n_molecules": 1542
       }
     },
     "probe_qwen3-1.7b_smiles_best": {
       "random": {
-        "mae_mean": 0.7442607083107519,
-        "mae_std": 0.0075859015681590085,
-        "n_molecules": 8141
+        "mae_mean": 0.7402638695314883,
+        "mae_std": 0.005047716041632677,
+        "n_molecules": 3235
       },
       "scaffold": {
-        "mae_mean": 1.179782514459104,
-        "mae_std": 0.0,
-        "n_molecules": 1818
+        "mae_mean": 0.9296927818627059,
+        "mae_std": 0.1939831201400081,
+        "n_molecules": 4894
       },
       "size": {
-        "mae_mean": 1.1959974416609331,
+        "mae_mean": 1.1919931249159126,
         "mae_std": 0.0,
-        "n_molecules": 1558
+        "n_molecules": 1542
       }
     },
     "probe_qwen3-0.6b_smiles_best": {
       "random": {
-        "mae_mean": 0.7994689314307512,
-        "mae_std": 0.009926884966554004,
-        "n_molecules": 8141
+        "mae_mean": 0.7979259858093924,
+        "mae_std": 0.0008104668073124488,
+        "n_molecules": 3235
       },
       "scaffold": {
-        "mae_mean": 1.1700947537618136,
-        "mae_std": 0.0,
-        "n_molecules": 1818
+        "mae_mean": 0.9419726798673151,
+        "mae_std": 0.18582611633067458,
+        "n_molecules": 4894
       },
       "size": {
-        "mae_mean": 1.1985878000712555,
+        "mae_mean": 1.195146189751309,
         "mae_std": 0.0,
-        "n_molecules": 1558
+        "n_molecules": 1542
       }
     },
     "probe_molformer_smiles_best": {
       "random": {
-        "mae_mean": 0.784266394794158,
-        "mae_std": 0.014005137926063265,
-        "n_molecules": 8141
+        "mae_mean": 0.78776853532568,
+        "mae_std": 0.013684664645393807,
+        "n_molecules": 3235
       },
       "scaffold": {
-        "mae_mean": 1.5935119939724658,
-        "mae_std": 0.0,
-        "n_molecules": 1818
+        "mae_mean": 1.066217420856919,
+        "mae_std": 0.3860694509650408,
+        "n_molecules": 4894
       },
       "size": {
-        "mae_mean": 1.2265875031657527,
+        "mae_mean": 1.2185119814982326,
         "mae_std": 0.0,
-        "n_molecules": 1558
+        "n_molecules": 1542
       }
     },
     "probe_molformer_smiles_last": {
       "random": {
-        "mae_mean": 0.8050287098070168,
-        "mae_std": 0.02808861013409985,
-        "n_molecules": 8141
+        "mae_mean": 0.8240000465808555,
+        "mae_std": 0.016301888631912176,
+        "n_molecules": 3235
       },
       "scaffold": {
-        "mae_mean": 1.2477550192393374,
-        "mae_std": 0.0,
-        "n_molecules": 1818
+        "mae_mean": 1.0025454258669588,
+        "mae_std": 0.18633849808590464,
+        "n_molecules": 4894
       },
       "size": {
-        "mae_mean": 1.25796888588147,
+        "mae_mean": 1.2589506673978113,
         "mae_std": 0.0,
-        "n_molecules": 1558
+        "n_molecules": 1542
       }
     },
     "probe_molformer-random_smiles_best": {
       "random": {
-        "mae_mean": 0.8597805673491399,
-        "mae_std": 0.03209599846955243,
-        "n_molecules": 8141
+        "mae_mean": 0.8659319496820852,
+        "mae_std": 0.015615145847325929,
+        "n_molecules": 3235
       },
       "scaffold": {
-        "mae_mean": 1.1106416834505506,
-        "mae_std": 0.0,
-        "n_molecules": 1818
+        "mae_mean": 1.0031434446695757,
+        "mae_std": 0.1273825492960808,
+        "n_molecules": 4894
       },
       "size": {
-        "mae_mean": 1.4200938333983177,
+        "mae_mean": 1.4223417965272482,
         "mae_std": 0.0,
-        "n_molecules": 1558
+        "n_molecules": 1542
+      }
+    },
+    "mlp_qwen3-4b_smiles_best": {
+      "random": {
+        "mae_mean": 0.702011548721062,
+        "mae_std": 0.010154109371584896,
+        "n_molecules": 3235
+      },
+      "scaffold": {
+        "mae_mean": 0.9065288115041853,
+        "mae_std": 0.18987032246917845,
+        "n_molecules": 4894
+      },
+      "size": {
+        "mae_mean": 1.1648717801776338,
+        "mae_std": 0.0,
+        "n_molecules": 1542
       }
     },
     "mlp_molformer_smiles_best": {
       "random": {
-        "mae_mean": 0.74752806602286,
-        "mae_std": 0.023616012886703192,
-        "n_molecules": 8141
+        "mae_mean": 0.7407452611811227,
+        "mae_std": 0.019562795821554124,
+        "n_molecules": 3235
       },
       "scaffold": {
-        "mae_mean": 2.0952442948923142,
-        "mae_std": 0.0,
-        "n_molecules": 1818
+        "mae_mean": 1.2435235701276834,
+        "mae_std": 0.6041843775425112,
+        "n_molecules": 4894
       },
       "size": {
-        "mae_mean": 1.2207483326100455,
+        "mae_mean": 1.2183694926135233,
         "mae_std": 0.0,
-        "n_molecules": 1558
+        "n_molecules": 1542
+      }
+    },
+    "lora_r4_molformer": {
+      "random": {
+        "mae_mean": 0.7046861229989975,
+        "mae_std": 0.0020884743856112165,
+        "n_molecules": 3235
+      },
+      "scaffold": {
+        "mae_mean": 0.9808439250254825,
+        "mae_std": 0.2834154309539917,
+        "n_molecules": 4894
+      }
+    },
+    "lora_r16_molformer": {
+      "random": {
+        "mae_mean": 0.667781409344745,
+        "mae_std": 0.008005802235027226,
+        "n_molecules": 3235
+      },
+      "scaffold": {
+        "mae_mean": 0.8770871342807127,
+        "mae_std": 0.19692159847010365,
+        "n_molecules": 4894
+      }
+    },
+    "gse_clogp": {
+      "random": {
+        "mae_mean": 1.3897206512997333,
+        "mae_std": 0.01930800820789902,
+        "n_molecules": 3235
+      },
+      "scaffold": {
+        "mae_mean": 1.29836471381679,
+        "mae_std": 0.27012030635508993,
+        "n_molecules": 4894
+      },
+      "size": {
+        "mae_mean": 1.9275129770379316,
+        "mae_std": 0.0,
+        "n_molecules": 1542
+      }
+    },
+    "gse_zeroshot": {
+      "random": {
+        "mae_mean": 1.0630807339653008,
+        "mae_std": 0.007937805544949827,
+        "n_molecules": 3235
+      },
+      "scaffold": {
+        "mae_mean": 1.0734712336197898,
+        "mae_std": 0.20169603894993035,
+        "n_molecules": 4894
+      },
+      "size": {
+        "mae_mean": 1.550806211409112,
+        "mae_std": 0.0,
+        "n_molecules": 1542
+      }
+    },
+    "probe_molformer-gse_smiles_best": {
+      "random": {
+        "mae_mean": 0.7296123241966477,
+        "mae_std": 0.01165350559935846,
+        "n_molecules": 3235
+      },
+      "scaffold": {
+        "mae_mean": 0.8209060045267272,
+        "mae_std": 0.1070549300413009,
+        "n_molecules": 4894
+      },
+      "size": {
+        "mae_mean": 1.1903902639438013,
+        "mae_std": 0.0,
+        "n_molecules": 1542
+      }
+    },
+    "probe_molformer-gse_smiles_last": {
+      "random": {
+        "mae_mean": 0.7296123241966477,
+        "mae_std": 0.01165350559935846,
+        "n_molecules": 3235
+      },
+      "scaffold": {
+        "mae_mean": 0.8209060045267272,
+        "mae_std": 0.1070549300413009,
+        "n_molecules": 4894
+      },
+      "size": {
+        "mae_mean": 1.1903902639438013,
+        "mae_std": 0.0,
+        "n_molecules": 1542
+      }
+    },
+    "mlp_molformer-gse_smiles_best": {
+      "random": {
+        "mae_mean": 0.7180835085455853,
+        "mae_std": 0.016643733464950294,
+        "n_molecules": 3235
+      },
+      "scaffold": {
+        "mae_mean": 0.8961041991903596,
+        "mae_std": 0.12870166586940981,
+        "n_molecules": 4894
+      },
+      "size": {
+        "mae_mean": 1.1781975962535687,
+        "mae_std": 0.0,
+        "n_molecules": 1542
+      }
+    },
+    "lora_r16_molformer_gse": {
+      "random": {
+        "mae_mean": 0.660426980272925,
+        "mae_std": 0.0030357741562945795,
+        "n_molecules": 3235
+      },
+      "scaffold": {
+        "mae_mean": 0.7567198454155317,
+        "mae_std": 0.08429205989306286,
+        "n_molecules": 4894
+      }
+    },
+    "headonly_molformer_gse": {
+      "random": {
+        "mae_mean": 0.662532295580827,
+        "mae_std": 0.004714999088461347,
+        "n_molecules": 3235
+      },
+      "scaffold": {
+        "mae_mean": 0.7935795294891745,
+        "mae_std": 0.10215784153177049,
+        "n_molecules": 4894
+      }
+    },
+    "gse_gdb_zeroshot": {
+      "random": {
+        "mae_mean": 1.1616391193386446,
+        "mae_std": 0.0020537344135924673,
+        "n_molecules": 3235
+      },
+      "scaffold": {
+        "mae_mean": 1.1299378918159115,
+        "mae_std": 0.1516072956559514,
+        "n_molecules": 4894
+      },
+      "size": {
+        "mae_mean": 1.5638802284314437,
+        "mae_std": 0.0,
+        "n_molecules": 1542
+      }
+    },
+    "probe_molformer-gdb_smiles_best": {
+      "random": {
+        "mae_mean": 0.7483506347186155,
+        "mae_std": 0.006326599843671898,
+        "n_molecules": 3235
+      },
+      "scaffold": {
+        "mae_mean": 0.8797922503898201,
+        "mae_std": 0.1239883001008459,
+        "n_molecules": 4894
+      },
+      "size": {
+        "mae_mean": 1.2098832584303911,
+        "mae_std": 0.0,
+        "n_molecules": 1542
+      }
+    },
+    "mlp_molformer-gdb_smiles_best": {
+      "random": {
+        "mae_mean": 0.7301418826421318,
+        "mae_std": 0.032511460899334876,
+        "n_molecules": 3235
+      },
+      "scaffold": {
+        "mae_mean": 0.9943439539950184,
+        "mae_std": 0.20265672525670442,
+        "n_molecules": 4894
+      },
+      "size": {
+        "mae_mean": 1.2073962362277795,
+        "mae_std": 0.0,
+        "n_molecules": 1542
+      }
+    },
+    "lora_r16_molformer_gdb": {
+      "random": {
+        "mae_mean": 0.6598047701838273,
+        "mae_std": 0.004260586401167332,
+        "n_molecules": 3235
+      },
+      "scaffold": {
+        "mae_mean": 0.8017706000732141,
+        "mae_std": 0.06791273644194991,
+        "n_molecules": 4894
+      }
+    },
+    "probe_molformer-gdblogp_smiles_best": {
+      "random": {
+        "mae_mean": 0.7468817807324071,
+        "mae_std": 0.005767759159477914,
+        "n_molecules": 3235
+      },
+      "scaffold": {
+        "mae_mean": 0.8596677955943419,
+        "mae_std": 0.13987625577196652,
+        "n_molecules": 4894
+      },
+      "size": {
+        "mae_mean": 1.1516335855579987,
+        "mae_std": 0.0,
+        "n_molecules": 1542
+      }
+    },
+    "mlp_molformer-gdblogp_smiles_best": {
+      "random": {
+        "mae_mean": 0.7217538231889448,
+        "mae_std": 0.02238799210840714,
+        "n_molecules": 3235
+      },
+      "scaffold": {
+        "mae_mean": 0.9003764207986733,
+        "mae_std": 0.13878865597713289,
+        "n_molecules": 4894
+      },
+      "size": {
+        "mae_mean": 1.1329118562342861,
+        "mae_std": 0.0,
+        "n_molecules": 1542
       }
     },
     "mlp_molformer-random_smiles_best": {
       "random": {
-        "mae_mean": 0.8285282282148178,
-        "mae_std": 0.018206896330445005,
-        "n_molecules": 8141
+        "mae_mean": 0.8310678262722069,
+        "mae_std": 0.007620111559449583,
+        "n_molecules": 3235
       },
       "scaffold": {
-        "mae_mean": 1.4009765391040807,
-        "mae_std": 0.0,
-        "n_molecules": 1818
+        "mae_mean": 1.1379957403415375,
+        "mae_std": 0.19225263426706676,
+        "n_molecules": 4894
       },
       "size": {
-        "mae_mean": 1.569777437321966,
+        "mae_mean": 1.5761700664585319,
         "mae_std": 0.0,
-        "n_molecules": 1558
+        "n_molecules": 1542
+      }
+    },
+    "mlp_qwen3-0.6b_smiles_best": {
+      "random": {
+        "mae_mean": 0.7358654658802342,
+        "mae_std": 0.01031551953885712,
+        "n_molecules": 3235
+      },
+      "scaffold": {
+        "mae_mean": 0.9637355993389445,
+        "mae_std": 0.19002959833707736,
+        "n_molecules": 4894
+      },
+      "size": {
+        "mae_mean": 1.1134068091628269,
+        "mae_std": 0.0,
+        "n_molecules": 1542
+      }
+    },
+    "mlp_qwen3-1.7b_smiles_best": {
+      "random": {
+        "mae_mean": 0.6959171891807905,
+        "mae_std": 0.02142658909346873,
+        "n_molecules": 3235
+      },
+      "scaffold": {
+        "mae_mean": 0.9394511623388481,
+        "mae_std": 0.15005323446943175,
+        "n_molecules": 4894
+      },
+      "size": {
+        "mae_mean": 1.2026907787785108,
+        "mae_std": 0.0,
+        "n_molecules": 1542
+      }
+    },
+    "mlp_qwen3-4b_name_best": {
+      "random": {
+        "mae_mean": 0.8861953534599245,
+        "mae_std": 0.023638047127840733,
+        "n_molecules": 3235
+      },
+      "scaffold": {
+        "mae_mean": 1.1887086169773917,
+        "mae_std": 0.15837986769502083,
+        "n_molecules": 4894
+      },
+      "size": {
+        "mae_mean": 1.5804464112116863,
+        "mae_std": 0.0,
+        "n_molecules": 1542
+      }
+    },
+    "mlp_qwen3-4b_name_last_best": {
+      "random": {
+        "mae_mean": 0.9454220763699566,
+        "mae_std": 9.977048266690547e-05,
+        "n_molecules": 3235
+      },
+      "scaffold": {
+        "mae_mean": 1.237832481476014,
+        "mae_std": 0.2006279087954374,
+        "n_molecules": 4894
+      },
+      "size": {
+        "mae_mean": 1.6719209625713054,
+        "mae_std": 0.0,
+        "n_molecules": 1542
+      }
+    },
+    "mlp_qwen3-4b_smiles_last_best": {
+      "random": {
+        "mae_mean": 0.8444978211933147,
+        "mae_std": 0.018191457419281132,
+        "n_molecules": 3235
+      },
+      "scaffold": {
+        "mae_mean": 1.0784661074084987,
+        "mae_std": 0.16622221856800928,
+        "n_molecules": 4894
+      },
+      "size": {
+        "mae_mean": 1.3373201693034937,
+        "mae_std": 0.0,
+        "n_molecules": 1542
+      }
+    },
+    "probe_molformer-gdb_smiles_last": {
+      "random": {
+        "mae_mean": 0.7733702292626041,
+        "mae_std": 0.002771834459410316,
+        "n_molecules": 3235
+      },
+      "scaffold": {
+        "mae_mean": 0.9033290847873999,
+        "mae_std": 0.13841149613923745,
+        "n_molecules": 4894
+      },
+      "size": {
+        "mae_mean": 1.3245016702954524,
+        "mae_std": 0.0,
+        "n_molecules": 1542
+      }
+    },
+    "probe_molformer-gdblogp_smiles_last": {
+      "random": {
+        "mae_mean": 0.7468817807324071,
+        "mae_std": 0.005767759159477914,
+        "n_molecules": 3235
+      },
+      "scaffold": {
+        "mae_mean": 0.8596677955943419,
+        "mae_std": 0.13987625577196652,
+        "n_molecules": 4894
+      },
+      "size": {
+        "mae_mean": 1.1516335855579987,
+        "mae_std": 0.0,
+        "n_molecules": 1542
       }
     },
     "probe_molformer-random_smiles_last": {
       "random": {
-        "mae_mean": 0.8637380467955296,
-        "mae_std": 0.032954537135557224,
-        "n_molecules": 8141
+        "mae_mean": 0.8691176500149886,
+        "mae_std": 0.021983591499375787,
+        "n_molecules": 3235
       },
       "scaffold": {
-        "mae_mean": 1.120319460171077,
-        "mae_std": 0.0,
-        "n_molecules": 1818
+        "mae_mean": 1.0091658951914109,
+        "mae_std": 0.12136456049860396,
+        "n_molecules": 4894
       },
       "size": {
-        "mae_mean": 1.4670770851505468,
+        "mae_mean": 1.4699632063213297,
         "mae_std": 0.0,
-        "n_molecules": 1558
+        "n_molecules": 1542
       }
     },
     "probe_qwen3-0.6b_smiles_last": {
       "random": {
-        "mae_mean": 0.7981207142796946,
-        "mae_std": 0.01826235441385417,
-        "n_molecules": 8141
+        "mae_mean": 0.7925290689128106,
+        "mae_std": 0.018861307131915916,
+        "n_molecules": 3235
       },
       "scaffold": {
-        "mae_mean": 1.009156384862646,
-        "mae_std": 0.0,
-        "n_molecules": 1818
+        "mae_mean": 0.8975137632938984,
+        "mae_std": 0.12235731115147645,
+        "n_molecules": 4894
       },
       "size": {
-        "mae_mean": 1.2347242073664042,
+        "mae_mean": 1.2308853703168077,
         "mae_std": 0.0,
-        "n_molecules": 1558
+        "n_molecules": 1542
       }
     },
     "probe_qwen3-1.7b_smiles_last": {
       "random": {
-        "mae_mean": 0.7618612237969545,
-        "mae_std": 0.01911290417464049,
-        "n_molecules": 8141
+        "mae_mean": 0.7550631653826365,
+        "mae_std": 0.006392612760969363,
+        "n_molecules": 3235
       },
       "scaffold": {
-        "mae_mean": 0.9772501139344731,
-        "mae_std": 0.0,
-        "n_molecules": 1818
+        "mae_mean": 0.8753899619773945,
+        "mae_std": 0.10056050957823137,
+        "n_molecules": 4894
       },
       "size": {
-        "mae_mean": 1.170308813330776,
+        "mae_mean": 1.1629400094886504,
         "mae_std": 0.0,
-        "n_molecules": 1558
+        "n_molecules": 1542
       }
     },
     "probe_qwen3-4b_name_last_best": {
       "random": {
-        "mae_mean": 0.9868667961085003,
-        "mae_std": 0.017860197240854674,
-        "n_molecules": 8141
+        "mae_mean": 0.9939751821384688,
+        "mae_std": 0.010488457735426726,
+        "n_molecules": 3235
       },
       "scaffold": {
-        "mae_mean": 1.1966264665859871,
-        "mae_std": 0.0,
-        "n_molecules": 1818
+        "mae_mean": 1.163324136134425,
+        "mae_std": 0.18712812743297846,
+        "n_molecules": 4894
       },
       "size": {
-        "mae_mean": 1.6595338111018836,
+        "mae_mean": 1.6621217430483468,
         "mae_std": 0.0,
-        "n_molecules": 1558
+        "n_molecules": 1542
       }
     },
     "probe_qwen3-4b_name_last_last": {
       "random": {
-        "mae_mean": 1.014397215391462,
-        "mae_std": 0.01803002986013198,
-        "n_molecules": 8141
+        "mae_mean": 1.0091710647613459,
+        "mae_std": 0.004989056366617284,
+        "n_molecules": 3235
       },
       "scaffold": {
-        "mae_mean": 1.4057964534650897,
-        "mae_std": 0.0,
-        "n_molecules": 1818
+        "mae_mean": 1.266289726210447,
+        "mae_std": 0.20775290757205095,
+        "n_molecules": 4894
       },
       "size": {
-        "mae_mean": 1.7092462129752237,
+        "mae_mean": 1.7045501789148176,
         "mae_std": 0.0,
-        "n_molecules": 1558
+        "n_molecules": 1542
       }
     },
     "probe_qwen3-4b_smiles_last_last": {
       "random": {
-        "mae_mean": 0.8662404048403983,
-        "mae_std": 0.022560082550837954,
-        "n_molecules": 8141
+        "mae_mean": 0.8833024537258145,
+        "mae_std": 0.008243921747143668,
+        "n_molecules": 3235
       },
       "scaffold": {
-        "mae_mean": 1.320691565237888,
-        "mae_std": 0.0,
-        "n_molecules": 1818
+        "mae_mean": 1.0791356914428576,
+        "mae_std": 0.18761683296750178,
+        "n_molecules": 4894
       },
       "size": {
-        "mae_mean": 1.3687177822017738,
+        "mae_mean": 1.3667542070184198,
         "mae_std": 0.0,
-        "n_molecules": 1558
+        "n_molecules": 1542
       }
     },
-    "chemprop": {
+    "lora_r4": {
       "scaffold": {
-        "mae_mean": 1.0189579452802422,
-        "mae_std": 0.0,
-        "n_molecules": 1818
+        "mae_mean": 0.9752554154787739,
+        "mae_std": 0.32904111160615573,
+        "n_molecules": 4894
       }
     },
     "lora_r16": {
       "scaffold": {
-        "mae_mean": 1.0560226911697865,
-        "mae_std": 0.0,
-        "n_molecules": 1818
+        "mae_mean": 0.8324303270654406,
+        "mae_std": 0.15039456477246768,
+        "n_molecules": 4894
+      }
+    },
+    "headonly": {
+      "scaffold": {
+        "mae_mean": 0.9103993364219511,
+        "mae_std": 0.15352220356727875,
+        "n_molecules": 4894
+      }
+    },
+    "headonly_molformer": {
+      "scaffold": {
+        "mae_mean": 0.9484768540074685,
+        "mae_std": 0.21029120002889023,
+        "n_molecules": 4894
+      }
+    },
+    "headonly_molformer_gdb": {
+      "scaffold": {
+        "mae_mean": 0.8216134471403196,
+        "mae_std": 0.03904145677855656,
+        "n_molecules": 4894
       }
     }
   },
@@ -1453,6 +2626,33 @@
       "selection": "mean inner-validation MAE, scaffold split, ridge",
       "val_mae": 0.9934733390808106,
       "val_mae_last": 1.09432692527771
+    },
+    "molformer-gse_smiles": {
+      "best_layer": 6,
+      "last_layer": 6,
+      "n_layers": 7,
+      "layer_frac": 1.0,
+      "selection": "mean inner-validation MAE, scaffold split, ridge",
+      "val_mae": 0.8474632143974304,
+      "val_mae_last": 0.8474632143974304
+    },
+    "molformer-gdb_smiles": {
+      "best_layer": 5,
+      "last_layer": 6,
+      "n_layers": 7,
+      "layer_frac": 0.8333333333333334,
+      "selection": "mean inner-validation MAE, scaffold split, ridge",
+      "val_mae": 0.8871217727661133,
+      "val_mae_last": 0.8968757510185241
+    },
+    "molformer-gdblogp_smiles": {
+      "best_layer": 6,
+      "last_layer": 6,
+      "n_layers": 7,
+      "layer_frac": 1.0,
+      "selection": "mean inner-validation MAE, scaffold split, ridge",
+      "val_mae": 0.869090449810028,
+      "val_mae_last": 0.869090449810028
     }
   },
   "hypotheses": {
@@ -1547,11 +2747,11 @@
       "supported": false
     },
     "H3": {
-      "best_frozen_probe": "probe_qwen3-4b_smiles_best",
-      "probe_delta": 0.1498759545035666,
+      "best_frozen_probe": "probe_molformer-gse_smiles_best",
+      "probe_delta": 0.08855689253907095,
       "probe_ci": [
-        0.045316675681995,
-        0.29606054833518486
+        0.002689214326105591,
+        0.16516494196539006
       ],
       "comparators": {
         "gc_expanded": {
@@ -1563,15 +2763,23 @@
           "probe_smaller_and_nonoverlapping": false
         },
         "gnn": {
-          "delta": 0.41365960427853976,
+          "delta": 0.14113452310292218,
           "ci": [
-            0.3714350284433521,
-            0.45447524057772054
+            0.04007739151512857,
+            0.219999759202317
           ],
-          "probe_smaller_and_nonoverlapping": true
+          "probe_smaller_and_nonoverlapping": false
+        },
+        "chemprop": {
+          "delta": 0.16116235678610635,
+          "ci": [
+            0.06701732715229655,
+            0.22917651246666773
+          ],
+          "probe_smaller_and_nonoverlapping": false
         }
       },
-      "supported": "mixed"
+      "supported": false
     },
     "H4": {
       "gap_by_fraction": {
@@ -1623,6 +2831,159 @@
       "supported": false
     }
   },
+  "physics_ablation": {
+    "arms": {
+      "scaffold": {
+        "plain": {
+          "model": "probe_molformer_smiles_best",
+          "mae_mean": 1.0036194928223605,
+          "fold_std": 0.3052774814666299,
+          "n_folds": 5
+        },
+        "logp_only": {
+          "model": "probe_molformer-gdblogp_smiles_best",
+          "mae_mean": 0.8740050109308342,
+          "fold_std": 0.12073758355546865,
+          "n_folds": 5
+        },
+        "gdb_gse": {
+          "model": "probe_molformer-gdb_smiles_best",
+          "mae_mean": 0.8908808523352965,
+          "fold_std": 0.10909691861478128,
+          "n_folds": 5
+        },
+        "bradley_gse": {
+          "model": "probe_molformer-gse_smiles_best",
+          "mae_mean": 0.8390001168134524,
+          "fold_std": 0.0897073293438316,
+          "n_folds": 5
+        }
+      },
+      "random": {
+        "plain": {
+          "model": "probe_molformer_smiles_best",
+          "mae_mean": 0.799664012851078,
+          "fold_std": 0.022483980700098456,
+          "n_folds": 25
+        },
+        "logp_only": {
+          "model": "probe_molformer-gdblogp_smiles_best",
+          "mae_mean": 0.767859477425185,
+          "fold_std": 0.019524015299917073,
+          "n_folds": 25
+        },
+        "gdb_gse": {
+          "model": "probe_molformer-gdb_smiles_best",
+          "mae_mean": 0.7768615019484842,
+          "fold_std": 0.01995463996387965,
+          "n_folds": 25
+        },
+        "bradley_gse": {
+          "model": "probe_molformer-gse_smiles_best",
+          "mae_mean": 0.7504432242743815,
+          "fold_std": 0.02072412763594325,
+          "n_folds": 25
+        }
+      }
+    },
+    "pairs": {
+      "scaffold": {
+        "logp_only_vs_plain": {
+          "n": 9073,
+          "p_two_sided": 3.7639567823686355e-55,
+          "p_a_less_than_b": 1.8819783911843177e-55,
+          "mean_a": 0.8856566264506697,
+          "mean_b": 1.0392076352671977,
+          "median_diff": -0.07270574569702148,
+          "n_molecules": 9073,
+          "candidate_better": true
+        },
+        "gdb_gse_vs_logp_only": {
+          "n": 9073,
+          "p_two_sided": 3.881219003009144e-06,
+          "p_a_less_than_b": 0.9999980593904985,
+          "mean_a": 0.9008123979799801,
+          "mean_b": 0.8856566264506697,
+          "median_diff": 0.021769046783447266,
+          "n_molecules": 9073,
+          "candidate_better": false
+        },
+        "bradley_gse_vs_logp_only": {
+          "n": 9073,
+          "p_two_sided": 1.7493080756580927e-05,
+          "p_a_less_than_b": 8.746540378290463e-06,
+          "mean_a": 0.8452071043082691,
+          "mean_b": 0.8856566264506697,
+          "median_diff": -0.021006591618061177,
+          "n_molecules": 9073,
+          "candidate_better": true
+        },
+        "bradley_gse_vs_gdb_gse": {
+          "n": 9073,
+          "p_two_sided": 1.2460571528754456e-15,
+          "p_a_less_than_b": 6.230285764377228e-16,
+          "mean_a": 0.8452071043082691,
+          "mean_b": 0.9008123979799801,
+          "median_diff": -0.03519701957702592,
+          "n_molecules": 9073,
+          "candidate_better": true
+        }
+      },
+      "random": {
+        "logp_only_vs_plain": {
+          "n": 9078,
+          "p_two_sided": 4.4648247957200137e-13,
+          "p_a_less_than_b": 2.2324123978600069e-13,
+          "mean_a": 0.7674681289468087,
+          "mean_b": 0.8017889966126651,
+          "median_diff": -0.03486156463623047,
+          "n_molecules": 9078,
+          "candidate_better": true
+        },
+        "gdb_gse_vs_logp_only": {
+          "n": 9078,
+          "p_two_sided": 0.06480933977593241,
+          "p_a_less_than_b": 0.9675953301120338,
+          "mean_a": 0.7760836358027245,
+          "mean_b": 0.7674681289468087,
+          "median_diff": 0.008674800395965687,
+          "n_molecules": 9078,
+          "candidate_better": false
+        },
+        "bradley_gse_vs_logp_only": {
+          "n": 9078,
+          "p_two_sided": 0.003790953749387397,
+          "p_a_less_than_b": 0.0018954768746936984,
+          "mean_a": 0.751629654375712,
+          "mean_b": 0.7674681289468087,
+          "median_diff": -0.007786750793457031,
+          "n_molecules": 9078,
+          "candidate_better": true
+        },
+        "bradley_gse_vs_gdb_gse": {
+          "n": 9078,
+          "p_two_sided": 1.0805887745697173e-05,
+          "p_a_less_than_b": 5.402943872848587e-06,
+          "mean_a": 0.751629654375712,
+          "mean_b": 0.7760836358027245,
+          "median_diff": -0.016642332077026367,
+          "n_molecules": 9078,
+          "candidate_better": true
+        }
+      }
+    },
+    "note": "lambda_M = lambda_G = 0 ablation; not pre-registered",
+    "gse_beyond_logp": {
+      "scaffold": {
+        "structure_only": false,
+        "experimental_mp": true
+      },
+      "random": {
+        "structure_only": false,
+        "experimental_mp": true
+      }
+    }
+  },
   "learning_curves": {
     "gap_by_fraction": {
       "0.01": 0.41655269078219725,
@@ -1647,7 +3008,7 @@
     "file": "coverage_analysis.csv"
   },
   "costs": {
-    "total_gpu_hours": 5.6058111111111115,
+    "total_gpu_hours": 32.693127777777775,
     "file": "costs.csv"
   },
   "gates": {

@@ -224,6 +224,56 @@ def costs() -> pd.DataFrame:
     return table
 
 
+PHYSICS_ARMS = {
+    "plain": "probe_molformer_smiles_best",
+    "logp_only": "probe_molformer-gdblogp_smiles_best",
+    "gdb_gse": "probe_molformer-gdb_smiles_best",
+    "bradley_gse": "probe_molformer-gse_smiles_best",
+}
+# (candidate, reference): does the candidate's per-molecule error beat the reference's?
+PHYSICS_PAIRS = [("logp_only", "plain"), ("gdb_gse", "logp_only"), ("bradley_gse", "logp_only"), ("bradley_gse", "gdb_gse")]
+
+
+def physics_ablation() -> dict:
+    """Does the GSE residual buy anything beyond the logP auxiliary task it contains?
+
+    The logP-only arm sets lambda_M = lambda_G = 0, so it shares the architecture, the pre-training pool
+    and the budget with the full objective and differs only in the melting-point head and the residual.
+    Paired per-molecule Wilcoxon on both splits. This is not one of the pre-registered hypotheses: the
+    physics arm was added after the H1-H5 rules in AGENT_PLAN section 4 were fixed, so no threshold here
+    decides a pre-registered verdict.
+    """
+    out: dict = dict(arms={}, pairs={}, note="lambda_M = lambda_G = 0 ablation; not pre-registered")
+    rows = []
+    for split in ("scaffold", "random"):
+        preds = {k: load_preds(m, split) for k, m in PHYSICS_ARMS.items()}
+        missing = [k for k, pr in preds.items() if pr.empty]
+        if missing:
+            out["arms"][split] = dict(status="missing", missing=missing)
+            continue
+        for k, pr in preds.items():
+            fold_mae = [compute_metrics(g["y_true"], g["y_pred"])["mae"] for _, g in pr.groupby(["seed", "fold"])]
+            entry = dict(model=PHYSICS_ARMS[k], mae_mean=float(np.mean(fold_mae)), fold_std=stats.fold_std(fold_mae), n_folds=len(fold_mae))
+            out["arms"].setdefault(split, {})[k] = entry
+            rows.append(dict(split=split, arm=k, **entry))
+        err = {k: stats.per_molecule_abs_error(pr, seed=0) for k, pr in preds.items()}
+        common_idx = set.intersection(*[set(e.dropna().index) for e in err.values()])
+        err = {k: e[e.index.isin(common_idx)] for k, e in err.items()}
+        for a, b in PHYSICS_PAIRS:
+            test = stats.paired_wilcoxon(err[a], err[b])
+            test["n_molecules"] = int(len(common_idx))
+            test["candidate_better"] = bool(test["mean_a"] < test["mean_b"] and test["p_a_less_than_b"] < 0.05)
+            out["pairs"].setdefault(split, {})[f"{a}_vs_{b}"] = test
+    pd.DataFrame(rows).to_csv(RESULTS / "physics_ablation.csv", index=False)
+    for split in ("scaffold", "random"):
+        pairs = out["pairs"].get(split, {})
+        if pairs:
+            out.setdefault("gse_beyond_logp", {})[split] = dict(
+                structure_only=pairs["gdb_gse_vs_logp_only"]["candidate_better"],
+                experimental_mp=pairs["bradley_gse_vs_logp_only"]["candidate_better"])
+    return out
+
+
 def main():
     cohort = common.load_cohort()
     models = available_models()
@@ -231,6 +281,7 @@ def main():
     lw = layerwise()
     best = json.loads((RESULTS / "best_layers.json").read_text(encoding="utf-8")) if (RESULTS / "best_layers.json").exists() else {}
     hyps = dict(H1=h1(lw, best) if not lw.empty else dict(status="missing"), H2=h2(cohort), H3=h3(models), H4=h4(), H5=h5(lw, best) if not lw.empty else dict(status="missing"))
+    physics = physics_ablation()
     (RESULTS / "hypotheses.json").write_text(json.dumps(hyps, indent=2, default=float) + "\n", encoding="utf-8")
     # size / coverage / noise floor on the scaffold split, main models with predictions
     main_models = [m for m in ("gc_expanded", "ecfp_ridge", "gnn", "chemprop", "probe_qwen3-4b_smiles_best", "probe_molformer_smiles_best", "lora_r4", "lora_r16", "lora_r16_molformer", "lora_r16_molformer_gse", "gse_zeroshot", "lora_r16_molformer_gdb", "probe_molformer-gdb_smiles_best") if m in models]
@@ -258,7 +309,7 @@ def main():
         matched.setdefault(row.model, {})[row.split] = dict(mae_mean=row.mae_mean, mae_std=row.mae_std, n_molecules=int(row.n_molecules_matched))
     summary = dict(generated=dt.datetime.now().isoformat(timespec="seconds"), dataset=dataset, noise_floor=noise["primary"] | dict(all_pairs=noise["all_pairs"], per_molecule=noise["per_molecule_mean_abs_diff"]),
                    main=main, matched=matched, layerwise=dict(available=not lw.empty, file="probes_layerwise.csv"), best_layers=best, hypotheses=hyps,
-                   learning_curves=hyps["H4"], size=dict(file="size_analysis.csv"), coverage=dict(file="coverage_analysis.csv"),
+                   physics_ablation=physics, learning_curves=hyps["H4"], size=dict(file="size_analysis.csv"), coverage=dict(file="coverage_analysis.csv"),
                    costs=dict(total_gpu_hours=float(cost_table["gpu_hours"].sum()) if not cost_table.empty else 0.0, file="costs.csv"),
                    gates=dict(cohort_v20=json.loads((RESULTS / "cohort_audit_v20.json").read_text(encoding="utf-8"))["gate"]["passed"],
                               folds=json.loads((ROOT / "splits" / "random_v20.json").read_text(encoding="utf-8"))["team_fold_verification"]["passed"],

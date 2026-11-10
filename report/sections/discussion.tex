@@ -1,21 +1,18 @@
 \section{Discussion}
 \label{sec:discussion}
 
-\paragraph{What the latents are and are not.} A general-purpose LLM that has never been trained on a solubility
-objective carries, in its SMILES hidden states, a linearly readable estimate of $\log S$ that beats the descriptor,
-fingerprint and group-contribution baselines on interpolative splits, is competitive with the group-contribution model
-under scaffold shift, and extrapolates to large molecules better than any model we trained, including the graph
-networks. Supervised graph networks trained from scratch on the same folds remain more accurate on the random and
-scaffold splits by about 0.1 log units, so the frozen latents are not a replacement for a trained model where labels are
-plentiful; they are a strong, free, full-coverage featuriser, best where molecules are large or labels are few. Three
-controls say this is chemistry rather than recall: the name arm is far worse than the SMILES arm, molecules in the
-public AqSolDB are not predicted better than molecules outside it, and the permuted-label control task is at chance. The
-probe is also cheap: extracting all layers for \nMolecules{} molecules took under five GPU-minutes and the ridge fits
-run on a laptop CPU. A caution for frozen-encoder evaluations of chemistry foundation models comes from the random
-baseline: an untrained MolFormer reaches \MolformerRandomBestScaffoldMae{} against \MolformerBestScaffoldMae{} for the
-pre-trained one, so claims about what pre-training ``knows'' should be made against that control, not against zero.
-Every model here sits three to four times above the measured noise floor of \noiseFloorMae{}, so none is near the limit
-set by the data.
+\paragraph{What the latents are and are not.} A general-purpose LLM never trained on a solubility objective carries, in
+its SMILES hidden states, a linearly readable estimate of $\log S$ that beats the descriptor, fingerprint and
+group-contribution baselines on interpolative splits, matches the GC model under scaffold shift, and extrapolates to
+large molecules better than any model we trained. Graph networks trained from scratch stay about 0.1 log units ahead on
+the random and scaffold splits, so the frozen latents do not replace a trained model where labels are plentiful; they
+are a strong, free, full-coverage featuriser, best where molecules are large or labels few, and cheap: all layers for
+\nMolecules{} molecules took under five GPU-minutes and the ridge fits run on a laptop CPU. Three controls say this is
+chemistry rather than recall: the name arm is far worse than the SMILES arm, AqSolDB molecules are not predicted better
+than the rest, and the permuted-label control task is at chance. The random-weights baseline is a caution for
+frozen-encoder evaluations: an untrained MolFormer reaches \MolformerRandomBestScaffoldMae{} against
+\MolformerBestScaffoldMae{} pre-trained, so claims about what pre-training ``knows'' need that control, not zero. Every
+model sits three to four times above the noise floor of \noiseFloorMae{}, so none is near the data's limit.
 
 \paragraph{Why the pre-registered hypotheses mostly failed while the picture is favourable.} H1, H3 and H5 were
 threshold tests against the fold SD of the scaffold split, which turned out to be 0.1--0.3 because two of its five test
@@ -26,22 +23,26 @@ noise. H2 failed for the opposite reason, both sub-claims reversed with overwhel
 interesting finding. A better pre-registration would have used the random split's fold SD for the scale and layer tests
 and reserved the scaffold split for the shift test.
 
-\paragraph{A thermodynamic identity is a useful pre-training signal.} The strongest frozen representation we built is
+\paragraph{Cheap auxiliary physics helps; the identity needs accurate inputs.} The strongest frozen representation we built is
 not the largest model's: it is MolFormer adapted against the General Solubility Equation without any solubility label
 (\GseProbeBestScaffoldMae{} under scaffold shift, against \MolformerBestScaffoldMae{} unadapted and
 \QwenSmilesBestScaffoldMae{} for Qwen3-4B), and warm-starting supervised LoRA from those adapters beats the same LoRA
-from the pre-trained weights. The variant that uses no experimental measurement at all, with Joback melting points on
-GDB-17 molecules, recovers most of the gain, which separates ``the equation helps'' from ``the extra melting-point data
-helps''. We read this as evidence that a cheap, parameter-free physical relation is a better organising objective for a
-small adaptation budget than the labels themselves, in the regime where labels are scarce and noisy. Two caveats bound
+from the pre-trained weights. The $\lambda_M=\lambda_G=0$ ablation locates that gain, and not where we expected: the
+$\log P$ auxiliary task alone covers most of the interval from \ablPlainScaffoldMae{} unadapted to
+\ablBradleyGseScaffoldMae, reaching \ablLogpOnlyScaffoldMae, while the GSE residual on Joback melting points adds
+nothing to it. The identity earns its place only with measured melting points, where it beats the ablation on both
+splits. The lesson is therefore narrower and more practical than the one we set out to test: a cheap computable property
+is a strong organising objective for a small adaptation budget, and a physical identity is worth adding only when the
+quantities it relates are known to better than its own tolerance. Yalkowsky's coefficient puts 0.01 log units on every
+degree, so Joback's 30--90\,K error injects 0.3--0.9 log units of noise into the residual, several times the measured
+noise floor of \noiseFloorMae{} log units. Two caveats bound
 the claim: the residual constrains three heads of one latent rather than a differential operator, so it is
 pseudo-supervision rather than a PINN in the strict sense; and the Bradley variant is label-free only with respect to
 solubility, since it consumes experimental melting points for molecules outside the cohort.
 
 \paragraph{Limitations and outlook.} We tested one LLM family and one chemistry encoder; five scaffold folds with very
 unequal group sizes limit statistical power under shift; the GC model is scored on the molecules it covers, so the
-matched columns in \texttt{results/main\_table.csv} are the fair comparison; LoRA used a single seed and two ranks; the
-noise floor assumes equal-variance additive noise and comes from \noiseMolecules{} molecules; and we did not test
-3D-aware or multi-solvent models such as FastSolv~\citep{attia2025fastsolv}, which train on far more data. The cheapest
-next steps are to combine the frozen latents with the GC features, whose errors are unlikely to be perfectly
-correlated, and to extend the physics-informed objective with further parameter-free relations.
+matched columns are the fair comparison; LoRA used a single seed and two ranks; the noise floor assumes equal-variance
+additive noise and comes from \noiseMolecules{} molecules; and we did not test 3D-aware or multi-solvent models such as
+FastSolv~\citep{attia2025fastsolv}. The cheapest next steps are to stack the frozen latents with the GC features and to
+look for further parameter-free relations to add to the physics objective.

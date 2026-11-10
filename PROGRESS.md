@@ -1,7 +1,34 @@
 # PROGRESS.md — 10-749 frontier-model latents for aqueous solubility
 
 Agent log. Newest material at the top of each section. Spec: `AGENT_PLAN.MD`.
-Status (2026-11-10 06:05): **A display-driver reset at 05:53 killed all five GPU jobs; relaunched 05:59 as two streams with retries, no results lost.** All scaffold-split LoRA numbers used in the report body are complete except Qwen head-only (folds 2-4 running); the remaining work fills appendix cells and the graph learning-curve series. Earlier: report builds within the 8-page limit on partial numbers; stages 0-5 complete.
+Status (2026-11-10 07:10): **The GSE ablation overturned a claim: most of the physics gain is the cheap logP auxiliary task, not the equation, which pays off only with measured melting points. Abstract, intro, results, discussion and slides corrected; report back to 8 body pages; 68 tests pass.** GPU work continues in two streams after the 05:53 driver reset: Qwen head-only scaffold folds 2-4 close the last body-text gap, everything after that fills appendix cells and the learning-curve figure.
+
+### Stage 6c finding — the GSE ablation overturns the claim we were about to make (2026-11-10 07:10)
+The logP-only arm (lambda_M = lambda_G = 0) finished and it does **not** behave as the draft assumed. Best-layer probe
+MAE, scaffold / random:
+
+| arm | scaffold | random |
+|---|---|---|
+| plain MolFormer | 1.004 | 0.800 |
+| logP-only ablation | **0.874** | **0.768** |
+| GDB-17 GSE (Joback melting points) | 0.891 | 0.777 |
+| Bradley GSE (experimental melting points) | 0.839 | 0.750 |
+
+- The ablation is *better* than the full objective on Joback melting points, paired over 9,073 molecules: -0.015 log
+  units, p = 3.9e-6 on scaffold, and the same direction on random (p = 0.065). So the melting-point head and the GSE
+  residual add nothing when the melting points are estimated.
+- Only the experimental-melting-point variant beats the ablation: +0.040 scaffold (p = 1.7e-5), +0.016 random
+  (p = 3.8e-3).
+- Mechanism: the GSE assigns 0.01 log units per degree, so Joback's 30-90 K error injects 0.3-0.9 log units of noise
+  into the residual, several times the 0.24 noise floor.
+- The draft had claimed a monotone "ladder of supervision" and that the structure-only variant separated "the equation
+  helps" from "the melting-point data helps". Both were wrong. Corrected in the abstract, the intro contribution list,
+  the results paragraph and the discussion (retitled "Cheap auxiliary physics helps; the identity needs accurate
+  inputs"), and in slides 12, 13, 15 and 16.
+- Added `physics_ablation()` to `aggregate.py` (writes `results/physics_ablation.csv`, a `physics_ablation` block in
+  `summary.json`, paired Wilcoxon per split) and the matching `abl*` / `gseBeyondLogp*` macros to `fill_numbers.py`, so
+  every corrected number is pipeline-generated. New test in `tests/test_physics.py` pins the verdict to the paired
+  comparison rather than to the order of the arms. The report is back to 8 body pages after trimming the discussion.
 
 ### Driver reset 2026-11-10 05:53, relaunched 05:59
 - The NVIDIA kernel driver reset and invalidated every CUDA context: all five jobs died within two seconds of each

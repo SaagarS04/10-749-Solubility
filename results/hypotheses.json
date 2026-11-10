@@ -90,11 +90,11 @@
     "supported": false
   },
   "H3": {
-    "best_frozen_probe": "probe_qwen3-4b_smiles_best",
-    "probe_delta": 0.1498759545035666,
+    "best_frozen_probe": "probe_molformer-gse_smiles_best",
+    "probe_delta": 0.08855689253907095,
     "probe_ci": [
-      0.045316675681995,
-      0.29606054833518486
+      0.002689214326105591,
+      0.16516494196539006
     ],
     "comparators": {
       "gc_expanded": {
@@ -106,15 +106,23 @@
         "probe_smaller_and_nonoverlapping": false
       },
       "gnn": {
-        "delta": 0.41365960427853976,
+        "delta": 0.14113452310292218,
         "ci": [
-          0.3714350284433521,
-          0.45447524057772054
+          0.04007739151512857,
+          0.219999759202317
         ],
-        "probe_smaller_and_nonoverlapping": true
+        "probe_smaller_and_nonoverlapping": false
+      },
+      "chemprop": {
+        "delta": 0.16116235678610635,
+        "ci": [
+          0.06701732715229655,
+          0.22917651246666773
+        ],
+        "probe_smaller_and_nonoverlapping": false
       }
     },
-    "supported": "mixed"
+    "supported": false
   },
   "H4": {
     "gap_by_fraction": {
