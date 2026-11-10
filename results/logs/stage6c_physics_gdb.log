@@ -11,3 +11,5 @@ lm_head.transform.dense.bias       | UNEXPECTED |  |
 Notes:
 - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
 [physics:gdb17_gse] encoder molformer_smiles layer 6, r=16, lambda {'logp': 1.0, 'mp': 1.0, 'gse': 1.0}, trainable 1,181,187; train 147,258 molecules (147,258 with MP), val 16,527
+    epoch 0: train logP 0.048 MP 0.229 GSE 0.108 | val MP MAE 27.2 C, logP MAE 0.282, residual 0.081 (1028.7s)
+    epoch 1: train logP 0.029 MP 0.115 GSE 0.047 | val MP MAE 24.5 C, logP MAE 0.242, residual 0.029 (2058.1s)

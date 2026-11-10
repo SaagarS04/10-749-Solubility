@@ -72,3 +72,4 @@
 {"model": "chemprop", "split": "scaffold", "seconds": 1678.59, "device": "cuda", "timestamp": "2026-11-09T19:23:51", "version": "v22", "n_runs": 5, "peak_gpu_gb": 0.1}
 {"model": "chemprop", "split": "size", "seconds": 399.95, "device": "cuda", "timestamp": "2026-11-09T19:30:31", "version": "v22", "n_runs": 1, "peak_gpu_gb": 0.1}
 {"model": "probe_mlp_qwen3-4b_smiles", "split": "all", "seconds": 2396.73, "device": "cuda", "timestamp": "2026-11-09T19:31:25", "n_layers": 37}
+{"model": "probe_mlp_qwen3-4b_smiles_last", "split": "all", "seconds": 2407.31, "device": "cuda", "timestamp": "2026-11-09T20:11:32", "n_layers": 37}

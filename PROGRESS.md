@@ -1,7 +1,7 @@
 # PROGRESS.md — 10-749 frontier-model latents for aqueous solubility
 
 Agent log. Newest material at the top of each section. Spec: `AGENT_PLAN.MD`.
-Status (2026-11-09 19:40): **Stages 0–4 complete, ridge half of 5 complete; running: MLP sweep (5), Qwen + MolFormer LoRA (6), GSE physics chains (6b/6c, team additions), GINE/Chemprop learning curves (7).**
+Status (2026-11-09 20:25): **Stages 0–5 complete; running: Qwen + MolFormer LoRA (6), GSE physics chains (6b/6c, team additions), GINE/Chemprop learning curves (7).**
 
 ---
 
@@ -37,7 +37,7 @@ Status (2026-11-09 19:40): **Stages 0–4 complete, ridge half of 5 complete; ru
 
 ---
 
-## Stage 5 — Probes (ridge DONE 2026-11-09 16:55; MLP sweep running) · Stage 6 — LoRA (running since 17:10)
+## Stage 5 — Probes (DONE 2026-11-09 20:20: ridge 16:55, MLP 20:20) · Stage 6 — LoRA (running since 17:10)
 
 Deliverables so far: `src/solu/probes/run_probes.py`, `configs/probes.yaml`, `tests/test_probes.py`, `results/probes_layerwise.csv`
 (7,440 rows: every layer × split × fold for 8 representations, ridge + permuted-label control), `results/best_layers.json`,
@@ -74,6 +74,16 @@ What this says (interim; the §4 decision rules are applied by `aggregate.py`, n
   (0.887, covered only) is ahead of the probe (0.897, all molecules); on the 1,818 molecules valid for every model
   the GC is 0.93. ECFP ridge: 0.844 / 0.955 / 1.816.
 - Mean-token pooling beats last-token pooling at every layer for Qwen3-4B (SMILES and names).
+
+### MLP probes (DONE 2026-11-09 20:20; `--probe mlp`, ~3 h wall-clock sharing the GPU)
+PCA-256 → 256 ReLU → 1 (dropout 0.1, Adam 1e-3, wd 1e-4, early stopping), swept over every layer on the scaffold split,
+then run at the ridge-selected best layer on all splits (preds `mlp_{rep}_best`). 1,429 rows added to
+`results/probes_layerwise.csv`. The MLP's own best layer agrees with ridge for qwen3-4b SMILES (12), qwen3-1.7b (7),
+molformer-random (9) and molformer-gse (6); it differs for molformer (11 vs 6) and qwen3-0.6b (6 vs 2), where the
+profile is flat. Test MAE, MLP vs ridge at the selected layer: qwen3-4b SMILES scaffold 0.892 vs 0.897, random **0.717**
+vs 0.747, size 1.199 vs 1.182; qwen3-1.7b 0.918 / 0.908, random 0.720 / 0.762; molformer-gse 0.900 / 0.839 (ridge better
+under shift), random 0.736 / 0.750. Reading: the linear read-out captures nearly everything; a non-linear probe buys
+~0.03 on interpolation and nothing under scaffold shift, so "linearly decodable" is the right description.
 
 ### Stage 6 LoRA — encoder choice and an efficiency change
 - `results/lora_choice.json`: Qwen3-4B SMILES (val 0.859) beats MolFormer (0.896) → **LoRA on Qwen3-4B truncated at

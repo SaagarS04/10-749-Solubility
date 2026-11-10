@@ -1,3 +1,5 @@
 model,encoder,best_layer,split,fold,seed,rank,val_mae,best_epoch,epochs_run,test_mae,seconds,peak_gpu_gb,trainable_params,qlora
 lora_r16_molformer_gse,molformer_smiles,6,scaffold,0,0,16,0.7943203449249268,4,8,0.8482440710067749,658.6,0.85,786945,False
 lora_r16_molformer_gse,molformer_smiles,6,scaffold,1,0,16,0.8388944268226624,12,16,0.6471534967422485,1442.2,0.74,786945,False
+lora_r16_molformer_gse,molformer_smiles,6,scaffold,2,0,16,0.6601250171661377,5,9,0.8421404957771301,905.9,0.73,786945,False
+lora_r16_molformer_gse,molformer_smiles,6,scaffold,3,0,16,0.8523786067962646,5,9,0.8674741983413696,890.1,0.72,786945,False

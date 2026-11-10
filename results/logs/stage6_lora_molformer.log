@@ -195,3 +195,40 @@ Notes:
     epoch 6: val MAE 0.8879 (610s, peak 0.5 GB)
     epoch 7: val MAE 0.8936 (694s, peak 0.5 GB)
     epoch 8: val MAE 0.9145 (786s, peak 0.5 GB)
+    epoch 9: val MAE 0.8707 (889s, peak 0.5 GB)
+    epoch 10: val MAE 0.8751 (986s, peak 0.5 GB)
+    epoch 11: val MAE 0.8923 (1084s, peak 0.5 GB)
+    epoch 12: val MAE 0.8801 (1182s, peak 0.5 GB)
+[lora_r16_molformer] scaffold fold 1: val 0.871 test 0.666 (13 ep, 1186.4s, 0.74 GB)
+[lora_r16_molformer] scaffold fold 2
+Loading weights:   0%|          | 0/207 [00:00<?, ?it/s]Loading weights: 100%|██████████| 207/207 [00:00<00:00, 10469.20it/s]
+[transformers] [1mMolformerModel LOAD REPORT[0m from: ibm-research/MoLFormer-XL-both-10pct
+Key                                | Status     |  | 
+-----------------------------------+------------+--+-
+lm_head.transform.LayerNorm.bias   | UNEXPECTED |  | 
+lm_head.transform.dense.weight     | UNEXPECTED |  | 
+lm_head.decoder.weight             | UNEXPECTED |  | 
+lm_head.transform.LayerNorm.weight | UNEXPECTED |  | 
+lm_head.transform.dense.bias       | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[transformers] You are using an old version of the checkpointing format that is deprecated (We will also silently ignore `gradient_checkpointing_kwargs` in case you passed it).Please update to the new format on your modeling file. To use the new format, you need to completely remove the definition of the method `_set_gradient_checkpointing` in your model.
+    epoch 0: val MAE 0.9121 (99s, peak 0.5 GB)
+    epoch 1: val MAE 0.8435 (197s, peak 0.5 GB)
+    epoch 2: val MAE 0.8797 (295s, peak 0.5 GB)
+    epoch 3: val MAE 0.8538 (392s, peak 0.5 GB)
+    epoch 4: val MAE 0.7673 (490s, peak 0.5 GB)
+    epoch 5: val MAE 0.7709 (588s, peak 0.5 GB)
+    epoch 6: val MAE 0.7128 (674s, peak 0.5 GB)
+    epoch 7: val MAE 0.8554 (772s, peak 0.5 GB)
+    epoch 8: val MAE 0.8019 (871s, peak 0.5 GB)
+    epoch 9: val MAE 0.7094 (969s, peak 0.5 GB)
+    epoch 10: val MAE 0.7620 (1066s, peak 0.5 GB)
+    epoch 11: val MAE 0.7122 (1165s, peak 0.5 GB)
+    epoch 12: val MAE 0.7046 (1263s, peak 0.5 GB)
+    epoch 13: val MAE 0.6824 (1359s, peak 0.5 GB)
+    epoch 14: val MAE 0.7139 (1457s, peak 0.5 GB)
+    epoch 15: val MAE 0.7077 (1554s, peak 0.5 GB)
+    epoch 16: val MAE 0.6749 (1651s, peak 0.5 GB)
+    epoch 17: val MAE 0.6825 (1743s, peak 0.5 GB)

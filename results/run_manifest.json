@@ -854,7 +854,7 @@
           "val_mae": 0.9934733390808106,
           "val_mae_last": 1.09432692527771
         },
-        "seconds": 2762.7,
+        "seconds": 2407.3,
         "device": "cuda"
       },
       "molformer-gse_smiles": {
