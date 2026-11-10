@@ -1,7 +1,23 @@
 # PROGRESS.md — 10-749 frontier-model latents for aqueous solubility
 
 Agent log. Newest material at the top of each section. Spec: `AGENT_PLAN.MD`.
-Status (2026-11-10 01:05): **Report builds within the 8-page limit on partial numbers; GPU jobs running since 00:34 (resumed).** Earlier:  **Stages 0–5 complete; GPU jobs paused 21:20–00:34 on request (GPU needed), restarted 00:34 with fold-level resume (30 completed folds skipped): Qwen + MolFormer LoRA (6), GSE/GDB warm-started LoRA + GDB logP ablation (6b/6c), GINE/Chemprop learning curves (7).**
+Status (2026-11-10 06:05): **A display-driver reset at 05:53 killed all five GPU jobs; relaunched 05:59 as two streams with retries, no results lost.** All scaffold-split LoRA numbers used in the report body are complete except Qwen head-only (folds 2-4 running); the remaining work fills appendix cells and the graph learning-curve series. Earlier: report builds within the 8-page limit on partial numbers; stages 0-5 complete.
+
+### Driver reset 2026-11-10 05:53, relaunched 05:59
+- The NVIDIA kernel driver reset and invalidated every CUDA context: all five jobs died within two seconds of each
+  other with `CUDA error: unknown error`. Windows System log shows `nvlddmkm` event 14 then about twenty event 153
+  entries (05:53:07-05:53:24) and a WHEA-Logger event 17 corrected PCI Express endpoint error at 05:53:26. The
+  `MolformerSelfAttention does not support arbitrary 3D attention` ValueError at the end of three logs is a second
+  traceback appended after the device was gone, not a model bug.
+- Contention is the likely trigger: under the five-way load one head-only epoch had slowed from 155 s to 7,060 s.
+- Fold-level resume meant only the in-flight folds were lost. A CUDA check after the reset (50 matmuls at 4096 cubed
+  in 0.37 s, clean backward) confirmed the device recovered.
+- Relaunched as **two** streams, each command retried up to four times, so a repeat reset costs at most one fold:
+  stream A is Qwen3-4B (head-only scaffold folds 2-4, which close the last body-text gap, then the random split);
+  stream B waits for the surviving `gdb17_logp` pre-training and then runs the GSE, MolFormer and GDB random folds
+  and the GINE/Chemprop learning curves one at a time.
+- Nothing in the report body depends on the random-split LoRA folds: every LoRA macro the sections cite is a
+  scaffold number. The graph learning curve is persisted through 50% of the data for all three seeds.
 
 ### Stage 9 — report restructured to meet the 8-page limit (2026-11-10 01:05)
 Built on partial numbers to shake out the chain early. The body went 11 -> 8 pages (`page limit OK`):
