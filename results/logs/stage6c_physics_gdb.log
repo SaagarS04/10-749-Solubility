@@ -1,0 +1,13 @@
+Loading weights:   0%|          | 0/207 [00:00<?, ?it/s]Loading weights: 100%|██████████| 207/207 [00:00<00:00, 12169.50it/s]
+[transformers] [1mMolformerModel LOAD REPORT[0m from: ibm-research/MoLFormer-XL-both-10pct
+Key                                | Status     |  | 
+-----------------------------------+------------+--+-
+lm_head.transform.dense.weight     | UNEXPECTED |  | 
+lm_head.transform.LayerNorm.bias   | UNEXPECTED |  | 
+lm_head.transform.LayerNorm.weight | UNEXPECTED |  | 
+lm_head.decoder.weight             | UNEXPECTED |  | 
+lm_head.transform.dense.bias       | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[physics:gdb17_gse] encoder molformer_smiles layer 6, r=16, lambda {'logp': 1.0, 'mp': 1.0, 'gse': 1.0}, trainable 1,181,187; train 147,258 molecules (147,258 with MP), val 16,527

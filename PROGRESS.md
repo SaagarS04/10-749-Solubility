@@ -111,6 +111,11 @@ What this says (interim; the §4 decision rules are applied by `aggregate.py`, n
   (spot checks: aspirin 433 K vs 408 exp, naphthalene 262 vs 353 — crude, stated in the paper). Labels
   `gse_gdb_zeroshot`, `probe_molformer-gdb_smiles_*`, `lora_r16_molformer_gdb`, `headonly_molformer_gdb`,
   `probe_molformer-gdblogp_smiles_*`. Tests: 63 passing (new Joback + ablation-mask tests).
+  Sample built 19:50 (182 s): 200,000 of 11,487,778 lines sampled; 0 RDKit failures; **36,215 (18 %) dropped because Joback cannot
+  fragment the molecule or its estimate falls outside [-150, 450] C** (GDB's strained polycycles) -> 163,785 molecules, heavy atoms
+  10-17 (median 17), Joback Tm median 229 C (GDB molecules are small, rigid and ring-rich, so estimates run high), Crippen logP
+  median 1.9. Smoke passed; full chain launched 19:55 (`results/logs/stage6c_*.log`): gdb17_gse pre-train -> probes -> warm LoRA
+  (r=16 + head-only, scaffold + random) -> gdb17_logp pre-train -> probes.
 - Revised ETA: with three jobs sharing the GPU an epoch takes ~130 s, so LoRA ends ≈ 02:00–03:00, learning curves for
   GINE/Chemprop follow, and the report draft is now expected ≈ 05:00 rather than 02:00.
 
