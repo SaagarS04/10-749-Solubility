@@ -3,6 +3,29 @@
 Agent log. Newest material at the top of each section. Spec: `AGENT_PLAN.MD`.
 Status (2026-11-10 07:10): **The GSE ablation overturned a claim: most of the physics gain is the cheap logP auxiliary task, not the equation, which pays off only with measured melting points. Abstract, intro, results, discussion and slides corrected; report back to 8 body pages; 68 tests pass.** GPU work continues in two streams after the 05:53 driver reset: Qwen head-only scaffold folds 2-4 close the last body-text gap, everything after that fills appendix cells and the learning-curve figure.
 
+### Figures catch up with the physics arms (2026-11-10 10:30)
+
+The analysis was current but the figure set was not: every PNG dated from 11-09 17:15, before any
+physics arm existed, and no figure referenced one. Two gaps, not one:
+
+- **F9 (new, appendix).** The four arms on both splits, fold-SD bars, dashed line at the ablation.
+  The Joback arm sits on the wrong side of that line, which is the corrected claim in one picture.
+- **F3 (main comparison).** Gained the GSE-adapted probe. The body text calls this the strongest
+  frozen representation we built, and it was absent from the figure that paragraph points at.
+
+Colour: the old assignment put the ablation on yellow next to MolFormer's orange, which fails the
+normal-vision floor (dE 13.7, threshold 15) in the skill's validator. No node on this box, so the
+Python twin. Re-stepped to orange / aqua / yellow / violet: every gated check passes and the
+ablation-vs-Joback pair, the comparison the reader actually has to make, separates at 22.9 normal
+and 9.1 under deuteranopia. Arms are identified by row label, so colour never carries identity alone.
+
+Also removed the last survivor of the discredited framing: Methods still called the three variants a
+"ladder of supervision". The report returned to 8 body pages by dropping a Discussion caveat that
+Methods already states. 69 tests pass. Commit 28eb191.
+
+Still stale, and will be regenerated when the streams land: F4 and h4_learning_curves (stream B is
+on the Chemprop curve) and the random-split LoRA cells in the appendix tables (stream A, r16).
+
 ### Stage 6c finding — the GSE ablation overturns the claim we were about to make (2026-11-10 07:10)
 The logP-only arm (lambda_M = lambda_G = 0) finished and it does **not** behave as the draft assumed. Best-layer probe
 MAE, scaffold / random:
