@@ -25,6 +25,13 @@ colors:
   mlp_molformer-gse_smiles_best: "#6250d6"
   lora_r16_molformer_gse: "#6250d6"
   headonly_molformer_gse: "#6250d6"
+  gse_gdb_zeroshot: "#008300"              # GDB-17 structure-only GSE family: green
+  probe_molformer-gdb_smiles_best: "#008300"
+  mlp_molformer-gdb_smiles_best: "#008300"
+  lora_r16_molformer_gdb: "#008300"
+  headonly_molformer_gdb: "#008300"
+  probe_molformer-gdblogp_smiles_best: "#eda100"   # ablation: yellow
+  mlp_molformer-gdblogp_smiles_best: "#eda100"
   noise_floor: "#898781"                  # muted ink, dashed
   reference_line: "#52514e"               # secondary ink, dashed, direct-labelled
 ink:
@@ -55,6 +62,13 @@ labels:
   mlp_molformer-gse_smiles_best: "GSE-LoRA MolFormer MLP probe"
   lora_r16_molformer_gse: "GSE-LoRA -> LoRA r=16"
   headonly_molformer_gse: "GSE-LoRA head-only"
+  gse_gdb_zeroshot: "GDB-17 GSE-LoRA zero-shot"
+  probe_molformer-gdb_smiles_best: "GDB-17 GSE-LoRA probe"
+  mlp_molformer-gdb_smiles_best: "GDB-17 GSE-LoRA MLP probe"
+  lora_r16_molformer_gdb: "GDB-17 GSE-LoRA -> LoRA r=16"
+  headonly_molformer_gdb: "GDB-17 GSE-LoRA head-only"
+  probe_molformer-gdblogp_smiles_best: "GDB-17 logP-only probe (ablation)"
+  mlp_molformer-gdblogp_smiles_best: "GDB-17 logP-only MLP probe (ablation)"
   mean: "Mean"
   esol_frozen: "ESOL (frozen)"
   esol_refit: "ESOL (refit)"

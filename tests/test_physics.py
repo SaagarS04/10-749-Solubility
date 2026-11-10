@@ -17,11 +17,23 @@ def test_batch_loss_masks_mp_term_to_labelled_molecules_and_residual_is_zero_whe
     logp_true = torch.tensor([1.0, 2.0])
     mp_true = torch.tensor([100.0, 999.0])  # second molecule has no MP label; its (wrong) value must be ignored
     has_mp = torch.tensor([1.0, 0.0])
-    total, terms = pp.batch_loss(pred, logp_true, mp_true, has_mp)
+    lam = dict(logp=1.0, mp=1.0, gse=1.0)
+    total, terms = pp.batch_loss(pred, logp_true, mp_true, has_mp, lam)
     assert float(terms["logp"]) == 0.0 and float(terms["mp"]) == 0.0 and float(terms["gse"]) == 0.0 and float(total) == 0.0
     pred["logs"] = pred["logs"] + 0.5
-    _, terms = pp.batch_loss(pred, logp_true, mp_true, has_mp)
+    _, terms = pp.batch_loss(pred, logp_true, mp_true, has_mp, lam)
     assert abs(float(terms["gse"]) - 0.5) < 1e-6
+    # the logP-only ablation must ignore the MP and GSE terms entirely
+    total_abl, _ = pp.batch_loss(pred, logp_true, torch.tensor([0.0, 0.0]), has_mp, dict(logp=1.0, mp=0.0, gse=0.0))
+    assert float(total_abl) == 0.0
+
+
+def test_joback_tm_is_structure_only_and_in_celsius():
+    from solu.data.gdb17 import joback_tm_c
+
+    tm = joback_tm_c("CC(=O)Oc1ccccc1C(=O)O")  # aspirin: Joback ~433 K -> ~160 C (experimental 135 C)
+    assert 100 < tm < 220
+    assert np.isnan(joback_tm_c("not_a_smiles"))
 
 
 def test_bradley_filters(monkeypatch, tmp_path):

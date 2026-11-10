@@ -41,6 +41,10 @@ LABELS = {
     "probe_molformer-gse_smiles_best": "GSE-LoRA MolFormer probe (best layer)", "probe_molformer-gse_smiles_last": "GSE-LoRA MolFormer probe (last layer)",
     "mlp_molformer-gse_smiles_best": "GSE-LoRA MolFormer MLP probe (best layer)",
     "lora_r16_molformer_gse": "MolFormer LoRA r=16, warm-started from GSE adapters", "headonly_molformer_gse": "MolFormer head-only on GSE-adapted encoder",
+    "gse_gdb_zeroshot": "GSE-LoRA MolFormer (GDB-17, structure-only), zero-shot logS head",
+    "probe_molformer-gdb_smiles_best": "GSE-LoRA MolFormer (GDB-17) probe (best layer)", "mlp_molformer-gdb_smiles_best": "GSE-LoRA MolFormer (GDB-17) MLP probe",
+    "lora_r16_molformer_gdb": "MolFormer LoRA r=16, warm-started from GDB-17 GSE adapters", "headonly_molformer_gdb": "MolFormer head-only on GDB-17 GSE-adapted encoder",
+    "probe_molformer-gdblogp_smiles_best": "logP-only LoRA MolFormer (GDB-17) probe (ablation)", "mlp_molformer-gdblogp_smiles_best": "logP-only LoRA MolFormer (GDB-17) MLP probe (ablation)",
 }
 MAIN_ORDER = list(LABELS)
 
@@ -229,7 +233,7 @@ def main():
     hyps = dict(H1=h1(lw, best) if not lw.empty else dict(status="missing"), H2=h2(cohort), H3=h3(models), H4=h4(), H5=h5(lw, best) if not lw.empty else dict(status="missing"))
     (RESULTS / "hypotheses.json").write_text(json.dumps(hyps, indent=2, default=float) + "\n", encoding="utf-8")
     # size / coverage / noise floor on the scaffold split, main models with predictions
-    main_models = [m for m in ("gc_expanded", "ecfp_ridge", "gnn", "chemprop", "probe_qwen3-4b_smiles_best", "probe_molformer_smiles_best", "lora_r4", "lora_r16", "lora_r16_molformer", "lora_r16_molformer_gse", "gse_zeroshot") if m in models]
+    main_models = [m for m in ("gc_expanded", "ecfp_ridge", "gnn", "chemprop", "probe_qwen3-4b_smiles_best", "probe_molformer_smiles_best", "lora_r4", "lora_r16", "lora_r16_molformer", "lora_r16_molformer_gse", "gse_zeroshot", "lora_r16_molformer_gdb", "probe_molformer-gdb_smiles_best") if m in models]
     preds_scaf = {m: load_preds(m, "scaffold") for m in main_models}
     size_analysis.size_table(preds_scaf, cohort).to_csv(RESULTS / "size_analysis.csv", index=False)
     cov_path = RESULTS / f"gc_coverage_{common.MAIN_VERSION}.csv"

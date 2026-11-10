@@ -62,3 +62,13 @@
 {"model": "gnn", "split": "scaffold", "seconds": 2872.66, "device": "cuda", "timestamp": "2026-11-09T17:52:51", "version": "v22", "n_runs": 5, "peak_gpu_gb": 0.05}
 {"model": "gnn", "split": "size", "seconds": 981.91, "device": "cuda", "timestamp": "2026-11-09T18:09:13", "version": "v22", "n_runs": 1, "peak_gpu_gb": 0.04}
 {"model": "probe_mlp_qwen3-4b_name", "split": "all", "seconds": 2041.23, "device": "cuda", "timestamp": "2026-11-09T18:19:22", "n_layers": 37}
+{"model": "physics_pretrain_molformer", "split": "all", "seconds": 939.41, "device": "cuda", "timestamp": "2026-11-09T18:47:41", "peak_gpu_gb": 1.65, "trainable_params": 1181187}
+{"model": "probe_ridge_molformer-gse_smiles", "split": "all", "seconds": 115.39, "device": "cuda", "timestamp": "2026-11-09T18:49:40", "n_layers": 7}
+{"model": "probe_mlp_qwen3-4b_name_last", "split": "all", "seconds": 1926.11, "device": "cuda", "timestamp": "2026-11-09T18:51:28", "n_layers": 37}
+{"model": "chemprop", "split": "random", "seconds": 2797.08, "device": "cuda", "timestamp": "2026-11-09T18:55:53", "version": "v22", "n_runs": 5, "peak_gpu_gb": 0.09}
+{"model": "probe_mlp_molformer-gse_smiles", "split": "all", "seconds": 665.81, "device": "cuda", "timestamp": "2026-11-09T19:01:35", "n_layers": 7}
+{"model": "lora_r4_molformer", "split": "scaffold", "seconds": 3975.83, "device": "cuda", "timestamp": "2026-11-09T19:01:38", "version": "v22", "n_runs": 5, "peak_gpu_gb": 0.84, "trainable_params": 344577, "encoder": "molformer_smiles"}
+{"model": "lora_r4", "split": "scaffold", "seconds": 7970.42, "device": "cuda", "timestamp": "2026-11-09T19:14:13", "version": "v22", "n_runs": 5, "peak_gpu_gb": 4.46, "trainable_params": 1638913, "encoder": "qwen3-4b_smiles"}
+{"model": "chemprop", "split": "scaffold", "seconds": 1678.59, "device": "cuda", "timestamp": "2026-11-09T19:23:51", "version": "v22", "n_runs": 5, "peak_gpu_gb": 0.1}
+{"model": "chemprop", "split": "size", "seconds": 399.95, "device": "cuda", "timestamp": "2026-11-09T19:30:31", "version": "v22", "n_runs": 1, "peak_gpu_gb": 0.1}
+{"model": "probe_mlp_qwen3-4b_smiles", "split": "all", "seconds": 2396.73, "device": "cuda", "timestamp": "2026-11-09T19:31:25", "n_layers": 37}

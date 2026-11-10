@@ -1,7 +1,7 @@
 # PROGRESS.md — 10-749 frontier-model latents for aqueous solubility
 
 Agent log. Newest material at the top of each section. Spec: `AGENT_PLAN.MD`.
-Status (2026-11-09 17:15): **Stages 0–2, 4 and the ridge half of 5 complete; Stage 3 (GINE/Chemprop), 5 (MLP), 6 (LoRA) and the CPU learning curves running concurrently.**
+Status (2026-11-09 19:40): **Stages 0–4 complete, ridge half of 5 complete; running: MLP sweep (5), Qwen + MolFormer LoRA (6), GSE physics chains (6b/6c, team additions), GINE/Chemprop learning curves (7).**
 
 ---
 
@@ -102,6 +102,15 @@ What this says (interim; the §4 decision rules are applied by `aggregate.py`, n
   Full chain launched 18:35 (`results/logs/stage6b_*.log`). Honest framing in the paper: the residual couples heads of the
   same latent, so it is physics-informed pseudo-supervision, not a differential constraint. Loss written out as Eq. (1)
   in Methods. New data source pinned in `configs/data.yaml` / `data/raw/SOURCES.md` (figshare md5 matches).
+- **Addition 3 (team request, 2026-11-09 19:25, approved via AskUserQuestion): fully structure-derived variant on GDB-17.**
+  `configs/physics.yaml` now has `variants`: `bradley` (as above), `gdb17_gse` (Crippen logP + **Joback** group-contribution
+  Tm estimate — no experimental data — on a 200k random sample of the GDB-17 lead-like set, seed 0; no cohort molecule
+  used; 5 epochs), `gdb17_logp` (ablation: logP head only, λ_MP = λ_GSE = 0). Supervision ladder: none → structure-derived
+  physics → experimental MP → experimental logS. `src/solu/data/gdb17.py` samples/annotates (two-pass over the 75 MB gz,
+  sha256 pinned; GDB terms: no redistribution, so only the local sample is kept). `thermo 0.6.1` installed for Joback
+  (spot checks: aspirin 433 K vs 408 exp, naphthalene 262 vs 353 — crude, stated in the paper). Labels
+  `gse_gdb_zeroshot`, `probe_molformer-gdb_smiles_*`, `lora_r16_molformer_gdb`, `headonly_molformer_gdb`,
+  `probe_molformer-gdblogp_smiles_*`. Tests: 63 passing (new Joback + ablation-mask tests).
 - Revised ETA: with three jobs sharing the GPU an epoch takes ~130 s, so LoRA ends ≈ 02:00–03:00, learning curves for
   GINE/Chemprop follow, and the report draft is now expected ≈ 05:00 rather than 02:00.
 
@@ -123,6 +132,40 @@ excludes every template token). Outputs: `latents/{name}/layer_{k:02d}.npy` (flo
 Templates: `"Molecule (SMILES): {smiles}"`, `"Molecule: {name}"`; bf16 `AutoModel` base forward, no chat template,
 `torch.inference_mode`, hidden states pooled to CPU per layer, memmapped to disk (nothing large kept in RAM/GPU).
 Layer 00 = embedding output. Much faster than the plan's < 1 h estimate: the RTX 5070 Ti does the 4B pass in ~70 s.
+
+## Stage 3 — Baselines (DONE 2026-11-09 19:35; CPU part 13:58, GINE/Chemprop ran 15:00–19:35 sharing the GPU with Stages 4–6)
+
+Deliverables: `src/solu/baselines/{common,mean,esol,fingerprints,gc_pfdsim,graphs,gnn,chemprop_runner}.py`,
+`configs/baselines.yaml`, `tests/test_graphs.py` (13), `tests/test_metrics.py` (5). All metrics are recomputed from
+`results/preds/*.csv`; `results/gc_equivalence_gate.json`, `results/gnn_config.json`, `results/gc_coverage_v22.csv`.
+
+### ⛔ Gate: GC wrapper reproduces the team's MAE 0.835 — **PASSED** (both studies)
+Calling the team's own `choose_model/candidate_matrix/ridge_grid` and `choose/fit_predict` on our folds reproduces their
+saved `predictions.npz` to max |Δ| ≈ 1e-12: element-counts study MAE 1.0230 on 9,041 molecules (team 1.024) and
+expanded-Nannoolal 0.8352 on 8,128 (team 0.835). Tested with the committed `nannoolal_method.py` (team decision), so the
+uncommitted variant in the team manifests had no functional effect.
+
+### Results (v2.2, MAE mean ± fold SD; random = 25 folds, scaffold = 5, size = 1; own-valid population)
+
+| model | random | scaffold | size | notes |
+|---|---|---|---|---|
+| Mean | 1.816 ± 0.03 | 1.867 ± 0.38 | 2.551 | |
+| ESOL frozen / Delaney / refit | 1.026 / 1.052 / 1.000 | 1.021 / 1.017 / 1.016 | 1.653 / — / 1.625 | Delaney coefficients only as sensitivity |
+| Element counts (team) | 1.024 ± 0.02 | 1.055 ± 0.10 | 1.499 | |
+| Expanded Nannoolal GC (team) | 0.838 ± 0.02 | 0.887 ± 0.08 | 1.353 | covered molecules only (89 % scaffold); matched-population scaffold MAE 0.93 |
+| ECFP ridge | 0.844 ± 0.02 | 0.955 ± 0.11 | 1.816 | |
+| **GINE (ours)** | **0.637 ± 0.017** | **0.778 ± 0.10** | 1.472 | grid on random repeat 0 inner-val: 5 layers, hidden 128, dropout 0, lr 1e-3 (val 0.631); 4 invalid preds on scaffold |
+| **Chemprop v2** | 0.653 ± 0.023 | 0.814 ± 0.09 | 1.202 | default D-MPNN, ≤100 epochs, patience 20; 51 invalid (<−30) on scaffold fold 0 |
+
+Reading: the from-scratch graph models are the strongest supervised models on random and scaffold; GINE is poor on the
+size split (1.47) where the frozen Qwen3-4B probe (1.18) and Chemprop (1.20) hold up. Cost: GINE grid 40 runs + 46 final
+runs ≈ 4.5 h wall-clock while sharing the GPU (0.1 GB each); Chemprop 11 runs ≈ 1 h. CPU baselines < 5 min.
+
+### Deviations / notes
+- rdkit was downgraded 2026.09.1 → 2026.03.6 by the chemprop install; cohort, splits and the GC gate were rebuilt and are
+  identical; CPU baselines regenerated (see FAILURES.md). All pinned versions are the ones that produced the final results.
+- The report text written before these runs claimed the Qwen probe beat every baseline on the random split; corrected
+  (it beats ESOL/ECFP/GC, not GINE/Chemprop; it is best on the size split).
 
 ## Stage 2 — Splits (DONE 2026-11-09, ~45 min wall-clock, < 1 s compute)
 

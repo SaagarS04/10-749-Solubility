@@ -105,3 +105,92 @@ Notes:
 - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
 [transformers] You are using an old version of the checkpointing format that is deprecated (We will also silently ignore `gradient_checkpointing_kwargs` in case you passed it).Please update to the new format on your modeling file. To use the new format, you need to completely remove the definition of the method `_set_gradient_checkpointing` in your model.
     epoch 0: val MAE 1.0445 (93s, peak 0.5 GB)
+    epoch 1: val MAE 1.0799 (188s, peak 0.5 GB)
+    epoch 2: val MAE 0.9618 (282s, peak 0.5 GB)
+    epoch 3: val MAE 0.9164 (374s, peak 0.5 GB)
+    epoch 4: val MAE 0.8784 (468s, peak 0.5 GB)
+    epoch 5: val MAE 0.8893 (560s, peak 0.5 GB)
+    epoch 6: val MAE 0.9108 (655s, peak 0.5 GB)
+    epoch 7: val MAE 0.8484 (747s, peak 0.5 GB)
+    epoch 8: val MAE 0.9036 (841s, peak 0.5 GB)
+    epoch 9: val MAE 0.9074 (931s, peak 0.5 GB)
+    epoch 10: val MAE 0.8928 (1025s, peak 0.5 GB)
+[lora_r4_molformer] scaffold fold 3: val 0.848 test 0.849 (11 ep, 1029.8s, 0.72 GB)
+[lora_r4_molformer] scaffold fold 4
+Loading weights:   0%|          | 0/207 [00:00<?, ?it/s]Loading weights: 100%|██████████| 207/207 [00:00<00:00, 7144.85it/s]
+[transformers] [1mMolformerModel LOAD REPORT[0m from: ibm-research/MoLFormer-XL-both-10pct
+Key                                | Status     |  | 
+-----------------------------------+------------+--+-
+lm_head.transform.LayerNorm.bias   | UNEXPECTED |  | 
+lm_head.transform.dense.weight     | UNEXPECTED |  | 
+lm_head.decoder.weight             | UNEXPECTED |  | 
+lm_head.transform.LayerNorm.weight | UNEXPECTED |  | 
+lm_head.transform.dense.bias       | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[transformers] You are using an old version of the checkpointing format that is deprecated (We will also silently ignore `gradient_checkpointing_kwargs` in case you passed it).Please update to the new format on your modeling file. To use the new format, you need to completely remove the definition of the method `_set_gradient_checkpointing` in your model.
+    epoch 0: val MAE 1.0371 (92s, peak 0.5 GB)
+    epoch 1: val MAE 0.9128 (168s, peak 0.5 GB)
+    epoch 2: val MAE 0.8894 (248s, peak 0.5 GB)
+    epoch 3: val MAE 0.8650 (328s, peak 0.5 GB)
+    epoch 4: val MAE 0.9432 (408s, peak 0.5 GB)
+    epoch 5: val MAE 0.8977 (489s, peak 0.5 GB)
+    epoch 6: val MAE 0.8463 (570s, peak 0.5 GB)
+    epoch 7: val MAE 0.8749 (651s, peak 0.5 GB)
+    epoch 8: val MAE 0.8490 (732s, peak 0.5 GB)
+    epoch 9: val MAE 0.8829 (812s, peak 0.5 GB)
+[lora_r4_molformer] scaffold fold 4: val 0.846 test 0.806 (10 ep, 815.5s, 0.72 GB)
+[lora_r16_molformer] scaffold fold 0
+Loading weights:   0%|          | 0/207 [00:00<?, ?it/s]Loading weights: 100%|██████████| 207/207 [00:00<00:00, 6558.65it/s]
+[transformers] [1mMolformerModel LOAD REPORT[0m from: ibm-research/MoLFormer-XL-both-10pct
+Key                                | Status     |  | 
+-----------------------------------+------------+--+-
+lm_head.transform.LayerNorm.bias   | UNEXPECTED |  | 
+lm_head.transform.dense.weight     | UNEXPECTED |  | 
+lm_head.decoder.weight             | UNEXPECTED |  | 
+lm_head.transform.LayerNorm.weight | UNEXPECTED |  | 
+lm_head.transform.dense.bias       | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[transformers] You are using an old version of the checkpointing format that is deprecated (We will also silently ignore `gradient_checkpointing_kwargs` in case you passed it).Please update to the new format on your modeling file. To use the new format, you need to completely remove the definition of the method `_set_gradient_checkpointing` in your model.
+    epoch 0: val MAE 0.9744 (80s, peak 0.5 GB)
+    epoch 1: val MAE 0.8948 (161s, peak 0.5 GB)
+    epoch 2: val MAE 0.8685 (242s, peak 0.5 GB)
+    epoch 3: val MAE 0.8504 (323s, peak 0.5 GB)
+    epoch 4: val MAE 0.8412 (403s, peak 0.5 GB)
+    epoch 5: val MAE 0.8399 (484s, peak 0.5 GB)
+    epoch 6: val MAE 0.8074 (564s, peak 0.5 GB)
+    epoch 7: val MAE 0.8353 (645s, peak 0.5 GB)
+    epoch 8: val MAE 0.8040 (728s, peak 0.5 GB)
+    epoch 9: val MAE 0.7898 (800s, peak 0.5 GB)
+    epoch 10: val MAE 0.8051 (881s, peak 0.5 GB)
+    epoch 11: val MAE 0.8066 (970s, peak 0.5 GB)
+    epoch 12: val MAE 0.7780 (1051s, peak 0.5 GB)
+    epoch 13: val MAE 0.7809 (1132s, peak 0.5 GB)
+    epoch 14: val MAE 0.7822 (1215s, peak 0.5 GB)
+    epoch 15: val MAE 0.7809 (1299s, peak 0.5 GB)
+[lora_r16_molformer] scaffold fold 0: val 0.778 test 1.117 (16 ep, 1304.6s, 0.85 GB)
+[lora_r16_molformer] scaffold fold 1
+Loading weights:   0%|          | 0/207 [00:00<?, ?it/s]Loading weights: 100%|██████████| 207/207 [00:00<00:00, 5632.60it/s]
+[transformers] [1mMolformerModel LOAD REPORT[0m from: ibm-research/MoLFormer-XL-both-10pct
+Key                                | Status     |  | 
+-----------------------------------+------------+--+-
+lm_head.transform.LayerNorm.bias   | UNEXPECTED |  | 
+lm_head.transform.dense.weight     | UNEXPECTED |  | 
+lm_head.decoder.weight             | UNEXPECTED |  | 
+lm_head.transform.LayerNorm.weight | UNEXPECTED |  | 
+lm_head.transform.dense.bias       | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[transformers] You are using an old version of the checkpointing format that is deprecated (We will also silently ignore `gradient_checkpointing_kwargs` in case you passed it).Please update to the new format on your modeling file. To use the new format, you need to completely remove the definition of the method `_set_gradient_checkpointing` in your model.
+    epoch 0: val MAE 1.2226 (90s, peak 0.5 GB)
+    epoch 1: val MAE 0.9510 (178s, peak 0.5 GB)
+    epoch 2: val MAE 0.9304 (266s, peak 0.5 GB)
+    epoch 3: val MAE 0.9408 (356s, peak 0.5 GB)
+    epoch 4: val MAE 1.0448 (446s, peak 0.5 GB)
+    epoch 5: val MAE 0.9129 (527s, peak 0.5 GB)
+    epoch 6: val MAE 0.8879 (610s, peak 0.5 GB)
+    epoch 7: val MAE 0.8936 (694s, peak 0.5 GB)

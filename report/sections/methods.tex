@@ -70,7 +70,13 @@ $10^{-4}$), batch 64, at most 10 epochs with early stopping on the melting-point
 Bradley hold-out. We then evaluate (i) the $\widehat{\log S}$ head zero-shot on every split, (ii) ridge and MLP probes on
 the adapted latents, and (iii) supervised LoRA ($r=16$) and head-only training warm-started from the adapters, against
 the plain supervised MolFormer LoRA. The label-free reference $\log S=0.5-\log P^{\mathrm{Crippen}}$ (every molecule
-treated as a liquid) is reported alongside.
+treated as a liquid) is reported alongside. To separate ``no solubility labels'' from ``no experimental data at all'', a
+second variant replaces the Bradley melting points by the Joback group-contribution estimate~\citep{joback1987gc}
+(structure only; typical error 30--90\,K on our spot checks) and trains on a random 200{,}000-molecule sample of the
+GDB-17 lead-like set~\citep{ruddigkeit2012gdb17} with no cohort molecule present, so it is a pure pre-train-then-transfer
+test; an ablation of that variant keeps only the $\log P$ head ($\lambda_M=\lambda_G=0$) to isolate what the equation
+contributes. Together with the base model and supervised LoRA this gives a ladder of supervision: none $\to$
+structure-derived physics $\to$ experimental melting points $\to$ experimental solubility.
 
 \paragraph{Pre-registered hypotheses.} \textbf{H1} (intermediate layers): for both Qwen3-4B and MolFormer the best layer is
 not the last and beats it by more than one fold standard deviation. \textbf{H2} (structure vs.\ memorisation): on the

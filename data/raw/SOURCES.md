@@ -60,3 +60,9 @@ Notes: `BigSolDBv2.2_densities.csv` is byte-identical to `BigSolDBv2.0_densities
 | File | Source | Licence | md5 (figshare computed) | sha256 | Rows / molecules |
 |---|---|---|---|---|---|
 | `data/raw/bradley/BradleyMeltingPointDataset.xlsx` | figshare article 1031637 v2, file 1503990 (Bradley, Williams, Lang) | CC0 | `6a4690f289e8377ef333208f846bcae1` (matches) | `e8a66818…75aa12` | 28,645 rows; 377 flagged "do not use"; 19,850 molecules after RDKit parsing, InChIKey dedup (median MP) and the [-150, 450] °C range; 3,956 are in our cohort and are **excluded** from the melting-point loss |
+
+## Added later: GDB-17 lead-like set (for the structure-only GSE pre-training variant, 2026-11-09)
+
+| File | Source | Terms | sha256 | Use |
+|---|---|---|---|---|
+| `data/raw/gdb17/GDB17.50000000LL.smi.gz` (77,829,822 bytes) | Reymond group, Zenodo record 5172018 (GDB-17 lead-like subset, 100-350 MW, 1-3 cLogP, ~11 M dearomatised SMILES) | free download; cite Ruddigkeit, van Deursen, Blum & Reymond, *J. Chem. Inf. Model.* 52, 2864 (2012); **no redistribution**, not for patents | `52d1b2d8…8fcd6d` | a 200,000-molecule random sample (seed 0) with RDKit Crippen logP and Joback melting-point estimates (`data/interim/gdb17_sample.parquet`, gitignored; counts in `results/gdb17_summary.json`). No cohort molecule is used. |

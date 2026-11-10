@@ -70,5 +70,14 @@
     "selection": "mean inner-validation MAE, scaffold split, ridge",
     "val_mae": 0.9934733390808106,
     "val_mae_last": 1.09432692527771
+  },
+  "molformer-gse_smiles": {
+    "best_layer": 6,
+    "last_layer": 6,
+    "n_layers": 7,
+    "layer_frac": 1.0,
+    "selection": "mean inner-validation MAE, scaffold split, ridge",
+    "val_mae": 0.8474632143974304,
+    "val_mae_last": 0.8474632143974304
   }
 }

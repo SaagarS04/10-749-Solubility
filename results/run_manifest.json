@@ -828,7 +828,7 @@
           "val_mae": 1.2219772577285766,
           "val_mae_last": 1.2511636734008789
         },
-        "seconds": 1848.5,
+        "seconds": 1926.1,
         "device": "cuda"
       },
       "qwen3-4b_smiles": {
@@ -841,7 +841,7 @@
           "val_mae": 0.8594555854797363,
           "val_mae_last": 0.9050771713256835
         },
-        "seconds": 1859.2,
+        "seconds": 2396.8,
         "device": "cuda"
       },
       "qwen3-4b_smiles_last": {
@@ -856,6 +856,19 @@
         },
         "seconds": 2762.7,
         "device": "cuda"
+      },
+      "molformer-gse_smiles": {
+        "best": {
+          "best_layer": 6,
+          "last_layer": 6,
+          "n_layers": 7,
+          "layer_frac": 1.0,
+          "selection": "mean inner-validation MAE, scaffold split, ridge",
+          "val_mae": 0.8474632143974304,
+          "val_mae_last": 0.8474632143974304
+        },
+        "seconds": 830.0,
+        "device": "cuda"
       }
     },
     "lora": {
@@ -869,6 +882,68 @@
       "qlora": false
     },
     "lora_molformer": {
+      "encoder": "molformer_smiles",
+      "best_layer": 6,
+      "profile": {
+        "peak_gpu_gb": 0.38,
+        "trainable_params": 786945,
+        "profile_only": true
+      },
+      "qlora": false
+    },
+    "physics": {
+      "encoder": "molformer_smiles",
+      "best_layer": 6,
+      "rank": 16,
+      "trainable_params": 1181187,
+      "n_train": 23340,
+      "n_train_with_mp": 14256,
+      "n_val": 1638,
+      "epochs_run": 10,
+      "best_val_loss": 0.4850408869981766,
+      "seconds": 939.4,
+      "peak_gpu_gb": 1.65,
+      "cohort_zero_shot_mae": 1.1077195405960083,
+      "cohort_clogp_only_mae": 1.4780935049057007,
+      "cohort_pred_mp_c": {
+        "mean": 106.14458465576172,
+        "sd": 89.31913757324219
+      },
+      "cohort_pred_logp_vs_crippen_mae": 0.3267993416799046,
+      "loss": {
+        "lambda_logp": 1.0,
+        "lambda_mp": 1.0,
+        "lambda_gse": 1.0
+      },
+      "heads": {
+        "hidden": 256,
+        "logp_scale": [
+          1.5,
+          2.0
+        ],
+        "mp_scale": [
+          100.0,
+          100.0
+        ],
+        "logs_scale": [
+          -3.0,
+          3.0
+        ]
+      },
+      "training": {
+        "batch_size": 64,
+        "max_length": 128,
+        "epochs": 10,
+        "patience": 2,
+        "lr_lora": 0.0001,
+        "lr_head": 0.001,
+        "weight_decay": 0.0,
+        "warmup_fraction": 0.05,
+        "seed": 0
+      },
+      "smoke": false
+    },
+    "lora_molformer_gse": {
       "encoder": "molformer_smiles",
       "best_layer": 6,
       "profile": {

@@ -1,9 +1,14 @@
-# Physics-informed (GSE) LoRA pre-training of MolFormer - a post-hoc addition requested by the team on 2026-11-09.
+# Physics-informed (GSE) LoRA pre-training of MolFormer - post-hoc additions requested by the team on 2026-11-09.
 # No solubility label is used anywhere in this stage. The encoder is adapted with three heads whose only supervision is
-# (i) Crippen logP computed by RDKit for every molecule, (ii) experimental melting points from the Bradley open dataset
-# (molecules present in our cohort removed by InChIKey), and (iii) a residual of Yalkowsky's General Solubility Equation
+# (i) Crippen logP computed by RDKit, (ii) a melting point (experimental, Bradley; or the Joback group-contribution
+# estimate, structure only), and (iii) a residual of Yalkowsky's General Solubility Equation
 #     logS = 0.5 - 0.01 (MP - 25) - logP
-# enforced at collocation molecules (our cohort's structures, label-free, plus the Bradley molecules), PINN-style.
+# enforced at collocation molecules, PINN-style. Three variants (see `variants`):
+#   bradley    - experimental MP from the Bradley open dataset (cohort molecules excluded); cohort structures used label-free
+#                as extra collocation points. "Label-free with respect to solubility."
+#   gdb17_gse  - fully structure-derived: Crippen logP + Joback Tm on a random GDB-17 lead-like sample; no cohort molecule
+#                is seen. "Fully label-free pre-training, then transfer."
+#   gdb17_logp - ablation of gdb17_gse without the melting-point head and the GSE residual (logP head only).
 bradley:
   file: data/raw/bradley/BradleyMeltingPointDataset.xlsx
   md5: 6a4690f289e8377ef333208f846bcae1          # figshare computed_md5, article 1031637 v2 (CC0)
@@ -11,8 +16,17 @@ bradley:
   source: https://doi.org/10.6084/m9.figshare.1031637.v2
   mp_range_c: [-150, 450]                        # physically plausible range; outside -> dropped
   drop_flagged: true                             # rows with donotuse == 'x'
-  validation_fraction: 0.10                      # Bradley molecules held out for MP/logP validation + early stopping
+  validation_fraction: 0.10                      # molecules held out for MP/logP validation + early stopping
   seed: 0
+gdb17:
+  file: data/raw/gdb17/GDB17.50000000LL.smi.gz   # GDB-17 lead-like set (100-350 MW, 1-3 cLogP), ~11 M SMILES, 75 MB
+  url: https://zenodo.org/record/5172018/files/GDB17.50000000LL.smi.gz?download=1
+  sha256: 52d1b2d8adfa0a1cdc42f9bc6bf8d879067718d050c7d32126926554db8fcd6d
+  citation: Ruddigkeit, van Deursen, Blum, Reymond, J. Chem. Inf. Model. 52, 2864 (2012). Terms - no redistribution, no patents.
+  sample_size: 200000
+  seed: 0
+  validation_fraction: 0.10
+  joback_tm_range_c: [-150, 450]                 # Joback estimates outside this range are dropped (the estimator is crude)
 encoder: molformer_smiles                        # layer from results/best_layers.json (6)
 lora:
   rank: 16
@@ -23,23 +37,43 @@ heads:
   logp_scale: [1.5, 2.0]                         # logP_hat = 1.5 + 2.0 * h  (approximate Crippen logP mean / sd)
   mp_scale: [100.0, 100.0]                       # MP_hat (deg C) = 100 + 100 * h
   logs_scale: [-3.0, 3.0]                        # logS_hat = -3 + 3 * h
-loss:
-  lambda_logp: 1.0                               # MSE on standardised Crippen logP, all molecules
-  lambda_mp: 1.0                                 # MSE on standardised MP, Bradley molecules only
-  lambda_gse: 1.0                                # mean |logS_hat - GSE(MP_hat, logP_hat)| in log units, all molecules
 training:
   batch_size: 64
   max_length: 128
-  epochs: 10
-  patience: 2                                    # on the Bradley validation loss (MP + logP terms)
+  patience: 2                                    # on the validation loss (MP + logP terms, or logP only for the ablation)
   lr_lora: 0.0001
   lr_head: 0.001
   weight_decay: 0.0
   warmup_fraction: 0.05
   seed: 0
+variants:
+  bradley:
+    source: bradley
+    collocate_cohort: true
+    lambda: {logp: 1.0, mp: 1.0, gse: 1.0}
+    epochs: 10
+    latents_name: molformer-gse_smiles
+    adapters_dir: results/physics_adapters
+    zero_shot_model: gse_zeroshot
+    lora_suffix: _molformer_gse
+  gdb17_gse:
+    source: gdb17
+    collocate_cohort: false
+    lambda: {logp: 1.0, mp: 1.0, gse: 1.0}
+    epochs: 5
+    latents_name: molformer-gdb_smiles
+    adapters_dir: results/physics_adapters_gdb
+    zero_shot_model: gse_gdb_zeroshot
+    lora_suffix: _molformer_gdb
+  gdb17_logp:
+    source: gdb17
+    collocate_cohort: false
+    lambda: {logp: 1.0, mp: 0.0, gse: 0.0}
+    epochs: 5
+    latents_name: molformer-gdblogp_smiles
+    adapters_dir: results/physics_adapters_gdblogp
+    zero_shot_model: null                        # no logS head is trained in the ablation
+    lora_suffix: _molformer_gdblogp
 outputs:
-  adapters_dir: results/physics_adapters         # PEFT adapter + heads (gitignored weights, small json kept)
-  latents_name: molformer-gse_smiles             # latents/{name}/layer_00..06.npy for the probe pipeline
-  zero_shot_model: gse_zeroshot                  # per-fold prediction files from the logS head (no labels used)
   clogp_baseline_model: gse_clogp                # logS = 0.5 - ClogP (liquid assumption), a label-free reference
   extract_max_length: 202

@@ -11,3 +11,15 @@ lm_head.decoder.weight             | UNEXPECTED |  |
 Notes:
 - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
 [physics] encoder molformer_smiles layer 6, r=16, trainable 1,181,187; train 23,340 molecules (14,256 with MP), val 1,638
+    epoch 0: train logP 0.366 MP 0.360 GSE 0.265 | val MP MAE 40.3 C, logP MAE 0.429, residual 0.143 (97.8s)
+    epoch 1: train logP 0.102 MP 0.261 GSE 0.142 | val MP MAE 38.7 C, logP MAE 0.387, residual 0.127 (193.6s)
+    epoch 2: train logP 0.081 MP 0.235 GSE 0.117 | val MP MAE 36.9 C, logP MAE 0.346, residual 0.109 (288.5s)
+    epoch 3: train logP 0.072 MP 0.225 GSE 0.099 | val MP MAE 36.1 C, logP MAE 0.325, residual 0.100 (381.4s)
+    epoch 4: train logP 0.065 MP 0.214 GSE 0.082 | val MP MAE 35.2 C, logP MAE 0.308, residual 0.059 (473.7s)
+    epoch 5: train logP 0.060 MP 0.208 GSE 0.065 | val MP MAE 35.1 C, logP MAE 0.305, residual 0.044 (567.2s)
+    epoch 6: train logP 0.056 MP 0.203 GSE 0.051 | val MP MAE 34.4 C, logP MAE 0.290, residual 0.038 (661.7s)
+    epoch 7: train logP 0.054 MP 0.196 GSE 0.038 | val MP MAE 33.9 C, logP MAE 0.294, residual 0.032 (755.3s)
+    epoch 8: train logP 0.051 MP 0.192 GSE 0.029 | val MP MAE 34.0 C, logP MAE 0.289, residual 0.026 (847.2s)
+    epoch 9: train logP 0.051 MP 0.191 GSE 0.024 | val MP MAE 34.1 C, logP MAE 0.288, residual 0.026 (939.2s)
+[physics] done in 939s, peak 1.65 GB; cohort zero-shot MAE 1.108 (Crippen-only GSE 1.478); latents -> C:\Users\saaga\Downloads\10749 Project\latents\molformer-gse_smiles
+PHYSICS exit=0

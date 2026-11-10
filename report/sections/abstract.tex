@@ -4,10 +4,11 @@ random-weights control, a permuted-label control task and LoRA fine-tuning at th
 expanded-Nannoolal group-contribution (GC) model (reproduced bit-for-bit), an ECFP ridge, a GINE graph network and
 Chemprop, on random, scaffold and size splits with a measured cross-source noise floor of \noiseFloorMae{} log units.
 Five hypotheses were pre-registered with decision rules. A frozen ridge probe on Qwen3-4B's SMILES hidden states at layer
-\bestLayerQwenSmiles{} of \nLayersQwenSmiles{} is the strongest frozen representation: MAE \QwenSmilesBestRandomMae{} on
-random folds and \QwenSmilesBestSizeMae{} on the largest 20\% of molecules, better than every baseline on both, and
-\QwenSmilesBestScaffoldMae{} under scaffold shift, within one fold SD of the GC model (\GcExpandedScaffoldMae{} on the
-\GcExpandedScaffoldCov\% of molecules it can represent). The signal is structural rather than memorised: SMILES input
+\bestLayerQwenSmiles{} of \nLayersQwenSmiles{} is the strongest frozen LLM representation: MAE \QwenSmilesBestRandomMae{} on
+random folds, ahead of ESOL, ECFP and the GC model but behind the from-scratch graph networks (GINE \GnnRandomMae,
+Chemprop \ChempropRandomMae); \QwenSmilesBestScaffoldMae{} under scaffold shift, within one fold SD of the GC model
+(\GcExpandedScaffoldMae{} on the \GcExpandedScaffoldCov\% of molecules it can represent); and \QwenSmilesBestSizeMae{}
+on the largest 20\% of molecules, the best of all models on that extrapolation. The signal is structural rather than memorised: SMILES input
 beats name input by \hTwoMedianDiffName{} log units per molecule ($p=\hTwoPTwoName$), with no advantage on molecules that
 appear in the public AqSolDB. Intermediate layers win on inner validation for every model, but the profile is flat and the
 test gain is within fold noise; accuracy improves monotonically from 0.6B to 4B by less than one fold SD; pre-training buys

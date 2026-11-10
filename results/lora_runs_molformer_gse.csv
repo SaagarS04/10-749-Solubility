@@ -1,0 +1,2 @@
+model,encoder,best_layer,split,fold,seed,rank,val_mae,best_epoch,epochs_run,test_mae,seconds,peak_gpu_gb,trainable_params,qlora
+lora_r16_molformer_gse,molformer_smiles,6,scaffold,0,0,16,0.7943203449249268,4,8,0.8482440710067749,658.6,0.85,786945,False

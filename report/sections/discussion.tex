@@ -2,9 +2,12 @@
 \label{sec:discussion}
 
 \paragraph{What the latents are and are not.} A general-purpose LLM that has never been trained on a solubility
-objective carries, in its SMILES hidden states, a linearly readable estimate of $\log S$ that is as good as or better than
-every purpose-built baseline we ran on interpolative and size-extrapolative splits, and competitive with a strong
-group-contribution model under scaffold shift. Three controls say this is chemistry rather than recall: the name arm is
+objective carries, in its SMILES hidden states, a linearly readable estimate of $\log S$ that beats the descriptor,
+fingerprint and group-contribution baselines on interpolative splits, is competitive with the group-contribution model
+under scaffold shift, and extrapolates to large molecules better than any model we trained, including the graph networks.
+Supervised graph networks trained from scratch on the same folds remain more accurate on the random and scaffold splits
+(by about 0.1 log units), so the frozen latents are not a replacement for a trained model where labels are plentiful; they
+are a strong, free, full-coverage featuriser and the best option we found for extrapolation and for the low-label regime. Three controls say this is chemistry rather than recall: the name arm is
 far worse than the SMILES arm, molecules in the public AqSolDB are not predicted better than molecules that are not, and
 the control task with permuted labels is at chance. The probe is also cheap: extraction of all layers for
 \nMolecules{} molecules took under five GPU-minutes, and the ridge fits run on a laptop CPU. At the same time, the absolute

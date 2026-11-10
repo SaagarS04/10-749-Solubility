@@ -47,3 +47,30 @@
     epoch 2: val MAE 0.8980 (506s, peak 4.5 GB)
     epoch 3: val MAE 0.9953 (677s, peak 4.5 GB)
     epoch 4: val MAE 0.9494 (860s, peak 4.5 GB)
+    epoch 5: val MAE 0.8779 (1055s, peak 4.5 GB)
+    epoch 6: val MAE 0.8656 (1251s, peak 4.5 GB)
+    epoch 7: val MAE 0.8633 (1446s, peak 4.5 GB)
+    epoch 8: val MAE 0.8837 (1643s, peak 4.5 GB)
+    epoch 9: val MAE 0.8768 (1836s, peak 4.5 GB)
+    epoch 10: val MAE 0.8693 (2034s, peak 4.5 GB)
+[lora_r4] scaffold fold 3: val 0.863 test 0.848 (11 ep, 2046.4s, 4.46 GB)
+[lora_r4] scaffold fold 4
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 4183.07it/s]
+    epoch 0: val MAE 1.1709 (171s, peak 4.5 GB)
+    epoch 1: val MAE 0.9314 (340s, peak 4.5 GB)
+    epoch 2: val MAE 0.8926 (511s, peak 4.5 GB)
+    epoch 3: val MAE 0.9285 (681s, peak 4.5 GB)
+    epoch 4: val MAE 0.8106 (860s, peak 4.5 GB)
+    epoch 5: val MAE 1.0141 (1036s, peak 4.5 GB)
+    epoch 6: val MAE 0.8905 (1211s, peak 4.5 GB)
+    epoch 7: val MAE 0.8479 (1389s, peak 4.5 GB)
+[lora_r4] scaffold fold 4: val 0.811 test 0.811 (8 ep, 1402.0s, 4.46 GB)
+[lora_r16] scaffold fold 0
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 4278.95it/s]
+    epoch 0: val MAE 1.2605 (163s, peak 4.5 GB)
+    epoch 1: val MAE 0.9492 (326s, peak 4.5 GB)
+    epoch 2: val MAE 0.8415 (490s, peak 4.5 GB)
+    epoch 3: val MAE 0.9405 (654s, peak 4.5 GB)
+    epoch 4: val MAE 0.8330 (816s, peak 4.5 GB)
+    epoch 5: val MAE 0.8404 (979s, peak 4.5 GB)
+    epoch 6: val MAE 0.9086 (1139s, peak 4.5 GB)

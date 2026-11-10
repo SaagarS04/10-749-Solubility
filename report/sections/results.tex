@@ -3,17 +3,18 @@
 
 \input{tables}
 
-\paragraph{Main comparison (Table~\ref{tab:main}, Figure~\ref{fig:random_vs_scaffold}).} The frozen Qwen3-4B SMILES
-ridge probe at layer \bestLayerQwenSmiles{} is the most accurate model on the random split (MAE
-\QwenSmilesBestRandomMae\,$\pm$\,\QwenSmilesBestRandomMaeStd) and on the size split (\QwenSmilesBestSizeMae{} on the
-largest 20\% of molecules), ahead of the team's expanded-Nannoolal GC model (\GcExpandedRandomMae{} and
-\GcExpandedSizeMae{} on the \GcExpandedScaffoldCov\% of molecules it can represent), the ECFP ridge (\EcfpRandomMae{},
-\EcfpSizeMae), our GINE (\GnnRandomMae{}, \GnnSizeMae) and Chemprop (\ChempropRandomMae{}, \ChempropSizeMae). Under
-scaffold shift the ordering tightens: GC reaches \GcExpandedScaffoldMae\,$\pm$\,\GcExpandedScaffoldMaeStd{} on its covered
-molecules, the probe \QwenSmilesBestScaffoldMae\,$\pm$\,\QwenSmilesBestScaffoldMaeStd{} on all of them, Chemprop
-\ChempropScaffoldMae{} and GINE \GnnScaffoldMae; on the \GcExpandedScaffoldMatchedN{} scaffold-split molecules valid for
-every model the GC's matched MAE is \GcExpandedScaffoldMatchedMae{} against \QwenSmilesBestScaffoldMatchedMae{} for the
-probe. The scaffold fold SD (0.1--0.3) is an order of magnitude larger than on the random split (0.02) because two of
+\paragraph{Main comparison (Table~\ref{tab:main}, Figure~\ref{fig:random_vs_scaffold}).} The supervised graph networks
+trained from scratch are the most accurate models on the random split (GINE \GnnRandomMae\,$\pm$\,\GnnRandomMaeStd,
+Chemprop \ChempropRandomMae\,$\pm$\,\ChempropRandomMaeStd) and under scaffold shift (GINE \GnnScaffoldMae, Chemprop
+\ChempropScaffoldMae). The frozen Qwen3-4B SMILES ridge probe at layer \bestLayerQwenSmiles{} is the best model that
+does not train on the molecular graph: \QwenSmilesBestRandomMae\,$\pm$\,\QwenSmilesBestRandomMaeStd{} on random folds,
+ahead of the team's expanded-Nannoolal GC model (\GcExpandedRandomMae{} on the \GcExpandedScaffoldCov\% of molecules it
+can represent) and the ECFP ridge (\EcfpRandomMae); \QwenSmilesBestScaffoldMae\,$\pm$\,\QwenSmilesBestScaffoldMaeStd{}
+under scaffold shift against \GcExpandedScaffoldMae\,$\pm$\,\GcExpandedScaffoldMaeStd{} for GC on its covered molecules
+(on the \GcExpandedScaffoldMatchedN{} scaffold-split molecules valid for every model: GC \GcExpandedScaffoldMatchedMae{},
+probe \QwenSmilesBestScaffoldMatchedMae); and, on the size split, the best model of all (\QwenSmilesBestSizeMae{} on the
+largest 20\% of molecules, against \ChempropSizeMae{} for Chemprop, \GcExpandedSizeMae{} for GC and \GnnSizeMae{} for
+GINE), so the frozen latents extrapolate to large molecules better than any model trained on the small ones. The scaffold fold SD (0.1--0.3) is an order of magnitude larger than on the random split (0.02) because two of
 the five test folds are single-group folds (all acyclic molecules; the benzene scaffold), so most pairwise differences on
 that split are not resolvable with five folds. ESOL variants sit at \EsolFrozenRandomMae{}--\EsolRefitScaffoldMae{}
 and the mean predictor at \MeanRandomMae{}; all models remain far above the \noiseFloorMae{} noise floor.
@@ -122,6 +123,10 @@ what the learned melting-point term buys. Probing the adapted latents with ridge
 which is the representation-level test. Warm-starting supervised LoRA from the physics adapters gives
 \GseLoraSixteenScaffoldMae\,$\pm$\,\GseLoraSixteenScaffoldMaeStd{} / \GseLoraSixteenRandomMae{} against
 \MolLoraSixteenScaffoldMae{} / \MolLoraSixteenRandomMae{} for the same LoRA from the pre-trained weights, and the frozen
-GSE-adapted encoder with a trained head gives \GseHeadOnlyScaffoldMae{} / \GseHeadOnlyRandomMae{}. Total GPU time for
-the whole study was \totalGpuHours{} hours.
+GSE-adapted encoder with a trained head gives \GseHeadOnlyScaffoldMae{} / \GseHeadOnlyRandomMae{}. The fully
+structure-derived variant, pre-trained on GDB-17 with Joback melting points and no cohort molecule, gives a zero-shot
+head at \GdbZeroShotScaffoldMae{} / \GdbZeroShotRandomMae{}, a ridge probe at \GdbProbeBestScaffoldMae{} /
+\GdbProbeBestRandomMae{} (its $\log P$-only ablation: \GdbLogpProbeBestScaffoldMae{} / \GdbLogpProbeBestRandomMae{}), and
+warm-started LoRA at \GdbLoraSixteenScaffoldMae{} / \GdbLoraSixteenRandomMae{}. Total GPU time for the whole study was
+\totalGpuHours{} hours.
 
