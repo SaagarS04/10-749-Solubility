@@ -27,7 +27,7 @@ import torch
 import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from solu.analysis.metrics import write_preds  # noqa: E402
+from solu.analysis.metrics import pred_path, write_preds  # noqa: E402
 from solu.baselines import common  # noqa: E402
 from solu.baselines.common import iter_folds, load_cohort, load_split, record_cost, version_tag  # noqa: E402
 from solu.latents.pooling import molecule_token_mask, template_spans  # noqa: E402
@@ -193,7 +193,7 @@ def train_fold(encoder_name, best_layer, rank, head_only, strings, y, train, val
     return pred, info
 
 
-def run(encoder_name=None, ranks=None, head_only_too=True, splits=None, smoke=False, profile_only=False, version=None, init_adapters=None, label_suffix=None):
+def run(encoder_name=None, ranks=None, head_only_too=True, splits=None, smoke=False, profile_only=False, version=None, init_adapters=None, label_suffix=None, fresh=False):
     chosen_name = None
     if encoder_name is None:
         encoder_name, entry = choose_encoder()
@@ -227,7 +227,10 @@ def run(encoder_name=None, ranks=None, head_only_too=True, splits=None, smoke=Fa
     common.update_manifest("lora" + suffix, dict(encoder=encoder_name, best_layer=best_layer, profile=prof, qlora=qlora))
     if profile_only:
         return
-    rows = []
+    runs_csv = RESULTS / f"lora_runs{suffix}{'_smoke' if smoke else ''}.csv"
+    rows = [] if (fresh or not runs_csv.exists()) else pd.read_csv(runs_csv).to_dict("records")
+    if rows:
+        print(f"[lora] resuming: {len(rows)} completed fold(s) found in {runs_csv.name}; folds with a saved row and prediction file are skipped", flush=True)
     for split_name in splits or CFG["splits"]:
         split = load_split(split_name, version)
         folds = list(iter_folds(split, cohort, [0] if split_name == "random" else None))
@@ -235,16 +238,21 @@ def run(encoder_name=None, ranks=None, head_only_too=True, splits=None, smoke=Fa
             folds = folds[:1]
         for rank, head_only in variants:
             label = ("headonly" if head_only else f"lora_r{rank}") + suffix
-            t0 = time.monotonic()
             for repeat, fold, train, val, test in folds:
+                done = any(r["model"] == label and r["split"] == split_name and int(r["fold"]) == fold and int(r["seed"]) == repeat for r in rows)
+                if done and pred_path(label, split_name, fold, repeat, version=tag).exists():
+                    print(f"[{label}] {split_name} fold {fold}: already done, skipped", flush=True)
+                    continue
                 print(f"[{label}] {split_name} fold {fold}", flush=True)
                 pred, info = train_fold(encoder_name, best_layer, rank, head_only, strings, y, train, val, test, qlora, max_epochs, init_adapters=init_adapters)
                 write_preds(label, split_name, fold, repeat, keys[test], y[test], pred, version=tag)
                 rows.append(dict(model=label, encoder=encoder_name, best_layer=best_layer, split=split_name, fold=fold, seed=repeat, rank=rank, **info))
-                pd.DataFrame(rows).to_csv(RESULTS / f"lora_runs{suffix}{'_smoke' if smoke else ''}.csv", index=False)
+                pd.DataFrame(rows).to_csv(runs_csv, index=False)
                 print(f"[{label}] {split_name} fold {fold}: val {info['val_mae']:.3f} test {info['test_mae']:.3f} ({info['epochs_run']} ep, {info['seconds']}s, {info['peak_gpu_gb']} GB)", flush=True)
             if not smoke:
-                record_cost(label, split_name, time.monotonic() - t0, "cuda", version=common.resolve_version(version), n_runs=len(folds),
+                # per-fold training seconds summed over all folds (so a resumed run reports the full cost, not the remainder)
+                seconds = float(sum(r["seconds"] for r in rows if r["model"] == label and r["split"] == split_name))
+                record_cost(label, split_name, seconds, "cuda", version=common.resolve_version(version), n_runs=len(folds),
                             peak_gpu_gb=max(r["peak_gpu_gb"] for r in rows if r["model"] == label and r["split"] == split_name),
                             trainable_params=rows[-1]["trainable_params"], encoder=encoder_name)
 
@@ -260,5 +268,6 @@ if __name__ == "__main__":
     parser.add_argument("--version", default=None)
     parser.add_argument("--init-adapters", default=None, help="directory with saved PEFT adapters to warm-start from (e.g. results/physics_adapters)")
     parser.add_argument("--label-suffix", default=None, help="override the label/results suffix, e.g. _molformer_gse")
+    parser.add_argument("--fresh", action="store_true", help="ignore completed folds in lora_runs*.csv and retrain everything")
     args = parser.parse_args()
-    run(args.encoder, args.ranks, not args.no_head_only, args.splits, args.smoke, args.profile_only, args.version, args.init_adapters, args.label_suffix)
+    run(args.encoder, args.ranks, not args.no_head_only, args.splits, args.smoke, args.profile_only, args.version, args.init_adapters, args.label_suffix, args.fresh)

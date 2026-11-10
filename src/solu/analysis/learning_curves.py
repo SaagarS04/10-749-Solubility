@@ -49,13 +49,21 @@ def metric_row(model, fraction, seed, fold, train_idx, y_test, pred):
     return dict(model=model, fraction=fraction, subsample_seed=seed, fold=fold, n_train=len(train_idx), **{k: m[k] for k in ("mae", "rmse", "r2", "within10x", "n_valid", "n_invalid")})
 
 
-def run(models, version=None):
+def run(models, version=None, fresh=False):
     cohort = load_cohort(version)
     y = cohort["logS"].to_numpy(dtype=np.float32)
     split = load_split("scaffold", version)
     folds = list(iter_folds(split, cohort, None))
     existing = pd.read_csv(OUT) if OUT.exists() else pd.DataFrame()
-    rows = [] if existing.empty else existing[~existing["model"].isin(models)].to_dict("records")
+    if fresh and not existing.empty:
+        existing = existing[~existing["model"].isin(models)]
+    rows = [] if existing.empty else existing.to_dict("records")
+    done = set() if existing.empty else {(r["model"], float(r["fraction"]), int(r["subsample_seed"]), int(r["fold"])) for r in rows}
+    fold_ids = [fold for _, fold, *_ in folds]
+
+    def job_done(model, fraction, seed):
+        return all((model, float(fraction), int(seed), int(fold)) in done for fold in fold_ids)
+
     jobs = [(f, s) for f in FRACTIONS for s in (SUBSAMPLE_SEEDS if f < 1.0 else [0])]
     for model in models:
         started = time.monotonic()
@@ -107,7 +115,7 @@ def run(models, version=None):
             chosen = json.loads((RESULTS / "gnn_config.json").read_text(encoding="utf-8"))["chosen"]
             graphs = [smiles_to_data(s, t) for s, t in zip(cohort["canonical_smiles"], y)]
             for fraction, seed in jobs:
-                if fraction < GRAPH_MIN_FRACTION:
+                if fraction < GRAPH_MIN_FRACTION or job_done(model, fraction, seed):
                     continue
                 for repeat, fold, train, val, test in folds:
                     sub = subsample(train, fraction, seed)
@@ -120,7 +128,7 @@ def run(models, version=None):
 
             smiles = cohort["canonical_smiles"].tolist()
             for fraction, seed in jobs:
-                if fraction < GRAPH_MIN_FRACTION:
+                if fraction < GRAPH_MIN_FRACTION or job_done(model, fraction, seed):
                     continue
                 for repeat, fold, train, val, test in folds:
                     sub = subsample(train, fraction, seed)
@@ -139,5 +147,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--models", nargs="+", default=ALL_MODELS)
     parser.add_argument("--version", default=None)
+    parser.add_argument("--fresh", action="store_true", help="discard existing rows for the requested models instead of resuming")
     args = parser.parse_args()
-    run(args.models, args.version)
+    run(args.models, args.version, args.fresh)

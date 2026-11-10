@@ -1,7 +1,14 @@
 # PROGRESS.md — 10-749 frontier-model latents for aqueous solubility
 
 Agent log. Newest material at the top of each section. Spec: `AGENT_PLAN.MD`.
-Status (2026-11-09 20:25): **Stages 0–5 complete; running: Qwen + MolFormer LoRA (6), GSE physics chains (6b/6c, team additions), GINE/Chemprop learning curves (7).**
+Status (2026-11-09 21:30): **Stages 0–5 complete; GPU jobs PAUSED at 21:20 on request (GPU needed), automatic restart at 02:00 with fold-level resume: Qwen + MolFormer LoRA (6), GSE/GDB warm-started LoRA + GDB logP ablation (6b/6c), GINE/Chemprop learning curves (7).**
+
+### Pause 2026-11-09 21:20 → 02:00 (user needed the GPU)
+- All five GPU jobs were killed (exit 15 in the logs), not suspended, because a suspended CUDA process keeps its VRAM.
+- Work completed before the kill is kept: Qwen LoRA r4 scaffold 5/5 + r16 scaffold 4/5; MolFormer LoRA r4 5/5, r16 5/5, head-only 3/5 (scaffold); GSE warm-start r16 5/5 + head-only 3/5 (scaffold); GDB-17 GSE pre-training + probes done, GDB LoRA 0/5; learning curves GINE 5%, 10%, 25% (seeds 0–1) done. Lost: the fold in flight in each job (≈20 min each).
+- Code change: `train_lora.py` and `learning_curves.py` now resume by default (a fold is skipped when its row in `lora_runs*.csv` and its prediction file exist; a learning-curve (model, fraction, seed) job is skipped when all five folds are present); `--fresh` restores the old overwrite behaviour. The LoRA cost record now sums per-fold training seconds so a resumed run reports the whole cost, not the remainder (model-loading overhead excluded, a few seconds per fold).
+- A launcher sleeps until 02:00 and restarts the five jobs with their original commands, appending to the same logs under new markers (`*_R exit=`, `PHYS_CHAIN_R done`, `GDB_CHAIN_R done`).
+
 
 ---
 
