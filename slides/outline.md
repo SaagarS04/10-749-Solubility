@@ -1,12 +1,12 @@
 # Slides outline — "Do frontier-model latents encode aqueous solubility?" (10-749, final presentation)
 
-14 slides, 15 minutes + questions. Figures: use the 300-dpi PNGs in `figures/`; numbers come from `results/summary.json`
+16 slides, 15 minutes + questions. Figures: use the 300-dpi PNGs in `figures/`; numbers come from `results/summary.json`
 (regenerate with `python make.py analysis figures`). Items marked **[UPDATE]** are read from the final `summary.json`
 before the talk; everything else is final.
 
 Suggested split: **Anthony** slides 1–5 (question, background, data, noise floor, method); **Michael** slides 6–10
-(H1, H2, H3, H4, H5 results); **Saagar** slides 11–14 (LoRA, baselines/GC comparison, limitations, takeaway). Each
-member also answers questions on their own slides.
+(H1, H2, H3, H4, H5 results); **Saagar** slides 11–16 (LoRA, the physics-informed arm, baselines/GC comparison,
+limitations, takeaway). Each member also answers questions on their own slides.
 
 ---
 
@@ -54,8 +54,8 @@ member also answers questions on their own slides.
 - Notes: this is the slide to spend time on; a memorised lookup would make the name arm competitive.
 
 ## 8. H3 — scaffold shift (Michael) — F3
-- Δ = MAE(scaffold) − MAE(random): probe +0.15 [0.05, 0.30]; GC +0.05; GINE **[UPDATE]**; Chemprop **[UPDATE]**.
-- Verdict **[UPDATE: mixed / not supported]**: the probe is not more robust than GC; intervals overlap.
+- Δ = MAE(scaffold) − MAE(random): probe +0.15 [0.05, 0.30]; GC +0.05; GINE +0.14; Chemprop +0.16.
+- Verdict **not supported**: the probe's Δ is no smaller than GC's and matches the graph models'; intervals overlap.
 - Notes: GC's Δ is small partly because it predicts only the 89 % it can fragment.
 
 ## 9. H4 — low-label regime (Michael) — F4
@@ -69,22 +69,53 @@ member also answers questions on their own slides.
 - Notes: the rule was written against the wrong split's noise; say so.
 
 ## 11. LoRA at the best layer (Saagar) — Table T3, F6 parity (appendix)
-- Qwen3-4B truncated at layer 12, 4.6 M trainable params (r=16), head-only control, scaffold + random.
-- Results **[UPDATE from T3]**: r=4 / r=16 / head-only vs ridge probe 0.90 (scaffold), 0.75 (random).
-- Notes: GPU-hours per model from `results/costs.csv`.
+- Both encoders truncated at their best layer (Qwen3-4B at 12, MolFormer at 6), r ∈ {4, 16} plus a head-only control,
+  same folds as the probes.
+- Scaffold means **[UPDATE from T3 when all folds land]**: Qwen r=16 0.84, r=4 0.92; MolFormer r=16 0.87, r=4 0.91,
+  head-only 0.95; frozen ridge probe 0.90 (Qwen) and 1.00 (MolFormer).
+- Reading: adapting the weights buys little over a frozen linear read-out, and fold 0 (the acyclic fold) dominates the
+  spread for every arm.
+- Notes: GPU-hours and trainable parameters per arm from `results/costs.csv`; one seed only.
 
-## 12. Everything vs everything (Saagar) — Table T2
-- Random: probe 0.75 beats GC 0.84, ECFP 0.84, GINE **[UPDATE]**, Chemprop **[UPDATE]**. Size split: probe 1.18 vs GC
-  1.35 (covered only). Scaffold: GC 0.89 (covered) ≈ probe 0.90 (all molecules); matched population GC 0.93.
-- Random-weights MolFormer 0.99 vs pre-trained 1.00 on scaffold: pre-training adds little here.
-- Notes: stress coverage — the probe predicts every molecule; GC cannot fragment 11 %.
+## 12. A label-free, physics-informed objective (Saagar) — Eq. 1 in the report
+- Idea: instead of fine-tuning on solubility labels, teach the encoder the *structure* of the problem. Yalkowsky's
+  General Solubility Equation, logS = 0.5 − 0.01 (T_m − 25) − logP, has no fitted parameters.
+- Three heads on MolFormer's pooled latent (logP, T_m, logS) + LoRA; loss = Crippen-logP regression + melting-point
+  regression + a PINN-style residual that forces the three heads to satisfy the equation. No solubility value is used.
+- Three variants = a ladder of supervision: structure-only (Joback T_m on 200k GDB-17 molecules, no experimental data
+  at all) → experimental melting points (Bradley, cohort molecules removed by InChIKey) → supervised LoRA.
+- Notes: this is our own addition, not in the midway plan; the honest framing is "physics-informed pseudo-supervision",
+  since the residual ties heads of the same latent rather than a differential operator.
 
-## 13. Limitations (Saagar)
+## 13. Does it work? (Saagar) — Table T2 physics block
+- Frozen probe on the adapted latents, scaffold MAE: MolFormer 1.00 → GDB-17/Joback **0.89** → Bradley/GSE **0.84**.
+  Random: 0.80 → 0.78 → 0.75. The structure-only variant gets most of the gain with zero experimental data.
+- Warm-started supervised LoRA (r=16) 0.80 vs plain MolFormer LoRA 0.87, and head-only 0.82 vs 0.95: the pre-training
+  helps the adapted model too, not just the frozen read-out.
+- The GSE logS head zero-shot (never sees a label) is 1.11, against 1.48 for the equation with Crippen logP and no
+  melting-point model — so the encoder is learning the lattice term, not just re-deriving logP.
+- logP-only ablation **[UPDATE: running]** isolates how much the equation itself contributes.
+- Notes: best single result in the project, and it is the cheapest arm to run (one pre-training, then probes).
+
+## 14. Everything vs everything (Saagar) — Table T2
+- Random: GINE 0.64 and Chemprop 0.65 lead; our best frozen latent (GSE-adapted MolFormer) 0.75 and Qwen3-4B 0.75 beat
+  GC 0.84 and ECFP 0.84. Scaffold: GSE latents 0.84, GINE 0.78, GC 0.89 on the 89 % it can fragment.
+- Size split (largest 20 %): Qwen probe 1.18 is the best model we ran; GINE 1.47, GC 1.35 (covered only).
+- Random-weights MolFormer 0.99 vs pre-trained 1.00 on scaffold: SMILES pre-training alone adds little; the
+  physics-informed objective is what moves it.
+- Notes: stress coverage — every probe predicts all 9,084 molecules; GC cannot fragment 11 %.
+
+## 15. Limitations (Saagar)
 - One LLM family; five unequal scaffold folds (power); GC scored on its covered subset; LoRA single seed/lr; noise floor
   from 311 molecules; no 3D / multi-solvent models (FastSolv).
+- Physics arm: the Bradley variant uses experimental melting points, so it is label-free only for *solubility*; its
+  collocation set includes the cohort's structures (transductive, though no labels); Joback T_m is crude (30–90 K).
 - What we would pre-register differently: random-split fold SD for the scale and layer tests.
 
-## 14. One takeaway (Saagar)
-- "A linear read-out from layer 12 of a frozen general LLM is an accurate, nearly free, full-coverage solubility
-  estimator — it encodes structure, not the dataset — and it is the most data-efficient model we tested."
+## 16. Two takeaways (Saagar)
+- "A linear read-out from a frozen general LLM is an accurate, nearly free, full-coverage solubility estimator — it
+  encodes structure, not the dataset — and it is the most data-efficient model we tested, though a trained graph network
+  is still more accurate where labels are plentiful."
+- "And you can do better without any solubility label: pre-training the same encoder against a parameter-free
+  thermodynamic identity beats both the plain encoder and supervised LoRA on it."
 - Reproducibility: `make all` regenerates every number; three hard gates (cohort, folds, GC equivalence) passed.
