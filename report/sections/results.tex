@@ -11,9 +11,10 @@ graph: \QwenSmilesBestRandomMae\,$\pm$\,\QwenSmilesBestRandomMaeStd{} on random 
 expanded-Nannoolal GC model (\GcExpandedRandomMae{} on the \GcExpandedScaffoldCov\% of molecules it can represent) and
 the ECFP ridge (\EcfpRandomMae); \QwenSmilesBestScaffoldMae{} under scaffold shift against \GcExpandedScaffoldMae{} for
 GC on its covered molecules (matched on the \GcExpandedScaffoldMatchedN{} molecules valid for every model:
-\GcExpandedScaffoldMatchedMae{} vs \QwenSmilesBestScaffoldMatchedMae); and, on the size split, the best model of all
-(\QwenSmilesBestSizeMae{} against \ChempropSizeMae{} for Chemprop and \GnnSizeMae{} for GINE), so the frozen latents
-extrapolate to large molecules better than any model trained on the small ones. The scaffold fold SD (0.1--0.3) is an
+\GcExpandedScaffoldMatchedMae{} vs \QwenSmilesBestScaffoldMatchedMae); and, on the size split, the best model in this
+table (\QwenSmilesBestSizeMae{} against \ChempropSizeMae{} for Chemprop and \GnnSizeMae{} for GINE), beaten only by two
+further frozen-latent probes, so the frozen latents extrapolate to large molecules better than any model trained on the
+small ones. The scaffold fold SD (0.1--0.3) is an
 order of magnitude larger than on the random split (0.02) because two of the five test folds are single-group folds,
 which limits what that split can resolve.
 

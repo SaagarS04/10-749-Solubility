@@ -24,6 +24,7 @@ MODEL_MACRO = {
     "probe_qwen3-1.7b_smiles_best": "QwenMidBest", "probe_qwen3-0.6b_smiles_best": "QwenSmallBest",
     "probe_molformer_smiles_best": "MolformerBest", "probe_molformer_smiles_last": "MolformerLast", "probe_molformer-random_smiles_best": "MolformerRandomBest",
     "mlp_qwen3-4b_smiles_best": "MlpQwenBest", "mlp_molformer_smiles_best": "MlpMolformerBest",
+    "mlp_qwen3-1.7b_smiles_best": "MlpQwenMidBest", "mlp_qwen3-0.6b_smiles_best": "MlpQwenSmallBest",
     "lora_r4": "LoraFour", "lora_r16": "LoraSixteen", "headonly": "HeadOnly",
     "lora_r4_molformer": "MolLoraFour", "lora_r16_molformer": "MolLoraSixteen", "headonly_molformer": "MolHeadOnly",
     "gse_clogp": "GseClogp", "gse_zeroshot": "GseZeroShot", "probe_molformer-gse_smiles_best": "GseProbeBest", "probe_molformer-gse_smiles_last": "GseProbeLast",
