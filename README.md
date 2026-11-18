@@ -38,7 +38,7 @@ Stages (each is one command; `python make.py <target>`):
 | `physdata` | Bradley melting points → `data/interim/bradley_mp.parquet`; a 200k GDB-17 sample with Crippen logP and Joback T_m → `data/interim/gdb17_sample.parquet` | 12 min (CPU) |
 | `physics` | the three GSE pre-training variants, probes on each adapted latent set, and supervised LoRA warm-started from each | see PROGRESS.md |
 | `analysis` | learning curves, hypothesis tests, tables → `results/summary.json` | see PROGRESS.md |
-| `figures` | F1–F8 (PDF + PNG) | 1 min |
+| `figures` | F1–F9 (PDF + PNG) | 1 min |
 | `report` | `report/numbers.tex` from `summary.json`, `latexmk`, 8-page check | 1 min |
 | `test` | `pytest tests/` | 30 s |
 
