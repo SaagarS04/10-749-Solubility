@@ -1,0 +1,21 @@
+[
+  ".venv/bin/python",
+  "-u",
+  "-m",
+  "ensol.train",
+  "--descriptor-hybrid",
+  "--validation-only",
+  "--aqueous-pretrained-solute",
+  "artifacts/ensol_aqueous_replication/seed_43/pretraining/solute_encoder.pt",
+  "--epochs",
+  "30",
+  "--seed",
+  "43",
+  "--cpu-threads",
+  "6",
+  "--device",
+  "cpu",
+  "--log-training-evaluation",
+  "--output-dir",
+  "artifacts/ensol_aqueous_replication/seed_43/finetuning"
+]

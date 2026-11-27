@@ -1,0 +1,87 @@
+{
+  "architecture": "Descriptor-EnSol hybrid",
+  "config": {
+    "dataset": "data/processed/dataset.csv.gz",
+    "output_dir": "artifacts/ensol_combined_transfer/finetuning",
+    "pretrained_solute": null,
+    "aqueous_pretrained_solute": null,
+    "solvation_pretrained_pair": "artifacts/ensol_combined_transfer/pretraining/paired_encoder.pt",
+    "freeze_solvation_pair": false,
+    "residual_adapters": false,
+    "adapter_bottleneck": 32,
+    "descriptor_hybrid": true,
+    "descriptors": "data/processed/mordred_2d.csv",
+    "validation_only": true,
+    "interaction_order": "early",
+    "stacked_order": null,
+    "geometry_order": null,
+    "geometry_cache": "data/processed/geometry/graphs.pt",
+    "geometry_connectivity": "spatial",
+    "zero_geometry": false,
+    "initialize_baseline": null,
+    "seed": 42,
+    "hidden_dim": 256,
+    "batch_size": 32,
+    "learning_rate": 0.0001,
+    "epochs": 30,
+    "device": "cpu",
+    "cpu_threads": 6,
+    "overwrite": false,
+    "log_training_evaluation": true,
+    "parameter_count": 4058121,
+    "trainable_parameter_count": 4058121
+  },
+  "pretraining": {
+    "method": "Sequential CombiSolv-QM then aqueous-solubility pretraining",
+    "sequential_aqueous": {
+      "seed": 42,
+      "best_epoch": 11,
+      "validation": {
+        "count": 823,
+        "rmse": 0.881534765781563,
+        "mae": 0.5955340266227722,
+        "r2": 0.8667619824409485,
+        "pearson_r": 0.9317119717597961,
+        "spearman_r": 0.9200051535687584,
+        "within_0.7": 0.7217496962332929,
+        "within_1.0": 0.8323207776427703,
+        "huber": 0.2893077446145536
+      },
+      "dataset_sha256": "5fb1b432b3da19aa92e1871f29f1d66f1ce3a140f141ddfe5fdd56730398390d",
+      "source_sha256": "13663e3d9bde5595d44f0ea0e85364c1be7976537a2029f1f190228237d567cd"
+    },
+    "path": "artifacts/ensol_combined_transfer/pretraining/paired_encoder.pt",
+    "best_pretraining_epoch": 4,
+    "auxiliary_validation": {
+      "count": 89715,
+      "rmse_kcal_mol": 0.5825869047651259,
+      "mae_kcal_mol": 0.33144650712122087
+    },
+    "dataset_sha256": "e938509f8e72139ea7ec88172bf554f436149803b1298a29f823e67f3fa5a715",
+    "transferred_modules": [
+      "solute_embedding",
+      "solvent_embedding",
+      "solute_to_solvent",
+      "solvent_to_solute",
+      "solute_encoder",
+      "solvent_encoder"
+    ],
+    "remaining_weights_unchanged": true,
+    "rng_unchanged_by_transfer": true,
+    "original_remaining_digest": "9d57c7401804a20633f045fabcb10d3679f35c042700125fbf7065535bc77736"
+  },
+  "best_epoch": 1,
+  "validation": {
+    "count": 12650,
+    "rmse": 0.8255158834379194,
+    "mae": 0.5780225992202759,
+    "r2": 0.565088152885437,
+    "pearson_r": 0.774247944355011,
+    "spearman_r": 0.8042498343347015,
+    "within_0.7": 0.7136758893280633,
+    "within_1.0": 0.841897233201581,
+    "nll": 1.905878944274465
+  },
+  "test_evaluated": false,
+  "elapsed_seconds_this_run": 12283.974307060242
+}

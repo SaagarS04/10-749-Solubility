@@ -1,0 +1,364 @@
+{
+  "subset_rows": 670,
+  "parent_solutes": 511,
+  "members": {
+    "baseline": [
+      {
+        "seed": 42,
+        "external": {
+          "count": 670,
+          "rmse": 0.9572144936277687,
+          "mae": 0.7428034543991089,
+          "r2": 0.12686997652053833,
+          "pearson_r": 0.524864673614502,
+          "spearman_r": 0.5213943430440423,
+          "within_0.7": 0.5537313432835821,
+          "within_1.0": 0.7029850746268657,
+          "nll": 62.518073671255536
+        }
+      },
+      {
+        "seed": 43,
+        "external": {
+          "count": 670,
+          "rmse": 0.9737786860029642,
+          "mae": 0.7545669674873352,
+          "r2": 0.0963902473449707,
+          "pearson_r": 0.5225883722305298,
+          "spearman_r": 0.5502680399159345,
+          "within_0.7": 0.5328358208955224,
+          "within_1.0": 0.7208955223880597,
+          "nll": 3.3791923836096007
+        }
+      },
+      {
+        "seed": 44,
+        "external": {
+          "count": 670,
+          "rmse": 0.9387404817995171,
+          "mae": 0.7478778958320618,
+          "r2": 0.16024714708328247,
+          "pearson_r": 0.577117919921875,
+          "spearman_r": 0.593502559671004,
+          "within_0.7": 0.5492537313432836,
+          "within_1.0": 0.7,
+          "nll": 63.23656244989651
+        }
+      }
+    ],
+    "solvation": [
+      {
+        "seed": 42,
+        "external": {
+          "count": 670,
+          "rmse": 0.9024257870327534,
+          "mae": 0.6866081357002258,
+          "r2": 0.2239612340927124,
+          "pearson_r": 0.5742300748825073,
+          "spearman_r": 0.5726991201706025,
+          "within_0.7": 0.6044776119402985,
+          "within_1.0": 0.746268656716418,
+          "nll": 13.910066467968386
+        }
+      },
+      {
+        "seed": 43,
+        "external": {
+          "count": 670,
+          "rmse": 0.9101532375302211,
+          "mae": 0.7077999114990234,
+          "r2": 0.21061402559280396,
+          "pearson_r": 0.5714709162712097,
+          "spearman_r": 0.5661754165752532,
+          "within_0.7": 0.5955223880597015,
+          "within_1.0": 0.7686567164179104,
+          "nll": 5.022290987043238
+        }
+      },
+      {
+        "seed": 44,
+        "external": {
+          "count": 670,
+          "rmse": 0.91820899579156,
+          "mae": 0.7122279405593872,
+          "r2": 0.19657844305038452,
+          "pearson_r": 0.567699670791626,
+          "spearman_r": 0.5670198309605209,
+          "within_0.7": 0.6014925373134329,
+          "within_1.0": 0.7417910447761195,
+          "nll": 39.658498530601385
+        }
+      }
+    ]
+  },
+  "scopes": {
+    "All eligible external data": {
+      "rows": 670,
+      "parent_solutes": 511,
+      "baseline": {
+        "count": 670,
+        "rmse": 0.9257999912150927,
+        "mae": 0.7261312515174738,
+        "r2": 0.18323946610529063,
+        "pearson_r": 0.5621507462303471,
+        "spearman_r": 0.577467837324073,
+        "within_0.7": 0.5567164179104478,
+        "within_1.0": 0.7179104477611941,
+        "parent_solutes": 511,
+        "solute_balanced_rmse": 0.9735448171455243,
+        "solute_balanced_mae": 0.7733422728457168
+      },
+      "solvation": {
+        "count": 670,
+        "rmse": 0.8778660231457327,
+        "mae": 0.6757711978398533,
+        "r2": 0.26562669661972893,
+        "pearson_r": 0.5980555844760232,
+        "spearman_r": 0.5931020174288143,
+        "within_0.7": 0.6164179104477612,
+        "within_1.0": 0.7626865671641792,
+        "parent_solutes": 511,
+        "solute_balanced_rmse": 0.9263670909575065,
+        "solute_balanced_mae": 0.71129342205802
+      },
+      "rmse_delta_solvation_minus_baseline": -0.04793396806936001,
+      "paired_rmse_uncertainty": {
+        "quantity": "Solvation minus baseline row-weighted RMSE",
+        "parent_cluster_bootstrap_samples": 2000,
+        "seed": 20261126,
+        "percentile_95_interval": [
+          -0.08427363936087483,
+          -0.012641476291435213
+        ],
+        "caution": "Conditional on frozen models and these solutes; not training-seed or source-study uncertainty"
+      }
+    },
+    "Leeds only": {
+      "rows": 629,
+      "parent_solutes": 509,
+      "baseline": {
+        "count": 629,
+        "rmse": 0.9487350359753408,
+        "mae": 0.7546815213607919,
+        "r2": 0.12357227826899098,
+        "pearson_r": 0.5279016866763341,
+        "spearman_r": 0.555067402062573,
+        "within_0.7": 0.5357710651828299,
+        "within_1.0": 0.7074721780604134,
+        "parent_solutes": 509,
+        "solute_balanced_rmse": 0.974094052794562,
+        "solute_balanced_mae": 0.7738021401785911
+      },
+      "solvation": {
+        "count": 629,
+        "rmse": 0.8928308052459608,
+        "mae": 0.6851361147238563,
+        "r2": 0.22381622440486426,
+        "pearson_r": 0.5627280591185275,
+        "spearman_r": 0.5710529899006667,
+        "within_0.7": 0.604133545310016,
+        "within_1.0": 0.7551669316375199,
+        "parent_solutes": 509,
+        "solute_balanced_rmse": 0.9264286978064561,
+        "solute_balanced_mae": 0.7108658005897078
+      },
+      "rmse_delta_solvation_minus_baseline": -0.05590423072938,
+      "paired_rmse_uncertainty": {
+        "quantity": "Solvation minus baseline row-weighted RMSE",
+        "parent_cluster_bootstrap_samples": 2000,
+        "seed": 20261126,
+        "percentile_95_interval": [
+          -0.0901850518373038,
+          -0.023865527417311835
+        ],
+        "caution": "Conditional on frozen models and these solutes; not training-seed or source-study uncertainty"
+      }
+    },
+    "SolProp_CombiSolu-Exp": {
+      "rows": 36,
+      "parent_solutes": 1,
+      "baseline": {
+        "count": 36,
+        "rmse": 0.20818289352720737,
+        "mae": 0.1693613294992676,
+        "r2": 0.6125646091683659,
+        "pearson_r": 0.9338562319168993,
+        "spearman_r": 0.942857142857143,
+        "within_0.7": 1.0,
+        "within_1.0": 1.0,
+        "parent_solutes": 1,
+        "solute_balanced_rmse": 0.2081828935272074,
+        "solute_balanced_mae": 0.1693613294992676
+      },
+      "solvation": {
+        "count": 36,
+        "rmse": 0.46274907391229414,
+        "mae": 0.4391888881923004,
+        "r2": -0.9142573576672444,
+        "pearson_r": 0.9076353716831701,
+        "spearman_r": 0.8924066924066925,
+        "within_0.7": 0.9166666666666666,
+        "within_1.0": 1.0,
+        "parent_solutes": 1,
+        "solute_balanced_rmse": 0.4627490739122942,
+        "solute_balanced_mae": 0.4391888881923004
+      },
+      "rmse_delta_solvation_minus_baseline": 0.25456618038508677
+    },
+    "SolProp_CombiSolu-Exp-HighT": {
+      "rows": 5,
+      "parent_solutes": 1,
+      "baseline": {
+        "count": 5,
+        "rmse": 1.1435712225847057,
+        "mae": 1.1432507437591553,
+        "r2": -131.0286223775075,
+        "pearson_r": 0.990315132297611,
+        "spearman_r": 0.9999999999999999,
+        "within_0.7": 0.0,
+        "within_1.0": 0.0,
+        "parent_solutes": 1,
+        "solute_balanced_rmse": 1.1435712225847057,
+        "solute_balanced_mae": 1.1432507437591553
+      },
+      "solvation": {
+        "count": 5,
+        "rmse": 1.2016969292098871,
+        "mae": 1.2010572832946778,
+        "r2": -144.79128321170418,
+        "pearson_r": 0.9964880205806761,
+        "spearman_r": 0.9999999999999999,
+        "within_0.7": 0.0,
+        "within_1.0": 0.0,
+        "parent_solutes": 1,
+        "solute_balanced_rmse": 1.2016969292098871,
+        "solute_balanced_mae": 1.2010572832946778
+      },
+      "rmse_delta_solvation_minus_baseline": 0.05812570662518146
+    },
+    "Leeds_acetone": {
+      "rows": 149,
+      "parent_solutes": 148,
+      "baseline": {
+        "count": 149,
+        "rmse": 0.8041454507457723,
+        "mae": 0.6238686963439243,
+        "r2": 0.3163348226836167,
+        "pearson_r": 0.6081963297284277,
+        "spearman_r": 0.6169114972898394,
+        "within_0.7": 0.6375838926174496,
+        "within_1.0": 0.8053691275167785,
+        "parent_solutes": 148,
+        "solute_balanced_rmse": 0.8068237450579737,
+        "solute_balanced_mae": 0.6276038779983737
+      },
+      "solvation": {
+        "count": 149,
+        "rmse": 0.7206907211882694,
+        "mae": 0.5480855621770614,
+        "r2": 0.450873880072478,
+        "pearson_r": 0.7040915769999726,
+        "spearman_r": 0.6972271877630183,
+        "within_0.7": 0.697986577181208,
+        "within_1.0": 0.8590604026845637,
+        "parent_solutes": 148,
+        "solute_balanced_rmse": 0.7229428340758167,
+        "solute_balanced_mae": 0.5506648003934731
+      },
+      "rmse_delta_solvation_minus_baseline": -0.08345472955750288,
+      "paired_rmse_uncertainty": {
+        "quantity": "Solvation minus baseline row-weighted RMSE",
+        "parent_cluster_bootstrap_samples": 2000,
+        "seed": 20261126,
+        "percentile_95_interval": [
+          -0.1514230649793564,
+          -0.022895399456449594
+        ],
+        "caution": "Conditional on frozen models and these solutes; not training-seed or source-study uncertainty"
+      }
+    },
+    "Leeds_benzene": {
+      "rows": 179,
+      "parent_solutes": 169,
+      "baseline": {
+        "count": 179,
+        "rmse": 0.971060793487019,
+        "mae": 0.7602460315244779,
+        "r2": 0.16514931549236556,
+        "pearson_r": 0.5574207374600904,
+        "spearman_r": 0.5785303547171643,
+        "within_0.7": 0.5642458100558659,
+        "within_1.0": 0.7150837988826816,
+        "parent_solutes": 169,
+        "solute_balanced_rmse": 0.9701842125356427,
+        "solute_balanced_mae": 0.7556241604201899
+      },
+      "solvation": {
+        "count": 179,
+        "rmse": 0.8876236611360597,
+        "mae": 0.6779325279798594,
+        "r2": 0.3024526245279172,
+        "pearson_r": 0.5717119702665598,
+        "spearman_r": 0.5582922532313158,
+        "within_0.7": 0.6256983240223464,
+        "within_1.0": 0.7430167597765364,
+        "parent_solutes": 169,
+        "solute_balanced_rmse": 0.8831272764049222,
+        "solute_balanced_mae": 0.6677412069036217
+      },
+      "rmse_delta_solvation_minus_baseline": -0.08343713235095929,
+      "paired_rmse_uncertainty": {
+        "quantity": "Solvation minus baseline row-weighted RMSE",
+        "parent_cluster_bootstrap_samples": 2000,
+        "seed": 20261126,
+        "percentile_95_interval": [
+          -0.16491673482477567,
+          -0.0044532759530954424
+        ],
+        "caution": "Conditional on frozen models and these solutes; not training-seed or source-study uncertainty"
+      }
+    },
+    "Leeds_ethanol": {
+      "rows": 301,
+      "parent_solutes": 300,
+      "baseline": {
+        "count": 301,
+        "rmse": 1.0000352808048172,
+        "mae": 0.8161269154080126,
+        "r2": -0.12004719373498074,
+        "pearson_r": 0.4587391640277494,
+        "spearman_r": 0.4939446306829484,
+        "within_0.7": 0.4684385382059801,
+        "within_1.0": 0.654485049833887,
+        "parent_solutes": 300,
+        "solute_balanced_rmse": 1.0015436162462363,
+        "solute_balanced_mae": 0.8178895603960638
+      },
+      "solvation": {
+        "count": 301,
+        "rmse": 0.9696143232436631,
+        "mae": 0.7572622753771712,
+        "r2": -0.05294023895253952,
+        "pearson_r": 0.48007541993642694,
+        "spearman_r": 0.5116769196531443,
+        "within_0.7": 0.5448504983388704,
+        "within_1.0": 0.7109634551495017,
+        "parent_solutes": 300,
+        "solute_balanced_rmse": 0.9711559322627241,
+        "solute_balanced_mae": 0.7592801175570398
+      },
+      "rmse_delta_solvation_minus_baseline": -0.03042095756115404,
+      "paired_rmse_uncertainty": {
+        "quantity": "Solvation minus baseline row-weighted RMSE",
+        "parent_cluster_bootstrap_samples": 2000,
+        "seed": 20261126,
+        "percentile_95_interval": [
+          -0.06932090794840128,
+          0.005575605698079546
+        ],
+        "caution": "Conditional on frozen models and these solutes; not training-seed or source-study uncertainty"
+      }
+    }
+  },
+  "test_scope_note": "New parent solutes absent from frozen model training/validation and both auxiliary sets. Leeds newly retrieved; SolProp previously audited. Not a prospective experimental campaign."
+}

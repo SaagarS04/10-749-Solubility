@@ -1,0 +1,10 @@
+[
+  ".venv/bin/python",
+  "-u",
+  "-m",
+  "pretraining.train_solvation",
+  "--seed",
+  "43",
+  "--output-dir",
+  "artifacts/ensol_solvation_replication/seed_43/pretraining"
+]

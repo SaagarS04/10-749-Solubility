@@ -1,0 +1,44 @@
+[
+  {
+    "arm": "baseline",
+    "seed": 42,
+    "fixture_rows": 64,
+    "max_absolute_prediction_difference": 7.752990738296717e-08,
+    "scaler_sha256": "cc66245306632550b6e9e2277d3957dd21788b82c15fc7edea1bee4b016b6d0a"
+  },
+  {
+    "arm": "baseline",
+    "seed": 43,
+    "fixture_rows": 64,
+    "max_absolute_prediction_difference": 4.636077877151479e-08,
+    "scaler_sha256": "cc66245306632550b6e9e2277d3957dd21788b82c15fc7edea1bee4b016b6d0a"
+  },
+  {
+    "arm": "baseline",
+    "seed": 44,
+    "fixture_rows": 64,
+    "max_absolute_prediction_difference": 5.3161620883201977e-08,
+    "scaler_sha256": "cc66245306632550b6e9e2277d3957dd21788b82c15fc7edea1bee4b016b6d0a"
+  },
+  {
+    "arm": "solvation",
+    "seed": 42,
+    "fixture_rows": 64,
+    "max_absolute_prediction_difference": 4.833679190241469e-08,
+    "scaler_sha256": "cc66245306632550b6e9e2277d3957dd21788b82c15fc7edea1bee4b016b6d0a"
+  },
+  {
+    "arm": "solvation",
+    "seed": 43,
+    "fixture_rows": 64,
+    "max_absolute_prediction_difference": 8.050537125825485e-08,
+    "scaler_sha256": "cc66245306632550b6e9e2277d3957dd21788b82c15fc7edea1bee4b016b6d0a"
+  },
+  {
+    "arm": "solvation",
+    "seed": 44,
+    "fixture_rows": 64,
+    "max_absolute_prediction_difference": 4.841613776562781e-08,
+    "scaler_sha256": "cc66245306632550b6e9e2277d3957dd21788b82c15fc7edea1bee4b016b6d0a"
+  }
+]

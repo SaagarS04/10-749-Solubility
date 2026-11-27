@@ -1,0 +1,3163 @@
+{
+  "teammate_base_commit": "55418decfe02a4f8c722931947e97b5ab8b4d0ae",
+  "policy": "Source, tests, reports, figures, provenance and compact prediction evidence. No weights, raw datasets, virtual environments or downloaded dependencies.",
+  "files": [
+    {
+      "source": "baseline/external_descriptors.py",
+      "destination": "baseline/external_descriptors.py",
+      "source_sha256": "0b8e0e3d17302c81073a98e977a5ee9f9dfc6e37821b49c65f560d81c326453e",
+      "export_sha256": "0b8e0e3d17302c81073a98e977a5ee9f9dfc6e37821b49c65f560d81c326453e",
+      "bytes": 2867
+    },
+    {
+      "source": "baseline/audit_external_validation.py",
+      "destination": "baseline/audit_external_validation.py",
+      "source_sha256": "447bf9637e49b2dd86a60a2c078cda8428802754d7bf4709930f201780abfc57",
+      "export_sha256": "447bf9637e49b2dd86a60a2c078cda8428802754d7bf4709930f201780abfc57",
+      "bytes": 8839
+    },
+    {
+      "source": "baseline/__init__.py",
+      "destination": "baseline/__init__.py",
+      "source_sha256": "2b6ff999f94e853f5c653a80a6bf7f03b19e851ff379d0c1abdaa451dd32d0d0",
+      "export_sha256": "2b6ff999f94e853f5c653a80a6bf7f03b19e851ff379d0c1abdaa451dd32d0d0",
+      "bytes": 63
+    },
+    {
+      "source": "baseline/model.py",
+      "destination": "baseline/model.py",
+      "source_sha256": "2881546b3e40d726376a23a0cceac66329beeb69465888735d90a774e7641a82",
+      "export_sha256": "2881546b3e40d726376a23a0cceac66329beeb69465888735d90a774e7641a82",
+      "bytes": 934
+    },
+    {
+      "source": "baseline/train.py",
+      "destination": "baseline/train.py",
+      "source_sha256": "c8d249393526138710f5c96611513a0fabfdba451aa0ef9bcdef879d78290cd9",
+      "export_sha256": "c8d249393526138710f5c96611513a0fabfdba451aa0ef9bcdef879d78290cd9",
+      "bytes": 18684
+    },
+    {
+      "source": "baseline/audit_external.py",
+      "destination": "baseline/audit_external.py",
+      "source_sha256": "4eb860c8d2f163617867f5e08e3a7a93089ccd0769fdc8cc29a3bc9292268124",
+      "export_sha256": "4eb860c8d2f163617867f5e08e3a7a93089ccd0769fdc8cc29a3bc9292268124",
+      "bytes": 23006
+    },
+    {
+      "source": "baseline/prepare.py",
+      "destination": "baseline/prepare.py",
+      "source_sha256": "4cf68d6ab34cc17e1f2656729f24daf847826f7f08d7f6a0b31d95e044dcd052",
+      "export_sha256": "4cf68d6ab34cc17e1f2656729f24daf847826f7f08d7f6a0b31d95e044dcd052",
+      "bytes": 8075
+    },
+    {
+      "source": "ensol/run_stacked_experiment.py",
+      "destination": "ensol/run_stacked_experiment.py",
+      "source_sha256": "158560f0da705251da4a61440c918af35601cef03ac45c5ec8174bb2d6b2e4e3",
+      "export_sha256": "158560f0da705251da4a61440c918af35601cef03ac45c5ec8174bb2d6b2e4e3",
+      "bytes": 3079
+    },
+    {
+      "source": "ensol/run_data_scaling.py",
+      "destination": "ensol/run_data_scaling.py",
+      "source_sha256": "869d271a7757651371554c3e4b315b515304ee48c0e46da05851cebe95ec248a",
+      "export_sha256": "869d271a7757651371554c3e4b315b515304ee48c0e46da05851cebe95ec248a",
+      "bytes": 6905
+    },
+    {
+      "source": "ensol/run_contextual_experiment.py",
+      "destination": "ensol/run_contextual_experiment.py",
+      "source_sha256": "9728effc24a947d26e94b0aee4812cbbc2ad5be1b9e1cf787be91933a6f6af72",
+      "export_sha256": "9728effc24a947d26e94b0aee4812cbbc2ad5be1b9e1cf787be91933a6f6af72",
+      "bytes": 1800
+    },
+    {
+      "source": "ensol/run_frozen_comparison.py",
+      "destination": "ensol/run_frozen_comparison.py",
+      "source_sha256": "018c10d335ed4d5f6b6c9eb0a1bd8a0d8bc41d9fe912895546d9183d8509df51",
+      "export_sha256": "018c10d335ed4d5f6b6c9eb0a1bd8a0d8bc41d9fe912895546d9183d8509df51",
+      "bytes": 10798
+    },
+    {
+      "source": "ensol/run_distance_control.py",
+      "destination": "ensol/run_distance_control.py",
+      "source_sha256": "64ceb936867f0634ac643e126942a59d7fdd6a924054fba4311612a6c0e623aa",
+      "export_sha256": "64ceb936867f0634ac643e126942a59d7fdd6a924054fba4311612a6c0e623aa",
+      "bytes": 4717
+    },
+    {
+      "source": "ensol/stacked.py",
+      "destination": "ensol/stacked.py",
+      "source_sha256": "d171a82cb371c8888e7e3a4f6574ecd4bcc0d2442a961e5c7c8a36938a5906d6",
+      "export_sha256": "d171a82cb371c8888e7e3a4f6574ecd4bcc0d2442a961e5c7c8a36938a5906d6",
+      "bytes": 2838
+    },
+    {
+      "source": "ensol/run_hybrid_ensemble.py",
+      "destination": "ensol/run_hybrid_ensemble.py",
+      "source_sha256": "9288044116a839d98de3a5088853ba412a6b0ef0ca06e528102387b2f16a4e5f",
+      "export_sha256": "9288044116a839d98de3a5088853ba412a6b0ef0ca06e528102387b2f16a4e5f",
+      "bytes": 11938
+    },
+    {
+      "source": "ensol/run_combined_transfer.py",
+      "destination": "ensol/run_combined_transfer.py",
+      "source_sha256": "a17ee99f159b07424e7c066c8067524b1f503e7e22985741aed021542fe4b149",
+      "export_sha256": "a17ee99f159b07424e7c066c8067524b1f503e7e22985741aed021542fe4b149",
+      "bytes": 8142
+    },
+    {
+      "source": "ensol/run_hybrid_experiment.py",
+      "destination": "ensol/run_hybrid_experiment.py",
+      "source_sha256": "307d4fa7132d5ac1cf16c067d6ae9ee02574f5b4f7f46a5b63dda7c5caa8387a",
+      "export_sha256": "307d4fa7132d5ac1cf16c067d6ae9ee02574f5b4f7f46a5b63dda7c5caa8387a",
+      "bytes": 4095
+    },
+    {
+      "source": "ensol/plot_long_curves.py",
+      "destination": "ensol/plot_long_curves.py",
+      "source_sha256": "b58e246b836537455108f37e32b1b611657005c0bbd04bc038293aecb7e3f285",
+      "export_sha256": "b58e246b836537455108f37e32b1b611657005c0bbd04bc038293aecb7e3f285",
+      "bytes": 4644
+    },
+    {
+      "source": "ensol/run_bond_geometry.py",
+      "destination": "ensol/run_bond_geometry.py",
+      "source_sha256": "b2e26cbe831bcc88c61c93f214ead7797d0086fdda6e5e18dc9c1cd8469877fd",
+      "export_sha256": "b2e26cbe831bcc88c61c93f214ead7797d0086fdda6e5e18dc9c1cd8469877fd",
+      "bytes": 3090
+    },
+    {
+      "source": "ensol/hybrid.py",
+      "destination": "ensol/hybrid.py",
+      "source_sha256": "35b79a6142fdc1954f08332bf6e4a9faded8aa9483e2047baf151518463d172a",
+      "export_sha256": "35b79a6142fdc1954f08332bf6e4a9faded8aa9483e2047baf151518463d172a",
+      "bytes": 3042
+    },
+    {
+      "source": "ensol/run_solvation_transfer.py",
+      "destination": "ensol/run_solvation_transfer.py",
+      "source_sha256": "6640c3ec7fb98b1d9f80b98ddb244b1660fe166369266dc0e520e5a73467dcc0",
+      "export_sha256": "6640c3ec7fb98b1d9f80b98ddb244b1660fe166369266dc0e520e5a73467dcc0",
+      "bytes": 8303
+    },
+    {
+      "source": "ensol/reassess_rmse.py",
+      "destination": "ensol/reassess_rmse.py",
+      "source_sha256": "93f3848208896c43150ac6e47888d89464f4aafa81ace0adddfbffc42f4ae3cd",
+      "export_sha256": "93f3848208896c43150ac6e47888d89464f4aafa81ace0adddfbffc42f4ae3cd",
+      "bytes": 11549
+    },
+    {
+      "source": "ensol/__init__.py",
+      "destination": "ensol/__init__.py",
+      "source_sha256": "6248c230910facfac6e20333996c7958903a4768e558c6e74c98557e31dc36d3",
+      "export_sha256": "6248c230910facfac6e20333996c7958903a4768e558c6e74c98557e31dc36d3",
+      "bytes": 210
+    },
+    {
+      "source": "ensol/features.py",
+      "destination": "ensol/features.py",
+      "source_sha256": "1b12eeedabe29704dd204090455ffa441d3874a36e14cddaa65296c4ef0dfca6",
+      "export_sha256": "1b12eeedabe29704dd204090455ffa441d3874a36e14cddaa65296c4ef0dfca6",
+      "bytes": 2832
+    },
+    {
+      "source": "ensol/run_gentle_finetuning.py",
+      "destination": "ensol/run_gentle_finetuning.py",
+      "source_sha256": "e5872cc9069cdb2afa40cfdcb65c50283979e323e31c1972bb89770659017223",
+      "export_sha256": "e5872cc9069cdb2afa40cfdcb65c50283979e323e31c1972bb89770659017223",
+      "bytes": 10192
+    },
+    {
+      "source": "ensol/summarize.py",
+      "destination": "ensol/summarize.py",
+      "source_sha256": "7572e8e62a1e7c034edbc21dc403ebaab8d4fc5f56395caf848252529c2fde20",
+      "export_sha256": "7572e8e62a1e7c034edbc21dc403ebaab8d4fc5f56395caf848252529c2fde20",
+      "bytes": 1928
+    },
+    {
+      "source": "ensol/queue_project_report.py",
+      "destination": "ensol/queue_project_report.py",
+      "source_sha256": "75f49ba00862d3f3439379a0657418fe962a4c4156df7912653850a819767605",
+      "export_sha256": "75f49ba00862d3f3439379a0657418fe962a4c4156df7912653850a819767605",
+      "bytes": 1332
+    },
+    {
+      "source": "ensol/model.py",
+      "destination": "ensol/model.py",
+      "source_sha256": "3006d215af10d3af31491bd5cce62cb7bbb9455d0295f996113e976ca830ecd0",
+      "export_sha256": "3006d215af10d3af31491bd5cce62cb7bbb9455d0295f996113e976ca830ecd0",
+      "bytes": 11574
+    },
+    {
+      "source": "ensol/run_second_split.py",
+      "destination": "ensol/run_second_split.py",
+      "source_sha256": "c76ed6ffc2e5919a1c5685c1acd23cb1c3de1e3152bd23290faf893c25df9d4c",
+      "export_sha256": "c76ed6ffc2e5919a1c5685c1acd23cb1c3de1e3152bd23290faf893c25df9d4c",
+      "bytes": 14578
+    },
+    {
+      "source": "ensol/generate_project_report.py",
+      "destination": "ensol/generate_project_report.py",
+      "source_sha256": "9ffd70114e1245e286156b698141e962f2bd59dd9c3619870544d17a3ec69470",
+      "export_sha256": "9ffd70114e1245e286156b698141e962f2bd59dd9c3619870544d17a3ec69470",
+      "bytes": 18984
+    },
+    {
+      "source": "ensol/run_solvation_replication.py",
+      "destination": "ensol/run_solvation_replication.py",
+      "source_sha256": "89e16e337a39cef74387d898754b0c4778472e89278b8669e41360199fc8c76c",
+      "export_sha256": "89e16e337a39cef74387d898754b0c4778472e89278b8669e41360199fc8c76c",
+      "bytes": 13665
+    },
+    {
+      "source": "ensol/frozen.py",
+      "destination": "ensol/frozen.py",
+      "source_sha256": "b7bc665a6e951c866df7693a0e526721f05d2355bd0dd0a9b241a3da9f048ee1",
+      "export_sha256": "b7bc665a6e951c866df7693a0e526721f05d2355bd0dd0a9b241a3da9f048ee1",
+      "bytes": 7519
+    },
+    {
+      "source": "ensol/run_long_experiment.py",
+      "destination": "ensol/run_long_experiment.py",
+      "source_sha256": "4983ecd8dbfcfcf0251099dadedab7fd12f3649f93a15ed18acca29b86587c21",
+      "export_sha256": "4983ecd8dbfcfcf0251099dadedab7fd12f3649f93a15ed18acca29b86587c21",
+      "bytes": 2509
+    },
+    {
+      "source": "ensol/geometry.py",
+      "destination": "ensol/geometry.py",
+      "source_sha256": "55c96a87c32fd0b1eeaa6c5f65d26cccf1517df975c579b02aeae815df2357ca",
+      "export_sha256": "55c96a87c32fd0b1eeaa6c5f65d26cccf1517df975c579b02aeae815df2357ca",
+      "bytes": 8526
+    },
+    {
+      "source": "ensol/train.py",
+      "destination": "ensol/train.py",
+      "source_sha256": "ec8986b23c7f3797fd58779367d3cb7264a4acd6d40e846954df5c99f71ef609",
+      "export_sha256": "ec8986b23c7f3797fd58779367d3cb7264a4acd6d40e846954df5c99f71ef609",
+      "bytes": 30501
+    },
+    {
+      "source": "ensol/run_aqueous_replication.py",
+      "destination": "ensol/run_aqueous_replication.py",
+      "source_sha256": "a235058100e1182ea89de7a4e5ad437ce5b0a84d425a87ad851a49587b9c7f80",
+      "export_sha256": "a235058100e1182ea89de7a4e5ad437ce5b0a84d425a87ad851a49587b9c7f80",
+      "bytes": 13945
+    },
+    {
+      "source": "ensol/audit_geometry.py",
+      "destination": "ensol/audit_geometry.py",
+      "source_sha256": "083ab4dfcc8f235dad0433e739461e0d595b71b2a6cb50600ecc3abaaf08b517",
+      "export_sha256": "083ab4dfcc8f235dad0433e739461e0d595b71b2a6cb50600ecc3abaaf08b517",
+      "bytes": 7602
+    },
+    {
+      "source": "ensol/plot_stacked_curves.py",
+      "destination": "ensol/plot_stacked_curves.py",
+      "source_sha256": "685a6c503ef3fc7a0df259544069d4e588a3097a3e845c796eade67964caa291",
+      "export_sha256": "685a6c503ef3fc7a0df259544069d4e588a3097a3e845c796eade67964caa291",
+      "bytes": 2976
+    },
+    {
+      "source": "ensol/run_aqueous_transfer.py",
+      "destination": "ensol/run_aqueous_transfer.py",
+      "source_sha256": "7772671baf8477fb806e8cc6cac99bb8c7bb21f082ea60cf528f4fded903a40f",
+      "export_sha256": "7772671baf8477fb806e8cc6cac99bb8c7bb21f082ea60cf528f4fded903a40f",
+      "bytes": 8193
+    },
+    {
+      "source": "ensol/run_geometry_experiment.py",
+      "destination": "ensol/run_geometry_experiment.py",
+      "source_sha256": "6d66696c87bcc991761777b529dd3e604529919d5414252d9df087ad0fc360c5",
+      "export_sha256": "6d66696c87bcc991761777b529dd3e604529919d5414252d9df087ad0fc360c5",
+      "bytes": 4853
+    },
+    {
+      "source": "ensol/evaluate_external.py",
+      "destination": "ensol/evaluate_external.py",
+      "source_sha256": "564448d06c294e242a088777c92098dcd58ee7db20615311599ca84e3217f591",
+      "export_sha256": "564448d06c294e242a088777c92098dcd58ee7db20615311599ca84e3217f591",
+      "bytes": 15184
+    },
+    {
+      "source": "ensol/run_rmse_recovery.py",
+      "destination": "ensol/run_rmse_recovery.py",
+      "source_sha256": "3e7ea505ebdef43d69cb8c28acb8d97b60ec002115d2d745d5157ba0549d01bd",
+      "export_sha256": "3e7ea505ebdef43d69cb8c28acb8d97b60ec002115d2d745d5157ba0549d01bd",
+      "bytes": 16272
+    },
+    {
+      "source": "pretraining/train_solvation.py",
+      "destination": "pretraining/train_solvation.py",
+      "source_sha256": "aa2b97feba6549999b873aeaa58bc58e5583356d6986ffaf989db0a464d3a0d5",
+      "export_sha256": "aa2b97feba6549999b873aeaa58bc58e5583356d6986ffaf989db0a464d3a0d5",
+      "bytes": 9385
+    },
+    {
+      "source": "pretraining/solvation.py",
+      "destination": "pretraining/solvation.py",
+      "source_sha256": "686de587bf1bed4386bc8800ae390ef805fedaa4a69c585a653fc61f247b006c",
+      "export_sha256": "686de587bf1bed4386bc8800ae390ef805fedaa4a69c585a653fc61f247b006c",
+      "bytes": 2743
+    },
+    {
+      "source": "pretraining/train_aqueous.py",
+      "destination": "pretraining/train_aqueous.py",
+      "source_sha256": "1df707b20bcfa8cf81b248b92c2587639e2212601bef18e0b120b591e3585d0c",
+      "export_sha256": "1df707b20bcfa8cf81b248b92c2587639e2212601bef18e0b120b591e3585d0c",
+      "bytes": 8486
+    },
+    {
+      "source": "pretraining/prepare_aqueous_pilot.py",
+      "destination": "pretraining/prepare_aqueous_pilot.py",
+      "source_sha256": "f68d1e884a1cbab2a03888794ef4243fc141f6495c0693ff4d05340bb4503277",
+      "export_sha256": "f68d1e884a1cbab2a03888794ef4243fc141f6495c0693ff4d05340bb4503277",
+      "bytes": 4832
+    },
+    {
+      "source": "pretraining/__init__.py",
+      "destination": "pretraining/__init__.py",
+      "source_sha256": "32acd8d644dd2902973d3586fd1d5a6e7b36e53064495f6a554d2ccdaa0fc342",
+      "export_sha256": "32acd8d644dd2902973d3586fd1d5a6e7b36e53064495f6a554d2ccdaa0fc342",
+      "bytes": 75
+    },
+    {
+      "source": "pretraining/aqueous.py",
+      "destination": "pretraining/aqueous.py",
+      "source_sha256": "a4204e9627ebfb720f8e76d1614316abb504e734b230dd9e4e4991cc03f16997",
+      "export_sha256": "a4204e9627ebfb720f8e76d1614316abb504e734b230dd9e4e4991cc03f16997",
+      "bytes": 3552
+    },
+    {
+      "source": "pretraining/model.py",
+      "destination": "pretraining/model.py",
+      "source_sha256": "4d6227da1d15edbcecd41793684f69cc33a76f1ef53ac65ac29adf6c4df309f0",
+      "export_sha256": "4d6227da1d15edbcecd41793684f69cc33a76f1ef53ac65ac29adf6c4df309f0",
+      "bytes": 5097
+    },
+    {
+      "source": "pretraining/prepare_second_split.py",
+      "destination": "pretraining/prepare_second_split.py",
+      "source_sha256": "99441c2947d1efeed4e58bc4c8d51e14bd47a27f053115224b59c665f2844f40",
+      "export_sha256": "99441c2947d1efeed4e58bc4c8d51e14bd47a27f053115224b59c665f2844f40",
+      "bytes": 7078
+    },
+    {
+      "source": "pretraining/prepare_solvation.py",
+      "destination": "pretraining/prepare_solvation.py",
+      "source_sha256": "4aeff9bd96054770ca3b343d9a6adccd200d4be31a045ae8e90955d63b3d30b3",
+      "export_sha256": "4aeff9bd96054770ca3b343d9a6adccd200d4be31a045ae8e90955d63b3d30b3",
+      "bytes": 5877
+    },
+    {
+      "source": "pretraining/train.py",
+      "destination": "pretraining/train.py",
+      "source_sha256": "07dc881d55ca71963f3aa042867dc2b75e1e09b2f66ddca019e5e68193e6af6e",
+      "export_sha256": "07dc881d55ca71963f3aa042867dc2b75e1e09b2f66ddca019e5e68193e6af6e",
+      "bytes": 8710
+    },
+    {
+      "source": "pretraining/prepare_gdb17.py",
+      "destination": "pretraining/prepare_gdb17.py",
+      "source_sha256": "ccb8eea695931a84559971fa16973ea16e007cc4602d4837473341af880ac1f9",
+      "export_sha256": "ccb8eea695931a84559971fa16973ea16e007cc4602d4837473341af880ac1f9",
+      "bytes": 5944
+    },
+    {
+      "source": "pretraining/run_experiment.py",
+      "destination": "pretraining/run_experiment.py",
+      "source_sha256": "b590600af7dedbd08f670e2b6b11691c879ceccd0b719f6b6fdde15583998e45",
+      "export_sha256": "b590600af7dedbd08f670e2b6b11691c879ceccd0b719f6b6fdde15583998e45",
+      "bytes": 1734
+    },
+    {
+      "source": "tests/test_stacked.py",
+      "destination": "tests/test_stacked.py",
+      "source_sha256": "cc49cea844fc3fb25bf85d33db83c069f6dfcd0fef3183527ecbf40a7acced89",
+      "export_sha256": "cc49cea844fc3fb25bf85d33db83c069f6dfcd0fef3183527ecbf40a7acced89",
+      "bytes": 2077
+    },
+    {
+      "source": "tests/test_frozen.py",
+      "destination": "tests/test_frozen.py",
+      "source_sha256": "9042ffa4435ea56ad5df2fd8c74c0a9cd0a35eb9c96d3bd72dc917f49a41dcca",
+      "export_sha256": "9042ffa4435ea56ad5df2fd8c74c0a9cd0a35eb9c96d3bd72dc917f49a41dcca",
+      "bytes": 3816
+    },
+    {
+      "source": "tests/test_ensol.py",
+      "destination": "tests/test_ensol.py",
+      "source_sha256": "fd21b60b4b8952d42b00b151c6619a957a6f268e17e25d1e87d25643715c266e",
+      "export_sha256": "fd21b60b4b8952d42b00b151c6619a957a6f268e17e25d1e87d25643715c266e",
+      "bytes": 2701
+    },
+    {
+      "source": "tests/test_rmse_recovery.py",
+      "destination": "tests/test_rmse_recovery.py",
+      "source_sha256": "7e08ba5a4cf94b9dee6547345fe851657a241c1f3d4b3e48260968e16131ba8b",
+      "export_sha256": "7e08ba5a4cf94b9dee6547345fe851657a241c1f3d4b3e48260968e16131ba8b",
+      "bytes": 2149
+    },
+    {
+      "source": "tests/test_aqueous.py",
+      "destination": "tests/test_aqueous.py",
+      "source_sha256": "65c2fbfe7608a030300d0e73f7136ea3e665738e1033aef5e9fc2c3aa8884669",
+      "export_sha256": "65c2fbfe7608a030300d0e73f7136ea3e665738e1033aef5e9fc2c3aa8884669",
+      "bytes": 1849
+    },
+    {
+      "source": "tests/test_hybrid_ensemble.py",
+      "destination": "tests/test_hybrid_ensemble.py",
+      "source_sha256": "df610c9fb66790c1ae2ac3f16c5628018e3abc4fc9d9e98e05c4394813da767d",
+      "export_sha256": "df610c9fb66790c1ae2ac3f16c5628018e3abc4fc9d9e98e05c4394813da767d",
+      "bytes": 1610
+    },
+    {
+      "source": "tests/test_rmse_selection.py",
+      "destination": "tests/test_rmse_selection.py",
+      "source_sha256": "d2be2ada8e0c40e812c95e96b432416772eb98a35203c20a30f0f5fc951e13e2",
+      "export_sha256": "d2be2ada8e0c40e812c95e96b432416772eb98a35203c20a30f0f5fc951e13e2",
+      "bytes": 778
+    },
+    {
+      "source": "tests/test_pretraining.py",
+      "destination": "tests/test_pretraining.py",
+      "source_sha256": "bafde2cc90f0e99e01d6b74e99d812734682ba51e228fa18fae367d9adb420c6",
+      "export_sha256": "bafde2cc90f0e99e01d6b74e99d812734682ba51e228fa18fae367d9adb420c6",
+      "bytes": 2514
+    },
+    {
+      "source": "tests/test_second_split.py",
+      "destination": "tests/test_second_split.py",
+      "source_sha256": "662f4c7d6b26cce1aed04079c32a7e8d87b0ef45e7dda48591d2d8eb454a48b8",
+      "export_sha256": "662f4c7d6b26cce1aed04079c32a7e8d87b0ef45e7dda48591d2d8eb454a48b8",
+      "bytes": 1791
+    },
+    {
+      "source": "tests/test_baseline.py",
+      "destination": "tests/test_baseline.py",
+      "source_sha256": "f5d04542e7fe61e120a7ce6f1fc397ab756ebfdd16188cd9e7612b54b367930d",
+      "export_sha256": "f5d04542e7fe61e120a7ce6f1fc397ab756ebfdd16188cd9e7612b54b367930d",
+      "bytes": 1282
+    },
+    {
+      "source": "tests/test_gentle_optimizer.py",
+      "destination": "tests/test_gentle_optimizer.py",
+      "source_sha256": "d50090e70fb60353c2f4c4e7cd581825227013a58bec6b0925bbe332d25030b5",
+      "export_sha256": "d50090e70fb60353c2f4c4e7cd581825227013a58bec6b0925bbe332d25030b5",
+      "bytes": 1597
+    },
+    {
+      "source": "tests/test_evaluation.py",
+      "destination": "tests/test_evaluation.py",
+      "source_sha256": "cea63038b67539bde6347da08a83fcf15f2b414bc2c75a469bc2c5a04d4a3a86",
+      "export_sha256": "cea63038b67539bde6347da08a83fcf15f2b414bc2c75a469bc2c5a04d4a3a86",
+      "bytes": 1072
+    },
+    {
+      "source": "tests/test_solvation.py",
+      "destination": "tests/test_solvation.py",
+      "source_sha256": "8bccaa3c6aa1258f891bf92f295aa54bc49d793c5885b136ac497d8a46a3f0ba",
+      "export_sha256": "8bccaa3c6aa1258f891bf92f295aa54bc49d793c5885b136ac497d8a46a3f0ba",
+      "bytes": 1845
+    },
+    {
+      "source": "tests/test_aqueous_replication.py",
+      "destination": "tests/test_aqueous_replication.py",
+      "source_sha256": "aa926d3f205893a0558ec88b1e380b4eda68bad782e829948cd27f66d45160c5",
+      "export_sha256": "aa926d3f205893a0558ec88b1e380b4eda68bad782e829948cd27f66d45160c5",
+      "bytes": 1175
+    },
+    {
+      "source": "tests/test_hybrid.py",
+      "destination": "tests/test_hybrid.py",
+      "source_sha256": "0e6f02b3be814fe73db1862f8e3ea6ce87cca80af471618c3829937ec8786e8a",
+      "export_sha256": "0e6f02b3be814fe73db1862f8e3ea6ce87cca80af471618c3829937ec8786e8a",
+      "bytes": 2927
+    },
+    {
+      "source": "tests/test_external_evaluation.py",
+      "destination": "tests/test_external_evaluation.py",
+      "source_sha256": "cc4d4f0fe477de3b54f34ff06692baf101e1ff3dbf6ccad261da0c5c61fddb0d",
+      "export_sha256": "cc4d4f0fe477de3b54f34ff06692baf101e1ff3dbf6ccad261da0c5c61fddb0d",
+      "bytes": 944
+    },
+    {
+      "source": "tests/test_solvation_replication.py",
+      "destination": "tests/test_solvation_replication.py",
+      "source_sha256": "6741568b20a37fac236925ab4a26f3bd87001441584c047892823691ef22c0e0",
+      "export_sha256": "6741568b20a37fac236925ab4a26f3bd87001441584c047892823691ef22c0e0",
+      "bytes": 557
+    },
+    {
+      "source": "tests/test_geometry.py",
+      "destination": "tests/test_geometry.py",
+      "source_sha256": "19dafa79ffe2ef9be5c5bdaec72ab92d39a6c1aa7f140c9f716467abff628dcf",
+      "export_sha256": "19dafa79ffe2ef9be5c5bdaec72ab92d39a6c1aa7f140c9f716467abff628dcf",
+      "bytes": 3906
+    },
+    {
+      "source": "tests/test_combined_transfer.py",
+      "destination": "tests/test_combined_transfer.py",
+      "source_sha256": "9404b00b0122a6567ee5a24684c782cb2f8221ca4be1836cac10802a0811b06c",
+      "export_sha256": "9404b00b0122a6567ee5a24684c782cb2f8221ca4be1836cac10802a0811b06c",
+      "bytes": 2531
+    },
+    {
+      "source": "tests/test_adamw_optimizer.py",
+      "destination": "tests/test_adamw_optimizer.py",
+      "source_sha256": "c40232b091ae0e9f37c1d85fecab318ffc62776da756c127afbd7a2faef9414f",
+      "export_sha256": "c40232b091ae0e9f37c1d85fecab318ffc62776da756c127afbd7a2faef9414f",
+      "bytes": 2084
+    },
+    {
+      "source": "tests/test_external_audit.py",
+      "destination": "tests/test_external_audit.py",
+      "source_sha256": "6658d41ab86d42856bd92e882844c4f22f432f1243857aa7f4e4e9ecd179920b",
+      "export_sha256": "6658d41ab86d42856bd92e882844c4f22f432f1243857aa7f4e4e9ecd179920b",
+      "bytes": 1088
+    },
+    {
+      "source": "tests/test_data_scaling.py",
+      "destination": "tests/test_data_scaling.py",
+      "source_sha256": "e801c348ed28b2a12d3bb497fbd612349472cbd024f99b60c7e5e6f3593eece2",
+      "export_sha256": "e801c348ed28b2a12d3bb497fbd612349472cbd024f99b60c7e5e6f3593eece2",
+      "bytes": 871
+    },
+    {
+      "source": "config/gdb17_pretraining.json",
+      "destination": "config/gdb17_pretraining.json",
+      "source_sha256": "7848c83bb1a0611db0fc94654ef301ab1d7f474bbebef46e67a2a8e4f94a5f7d",
+      "export_sha256": "7848c83bb1a0611db0fc94654ef301ab1d7f474bbebef46e67a2a8e4f94a5f7d",
+      "bytes": 1114
+    },
+    {
+      "source": "config/ensol_geometry.json",
+      "destination": "config/ensol_geometry.json",
+      "source_sha256": "75b9f1f46aa6a17b2c1ab45f72eaf2ec82a9dc7ad30f1a6ae4c69280de737ae7",
+      "export_sha256": "75b9f1f46aa6a17b2c1ab45f72eaf2ec82a9dc7ad30f1a6ae4c69280de737ae7",
+      "bytes": 1230
+    },
+    {
+      "source": "config/ensol_stacked.json",
+      "destination": "config/ensol_stacked.json",
+      "source_sha256": "a80b3cf75a2e235cca78549cf4647c19f3b4d081e197ffe1b854f9c1ca94f362",
+      "export_sha256": "a80b3cf75a2e235cca78549cf4647c19f3b4d081e197ffe1b854f9c1ca94f362",
+      "bytes": 1002
+    },
+    {
+      "source": "config/ensol_bond_geometry.json",
+      "destination": "config/ensol_bond_geometry.json",
+      "source_sha256": "d289913ace3efac7df5b2c56bbf2a96751db79318171ea5ea0db9908bba619dd",
+      "export_sha256": "d289913ace3efac7df5b2c56bbf2a96751db79318171ea5ea0db9908bba619dd",
+      "bytes": 786
+    },
+    {
+      "source": "config/baseline.json",
+      "destination": "config/baseline.json",
+      "source_sha256": "0a0a61861edbaec94852416f17981b804998a24663613c525ad82e9f8a0e6d23",
+      "export_sha256": "0a0a61861edbaec94852416f17981b804998a24663613c525ad82e9f8a0e6d23",
+      "bytes": 784
+    },
+    {
+      "source": "config/ensol_contextual.json",
+      "destination": "config/ensol_contextual.json",
+      "source_sha256": "e5a7666ae64740f96f5ccb2ed7599925b0088fa54aedaec1d1ce8f893dfe9281",
+      "export_sha256": "e5a7666ae64740f96f5ccb2ed7599925b0088fa54aedaec1d1ce8f893dfe9281",
+      "bytes": 757
+    },
+    {
+      "source": "config/ensol_long.json",
+      "destination": "config/ensol_long.json",
+      "source_sha256": "1eecb760115da47d5d48921c291495ab49e80040a3d74ae781e44ddebc7ad5b7",
+      "export_sha256": "1eecb760115da47d5d48921c291495ab49e80040a3d74ae781e44ddebc7ad5b7",
+      "bytes": 876
+    },
+    {
+      "source": "config/ensol.json",
+      "destination": "config/ensol.json",
+      "source_sha256": "c705226b9207bfbbf0515ecb52addade3d50c92916f339ceb3c0542d9df20758",
+      "export_sha256": "c705226b9207bfbbf0515ecb52addade3d50c92916f339ceb3c0542d9df20758",
+      "bytes": 866
+    },
+    {
+      "source": "pytest.ini",
+      "destination": "pytest.ini",
+      "source_sha256": "1bf75771def1d4a5c48b7478bd76a824888a1b794313af8e9a269ad584e136ca",
+      "export_sha256": "1bf75771def1d4a5c48b7478bd76a824888a1b794313af8e9a269ad584e136ca",
+      "bytes": 28
+    },
+    {
+      "source": "requirements.txt",
+      "destination": "requirements-fastsolv-original.txt",
+      "source_sha256": "d24675285eeacd1cfa7fff373834f46807f1ad0acfbbbb4a10344159a8630597",
+      "export_sha256": "d24675285eeacd1cfa7fff373834f46807f1ad0acfbbbb4a10344159a8630597",
+      "bytes": 127
+    },
+    {
+      "source": "requirements-ensol.txt",
+      "destination": "requirements-ensol.txt",
+      "source_sha256": "d8ee2868d9847402671fe467221c9ae54a12872b3caec0f98f924bb946972e1d",
+      "export_sha256": "d8ee2868d9847402671fe467221c9ae54a12872b3caec0f98f924bb946972e1d",
+      "bytes": 125
+    },
+    {
+      "source": "outputs/ensol_adapter_solvation_learning_curves.png",
+      "destination": "figures/ensol_adapter_solvation_learning_curves.png",
+      "source_sha256": "0ac99f0bc0192351d75bd67b20a7e8d4f21083196215f0ea2ecf86c4294e4183",
+      "export_sha256": "0ac99f0bc0192351d75bd67b20a7e8d4f21083196215f0ea2ecf86c4294e4183",
+      "bytes": 283096
+    },
+    {
+      "source": "outputs/ensol_adamw_finetuning_learning_curves.png",
+      "destination": "figures/ensol_adamw_finetuning_learning_curves.png",
+      "source_sha256": "d957377ddb1a810b1c4224e261c9a148d14909b9189a00de3a1d1bbc9767af34",
+      "export_sha256": "d957377ddb1a810b1c4224e261c9a148d14909b9189a00de3a1d1bbc9767af34",
+      "bytes": 181915
+    },
+    {
+      "source": "outputs/ensol_hybrid_ensemble_learning_curves.png",
+      "destination": "figures/ensol_hybrid_ensemble_learning_curves.png",
+      "source_sha256": "ac2fa5fcf39200e4ef514a8f2524291347b890bbcda68e97798a466cb7da8f74",
+      "export_sha256": "ac2fa5fcf39200e4ef514a8f2524291347b890bbcda68e97798a466cb7da8f74",
+      "bytes": 273103
+    },
+    {
+      "source": "outputs/ensol_data_scaling.png",
+      "destination": "figures/ensol_data_scaling.png",
+      "source_sha256": "634d1af99c3e2a493b91af6ee9e20990f024f088e4776fcbd45fbde887f5cf94",
+      "export_sha256": "634d1af99c3e2a493b91af6ee9e20990f024f088e4776fcbd45fbde887f5cf94",
+      "bytes": 89950
+    },
+    {
+      "source": "outputs/ensol_aqueous_replication_learning_curves.png",
+      "destination": "figures/ensol_aqueous_replication_learning_curves.png",
+      "source_sha256": "162ff57b34b1b4e16a0df3b52b44cf13cc7c6b176aa149f4643e2990e0306d43",
+      "export_sha256": "162ff57b34b1b4e16a0df3b52b44cf13cc7c6b176aa149f4643e2990e0306d43",
+      "bytes": 422559
+    },
+    {
+      "source": "outputs/ensol_full_training_curves.png",
+      "destination": "figures/ensol_full_training_curves.png",
+      "source_sha256": "2c4b09634e7358a292e95ae7182cb149325d82286eae12ffcec015cb6a981e42",
+      "export_sha256": "2c4b09634e7358a292e95ae7182cb149325d82286eae12ffcec015cb6a981e42",
+      "bytes": 282842
+    },
+    {
+      "source": "outputs/ensol_long_learning_curves.png",
+      "destination": "figures/ensol_long_learning_curves.png",
+      "source_sha256": "db62b288ed1802098d24d4a64e1dfee5b38125969aa749a9cb32af71aa62dcec",
+      "export_sha256": "db62b288ed1802098d24d4a64e1dfee5b38125969aa749a9cb32af71aa62dcec",
+      "bytes": 216969
+    },
+    {
+      "source": "outputs/ensol_rmse_recovery_learning_curves.png",
+      "destination": "figures/ensol_rmse_recovery_learning_curves.png",
+      "source_sha256": "23d73b67014b7bddb9f023eb3536264f99ec2c730ef72dd7cc6c197eddd1f3c5",
+      "export_sha256": "23d73b67014b7bddb9f023eb3536264f99ec2c730ef72dd7cc6c197eddd1f3c5",
+      "bytes": 220089
+    },
+    {
+      "source": "outputs/fastsolv_baseline_parity.png",
+      "destination": "figures/fastsolv_baseline_parity.png",
+      "source_sha256": "6bb5a750a147ad874fa580e56d1ecb4e5418f33126ccda03fd8ea8702fa5cf32",
+      "export_sha256": "6bb5a750a147ad874fa580e56d1ecb4e5418f33126ccda03fd8ea8702fa5cf32",
+      "bytes": 407143
+    },
+    {
+      "source": "outputs/ensol_baseline_parity.png",
+      "destination": "figures/ensol_baseline_parity.png",
+      "source_sha256": "70dcac7d61fc1c98c47783f0fc0dcbe0474287a04ca8f54589a24979920e587b",
+      "export_sha256": "70dcac7d61fc1c98c47783f0fc0dcbe0474287a04ca8f54589a24979920e587b",
+      "bytes": 425442
+    },
+    {
+      "source": "outputs/ensol_stacked_learning_curves.png",
+      "destination": "figures/ensol_stacked_learning_curves.png",
+      "source_sha256": "665e1f44f06d8bd26d0697e77d10cede3e335750eece169fd4d05cc364bef270",
+      "export_sha256": "665e1f44f06d8bd26d0697e77d10cede3e335750eece169fd4d05cc364bef270",
+      "bytes": 262927
+    },
+    {
+      "source": "outputs/ensol_external_validation.png",
+      "destination": "figures/ensol_external_validation.png",
+      "source_sha256": "6c5b92b978fbed8b736c866e82529c9d69ee63f5415af2a4f16e5a38ebcce9bf",
+      "export_sha256": "6c5b92b978fbed8b736c866e82529c9d69ee63f5415af2a4f16e5a38ebcce9bf",
+      "bytes": 237463
+    },
+    {
+      "source": "outputs/ensol_solvation_replication_learning_curves.png",
+      "destination": "figures/ensol_solvation_replication_learning_curves.png",
+      "source_sha256": "9d17134a49b62d2d03e76ba0732b701db78da10cbc866d7ba14a093453f77d81",
+      "export_sha256": "9d17134a49b62d2d03e76ba0732b701db78da10cbc866d7ba14a093453f77d81",
+      "bytes": 518425
+    },
+    {
+      "source": "outputs/ensol_hybrid_learning_curves.png",
+      "destination": "figures/ensol_hybrid_learning_curves.png",
+      "source_sha256": "ca160d65dfb8866a6b32c02d203c2f2d9ebf71e85cd99a485c1beec5484040ca",
+      "export_sha256": "ca160d65dfb8866a6b32c02d203c2f2d9ebf71e85cd99a485c1beec5484040ca",
+      "bytes": 136732
+    },
+    {
+      "source": "outputs/ensol_frozen_solvation_learning_curves.png",
+      "destination": "figures/ensol_frozen_solvation_learning_curves.png",
+      "source_sha256": "79e101f390b21b90facfebb01969bca6a704c0f3377e0543f3990cd5b58114be",
+      "export_sha256": "79e101f390b21b90facfebb01969bca6a704c0f3377e0543f3990cd5b58114be",
+      "bytes": 216882
+    },
+    {
+      "source": "outputs/ensol_solvation_transfer_learning_curves.png",
+      "destination": "figures/ensol_solvation_transfer_learning_curves.png",
+      "source_sha256": "705045626d324a1f5ee1baa34b4af9aba305bf13ad53d8c9efe37d0e85ef8c4f",
+      "export_sha256": "705045626d324a1f5ee1baa34b4af9aba305bf13ad53d8c9efe37d0e85ef8c4f",
+      "bytes": 259045
+    },
+    {
+      "source": "outputs/ensol_solvation_transfer_seed_43_learning_curves.png",
+      "destination": "figures/ensol_solvation_transfer_seed_43_learning_curves.png",
+      "source_sha256": "a6492fac1b035f53f57f58f2680e6f9a996f9efb1e063811ce46f7a42c44f0d7",
+      "export_sha256": "a6492fac1b035f53f57f58f2680e6f9a996f9efb1e063811ce46f7a42c44f0d7",
+      "bytes": 259004
+    },
+    {
+      "source": "outputs/ensol_aqueous_transfer_learning_curves.png",
+      "destination": "figures/ensol_aqueous_transfer_learning_curves.png",
+      "source_sha256": "637b9a33211b340ec314cf435aca0c853b58f74db50eecd144a5e43ac0f45e33",
+      "export_sha256": "637b9a33211b340ec314cf435aca0c853b58f74db50eecd144a5e43ac0f45e33",
+      "bytes": 244899
+    },
+    {
+      "source": "outputs/ensol_gentle_finetuning_learning_curves.png",
+      "destination": "figures/ensol_gentle_finetuning_learning_curves.png",
+      "source_sha256": "d7a0ab4d22913bf9ec29baac8fa80ded3fb2b9ef67d3311612674bc49c5540f1",
+      "export_sha256": "d7a0ab4d22913bf9ec29baac8fa80ded3fb2b9ef67d3311612674bc49c5540f1",
+      "bytes": 196925
+    },
+    {
+      "source": "outputs/ensol_aqueous_transfer_seed_43_learning_curves.png",
+      "destination": "figures/ensol_aqueous_transfer_seed_43_learning_curves.png",
+      "source_sha256": "8d6aa2c31ec939615b5fa876773c65600cfa30f84283a47a343105d1693586a6",
+      "export_sha256": "8d6aa2c31ec939615b5fa876773c65600cfa30f84283a47a343105d1693586a6",
+      "bytes": 219798
+    },
+    {
+      "source": "outputs/ensol_solvation_transfer_seed_44_learning_curves.png",
+      "destination": "figures/ensol_solvation_transfer_seed_44_learning_curves.png",
+      "source_sha256": "ac7d10b8692febbc8a1e955dfcac2383bd5fbeac89a7a2f48c6d578b950c57c8",
+      "export_sha256": "ac7d10b8692febbc8a1e955dfcac2383bd5fbeac89a7a2f48c6d578b950c57c8",
+      "bytes": 246435
+    },
+    {
+      "source": "outputs/ensol_aqueous_transfer_seed_44_learning_curves.png",
+      "destination": "figures/ensol_aqueous_transfer_seed_44_learning_curves.png",
+      "source_sha256": "6ae028249039033e54866f27b682541357af000976fbe2b3fc34a767a15c8c31",
+      "export_sha256": "6ae028249039033e54866f27b682541357af000976fbe2b3fc34a767a15c8c31",
+      "bytes": 214488
+    },
+    {
+      "source": "outputs/ensol_rmse_reassessment.png",
+      "destination": "figures/ensol_rmse_reassessment.png",
+      "source_sha256": "91c5c9805a894314a8888b0883e9baff679178079c13849ba20e00f389c8adf1",
+      "export_sha256": "91c5c9805a894314a8888b0883e9baff679178079c13849ba20e00f389c8adf1",
+      "bytes": 145035
+    },
+    {
+      "source": "outputs/ensol_adamw_finetuning_wd_0p01_learning_curves.png",
+      "destination": "figures/ensol_adamw_finetuning_wd_0p01_learning_curves.png",
+      "source_sha256": "2fcbe11a7b1706cf314a7b37e4e08619978c1b162612493e2f71243f0fcb1dca",
+      "export_sha256": "2fcbe11a7b1706cf314a7b37e4e08619978c1b162612493e2f71243f0fcb1dca",
+      "bytes": 222735
+    },
+    {
+      "source": "outputs/ensol_combined_transfer_learning_curves.png",
+      "destination": "figures/ensol_combined_transfer_learning_curves.png",
+      "source_sha256": "3f4a35250e0346c07ea3959a3738b3faa08d2ad28c881d657a929c4b4b27480a",
+      "export_sha256": "3f4a35250e0346c07ea3959a3738b3faa08d2ad28c881d657a929c4b4b27480a",
+      "bytes": 306830
+    },
+    {
+      "source": "artifacts/ensol/ensol_seed_42_history.json",
+      "destination": "evidence/artifacts/ensol/ensol_seed_42_history.json",
+      "source_sha256": "0b38e80f321bf4cdcc8d9616ccca68009e12ae2ee14560e21db7c27087328105",
+      "export_sha256": "fbb5bbcb3b769a785e607fd265140932960f99efe8001b47cc6aaaf553e6d247",
+      "bytes": 4093
+    },
+    {
+      "source": "artifacts/ensol/ensol_seed_42_metrics.json",
+      "destination": "evidence/artifacts/ensol/ensol_seed_42_metrics.json",
+      "source_sha256": "01c441fdbe80fc977b8705e8efad3031548610fb844817de07aef6737fcc011c",
+      "export_sha256": "1fe2d35251198b6271e2f4de4fa80fe1a96d4d8aa43ff517f6841b2dc26f6439",
+      "bytes": 1175
+    },
+    {
+      "source": "artifacts/ensol/ensol_seed_43_history.json",
+      "destination": "evidence/artifacts/ensol/ensol_seed_43_history.json",
+      "source_sha256": "6b184bb1a1679470b84edce3f0c57ebfe01c8737bed0c64ec9917de3d2704f79",
+      "export_sha256": "071b5558eb563d47c8e251816cde70f0293f0c413c0a7670d10f2bd1e0d80c59",
+      "bytes": 4106
+    },
+    {
+      "source": "artifacts/ensol/ensol_seed_43_metrics.json",
+      "destination": "evidence/artifacts/ensol/ensol_seed_43_metrics.json",
+      "source_sha256": "cb805d61ad5a2e4ba470e6a8a68fe0f75fa1f0a4ae8f412432d1c01bfa9aa31a",
+      "export_sha256": "26b40f846ad49abcf7c5a41f7dc3ac29f48f34849c08ff992f55fdcf3215158b",
+      "bytes": 1173
+    },
+    {
+      "source": "artifacts/ensol/ensol_seed_44_history.json",
+      "destination": "evidence/artifacts/ensol/ensol_seed_44_history.json",
+      "source_sha256": "2a85e0fc663bb7db0d69de0427ca206d84c023169ebbd4be5bb38e84e7a345f0",
+      "export_sha256": "7726159b024f08390b7f7d57c9567ef6d81b1b58358da705ed43df73c2d18ed2",
+      "bytes": 4098
+    },
+    {
+      "source": "artifacts/ensol/ensol_seed_44_metrics.json",
+      "destination": "evidence/artifacts/ensol/ensol_seed_44_metrics.json",
+      "source_sha256": "3f57dd48766ed8cba4c5fa494061dc55dedcc6c478205e36b858c3c13e208f54",
+      "export_sha256": "dfd90ba7d99ea52060e9d38aa9a992569920b9305316c27c2ce669dc51854356",
+      "bytes": 1173
+    },
+    {
+      "source": "artifacts/ensol/ensol_three_seed_summary.json",
+      "destination": "evidence/artifacts/ensol/ensol_three_seed_summary.json",
+      "source_sha256": "fe65969fc436266d0b6bcd58cd3cbe82bafd903f13c741a8829dc324fde15146",
+      "export_sha256": "a6fe711e4d420f6eacb58c98679ea6044508bdb148b27f1a2834574f07821b89",
+      "bytes": 4013
+    },
+    {
+      "source": "artifacts/ensol_adamw_finetuning/comparison.json",
+      "destination": "evidence/artifacts/ensol_adamw_finetuning/comparison.json",
+      "source_sha256": "dd5349a909bea49ffeb3ad53e78440c1a3c9427a7d7067e6eea8a6b19408d42d",
+      "export_sha256": "7a3c86e95fbafd43297ee7c80c5851ce67d9ba4dfdc83c25b62dec8063ca5402",
+      "bytes": 977
+    },
+    {
+      "source": "artifacts/ensol_adamw_finetuning/experiment_status.json",
+      "destination": "evidence/artifacts/ensol_adamw_finetuning/experiment_status.json",
+      "source_sha256": "4aa0d72413a8867077074fb8e17ec5d28310d154d28888ab68872e9c713b3f3a",
+      "export_sha256": "f8598f817d1b273b9daf201d786eb626acdf4b8ba8fc02622eaeedf6cf194193",
+      "bytes": 451
+    },
+    {
+      "source": "artifacts/ensol_adamw_finetuning/finetuning/command.json",
+      "destination": "evidence/artifacts/ensol_adamw_finetuning/finetuning/command.json",
+      "source_sha256": "384be52c3a5433d67d0dd6e6b6c8a2cb5935ab97ccf462036293b8ef05928123",
+      "export_sha256": "bd97b09cbc5c72ce83d393944538b5d9df28a9eeab6462aa3500b00bc40725a9",
+      "bytes": 491
+    },
+    {
+      "source": "artifacts/ensol_adamw_finetuning/finetuning/ensol_seed_42_history.json",
+      "destination": "evidence/artifacts/ensol_adamw_finetuning/finetuning/ensol_seed_42_history.json",
+      "source_sha256": "0e2c1ea9124b9c9016dafc78c39575a1a52a03d0eb6a1e58747cdb44c5b68f0d",
+      "export_sha256": "00afdfc8a069cefedb0e711e783fbb8e2b3b428d751fc1aa723563b6d393a4d9",
+      "bytes": 23681
+    },
+    {
+      "source": "artifacts/ensol_adamw_finetuning/finetuning/ensol_seed_42_metrics.json",
+      "destination": "evidence/artifacts/ensol_adamw_finetuning/finetuning/ensol_seed_42_metrics.json",
+      "source_sha256": "fd84168c3f89c03b169fbf6a24a96143e428afb2c0750fe26e2f2a3e183c75bb",
+      "export_sha256": "1a4a09233d0e80dd8290834124384cba559196d471abe88834181412ffdd54b7",
+      "bytes": 2439
+    },
+    {
+      "source": "artifacts/ensol_adamw_finetuning/finetuning/initialization_audit.json",
+      "destination": "evidence/artifacts/ensol_adamw_finetuning/finetuning/initialization_audit.json",
+      "source_sha256": "fb945ddfdf3df1843ab12d729b101fadb4f3b515f5ea1b9b9a171f20676f2f65",
+      "export_sha256": "147b767cb6c3c7522c39c0655397c7d2beb9de9159500cd82e2d674b745b5a3e",
+      "bytes": 778
+    },
+    {
+      "source": "artifacts/ensol_adamw_finetuning/finetuning/optimizer_groups.json",
+      "destination": "evidence/artifacts/ensol_adamw_finetuning/finetuning/optimizer_groups.json",
+      "source_sha256": "6dfbb2a8b1bcc292240bb6d7b7b16cb3c4ff1b6ab35e05ee7b5b53114aada57e",
+      "export_sha256": "a1537bd280e0fb9788d6b52a07d621bc850a24c2e2efc0a7fe5478261d5d4719",
+      "bytes": 179
+    },
+    {
+      "source": "artifacts/ensol_adamw_finetuning/protocol.json",
+      "destination": "evidence/artifacts/ensol_adamw_finetuning/protocol.json",
+      "source_sha256": "7d92cb1be60be887b31ec2933071498db7d580921fb3e9b92273d991421472d0",
+      "export_sha256": "61c0a30af2a591409a913e633174d140658a25743bed88eef39a963b0dc6669f",
+      "bytes": 825
+    },
+    {
+      "source": "artifacts/ensol_adamw_finetuning_wd_0p01/comparison.json",
+      "destination": "evidence/artifacts/ensol_adamw_finetuning_wd_0p01/comparison.json",
+      "source_sha256": "e0ccc4dfd60feb37bf855384a19ff07e3f2858ffecba0b86dd87f77659447935",
+      "export_sha256": "a0b2bfb0b288e683442e16b52e8f64ae6b21fbba96ff566d7e2878f5361d6fcf",
+      "bytes": 1044
+    },
+    {
+      "source": "artifacts/ensol_adamw_finetuning_wd_0p01/experiment_status.json",
+      "destination": "evidence/artifacts/ensol_adamw_finetuning_wd_0p01/experiment_status.json",
+      "source_sha256": "aaff9b9658b12565cc0683398d16b979fec7648eaea0db94d1f3092c8e592780",
+      "export_sha256": "4a78bf13a63c13012c1f844c4eff57190943fbfe682f6922444dc462b7c98714",
+      "bytes": 450
+    },
+    {
+      "source": "artifacts/ensol_adamw_finetuning_wd_0p01/finetuning/command.json",
+      "destination": "evidence/artifacts/ensol_adamw_finetuning_wd_0p01/finetuning/command.json",
+      "source_sha256": "a95ccef8c02256ee2b2d03e751139f053dbe3636101c36cf1ac27c9c6b2c5663",
+      "export_sha256": "23b8b8a7738fa18f98ccd503db348792fb2e0cce6e05bd25a897b24200ff7e9f",
+      "bytes": 497
+    },
+    {
+      "source": "artifacts/ensol_adamw_finetuning_wd_0p01/finetuning/ensol_seed_42_history.json",
+      "destination": "evidence/artifacts/ensol_adamw_finetuning_wd_0p01/finetuning/ensol_seed_42_history.json",
+      "source_sha256": "0598f97a75e906530c957faf4af10544ce2642f9fd66af58a55ca74fb2005b43",
+      "export_sha256": "3e27c98bc55b65faf4a8fe46c64e6115d804d727539071ab66acaf9905b9a77f",
+      "bytes": 23695
+    },
+    {
+      "source": "artifacts/ensol_adamw_finetuning_wd_0p01/finetuning/ensol_seed_42_metrics.json",
+      "destination": "evidence/artifacts/ensol_adamw_finetuning_wd_0p01/finetuning/ensol_seed_42_metrics.json",
+      "source_sha256": "3f2d4d0d964f7323949615f95067fecea86406e95e580d6afd6ee81256fd186e",
+      "export_sha256": "194c942045a10986ef71e0bd50689376870d8e5b122e047a813660f07be7c27a",
+      "bytes": 2443
+    },
+    {
+      "source": "artifacts/ensol_adamw_finetuning_wd_0p01/finetuning/initialization_audit.json",
+      "destination": "evidence/artifacts/ensol_adamw_finetuning_wd_0p01/finetuning/initialization_audit.json",
+      "source_sha256": "fb945ddfdf3df1843ab12d729b101fadb4f3b515f5ea1b9b9a171f20676f2f65",
+      "export_sha256": "147b767cb6c3c7522c39c0655397c7d2beb9de9159500cd82e2d674b745b5a3e",
+      "bytes": 778
+    },
+    {
+      "source": "artifacts/ensol_adamw_finetuning_wd_0p01/finetuning/optimizer_groups.json",
+      "destination": "evidence/artifacts/ensol_adamw_finetuning_wd_0p01/finetuning/optimizer_groups.json",
+      "source_sha256": "c4907d643dca43926ba2bf65e1bda23b86f5223b75014d8c8956278f11952b90",
+      "export_sha256": "3dcdf90247dbffcbee08a69a2d2919a0436bf0792fe5bf8da18f8153480b276e",
+      "bytes": 177
+    },
+    {
+      "source": "artifacts/ensol_adamw_finetuning_wd_0p01/float32_decay_audit.json",
+      "destination": "evidence/artifacts/ensol_adamw_finetuning_wd_0p01/float32_decay_audit.json",
+      "source_sha256": "17b1e0ae6698861f467a7ec9dcf9706de47e237be08c1d669929d42e24640fbb",
+      "export_sha256": "1e7ce53f0e8bb9c683ea09e2ef4ca85d4f44c632138a709d33d787b38eb8b981",
+      "bytes": 316
+    },
+    {
+      "source": "artifacts/ensol_adamw_finetuning_wd_0p01/protocol.json",
+      "destination": "evidence/artifacts/ensol_adamw_finetuning_wd_0p01/protocol.json",
+      "source_sha256": "60f88e9640933bc1eb734d7aa3b87a4783b6a580b9778e97ab106b933d41d4ca",
+      "export_sha256": "6ac90ed54b9e74393dc8434f6a1b05d83ef55b9aad970ec6cc2e6534dc6dfdc0",
+      "bytes": 823
+    },
+    {
+      "source": "artifacts/ensol_adapter_solvation/adapter_fit_audit.json",
+      "destination": "evidence/artifacts/ensol_adapter_solvation/adapter_fit_audit.json",
+      "source_sha256": "0239a86b753e8bb0bb4c19bfdc554a333d8f8c429bc695cb8f512d40ddd42598",
+      "export_sha256": "144432cc28a6366064c8c2a76ad2fa1d6384e8f373851b95c8956bd666a6f48b",
+      "bytes": 220
+    },
+    {
+      "source": "artifacts/ensol_adapter_solvation/adapter_initialization_audit.json",
+      "destination": "evidence/artifacts/ensol_adapter_solvation/adapter_initialization_audit.json",
+      "source_sha256": "89148ae109ef84f7a87e449340001f6408df7dbb9de96bb20f9c149989608fdd",
+      "export_sha256": "3516082a487eca99f0db50618ea8467ad2a19028227ec227fdb0755e0297255f",
+      "bytes": 229
+    },
+    {
+      "source": "artifacts/ensol_adapter_solvation/command.json",
+      "destination": "evidence/artifacts/ensol_adapter_solvation/command.json",
+      "source_sha256": "80dd2a1bd397a49fac91095a9738c73f9d31401df173e4202bd0440f296ff2fb",
+      "export_sha256": "436302a6e2dc7d61017cac197f3a3a0698d709451b1983f17843f95bab4af2d0",
+      "bytes": 476
+    },
+    {
+      "source": "artifacts/ensol_adapter_solvation/comparison.json",
+      "destination": "evidence/artifacts/ensol_adapter_solvation/comparison.json",
+      "source_sha256": "248d641c8f691c4d174b3232da5e47857865b69bac8d6ec910e3faf29afb952d",
+      "export_sha256": "7b6d314f5cab87f73b6483abb7360169524f526f8d66b1bbd4da1bcd1fb4c87b",
+      "bytes": 2650
+    },
+    {
+      "source": "artifacts/ensol_adapter_solvation/comparison_reproducibility.json",
+      "destination": "evidence/artifacts/ensol_adapter_solvation/comparison_reproducibility.json",
+      "source_sha256": "4485197f1dd4e2f309d8c5df588d17220ac7f3cc44e14a8065e44a48a98eaac1",
+      "export_sha256": "900fd75cf3144c3769f933a1124237d1e7fecb82045ebec19811dbfcd6d349fd",
+      "bytes": 249
+    },
+    {
+      "source": "artifacts/ensol_adapter_solvation/ensol_seed_42_history.json",
+      "destination": "evidence/artifacts/ensol_adapter_solvation/ensol_seed_42_history.json",
+      "source_sha256": "3a6b1dbb2c94325b9b419ee7ee154a72b7bf3c22f757835f69368c04671810bf",
+      "export_sha256": "448e2b5f8bab875adfa95b7e4f773521e9a27b36e8363889354747ec56f37b6c",
+      "bytes": 23694
+    },
+    {
+      "source": "artifacts/ensol_adapter_solvation/ensol_seed_42_metrics.json",
+      "destination": "evidence/artifacts/ensol_adapter_solvation/ensol_seed_42_metrics.json",
+      "source_sha256": "ebe72bdacefadae8d8d18f2532e1bae488c6286dfe05e65128c7875caa17dd6e",
+      "export_sha256": "83e5593dc546db56bc2a81c015ceb7d970cae1634a87b9fa1cdd0783b720e50c",
+      "bytes": 2301
+    },
+    {
+      "source": "artifacts/ensol_adapter_solvation/experiment_status.json",
+      "destination": "evidence/artifacts/ensol_adapter_solvation/experiment_status.json",
+      "source_sha256": "92aadb7dd9c43b304bea3c0e65ec7d3c20542f3280e6311b1cac468d573ba094",
+      "export_sha256": "a831b3894ab5852ed8455ba8b8d1c3e362eb92397312c1539b9002006910558f",
+      "bytes": 472
+    },
+    {
+      "source": "artifacts/ensol_adapter_solvation/frozen_pairs.json",
+      "destination": "evidence/artifacts/ensol_adapter_solvation/frozen_pairs.json",
+      "source_sha256": "ebfa35ac50db3d4b4e16b379d68ea6ea3df81f05bb70a1bd670d496700c825ad",
+      "export_sha256": "954d2a3a4537d83dfc7a93cd07e50a0ae996dd2491a59c56c0612205b081e699",
+      "bytes": 314
+    },
+    {
+      "source": "artifacts/ensol_adapter_solvation/frozen_weight_audit.json",
+      "destination": "evidence/artifacts/ensol_adapter_solvation/frozen_weight_audit.json",
+      "source_sha256": "3a28134d171474687231995e29159432829099802aa20714a6a8e6da73361372",
+      "export_sha256": "ad9a4aa641cd6ad751154a0d6d17e2d1194a483b3085a87080375b598fe9b7c1",
+      "bytes": 191
+    },
+    {
+      "source": "artifacts/ensol_adapter_solvation/initialization_audit.json",
+      "destination": "evidence/artifacts/ensol_adapter_solvation/initialization_audit.json",
+      "source_sha256": "bfc326ee9ab85af7ea4674c88f7786bd7e31f9a6b8eb5c23b3ca9846fcbb0a20",
+      "export_sha256": "3dac28f77c270748f49794d41ae0a57e4fff0ad91170c059d31005aa39074038",
+      "bytes": 748
+    },
+    {
+      "source": "artifacts/ensol_adapter_solvation/protocol.json",
+      "destination": "evidence/artifacts/ensol_adapter_solvation/protocol.json",
+      "source_sha256": "19a079c8ee436d05cfcbc825f0868a5bc9092014c2ed504f4d68abbba90ef8da",
+      "export_sha256": "f093b957123c622c2b1f6c23eee23d00294845285b6485ee0462902ea5ddd8e7",
+      "bytes": 1250
+    },
+    {
+      "source": "artifacts/ensol_aqueous_replication/experiment_status.json",
+      "destination": "evidence/artifacts/ensol_aqueous_replication/experiment_status.json",
+      "source_sha256": "dfe04e50b194d42538b6d6566b855e6721ec36bbca4a7e8de04a6089c88f6c20",
+      "export_sha256": "40ee92bf811a6313fd6b9f22acb5c076eb1d49363d35d0ba14476566696fd3ef",
+      "bytes": 199
+    },
+    {
+      "source": "artifacts/ensol_aqueous_replication/protocol.json",
+      "destination": "evidence/artifacts/ensol_aqueous_replication/protocol.json",
+      "source_sha256": "634d3a7384f413d70447b3e1aac2c2997ca1681626f0d2d229bf5d936337d051",
+      "export_sha256": "70fc868bb1c4e31dc81169d0cf053345c2356aad045897b87ad23bc9ecd9e06a",
+      "bytes": 796
+    },
+    {
+      "source": "artifacts/ensol_aqueous_replication/seed_43/comparison.json",
+      "destination": "evidence/artifacts/ensol_aqueous_replication/seed_43/comparison.json",
+      "source_sha256": "ec3c7b4fecf69f4156c094c64db887ca699051e00dc15d2f90df48741fe57ab4",
+      "export_sha256": "36fc1cb3dd9adf5deb89f94c194a57dc536597a7fb8d402264b64450ea2e5c70",
+      "bytes": 1767
+    },
+    {
+      "source": "artifacts/ensol_aqueous_replication/seed_43/experiment_status.json",
+      "destination": "evidence/artifacts/ensol_aqueous_replication/seed_43/experiment_status.json",
+      "source_sha256": "3ebb5dd8f08b16f8aea9687e2720a2edd5f0b56d4d62773ed796cf39743815fe",
+      "export_sha256": "877f7f3f9e48682914d9f3decb16454b17c702935e28078b803b077e97c85285",
+      "bytes": 449
+    },
+    {
+      "source": "artifacts/ensol_aqueous_replication/seed_43/finetuning/command.json",
+      "destination": "evidence/artifacts/ensol_aqueous_replication/seed_43/finetuning/command.json",
+      "source_sha256": "faa414dd63b983bbb6d0e19c90522d58e4452ff158cb909f507e5d067a1d7578",
+      "export_sha256": "c364566c19557b0f5665917634a1d21fba5b344a7d7bff7dbcb13a9f13cf27ff",
+      "bytes": 418
+    },
+    {
+      "source": "artifacts/ensol_aqueous_replication/seed_43/finetuning/ensol_seed_43_history.json",
+      "destination": "evidence/artifacts/ensol_aqueous_replication/seed_43/finetuning/ensol_seed_43_history.json",
+      "source_sha256": "e866acb20e253c190f7fc4dc9c1aa85f31273c2a069b33fa5ba48b08df9cc64b",
+      "export_sha256": "666f4649f989e04a824b169cf5479893d7ff654bba5ae8a566d0aa439e50c0b1",
+      "bytes": 23676
+    },
+    {
+      "source": "artifacts/ensol_aqueous_replication/seed_43/finetuning/ensol_seed_43_metrics.json",
+      "destination": "evidence/artifacts/ensol_aqueous_replication/seed_43/finetuning/ensol_seed_43_metrics.json",
+      "source_sha256": "6eff7392587fc29db242ac40f55aa60f9d40438a0c4c33837664e692be34efc5",
+      "export_sha256": "12930e542db6762dfb650ebe88532b27057a9817382b34096ff25ce5f15cfe4a",
+      "bytes": 2261
+    },
+    {
+      "source": "artifacts/ensol_aqueous_replication/seed_43/finetuning/initialization_audit.json",
+      "destination": "evidence/artifacts/ensol_aqueous_replication/seed_43/finetuning/initialization_audit.json",
+      "source_sha256": "780acf6fb6585c633f108a630242518c3ce87649caf5ed536ded5c42491f13f8",
+      "export_sha256": "322bd900c11c464947dd7d331cc4b24e4a740fc07c5a0bdd6b87b8d7a76b7230",
+      "bytes": 817
+    },
+    {
+      "source": "artifacts/ensol_aqueous_replication/seed_43/pretraining/command.json",
+      "destination": "evidence/artifacts/ensol_aqueous_replication/seed_43/pretraining/command.json",
+      "source_sha256": "c562c42371c173d73239af159c0121eaa17c3fbdf6a1eb902d9b1d954fe922dd",
+      "export_sha256": "9c9e0138d93ff8eaa68411e5eda11a42542ec09800b6515a619a2615cf7a905e",
+      "bytes": 171
+    },
+    {
+      "source": "artifacts/ensol_aqueous_replication/seed_43/pretraining/history.json",
+      "destination": "evidence/artifacts/ensol_aqueous_replication/seed_43/pretraining/history.json",
+      "source_sha256": "896b640c3a2a8fa557f493a601ec5c0c8509a10d387152dd52e48ab37bf7d052",
+      "export_sha256": "a0964952828d123643cfda815839ebcd7a8ca92597649e3918f92e1165cc1bcd",
+      "bytes": 15802
+    },
+    {
+      "source": "artifacts/ensol_aqueous_replication/seed_43/pretraining/metrics.json",
+      "destination": "evidence/artifacts/ensol_aqueous_replication/seed_43/pretraining/metrics.json",
+      "source_sha256": "62f6bcceb11021ecc2e4ecf9866cfd890f8a744d6b4dc60facb551b9a33aa035",
+      "export_sha256": "53f1fc4f08f877c9582ffd5c89042a30bb5ebd7a3e7b3288ca9c5ed0c3999169",
+      "bytes": 559
+    },
+    {
+      "source": "artifacts/ensol_aqueous_replication/seed_43/protocol.json",
+      "destination": "evidence/artifacts/ensol_aqueous_replication/seed_43/protocol.json",
+      "source_sha256": "2a8b5458c5ea79e47dd9236cb3b199472157947ee455f26fbca7e503b4db8e24",
+      "export_sha256": "13dde1db0b712ce75710edeb515b04cad1ada3d778c42abcb3bb805032f01912",
+      "bytes": 747
+    },
+    {
+      "source": "artifacts/ensol_aqueous_replication/seed_44/comparison.json",
+      "destination": "evidence/artifacts/ensol_aqueous_replication/seed_44/comparison.json",
+      "source_sha256": "7cf08aeea84e7a8e224a86f045645aabc9c3b08c190e22bb3ba5b43d4c4e4fa9",
+      "export_sha256": "8aaea26731e9d11dadf0549f82ab1ffbc709d6695789d8f1b90ce780c9ee9167",
+      "bytes": 1764
+    },
+    {
+      "source": "artifacts/ensol_aqueous_replication/seed_44/experiment_status.json",
+      "destination": "evidence/artifacts/ensol_aqueous_replication/seed_44/experiment_status.json",
+      "source_sha256": "811c62f833ca6d644357db2fa10e91a7950073c24f808a2f9d02d77ac098c423",
+      "export_sha256": "3d14888fcaa2d43bc48e6aa3fca8fd3b6a9ae0a006b66f8a1eaf1140d70f1b15",
+      "bytes": 447
+    },
+    {
+      "source": "artifacts/ensol_aqueous_replication/seed_44/finetuning/command.json",
+      "destination": "evidence/artifacts/ensol_aqueous_replication/seed_44/finetuning/command.json",
+      "source_sha256": "98256abe87d431fdce299915c5dd4b4c388915834b128d3b691bcbe0f6b56b94",
+      "export_sha256": "e232acd884d27669b2984e5e0d19ce3ae2b18f510f956f94036b3816f1dd81bf",
+      "bytes": 418
+    },
+    {
+      "source": "artifacts/ensol_aqueous_replication/seed_44/finetuning/ensol_seed_44_history.json",
+      "destination": "evidence/artifacts/ensol_aqueous_replication/seed_44/finetuning/ensol_seed_44_history.json",
+      "source_sha256": "afe7934ae363ccc69f91cd534e4bbb73902d0951a8deadb06176f6ed6d38e76c",
+      "export_sha256": "28a70cda1696610557fdfd136f7babdf4399c8396818a10bfb98ea3df31abfb2",
+      "bytes": 23670
+    },
+    {
+      "source": "artifacts/ensol_aqueous_replication/seed_44/finetuning/ensol_seed_44_metrics.json",
+      "destination": "evidence/artifacts/ensol_aqueous_replication/seed_44/finetuning/ensol_seed_44_metrics.json",
+      "source_sha256": "345cbeefdd9b768db01d9681d16ca51797e6e2a68e6a5b91702c56fb4d8f8995",
+      "export_sha256": "417b0c225bfa193a5e561bbaa6613ccfe1306cf79750b61edc1cc6b039a7ff63",
+      "bytes": 2259
+    },
+    {
+      "source": "artifacts/ensol_aqueous_replication/seed_44/finetuning/initialization_audit.json",
+      "destination": "evidence/artifacts/ensol_aqueous_replication/seed_44/finetuning/initialization_audit.json",
+      "source_sha256": "31e011222acc9b9baf3a20ecb894294df5ba8bdba0e591e7ac5f83aea443dca2",
+      "export_sha256": "cd2f3f83235d7b0b711adb6c749721ab175e2dd5882332ee2ddd1b11fe4ef69a",
+      "bytes": 818
+    },
+    {
+      "source": "artifacts/ensol_aqueous_replication/seed_44/pretraining/command.json",
+      "destination": "evidence/artifacts/ensol_aqueous_replication/seed_44/pretraining/command.json",
+      "source_sha256": "cc369185789b13b4cdcb600d2d97a5b19c4a304afb21654abdd4647e7b75e3ba",
+      "export_sha256": "2826e2d5c50370da7dcfef67068ba8a13e7f680ae3fd01cb5456c4334470c648",
+      "bytes": 171
+    },
+    {
+      "source": "artifacts/ensol_aqueous_replication/seed_44/pretraining/history.json",
+      "destination": "evidence/artifacts/ensol_aqueous_replication/seed_44/pretraining/history.json",
+      "source_sha256": "b5c158a00ec59899790ffe5d3fe4951323c1ad509cddfff9534aa98731b5c300",
+      "export_sha256": "3fdd7dfa4b3ec04ebe8218f8cbf792e866fbb51fdd27ca28df6e71ad3bc06176",
+      "bytes": 15800
+    },
+    {
+      "source": "artifacts/ensol_aqueous_replication/seed_44/pretraining/metrics.json",
+      "destination": "evidence/artifacts/ensol_aqueous_replication/seed_44/pretraining/metrics.json",
+      "source_sha256": "b7fc5b6cf5097c4fa1412f11df5533a6a23d2ddbc9861f09c1af863354ef0c1d",
+      "export_sha256": "7d73b56995f7714d3616a9b0a580937135f1a7a66fc95560add94aa79c04f457",
+      "bytes": 560
+    },
+    {
+      "source": "artifacts/ensol_aqueous_replication/seed_44/protocol.json",
+      "destination": "evidence/artifacts/ensol_aqueous_replication/seed_44/protocol.json",
+      "source_sha256": "589e5b0a885f351a48ba463c12f9ff6f6ced480a377888a9294ab1fe14a3319a",
+      "export_sha256": "0c55d7a39633d822217df158f331568292a69490db1ae4ace7b557862e108126",
+      "bytes": 747
+    },
+    {
+      "source": "artifacts/ensol_aqueous_replication/test_ensemble_comparison.json",
+      "destination": "evidence/artifacts/ensol_aqueous_replication/test_ensemble_comparison.json",
+      "source_sha256": "6b4ea17aab07d2f16be8dbcde93a4d193b1be78edb6dd8649080698d7503e770",
+      "export_sha256": "a67c19a8c0db5d1b66f0dde36ad4d0b7591950042126db9ec14123d5b9d5a0a1",
+      "bytes": 3190
+    },
+    {
+      "source": "artifacts/ensol_aqueous_replication/validation_comparison.json",
+      "destination": "evidence/artifacts/ensol_aqueous_replication/validation_comparison.json",
+      "source_sha256": "deae461c41c72bb4e2732d90364cc258019e1a747c213ce86749972175c46f59",
+      "export_sha256": "139921b12291889d2c0c2db11e4b800d0bfeb23567b09e903c6981754cea7bbb",
+      "bytes": 4712
+    },
+    {
+      "source": "artifacts/ensol_aqueous_transfer/comparison.json",
+      "destination": "evidence/artifacts/ensol_aqueous_transfer/comparison.json",
+      "source_sha256": "cefab18771e2f6ca1831d1f8c5479d116438f5631172e8ff36b6a27d9a70399b",
+      "export_sha256": "05ee35ef63550f461b762beee17589733ee4ab621ebb4811aede03945d4c48ad",
+      "bytes": 1753
+    },
+    {
+      "source": "artifacts/ensol_aqueous_transfer/experiment_status.json",
+      "destination": "evidence/artifacts/ensol_aqueous_transfer/experiment_status.json",
+      "source_sha256": "9427701a92a60d73040a9aeedb2579235e4b116d944cfbef797b16d61e0342c4",
+      "export_sha256": "6f67c471a3669da51c558c6db89514fc3ce52d90483a257ad7dad7c609fb6093",
+      "bytes": 449
+    },
+    {
+      "source": "artifacts/ensol_aqueous_transfer/finetuning/command.json",
+      "destination": "evidence/artifacts/ensol_aqueous_transfer/finetuning/command.json",
+      "source_sha256": "3647a9f7b194453c72adbd1186746521c66205c151fcf071c2311929a40a042b",
+      "export_sha256": "0c875a1e904364df1d72926dc156e89e0e57b81d4376c3de8546a8b73d6dbde6",
+      "bytes": 396
+    },
+    {
+      "source": "artifacts/ensol_aqueous_transfer/finetuning/ensol_seed_42_history.json",
+      "destination": "evidence/artifacts/ensol_aqueous_transfer/finetuning/ensol_seed_42_history.json",
+      "source_sha256": "624d11174aa4d5aac7800486f2ae9cb07fb82817e1d5482561d0dd1277c1cbe2",
+      "export_sha256": "61484258b690fbf7ecdfe4433c3f33a6464b76066a17213712f88c4dcf2e8c8c",
+      "bytes": 23668
+    },
+    {
+      "source": "artifacts/ensol_aqueous_transfer/finetuning/ensol_seed_42_metrics.json",
+      "destination": "evidence/artifacts/ensol_aqueous_transfer/finetuning/ensol_seed_42_metrics.json",
+      "source_sha256": "285e0eb4b5d2e8c1fa1128f506875b462d23c19e1966c492991b19ad7577eb1a",
+      "export_sha256": "98023650cbda38e235b1f6a90e58f9853fd20afbec413c37ed4b139da3ef6fcd",
+      "bytes": 2250
+    },
+    {
+      "source": "artifacts/ensol_aqueous_transfer/finetuning/initialization_audit.json",
+      "destination": "evidence/artifacts/ensol_aqueous_transfer/finetuning/initialization_audit.json",
+      "source_sha256": "7cca6d7379d8a71d66d2843170db694c8addd4d75aa108c146ae0ea4e6c03b4b",
+      "export_sha256": "b7c892edcdb0cbaad9418584bd9896e762d2a58dfb648a4123ed15b8ffbf9935",
+      "bytes": 807
+    },
+    {
+      "source": "artifacts/ensol_aqueous_transfer/pretraining/command.json",
+      "destination": "evidence/artifacts/ensol_aqueous_transfer/pretraining/command.json",
+      "source_sha256": "edc7f6a31b67c57749fc11c4b5c658fe64611c2ab6544826a82245636af208ea",
+      "export_sha256": "1f84d5ad60a8c41f9a165f71254ec46dd5b50635f099cb693087755159c160c6",
+      "bytes": 72
+    },
+    {
+      "source": "artifacts/ensol_aqueous_transfer/pretraining/history.json",
+      "destination": "evidence/artifacts/ensol_aqueous_transfer/pretraining/history.json",
+      "source_sha256": "6838bfe1c58f0a9cfbcebd07d825018750d64549309501164f4a925b251f4992",
+      "export_sha256": "83afc873cdadf41247756ebdc97d7aa6d7c47b51eb1a8c830fb5fa6b91aaa83c",
+      "bytes": 15782
+    },
+    {
+      "source": "artifacts/ensol_aqueous_transfer/pretraining/metrics.json",
+      "destination": "evidence/artifacts/ensol_aqueous_transfer/pretraining/metrics.json",
+      "source_sha256": "61c36cfc1e3601e32a35bb32a2fb93d3c055f808d6ac4373ce893c2b57aad4d8",
+      "export_sha256": "5cba7a9a363c50a8632af8ba498c28652eb474e63e87bd43eaa781ee4ad6d244",
+      "bytes": 546
+    },
+    {
+      "source": "artifacts/ensol_aqueous_transfer/protocol.json",
+      "destination": "evidence/artifacts/ensol_aqueous_transfer/protocol.json",
+      "source_sha256": "a0932038e9b7c6662cc3b4b0951b50b34c10164fed6cae133fe17dbccf4547fd",
+      "export_sha256": "a2b536cb374d91590112d29a07aab6aad29b5c87f59ebb51e03dcc751bfb6dc5",
+      "bytes": 747
+    },
+    {
+      "source": "artifacts/ensol_combined_transfer/comparison.json",
+      "destination": "evidence/artifacts/ensol_combined_transfer/comparison.json",
+      "source_sha256": "796905173c617b7b494cf729250d9bcf0ca127b807f4b66cab38a25d6a177ab0",
+      "export_sha256": "13d36b046091e2e5604b429b375c2bcd4025508675e9a977fdf15502ae77870e",
+      "bytes": 2878
+    },
+    {
+      "source": "artifacts/ensol_combined_transfer/experiment_status.json",
+      "destination": "evidence/artifacts/ensol_combined_transfer/experiment_status.json",
+      "source_sha256": "e3ac7030fb4ee2bafa0855db071536308fbcdd800f746e8bfc8c2040d684a07e",
+      "export_sha256": "fb56bd91f8087462c70186068ca2f63175b0656aeea14bf95c197fa47bfbae55",
+      "bytes": 428
+    },
+    {
+      "source": "artifacts/ensol_combined_transfer/finetuning/command.json",
+      "destination": "evidence/artifacts/ensol_combined_transfer/finetuning/command.json",
+      "source_sha256": "7a3ded792e68c6eb58cbf9efc8e57825a4eaaf599179d65221a32ecab26b463c",
+      "export_sha256": "3822a4a8e2cf64223c86cee4d255f09d8d3ca4b8b3d3c2ec24ac0b5b0e5b17e2",
+      "bytes": 398
+    },
+    {
+      "source": "artifacts/ensol_combined_transfer/finetuning/ensol_seed_42_history.json",
+      "destination": "evidence/artifacts/ensol_combined_transfer/finetuning/ensol_seed_42_history.json",
+      "source_sha256": "b26b1264e65dc23230222df8420182e5340433c27325193421dc29aa5d8757e8",
+      "export_sha256": "75f654ba5cb582884f9654a07fd01dcc681ef5c21fb7da0fd998024b7e91075f",
+      "bytes": 23689
+    },
+    {
+      "source": "artifacts/ensol_combined_transfer/finetuning/ensol_seed_42_metrics.json",
+      "destination": "evidence/artifacts/ensol_combined_transfer/finetuning/ensol_seed_42_metrics.json",
+      "source_sha256": "2a763fda427423255a170ca711a315b2ca8e48af736fdae78e0cc11247101381",
+      "export_sha256": "ffbf0c2acb2d11b0c0ececdba890c9a005825b17d5a658d36b0df628aacfc99c",
+      "bytes": 2941
+    },
+    {
+      "source": "artifacts/ensol_combined_transfer/finetuning/initialization_audit.json",
+      "destination": "evidence/artifacts/ensol_combined_transfer/finetuning/initialization_audit.json",
+      "source_sha256": "b8879c9bfb96f24fc166e9019f0b6bbbe1877734227a28c88c7afe5fa25bd4bc",
+      "export_sha256": "abaab38bf1d093dd76b482d51f5a3de784d2cd266305757ab15dd96e6f56feda",
+      "bytes": 1343
+    },
+    {
+      "source": "artifacts/ensol_combined_transfer/pretraining/command.json",
+      "destination": "evidence/artifacts/ensol_combined_transfer/pretraining/command.json",
+      "source_sha256": "2d03fcb783ebfa880c9bfa12059364c8ee92e936024b7e922b9156503ec4146f",
+      "export_sha256": "388d85ebe9b1d9d8667e4c4975b2049fc4434e5d22557886799f544700e994c2",
+      "bytes": 264
+    },
+    {
+      "source": "artifacts/ensol_combined_transfer/pretraining/history.json",
+      "destination": "evidence/artifacts/ensol_combined_transfer/pretraining/history.json",
+      "source_sha256": "5f244599456c0085e011a797fc59059bc7ad9a8fd0d8a4aeab9c3a82a4d1e1e6",
+      "export_sha256": "0c35da7786549b70aeb0645cbcca3ff3206251470a099c50f8aab372407201c9",
+      "bytes": 12650
+    },
+    {
+      "source": "artifacts/ensol_combined_transfer/pretraining/metrics.json",
+      "destination": "evidence/artifacts/ensol_combined_transfer/pretraining/metrics.json",
+      "source_sha256": "7ccac0f7dce5266523ffaf837995c27682eb7b6463005d8d37c0597e365299fc",
+      "export_sha256": "735965a49a781c5422a48dae7f3ffcb9706f9894bec72341af57a7775d96ad61",
+      "bytes": 655
+    },
+    {
+      "source": "artifacts/ensol_combined_transfer/pretraining/source_initialization_audit.json",
+      "destination": "evidence/artifacts/ensol_combined_transfer/pretraining/source_initialization_audit.json",
+      "source_sha256": "079e9244e3d3c11b23805b9b41eaa496cd29ec15d1e5dd6a82b56bcc937e4803",
+      "export_sha256": "c1d7f526b56dd707230d3b41f191b0f639aa9ce093eb1ed7cbfbfc530f325528",
+      "bytes": 865
+    },
+    {
+      "source": "artifacts/ensol_combined_transfer/protocol.json",
+      "destination": "evidence/artifacts/ensol_combined_transfer/protocol.json",
+      "source_sha256": "ea2780a7f18e18bf99a434401fa8689dcda015b699afaf20edcc64bf06fd429d",
+      "export_sha256": "4130966b40a741f9a28e4b296dabca5aaba4b7a3fd12ece78db8fed4eb23ea5b",
+      "bytes": 1132
+    },
+    {
+      "source": "artifacts/ensol_contextual/ensol_seed_42_history.json",
+      "destination": "evidence/artifacts/ensol_contextual/ensol_seed_42_history.json",
+      "source_sha256": "06b993e4271941a1bb55a4426d9b8b87a76c7a1428f331833cea0621c2f1d67a",
+      "export_sha256": "da261481f5b6fe6e2e191eae82d9e7b06b732113000257a8f1c4e28cf814a83b",
+      "bytes": 4106
+    },
+    {
+      "source": "artifacts/ensol_contextual/ensol_seed_42_metrics.json",
+      "destination": "evidence/artifacts/ensol_contextual/ensol_seed_42_metrics.json",
+      "source_sha256": "30e1f1f8f4578176969984243557df851ece7c7dcd60da406ec2f00480399379",
+      "export_sha256": "a63437530c7da19c6703998a0815395a65da1ba14d82a1d890ae87126722dfaf",
+      "bytes": 1235
+    },
+    {
+      "source": "artifacts/ensol_contextual/experiment_status.json",
+      "destination": "evidence/artifacts/ensol_contextual/experiment_status.json",
+      "source_sha256": "47d2559bb9a276c6add3fa104fbbdb6e0cc37c91d9ea1cd7c1e2213f71a86042",
+      "export_sha256": "30074f7689497136a3055c9ccc13958ddfc432b1c2db1531f66f97a5a417be01",
+      "bytes": 206
+    },
+    {
+      "source": "artifacts/ensol_data_scaling/experiment_status.json",
+      "destination": "evidence/artifacts/ensol_data_scaling/experiment_status.json",
+      "source_sha256": "3463fd4d12fc04b8c5ba203dbefd913688638f2085b2200f91c65d601c165719",
+      "export_sha256": "8d056995980ece397860b988b4d03a694076091ad933847da600d200a121a44e",
+      "bytes": 171
+    },
+    {
+      "source": "artifacts/ensol_data_scaling/fraction_25/command.json",
+      "destination": "evidence/artifacts/ensol_data_scaling/fraction_25/command.json",
+      "source_sha256": "4718a3d44ddc69a13e62813f1f02ae63c81afa8f02a1196eaa3a419d5c772f03",
+      "export_sha256": "b409c3924b9aacb1788e49f76eeb44fc394852e250db105183225478261f7115",
+      "bytes": 368
+    },
+    {
+      "source": "artifacts/ensol_data_scaling/fraction_25/ensol_seed_42_history.json",
+      "destination": "evidence/artifacts/ensol_data_scaling/fraction_25/ensol_seed_42_history.json",
+      "source_sha256": "65cafdd31959bf220fa05df2ea4b24fdb17e40598db458f4b897e26dc792238c",
+      "export_sha256": "915784cd9600f48e1c94ca66055f856958855680f415affc9f27915bbbe8f8c8",
+      "bytes": 23671
+    },
+    {
+      "source": "artifacts/ensol_data_scaling/fraction_25/ensol_seed_42_metrics.json",
+      "destination": "evidence/artifacts/ensol_data_scaling/fraction_25/ensol_seed_42_metrics.json",
+      "source_sha256": "d03373c3b6e909e56dcfc922ee912437f76c88926e1a51db4cb1e7976096a209",
+      "export_sha256": "76b60309e9aac3290a2d9ddda672bc2f1028576b62b571c9f77422d50f3f5f09",
+      "bytes": 1249
+    },
+    {
+      "source": "artifacts/ensol_data_scaling/fraction_50/command.json",
+      "destination": "evidence/artifacts/ensol_data_scaling/fraction_50/command.json",
+      "source_sha256": "da0d9bc5fbe7bceb37231b06a5492a123a9097bde63ce5fec24f7030e75a6118",
+      "export_sha256": "70f7c7b55f79954fbb667a14e74635e3fba6774e6fc4f332840486090cfcce4c",
+      "bytes": 368
+    },
+    {
+      "source": "artifacts/ensol_data_scaling/fraction_50/ensol_seed_42_history.json",
+      "destination": "evidence/artifacts/ensol_data_scaling/fraction_50/ensol_seed_42_history.json",
+      "source_sha256": "612de5277d8ca93cf3a444e0c2afc42ab15e9598c18b6b8ab493d4e2f3da391e",
+      "export_sha256": "3ee270414a7b962776852f8fe57d57ddaa37ce41a7c335402d9d8eecf26d44ab",
+      "bytes": 23716
+    },
+    {
+      "source": "artifacts/ensol_data_scaling/fraction_50/ensol_seed_42_metrics.json",
+      "destination": "evidence/artifacts/ensol_data_scaling/fraction_50/ensol_seed_42_metrics.json",
+      "source_sha256": "0fe71c75021e89b5d3f6c1a3a1fa8200f3a55ad8463003116addaa592cfbfc99",
+      "export_sha256": "749a469da0d38aca3ed046417f023505cda253dfaf1a7e9129d270a562fa14aa",
+      "bytes": 1250
+    },
+    {
+      "source": "artifacts/ensol_data_scaling/protocol.json",
+      "destination": "evidence/artifacts/ensol_data_scaling/protocol.json",
+      "source_sha256": "1b22321f0e51c0e0d6929cd72932031f46a033ff87b7c1a9cdebdeb959a1c43b",
+      "export_sha256": "1243a33156914644f1c2d9c56edcb33ed349d2806710f066d55dc3f053ce04f4",
+      "bytes": 109817
+    },
+    {
+      "source": "artifacts/ensol_data_scaling/results.json",
+      "destination": "evidence/artifacts/ensol_data_scaling/results.json",
+      "source_sha256": "535f68071d21a3941aff44d6b5c57a804fe169576120de54d1e0905ad5c17b21",
+      "export_sha256": "0015ad7be1da109da3950d440c7b7695cb0b2dc6e196cb5c5a6f60ea936f066f",
+      "bytes": 1972
+    },
+    {
+      "source": "artifacts/ensol_distance_control/comparison.json",
+      "destination": "evidence/artifacts/ensol_distance_control/comparison.json",
+      "source_sha256": "152ce7aedb650daedfda6524e65d480661e55175ceaea3deb34341a584b7b08c",
+      "export_sha256": "f94c0f355fd85de0716472faa51485d1365ddecd495e7ddb0a82b13b92a64287",
+      "bytes": 2957
+    },
+    {
+      "source": "artifacts/ensol_distance_control/experiment_status.json",
+      "destination": "evidence/artifacts/ensol_distance_control/experiment_status.json",
+      "source_sha256": "2087fed207197d35f7be15eb5d86f8b65c255f109a2a092e19e867c6116f2010",
+      "export_sha256": "4f0d33f47bb06d0352406e4f5c5da815f250844c5dbbd1d6fc38c0c268896b2a",
+      "bytes": 83
+    },
+    {
+      "source": "artifacts/ensol_distance_control/initial_equivalence.json",
+      "destination": "evidence/artifacts/ensol_distance_control/initial_equivalence.json",
+      "source_sha256": "000317dbbe7fb967e3d650dd86ecc0609af2cbf446346c0f47658414f7ba0d66",
+      "export_sha256": "adbef5ea86561372be037b0603cddcd6c3e17e1cc85d596df2eb20e0bf8054be",
+      "bytes": 560
+    },
+    {
+      "source": "artifacts/ensol_distance_control/real/ensol_seed_42_history.json",
+      "destination": "evidence/artifacts/ensol_distance_control/real/ensol_seed_42_history.json",
+      "source_sha256": "8bec67cdc002bdaf34373262461f2cc15bd01f444edba85e83654522ad7e6953",
+      "export_sha256": "3bf3c39e75f868368835d0558e8dc32b7fd13ccd8b12c3d53368e92f0ef3acc0",
+      "bytes": 4108
+    },
+    {
+      "source": "artifacts/ensol_distance_control/real/ensol_seed_42_metrics.json",
+      "destination": "evidence/artifacts/ensol_distance_control/real/ensol_seed_42_metrics.json",
+      "source_sha256": "e7e74f19901f2e1c3b2279cbafc1eb7acb3f52affe9c99917035befb9d7efc1b",
+      "export_sha256": "1273a9e36f3057340df52355f30b5bd9973cf9d588ddd6b85aedbd4174f65443",
+      "bytes": 1375
+    },
+    {
+      "source": "artifacts/ensol_distance_control/zero/ensol_seed_42_history.json",
+      "destination": "evidence/artifacts/ensol_distance_control/zero/ensol_seed_42_history.json",
+      "source_sha256": "a4e79a5a6d6860c77d0f7b59af7742d92e892556450ce1bf59629b7602bc8f94",
+      "export_sha256": "0fc0c2ec7a9a89adeb28671142ad02f5389709c558fb7a110202e58b7f6249a6",
+      "bytes": 4107
+    },
+    {
+      "source": "artifacts/ensol_distance_control/zero/ensol_seed_42_metrics.json",
+      "destination": "evidence/artifacts/ensol_distance_control/zero/ensol_seed_42_metrics.json",
+      "source_sha256": "3325038735364f26869a3762e2559d652de63083df98ceea5919bc40b30274ab",
+      "export_sha256": "d9635a502e4ca261aa5bbfb8c5f699e9de08cc36f494f66ad14f086983dad004",
+      "bytes": 1373
+    },
+    {
+      "source": "artifacts/ensol_external_validation/experiment_status.json",
+      "destination": "evidence/artifacts/ensol_external_validation/experiment_status.json",
+      "source_sha256": "98493729d53e0a19cfd0243e23a67e4b04ee22aa405c70bcc8712c805b623493",
+      "export_sha256": "87c276001fda961e1780da96a34a73cada09efb55709a005aa3fb40f632b2fd0",
+      "bytes": 224
+    },
+    {
+      "source": "artifacts/ensol_external_validation/frozen_inference_reproduction.json",
+      "destination": "evidence/artifacts/ensol_external_validation/frozen_inference_reproduction.json",
+      "source_sha256": "5451814b07751e71bf54bf98bdc2131eb841953f5a70fcac4eb6f2aac1a970f3",
+      "export_sha256": "e817bc5e92ecb78916eb6787f33a6bccd48a1dac6bf0806cb94ea06aac11440c",
+      "bytes": 1357
+    },
+    {
+      "source": "artifacts/ensol_external_validation/metrics.json",
+      "destination": "evidence/artifacts/ensol_external_validation/metrics.json",
+      "source_sha256": "f6a92f3e72ad57dfb627713b4eb50a53590078aa9f2f8017f167c4e95e3b9c74",
+      "export_sha256": "e04fc00b6c29dd3bf37983009875130c5bdfdeaf39508d6a2ecdf1b579e4d38e",
+      "bytes": 12171
+    },
+    {
+      "source": "artifacts/ensol_external_validation/protocol.json",
+      "destination": "evidence/artifacts/ensol_external_validation/protocol.json",
+      "source_sha256": "9f600d72dbdb2a0148dd657f2b069a6f881d5dc9eaf6cfae8b5ff4b7f7fb28fe",
+      "export_sha256": "5b08db78e8b74bca11f1c9b00771bd66eb824e5cb72de1518120dd6c9f3e31ce",
+      "bytes": 500
+    },
+    {
+      "source": "artifacts/ensol_frozen_solvation/command.json",
+      "destination": "evidence/artifacts/ensol_frozen_solvation/command.json",
+      "source_sha256": "aaf8542bbfe416d51fe531509595ed1906d895801949c398db0dfc4655907532",
+      "export_sha256": "c0eaa5f60e9f14da3662ed7dd2d5a2c9ec715025ef6e2e417081dc9addfce6c5",
+      "bytes": 416
+    },
+    {
+      "source": "artifacts/ensol_frozen_solvation/comparison.json",
+      "destination": "evidence/artifacts/ensol_frozen_solvation/comparison.json",
+      "source_sha256": "886078396f1e424e6f3887fe77da63043e3b4370b5aec16a76eff2fc72e5d46d",
+      "export_sha256": "ac62118edf74fafa50b6311f73c3421d6b8f7d1ef73d21a2e7c2c2e01d4084bf",
+      "bytes": 1527
+    },
+    {
+      "source": "artifacts/ensol_frozen_solvation/comparison_reproducibility.json",
+      "destination": "evidence/artifacts/ensol_frozen_solvation/comparison_reproducibility.json",
+      "source_sha256": "a89a02e25558427ca40d8221d1307d05c72942a13c8fb22ff4d384bdfe62a735",
+      "export_sha256": "9bf5efbe91f783129dca9fa2841df3302c94142ab8c745a8f63a851aab9806c0",
+      "bytes": 249
+    },
+    {
+      "source": "artifacts/ensol_frozen_solvation/ensol_seed_42_history.json",
+      "destination": "evidence/artifacts/ensol_frozen_solvation/ensol_seed_42_history.json",
+      "source_sha256": "11ff53c75a1c81e08fb5d0e597368f15201ec6ff88d944d5940e1fa736b6c749",
+      "export_sha256": "c83aa53ca98781516c8dace942bc801e8e5a6e9db49c42abb202b35c9c7d9a76",
+      "bytes": 23699
+    },
+    {
+      "source": "artifacts/ensol_frozen_solvation/ensol_seed_42_metrics.json",
+      "destination": "evidence/artifacts/ensol_frozen_solvation/ensol_seed_42_metrics.json",
+      "source_sha256": "c1c90286d1d1db4aeb488102f4cc7bd9614a69e273ad46b4b8b21dd12a7978aa",
+      "export_sha256": "1a5735091afae2fb75d84047cd3fcb6a10c50736b847c333620b334e517919c3",
+      "bytes": 2240
+    },
+    {
+      "source": "artifacts/ensol_frozen_solvation/experiment_status.json",
+      "destination": "evidence/artifacts/ensol_frozen_solvation/experiment_status.json",
+      "source_sha256": "7f098aa644cffcf1ad6bbdbe0e76fdd6517b9070828f8b210520a23d294db50d",
+      "export_sha256": "35bb190e071f6e11b0309db2d30943a54c6825024164c4f55f56f46d9c97b6a0",
+      "bytes": 473
+    },
+    {
+      "source": "artifacts/ensol_frozen_solvation/frozen_pairs.json",
+      "destination": "evidence/artifacts/ensol_frozen_solvation/frozen_pairs.json",
+      "source_sha256": "ebfa35ac50db3d4b4e16b379d68ea6ea3df81f05bb70a1bd670d496700c825ad",
+      "export_sha256": "954d2a3a4537d83dfc7a93cd07e50a0ae996dd2491a59c56c0612205b081e699",
+      "bytes": 314
+    },
+    {
+      "source": "artifacts/ensol_frozen_solvation/frozen_weight_audit.json",
+      "destination": "evidence/artifacts/ensol_frozen_solvation/frozen_weight_audit.json",
+      "source_sha256": "0b4635510070aa6ad5a5335d06057173342710026f60b599e244166bfcd70d0d",
+      "export_sha256": "9f22ba5cf032276ddf1993862c051e08fb1566c1c19c4deb3f3f16ab54b99064",
+      "bytes": 191
+    },
+    {
+      "source": "artifacts/ensol_frozen_solvation/initialization_audit.json",
+      "destination": "evidence/artifacts/ensol_frozen_solvation/initialization_audit.json",
+      "source_sha256": "bfc326ee9ab85af7ea4674c88f7786bd7e31f9a6b8eb5c23b3ca9846fcbb0a20",
+      "export_sha256": "3dac28f77c270748f49794d41ae0a57e4fff0ad91170c059d31005aa39074038",
+      "bytes": 748
+    },
+    {
+      "source": "artifacts/ensol_frozen_solvation/original_model_refactor_check.json",
+      "destination": "evidence/artifacts/ensol_frozen_solvation/original_model_refactor_check.json",
+      "source_sha256": "26ee48ee90b820b6afa444d1b965b2b975169496db3830e82eb53145c5a4561d",
+      "export_sha256": "f1cfb0a29446ca273f89f8e06889cc7a399faed1379bd8c7becc70196ea9a7d7",
+      "bytes": 338
+    },
+    {
+      "source": "artifacts/ensol_frozen_solvation/protocol.json",
+      "destination": "evidence/artifacts/ensol_frozen_solvation/protocol.json",
+      "source_sha256": "dba41b8f0c5a8c6f8b4800ea6195aa332907d443c072f84b2e982197a23d0d45",
+      "export_sha256": "dc2887460e441c9ec1bfbbd58d161dc181236a6e07288dbb89312aac6b7f1a94",
+      "bytes": 934
+    },
+    {
+      "source": "artifacts/ensol_gentle_finetuning/comparison.json",
+      "destination": "evidence/artifacts/ensol_gentle_finetuning/comparison.json",
+      "source_sha256": "7b7ed620e4ae09875d6b2a865469b65252781ef219453e70cc323765a261fdc2",
+      "export_sha256": "a035dc31a3f07faf03484fff7dbf2aafb44ee2552ac739bb191512e9ee7f6851",
+      "bytes": 1063
+    },
+    {
+      "source": "artifacts/ensol_gentle_finetuning/experiment_status.json",
+      "destination": "evidence/artifacts/ensol_gentle_finetuning/experiment_status.json",
+      "source_sha256": "87b20b95d4c7032d1c8ae7669569674d0b1cfaf05d09a557a79936cb95a7d1ad",
+      "export_sha256": "7857d11e4c466db06991203fd5c33114e309e2d2d69786b0d5a3ef5b33c81b7c",
+      "bytes": 449
+    },
+    {
+      "source": "artifacts/ensol_gentle_finetuning/finetuning/command.json",
+      "destination": "evidence/artifacts/ensol_gentle_finetuning/finetuning/command.json",
+      "source_sha256": "4563c5187836bc38fa0351aaf9ca97f750d861d54e282e926b2708fe93dfe3a3",
+      "export_sha256": "8d1a6d4bf823dbad24aad74e9949ecac304217b02f15b0ccf8c91ae085eea97a",
+      "bytes": 477
+    },
+    {
+      "source": "artifacts/ensol_gentle_finetuning/finetuning/ensol_seed_42_history.json",
+      "destination": "evidence/artifacts/ensol_gentle_finetuning/finetuning/ensol_seed_42_history.json",
+      "source_sha256": "94b676194c5340f0873cebfe3e04e8a63de6079e1e1578273e1575ae3cc6df3c",
+      "export_sha256": "0e07cb44a2766998a3fce37a70da3647949220010719af884af44d092eeac684",
+      "bytes": 23685
+    },
+    {
+      "source": "artifacts/ensol_gentle_finetuning/finetuning/ensol_seed_42_metrics.json",
+      "destination": "evidence/artifacts/ensol_gentle_finetuning/finetuning/ensol_seed_42_metrics.json",
+      "source_sha256": "1efc1a0565441027dc082ab5ba7ca64451ef8339a6bd955c89b9c43708e96b58",
+      "export_sha256": "fba74be9620371ddcf468d87ef65fe8e587aa6d230d8b43055dc6282f11c49a8",
+      "bytes": 2385
+    },
+    {
+      "source": "artifacts/ensol_gentle_finetuning/finetuning/initialization_audit.json",
+      "destination": "evidence/artifacts/ensol_gentle_finetuning/finetuning/initialization_audit.json",
+      "source_sha256": "fb945ddfdf3df1843ab12d729b101fadb4f3b515f5ea1b9b9a171f20676f2f65",
+      "export_sha256": "147b767cb6c3c7522c39c0655397c7d2beb9de9159500cd82e2d674b745b5a3e",
+      "bytes": 778
+    },
+    {
+      "source": "artifacts/ensol_gentle_finetuning/finetuning/optimizer_groups.json",
+      "destination": "evidence/artifacts/ensol_gentle_finetuning/finetuning/optimizer_groups.json",
+      "source_sha256": "3c6eea613005e9b30419b670c5fedc461d83219e242eda5834b3de696023c7c8",
+      "export_sha256": "566fd5a1dd64bf5d06dde2ba88a2a1e8a7cccb6a7df6c321f6876a87c32088ae",
+      "bytes": 237
+    },
+    {
+      "source": "artifacts/ensol_gentle_finetuning/protocol.json",
+      "destination": "evidence/artifacts/ensol_gentle_finetuning/protocol.json",
+      "source_sha256": "f4cab3f10b573508ae151a13096dc57d890d0fa4e4bfbde4728fc15919d91e00",
+      "export_sha256": "5ba11cddc56482020fae1ed01eeb30da8a5ce2d6f40b54ae2860d401d93ca13b",
+      "bytes": 704
+    },
+    {
+      "source": "artifacts/ensol_geometry/audit/summary.json",
+      "destination": "evidence/artifacts/ensol_geometry/audit/summary.json",
+      "source_sha256": "cc1bbb200194bdd1423cbaf7a9a961e42ac0549d416da244652ce5d169bda97b",
+      "export_sha256": "63cf4dbc74163181f3e894cfc6ba8a7bf2fe2b764baefe8c5a00aa2ad08a5847",
+      "bytes": 4836
+    },
+    {
+      "source": "artifacts/ensol_geometry/benchmark.json",
+      "destination": "evidence/artifacts/ensol_geometry/benchmark.json",
+      "source_sha256": "ff73abb1052782a47461c12f491fc60aefa1f33a775c6e3ae12f7318f1faf495",
+      "export_sha256": "13887715e9b36eba46e4cd1b4522b908764a57e8c0c3179c6c055f7613829bad",
+      "bytes": 399
+    },
+    {
+      "source": "artifacts/ensol_geometry/bond_only/benchmark.json",
+      "destination": "evidence/artifacts/ensol_geometry/bond_only/benchmark.json",
+      "source_sha256": "0b75f171ecd256242064f0cee304cca9aecb30fdb2c01969aa2a2b380d14be7d",
+      "export_sha256": "4adbbe77bd6f75561eb297b5ede403a20791f7aadb72e63d0c90f4305179dbec",
+      "bytes": 133
+    },
+    {
+      "source": "artifacts/ensol_geometry/bond_only/ensol_seed_42_history.json",
+      "destination": "evidence/artifacts/ensol_geometry/bond_only/ensol_seed_42_history.json",
+      "source_sha256": "77c1a107c48e20a6671753a535c905ce8ec8f6ec4189919aad3685b8f425b74f",
+      "export_sha256": "fc8de0f904e5e67cbbd1e68c4b54069168fb8f3eff9c40e28efb12836a0ed5b6",
+      "bytes": 4107
+    },
+    {
+      "source": "artifacts/ensol_geometry/bond_only/ensol_seed_42_metrics.json",
+      "destination": "evidence/artifacts/ensol_geometry/bond_only/ensol_seed_42_metrics.json",
+      "source_sha256": "807d65f87044f6c3c1e540f04b58d39d8c4978d3fbd6688a600a3be7be074fa7",
+      "export_sha256": "693fc51a03f36ff190f2c9d2968fdf233434d689171f4f64b3c2da2ab0ba19c5",
+      "bytes": 1280
+    },
+    {
+      "source": "artifacts/ensol_geometry/bond_only/experiment_status.json",
+      "destination": "evidence/artifacts/ensol_geometry/bond_only/experiment_status.json",
+      "source_sha256": "809a9ee56df348e42488231da1620dda1ff80c0c2bd075300809350cb961a603",
+      "export_sha256": "fac153f34001864dfa390a2dad1248bff100e73c964e3c55c066dc897c41115f",
+      "bytes": 655
+    },
+    {
+      "source": "artifacts/ensol_geometry/early/ensol_seed_42_history.json",
+      "destination": "evidence/artifacts/ensol_geometry/early/ensol_seed_42_history.json",
+      "source_sha256": "d3ddd981e6d482decb0a6de88b1c35968576a340c6198c7219beeeef3de266b5",
+      "export_sha256": "5857db33a58ad9edbf4c1fcee65d0c1ad1744ae240701286b71bec3509caff87",
+      "bytes": 4103
+    },
+    {
+      "source": "artifacts/ensol_geometry/early/ensol_seed_42_metrics.json",
+      "destination": "evidence/artifacts/ensol_geometry/early/ensol_seed_42_metrics.json",
+      "source_sha256": "65894ae97090ad50a8ea2205efdf4858b5591ac6de80a1ed843562cee05ba479",
+      "export_sha256": "8ae8446eb77766a40a25290a744aa24e16533426f8092ea0187c6fba3d1ec910",
+      "bytes": 1242
+    },
+    {
+      "source": "artifacts/ensol_geometry/experiment_status.json",
+      "destination": "evidence/artifacts/ensol_geometry/experiment_status.json",
+      "source_sha256": "332a3ff2f44ca3b0c721c9e78b7824ae05b5eb0bee6a37a7567d38168b7538bd",
+      "export_sha256": "837b7ea2f06ff3afd1bad90e8d93bb325137fe28509e9705a693d6b3e0d7f210",
+      "bytes": 444
+    },
+    {
+      "source": "artifacts/ensol_geometry/late/ensol_seed_42_history.json",
+      "destination": "evidence/artifacts/ensol_geometry/late/ensol_seed_42_history.json",
+      "source_sha256": "8b709fd326531ee62de1d658921e49aa55c9ca786cdb267051ad03896ff2dd1e",
+      "export_sha256": "9fc742ef15f0c84f3a819ccf9c361bc601e94b695ed02a946f99ae91920f772c",
+      "bytes": 4103
+    },
+    {
+      "source": "artifacts/ensol_geometry/late/ensol_seed_42_metrics.json",
+      "destination": "evidence/artifacts/ensol_geometry/late/ensol_seed_42_metrics.json",
+      "source_sha256": "e0a5a79ae1b997faa3ae44d0f568469fa580abe91a44339fb19f11420a4abfa6",
+      "export_sha256": "1cef016ff54d9f185df4bd3265d978bcc84c320966221662089bfb9cec23be24",
+      "bytes": 1238
+    },
+    {
+      "source": "artifacts/ensol_hybrid/command.json",
+      "destination": "evidence/artifacts/ensol_hybrid/command.json",
+      "source_sha256": "0963f4a9d8b6f85eb6a096288daf49e7c437d68ee78ea2cb12aef7308ef7e62b",
+      "export_sha256": "be97582b4da6fb548ae4133d2dea8c31c564d6f903b3db1f4d7b8486326126a0",
+      "bytes": 274
+    },
+    {
+      "source": "artifacts/ensol_hybrid/comparison.json",
+      "destination": "evidence/artifacts/ensol_hybrid/comparison.json",
+      "source_sha256": "87990c9cdc74a5c163c0e46a0b739b921274ed8189a5a38082cadcf38775149e",
+      "export_sha256": "a90178bf2e25dfc43119144765e6276c78b76e6f2af5b5abece0dca9f6a912af",
+      "bytes": 1533
+    },
+    {
+      "source": "artifacts/ensol_hybrid/ensol_seed_42_history.json",
+      "destination": "evidence/artifacts/ensol_hybrid/ensol_seed_42_history.json",
+      "source_sha256": "7bf44898eb038c14d6e9cd1d6a2bd29201e0e11c520a2734b939100d937daad8",
+      "export_sha256": "7c9722e5e1fa2160df8c5819eb3fbfe13ac1fdbe9b16b44e4dc97e7a1aa29f8b",
+      "bytes": 23683
+    },
+    {
+      "source": "artifacts/ensol_hybrid/ensol_seed_42_metrics.json",
+      "destination": "evidence/artifacts/ensol_hybrid/ensol_seed_42_metrics.json",
+      "source_sha256": "65b4159dd92b89b92d1d32e851caf0d87a7f160202f432fbdddb3fede7d8096f",
+      "export_sha256": "89ae99a178548cd320da7060742ef6d3e26457f816a542464ec2e889111ffd68",
+      "bytes": 1412
+    },
+    {
+      "source": "artifacts/ensol_hybrid/experiment_status.json",
+      "destination": "evidence/artifacts/ensol_hybrid/experiment_status.json",
+      "source_sha256": "90f5fb1825d03e0e1bb4c827ea06d6a3377dfd6a7b94bfbd152d0e9dabb12f4d",
+      "export_sha256": "a12a8b1313eaeaf07d5cb75799bde41c254f7b862f205e9ab012049b6d753334",
+      "bytes": 798
+    },
+    {
+      "source": "artifacts/ensol_hybrid_ensemble/experiment_status.json",
+      "destination": "evidence/artifacts/ensol_hybrid_ensemble/experiment_status.json",
+      "source_sha256": "3bcc1d55e41bf98359a6144ef4054d041b174e82ecbfb1659b15077773a059e3",
+      "export_sha256": "49983b079c412ffff7939b0e6d8cc9732ab1473250f53ce2f2583f72f9296ed1",
+      "bytes": 822
+    },
+    {
+      "source": "artifacts/ensol_hybrid_ensemble/metrics.json",
+      "destination": "evidence/artifacts/ensol_hybrid_ensemble/metrics.json",
+      "source_sha256": "eaa0f5fefcb5ede37c55f6a793de09cf15a181bfd8d55fda556ac3aa9bf7ef8e",
+      "export_sha256": "91bac828e2259b65073a584077ba7fffd9efab8b79f04eb20cc403aa483bdd16",
+      "bytes": 4477
+    },
+    {
+      "source": "artifacts/ensol_hybrid_ensemble/protocol.json",
+      "destination": "evidence/artifacts/ensol_hybrid_ensemble/protocol.json",
+      "source_sha256": "598709d490a07c8839b5b5314b2500016b5619b7eaf9edc7fa4a32a2161f05ca",
+      "export_sha256": "79c94acb5a2d311bf4f7f825ac533e2f999c360101d6343ff5cfe79a24c10047",
+      "bytes": 468
+    },
+    {
+      "source": "artifacts/ensol_hybrid_ensemble/seed_43/command.json",
+      "destination": "evidence/artifacts/ensol_hybrid_ensemble/seed_43/command.json",
+      "source_sha256": "cfa39ba11169f4f9d8d9418eb95230925eb92bee5b443a60a850e86f9e607724",
+      "export_sha256": "1db3223a41b47bd19f0ea9a515af9553c008d6ed992bc6c46fd1559dcc6988d9",
+      "bytes": 268
+    },
+    {
+      "source": "artifacts/ensol_hybrid_ensemble/seed_43/ensol_seed_43_history.json",
+      "destination": "evidence/artifacts/ensol_hybrid_ensemble/seed_43/ensol_seed_43_history.json",
+      "source_sha256": "db66daecce2e6c485a685efc27bb349c05541745791bbcd5dbf6a1c157943264",
+      "export_sha256": "57980b225c2c256e111a5c51d724ba232bd7e9fc739f2d3c723c670276497e16",
+      "bytes": 23682
+    },
+    {
+      "source": "artifacts/ensol_hybrid_ensemble/seed_43/ensol_seed_43_metrics.json",
+      "destination": "evidence/artifacts/ensol_hybrid_ensemble/seed_43/ensol_seed_43_metrics.json",
+      "source_sha256": "a21b7ed6177658b514868bc845a7eec89f11bc34bfa870011c19ef02340ab409",
+      "export_sha256": "3cd7500f5cfe98f701fb760c3f92a14761382a3f2406ade200cc50ba3ee3773f",
+      "bytes": 1411
+    },
+    {
+      "source": "artifacts/ensol_hybrid_ensemble/seed_44/command.json",
+      "destination": "evidence/artifacts/ensol_hybrid_ensemble/seed_44/command.json",
+      "source_sha256": "e958b12338a595258417895ddca9f8aeddc62a19ba524c35838d14181293eec4",
+      "export_sha256": "056490e3b5a11ba003dd44be1106ac57175498615587bcd6eea5b045a4845190",
+      "bytes": 268
+    },
+    {
+      "source": "artifacts/ensol_hybrid_ensemble/seed_44/ensol_seed_44_history.json",
+      "destination": "evidence/artifacts/ensol_hybrid_ensemble/seed_44/ensol_seed_44_history.json",
+      "source_sha256": "34ecdf372f273b7c3fbe44aea02a391ec32f195fc48cdd8369975c83061473f4",
+      "export_sha256": "d329744d9abf07ca1d352a20218550625ac11134a69fd1681a3de88af40c344a",
+      "bytes": 23676
+    },
+    {
+      "source": "artifacts/ensol_hybrid_ensemble/seed_44/ensol_seed_44_metrics.json",
+      "destination": "evidence/artifacts/ensol_hybrid_ensemble/seed_44/ensol_seed_44_metrics.json",
+      "source_sha256": "bb651a23b66cd619514cfb7dc5242caaaa229a69cad67408fc9ae633d40b7d25",
+      "export_sha256": "eeb59ef790ad796a82240dae931c99eaeb36bfecbc31cba6de1a80a30fa90078",
+      "bytes": 1407
+    },
+    {
+      "source": "artifacts/ensol_hybrid_ensemble/seed_45/command.json",
+      "destination": "evidence/artifacts/ensol_hybrid_ensemble/seed_45/command.json",
+      "source_sha256": "fc4f39f8e12fa61c1e5a6b964a8f9ef1183b048fdc91a7f59efb6c8e7cb76a71",
+      "export_sha256": "64ffc7336caabde90ab02bd6ced9ccaf1c7381c06d6ace5d4137960f74fd1e49",
+      "bytes": 268
+    },
+    {
+      "source": "artifacts/ensol_hybrid_ensemble/seed_45/ensol_seed_45_history.json",
+      "destination": "evidence/artifacts/ensol_hybrid_ensemble/seed_45/ensol_seed_45_history.json",
+      "source_sha256": "a33a9b0d684fb790c1dc1f69a75fb36478278de938898d03f13198bbdff97af9",
+      "export_sha256": "eeb6df331ae3d7fd45f5bb3e6767e7d6cea3da55eb68a305fb541df74252f461",
+      "bytes": 23663
+    },
+    {
+      "source": "artifacts/ensol_hybrid_ensemble/seed_45/ensol_seed_45_metrics.json",
+      "destination": "evidence/artifacts/ensol_hybrid_ensemble/seed_45/ensol_seed_45_metrics.json",
+      "source_sha256": "b32fa312dbb0b99b0b087dff8fff878b36d8d03507636b2010229d9088fd09fe",
+      "export_sha256": "02c74bdea52f3e8fe9d799bad4c2d5247905b213fb509ce87d0be035402f1041",
+      "bytes": 1409
+    },
+    {
+      "source": "artifacts/ensol_long/comparison.json",
+      "destination": "evidence/artifacts/ensol_long/comparison.json",
+      "source_sha256": "86a304ffee08e1a79ea657270816da9c3a9bcd10a12d8ea95c02f97b2776a099",
+      "export_sha256": "0a46fadd5e87cac7d69e7b8d6fd48e4a0018252f121966181e83c75c288303ce",
+      "bytes": 4636
+    },
+    {
+      "source": "artifacts/ensol_long/early/ensol_seed_42_history.json",
+      "destination": "evidence/artifacts/ensol_long/early/ensol_seed_42_history.json",
+      "source_sha256": "23eaf30a7f961156aa2f70934849ae9deb0e0c520aaf7bd0e7e7198874b35101",
+      "export_sha256": "3694f819c5944cef94c5b4ca2a2952c1e78ff57256ceafc67c5c0291bcd91664",
+      "bytes": 20312
+    },
+    {
+      "source": "artifacts/ensol_long/early/ensol_seed_42_metrics.json",
+      "destination": "evidence/artifacts/ensol_long/early/ensol_seed_42_metrics.json",
+      "source_sha256": "b2ec9c18fcbd8b7ece9d97e17af974ac7cf38f461698df2ea60f33238f9ee713",
+      "export_sha256": "9c0017dd555d1466efa7cd36d8bfe2d923741d991a8cb6cdc79dcee9e9e559d0",
+      "bytes": 1423
+    },
+    {
+      "source": "artifacts/ensol_long/experiment_status.json",
+      "destination": "evidence/artifacts/ensol_long/experiment_status.json",
+      "source_sha256": "1864a2dee56490f5a336a0cfffce429fdfd98064d7c0ed08e4e55200a85f0ad0",
+      "export_sha256": "e8685af7ca699255f2bc61aade85cd1a46b851bf58848db7d1a1e3c9ce040d4c",
+      "bytes": 48
+    },
+    {
+      "source": "artifacts/ensol_long/original/ensol_seed_42_history.json",
+      "destination": "evidence/artifacts/ensol_long/original/ensol_seed_42_history.json",
+      "source_sha256": "b76f8fa14be45ed1ce152594b7569d6ba6fe49b59d698f45b27030cf2a30d901",
+      "export_sha256": "bd31ac34e174d7db7ddd49398410a1dbf2952a2e068fb4f9d9c0144679048a41",
+      "bytes": 20288
+    },
+    {
+      "source": "artifacts/ensol_long/original/ensol_seed_42_metrics.json",
+      "destination": "evidence/artifacts/ensol_long/original/ensol_seed_42_metrics.json",
+      "source_sha256": "799d951f3b458da805ba0fe44f4f1bc924da3c49fcdef7444d91aee1fdf9dbb5",
+      "export_sha256": "769d4c72e68d4659dab3e186d05fd52a730f16dece316c34d53d37629fc9abc2",
+      "bytes": 1448
+    },
+    {
+      "source": "artifacts/ensol_long/sandwich/ensol_seed_42_history.json",
+      "destination": "evidence/artifacts/ensol_long/sandwich/ensol_seed_42_history.json",
+      "source_sha256": "0f16192d02bc7ec9a68ffe060bab2ae13342a9f57978e185df3ae04f41baec1a",
+      "export_sha256": "1eeb390e3e9db452b8197f6d7307b077c4023aeea0dacb13e5206500ae8995ab",
+      "bytes": 20321
+    },
+    {
+      "source": "artifacts/ensol_long/sandwich/ensol_seed_42_metrics.json",
+      "destination": "evidence/artifacts/ensol_long/sandwich/ensol_seed_42_metrics.json",
+      "source_sha256": "030356db172cacdf6e31e3237d632ff7f7fd205424d8c54e52dc353c50a548ac",
+      "export_sha256": "2595c8a09005e6fb6ea8460c9d3e27a14e12fc43b50d451a4d30a5e9b9fad2a1",
+      "bytes": 1426
+    },
+    {
+      "source": "artifacts/ensol_pretrained/ensol_seed_42_history.json",
+      "destination": "evidence/artifacts/ensol_pretrained/ensol_seed_42_history.json",
+      "source_sha256": "8be6cb2b663e70c2828b93f7c617f21ccf8b21b76e03edb7b7c6c8f99c25ba95",
+      "export_sha256": "95f6f258b4081ca8ab45c0bd9848db47608607b701bb5e7c87bc1f9aecca6039",
+      "bytes": 4095
+    },
+    {
+      "source": "artifacts/ensol_pretrained/ensol_seed_42_metrics.json",
+      "destination": "evidence/artifacts/ensol_pretrained/ensol_seed_42_metrics.json",
+      "source_sha256": "8932470c77c7da529c164e1f0d1efd0b7b571a42c6f173b27b752e67c460f412",
+      "export_sha256": "5d39a1cb8639168b8afadc6190d42c73ae55c26324ce03857db7db61ae97bb40",
+      "bytes": 1873
+    },
+    {
+      "source": "artifacts/ensol_pretrained/ensol_seed_43_history.json",
+      "destination": "evidence/artifacts/ensol_pretrained/ensol_seed_43_history.json",
+      "source_sha256": "6269c35ce36249bc333857a7433472e55bcf42512beaafa6ef80eb4a805caa4c",
+      "export_sha256": "0c5f6a27d38087522736783ff3fc7b20e0482ea6ec620a68c148a165fea09286",
+      "bytes": 4098
+    },
+    {
+      "source": "artifacts/ensol_pretrained/ensol_seed_43_metrics.json",
+      "destination": "evidence/artifacts/ensol_pretrained/ensol_seed_43_metrics.json",
+      "source_sha256": "739a0e8cab166f335999b8a2c57757cfc799d6ad6a0b02628b8a8f7b03626cb0",
+      "export_sha256": "d883603afd758e8735cb04f67cc8144b846aa60c19e3687fa977c5a5d1bc4528",
+      "bytes": 1875
+    },
+    {
+      "source": "artifacts/ensol_pretrained/ensol_seed_44_history.json",
+      "destination": "evidence/artifacts/ensol_pretrained/ensol_seed_44_history.json",
+      "source_sha256": "c50df87e3bbac0265220bd916d1a5865b9c26a546bbd48f14d03883819a92e4d",
+      "export_sha256": "ba8520999ca273a6e4332e7efd50113e544e03161a92e346fd306e8f8cc27cb2",
+      "bytes": 4080
+    },
+    {
+      "source": "artifacts/ensol_pretrained/ensol_seed_44_metrics.json",
+      "destination": "evidence/artifacts/ensol_pretrained/ensol_seed_44_metrics.json",
+      "source_sha256": "8a2a77fbf2ae6c3bfa95a14b483666ca2a4b6f3e8bfa69f887ba0736f16eda5c",
+      "export_sha256": "0b3acfbc188eb26c0b87e58b67b2aad4eeaf05dd7df3e55fa6a16006a8342183",
+      "bytes": 1877
+    },
+    {
+      "source": "artifacts/ensol_pretrained/ensol_three_seed_summary.json",
+      "destination": "evidence/artifacts/ensol_pretrained/ensol_three_seed_summary.json",
+      "source_sha256": "d452e20dec783c5d9ec19f41e5101fcefe9079877cf9a175e560a044bc4a59dc",
+      "export_sha256": "db71ecad2f14b1a68d54ad50a9a99b6bd0cad991dd2a94da40fe63892bf09e7f",
+      "bytes": 4017
+    },
+    {
+      "source": "artifacts/ensol_rmse_recovery/all_validation_recoveries_passed.json",
+      "destination": "evidence/artifacts/ensol_rmse_recovery/all_validation_recoveries_passed.json",
+      "source_sha256": "2c283768d81c0dac51d0c0154d369f6d1bd55b185239fb81c007ad2a6d6cb857",
+      "export_sha256": "42cd9cb846bf1ebbfd53f4aa7e0dc58a71b15d17ba4209d62de76cbe02a74990",
+      "bytes": 340
+    },
+    {
+      "source": "artifacts/ensol_rmse_recovery/aqueous/seed_42/ensol_seed_42_history.json",
+      "destination": "evidence/artifacts/ensol_rmse_recovery/aqueous/seed_42/ensol_seed_42_history.json",
+      "source_sha256": "1d36aeb526f2fb244ea43b5a12555b02128e321cb2c30475e52aacacb7f92ba6",
+      "export_sha256": "7b2d44027cb50c910079ab6e4e401301e52de7b35af70a72602f4b46fd518fbe",
+      "bytes": 9471
+    },
+    {
+      "source": "artifacts/ensol_rmse_recovery/aqueous/seed_42/ensol_seed_42_metrics.json",
+      "destination": "evidence/artifacts/ensol_rmse_recovery/aqueous/seed_42/ensol_seed_42_metrics.json",
+      "source_sha256": "14ea68716512a3ba1984daa1b86504bde1e8d567ae0a0a5798e4b012322722b8",
+      "export_sha256": "e867ad563be8bd55aae82503d65bbc742d32b7499c1a19703c54e2f26cb66271",
+      "bytes": 2370
+    },
+    {
+      "source": "artifacts/ensol_rmse_recovery/aqueous/seed_42/initialization_audit.json",
+      "destination": "evidence/artifacts/ensol_rmse_recovery/aqueous/seed_42/initialization_audit.json",
+      "source_sha256": "7cca6d7379d8a71d66d2843170db694c8addd4d75aa108c146ae0ea4e6c03b4b",
+      "export_sha256": "b7c892edcdb0cbaad9418584bd9896e762d2a58dfb648a4123ed15b8ffbf9935",
+      "bytes": 807
+    },
+    {
+      "source": "artifacts/ensol_rmse_recovery/aqueous/seed_42/recovery_audit.json",
+      "destination": "evidence/artifacts/ensol_rmse_recovery/aqueous/seed_42/recovery_audit.json",
+      "source_sha256": "960a15ef926275eaf334466ebcf67be9f3d8b2896d1da1e36eaedfc6b17673fc",
+      "export_sha256": "771c2a609d64ecdb896864cceff770fa2bcb93fbcdfefb3f770f80d8fa55fa99",
+      "bytes": 303
+    },
+    {
+      "source": "artifacts/ensol_rmse_recovery/aqueous/seed_42/recovery_command.json",
+      "destination": "evidence/artifacts/ensol_rmse_recovery/aqueous/seed_42/recovery_command.json",
+      "source_sha256": "1d4bb6fb328f2780169b07c52e77c88e4f241079df9b7eb473c1bd9afe4f32c3",
+      "export_sha256": "8d7f6be03fa8fa6fbb1190ef0241c4e72ac94c987b7b56d9a0303ee9de138da1",
+      "bytes": 519
+    },
+    {
+      "source": "artifacts/ensol_rmse_recovery/aqueous/seed_42/test_evaluation_command.json",
+      "destination": "evidence/artifacts/ensol_rmse_recovery/aqueous/seed_42/test_evaluation_command.json",
+      "source_sha256": "28d28fbf0cecc74ac7c6b1ade01a948f2c9582a095e48d935124bd7bb366d44d",
+      "export_sha256": "a8887ff4cea7811ffe72cd0aa0147df163b4d560ee26c123539aa7c1f54f833c",
+      "bytes": 496
+    },
+    {
+      "source": "artifacts/ensol_rmse_recovery/aqueous/seed_43/ensol_seed_43_history.json",
+      "destination": "evidence/artifacts/ensol_rmse_recovery/aqueous/seed_43/ensol_seed_43_history.json",
+      "source_sha256": "1916d34535855915b7499e858cb883dfd3b26f1f8ab1caf8b623d6b8aa2ec743",
+      "export_sha256": "f994bdd22cbeeeee876697dbb8a07ef6c70139235995c78e8609a0e36985e9d3",
+      "bytes": 1576
+    },
+    {
+      "source": "artifacts/ensol_rmse_recovery/aqueous/seed_43/ensol_seed_43_metrics.json",
+      "destination": "evidence/artifacts/ensol_rmse_recovery/aqueous/seed_43/ensol_seed_43_metrics.json",
+      "source_sha256": "900913cef25c0af2bb6ec227a80eda46c3ececd9bc717bb0ff861b578d914827",
+      "export_sha256": "b078b9e9f63d7a5c53246bfb02b0b2a05ea39a61d84be69abb6929bcbdc5214b",
+      "bytes": 2379
+    },
+    {
+      "source": "artifacts/ensol_rmse_recovery/aqueous/seed_43/initialization_audit.json",
+      "destination": "evidence/artifacts/ensol_rmse_recovery/aqueous/seed_43/initialization_audit.json",
+      "source_sha256": "780acf6fb6585c633f108a630242518c3ce87649caf5ed536ded5c42491f13f8",
+      "export_sha256": "322bd900c11c464947dd7d331cc4b24e4a740fc07c5a0bdd6b87b8d7a76b7230",
+      "bytes": 817
+    },
+    {
+      "source": "artifacts/ensol_rmse_recovery/aqueous/seed_43/recovery_audit.json",
+      "destination": "evidence/artifacts/ensol_rmse_recovery/aqueous/seed_43/recovery_audit.json",
+      "source_sha256": "1003133de9f4b702781955dfb15df344b0d066075ad079898a75c9aff8f40efe",
+      "export_sha256": "57257cfcdd21c43bbf823ebd1a55eb742efe954c66aba0b12056c19202d6420f",
+      "bytes": 312
+    },
+    {
+      "source": "artifacts/ensol_rmse_recovery/aqueous/seed_43/recovery_command.json",
+      "destination": "evidence/artifacts/ensol_rmse_recovery/aqueous/seed_43/recovery_command.json",
+      "source_sha256": "f19c4e6003174326e0800c3a6ce64fd631bbba0eb3a7668e9ff7fae64ca33bfa",
+      "export_sha256": "cee867de0b1ab2b8a486ae1e67c94ecd04a7a88cf0f08c43191c5f29bf78e957",
+      "bytes": 529
+    },
+    {
+      "source": "artifacts/ensol_rmse_recovery/aqueous/seed_43/test_evaluation_command.json",
+      "destination": "evidence/artifacts/ensol_rmse_recovery/aqueous/seed_43/test_evaluation_command.json",
+      "source_sha256": "90740b69754e27b73edfdf32225fbe1ae5f9b41106226d7b8ae27cfe6748b844",
+      "export_sha256": "5aa0511495a1663f65f917a3136e1f369ab43e7b3ace8bca169e9dd4d3035efc",
+      "bytes": 506
+    },
+    {
+      "source": "artifacts/ensol_rmse_recovery/aqueous/seed_44/ensol_seed_44_history.json",
+      "destination": "evidence/artifacts/ensol_rmse_recovery/aqueous/seed_44/ensol_seed_44_history.json",
+      "source_sha256": "9a414c91f2832b89438ae7be5c4528efd1e3158b2f9f1612f52ea8d3d3a4b810",
+      "export_sha256": "6b8a9e164074bfd998606efc0ffd0383ef5a37b410dcbb29514bf153eb0af5b7",
+      "bytes": 2361
+    },
+    {
+      "source": "artifacts/ensol_rmse_recovery/aqueous/seed_44/ensol_seed_44_metrics.json",
+      "destination": "evidence/artifacts/ensol_rmse_recovery/aqueous/seed_44/ensol_seed_44_metrics.json",
+      "source_sha256": "e651d6d7c959f4cd01ff4b25b74529d06dfdce0b1b63079c5c36196cc34e93da",
+      "export_sha256": "17127691d389a6dc7398d46f3518618fce136f49560b159fdcb7dc43bb2e6f8d",
+      "bytes": 2382
+    },
+    {
+      "source": "artifacts/ensol_rmse_recovery/aqueous/seed_44/initialization_audit.json",
+      "destination": "evidence/artifacts/ensol_rmse_recovery/aqueous/seed_44/initialization_audit.json",
+      "source_sha256": "31e011222acc9b9baf3a20ecb894294df5ba8bdba0e591e7ac5f83aea443dca2",
+      "export_sha256": "cd2f3f83235d7b0b711adb6c749721ab175e2dd5882332ee2ddd1b11fe4ef69a",
+      "bytes": 818
+    },
+    {
+      "source": "artifacts/ensol_rmse_recovery/aqueous/seed_44/recovery_audit.json",
+      "destination": "evidence/artifacts/ensol_rmse_recovery/aqueous/seed_44/recovery_audit.json",
+      "source_sha256": "39b041d512c53d7b9e5623b549ae50543c243cf839d82301025eb583cc77595f",
+      "export_sha256": "092519560fc35dab93f74ab44c308ac6ccf5313234d88302ec719e311b4cbf87",
+      "bytes": 238
+    },
+    {
+      "source": "artifacts/ensol_rmse_recovery/aqueous/seed_44/recovery_command.json",
+      "destination": "evidence/artifacts/ensol_rmse_recovery/aqueous/seed_44/recovery_command.json",
+      "source_sha256": "68135a2a926c004d9a0f7f2874544f76e69d12459a85390313480961541f914a",
+      "export_sha256": "3e876e983d3b0bddbfaf0110f7e970b5b3c9024f5fb5b93774bb8058aca5e3c3",
+      "bytes": 529
+    },
+    {
+      "source": "artifacts/ensol_rmse_recovery/aqueous/seed_44/test_evaluation_command.json",
+      "destination": "evidence/artifacts/ensol_rmse_recovery/aqueous/seed_44/test_evaluation_command.json",
+      "source_sha256": "b857456b06d7c8a4631681a14ec0d16a7d73d51682ab206da450f2e2e6e4dd80",
+      "export_sha256": "91f5955acbdee6df2fd487879572fd01172f6ad2403b173cba023b45bcf48d2c",
+      "bytes": 506
+    },
+    {
+      "source": "artifacts/ensol_rmse_recovery/baseline/seed_42/ensol_seed_42_history.json",
+      "destination": "evidence/artifacts/ensol_rmse_recovery/baseline/seed_42/ensol_seed_42_history.json",
+      "source_sha256": "6a96f30c5b0eba4a45846f4e8d68018a7b1147442438094ea3b70d6352ac22fe",
+      "export_sha256": "489800dfaaf13016cefad3f68694739dcc95c2134dbeb0ac5deee4d6975db2dc",
+      "bytes": 22109
+    },
+    {
+      "source": "artifacts/ensol_rmse_recovery/baseline/seed_42/ensol_seed_42_metrics.json",
+      "destination": "evidence/artifacts/ensol_rmse_recovery/baseline/seed_42/ensol_seed_42_metrics.json",
+      "source_sha256": "a47a247b7e7e24d737af1e9e5caca8115861ed6d807fbd24f79573e208439107",
+      "export_sha256": "bee6ac2b8d4c90855805e0a98f63ef6e06d84a00c64d77e983e102ad8de7902e",
+      "bytes": 1530
+    },
+    {
+      "source": "artifacts/ensol_rmse_recovery/baseline/seed_42/recovery_audit.json",
+      "destination": "evidence/artifacts/ensol_rmse_recovery/baseline/seed_42/recovery_audit.json",
+      "source_sha256": "839aa8072b683086894629b1e6f333d3781075dce2075c9d44fec38a53dce004",
+      "export_sha256": "99086a3a3e5dfe42a9e97f48eb75805d3c1a2a7708a582e5f075cc45d001846b",
+      "bytes": 241
+    },
+    {
+      "source": "artifacts/ensol_rmse_recovery/baseline/seed_42/recovery_command.json",
+      "destination": "evidence/artifacts/ensol_rmse_recovery/baseline/seed_42/recovery_command.json",
+      "source_sha256": "6b7a90a4a27e6dbb79d2cbb368d88637711c2c071ed7dc6f3f4cb9b0e63d18c4",
+      "export_sha256": "fdbe987877dbc7a85de8db04b72110ab17b8635b698313367f674e7552dda5f6",
+      "bytes": 419
+    },
+    {
+      "source": "artifacts/ensol_rmse_recovery/baseline/seed_42/test_evaluation_command.json",
+      "destination": "evidence/artifacts/ensol_rmse_recovery/baseline/seed_42/test_evaluation_command.json",
+      "source_sha256": "4f507dfb6eadccfcae6dd54acf3a1048e0fe45578eae211897db7e0ad4b61ec0",
+      "export_sha256": "f7b9c4a2f27dfa080c56fa8b124f3dc542a110fb078366eb195c14d1d4dde782",
+      "bytes": 396
+    },
+    {
+      "source": "artifacts/ensol_rmse_recovery/baseline/seed_43/ensol_seed_43_history.json",
+      "destination": "evidence/artifacts/ensol_rmse_recovery/baseline/seed_43/ensol_seed_43_history.json",
+      "source_sha256": "224c2fc0c39d5eea4faba949262218a0846bc393e3e90b7b969c9ad4ec9faa7e",
+      "export_sha256": "d384cf9ddb8d8660085da7d89b6781712355ea215ef17608ae391f16bacb8a4e",
+      "bytes": 1570
+    },
+    {
+      "source": "artifacts/ensol_rmse_recovery/baseline/seed_43/ensol_seed_43_metrics.json",
+      "destination": "evidence/artifacts/ensol_rmse_recovery/baseline/seed_43/ensol_seed_43_metrics.json",
+      "source_sha256": "3bef798f05fc04af47b826c416f2ae7545474c426c2f03b3e9aebae73a52ca7b",
+      "export_sha256": "f94213415d196aae3aa1b55231a7249b214b3c8ad57d1a64b07e37573af52a61",
+      "bytes": 1529
+    },
+    {
+      "source": "artifacts/ensol_rmse_recovery/baseline/seed_43/recovery_audit.json",
+      "destination": "evidence/artifacts/ensol_rmse_recovery/baseline/seed_43/recovery_audit.json",
+      "source_sha256": "2c91694a284113d09ef0e57fdf8c1c8d6c9fedcb2f915d2092bcd3a065e6b56a",
+      "export_sha256": "cbc38701cf0e2021d867d6b62ecb3073681440aed979aa7d7f930be850f31d8e",
+      "bytes": 239
+    },
+    {
+      "source": "artifacts/ensol_rmse_recovery/baseline/seed_43/recovery_command.json",
+      "destination": "evidence/artifacts/ensol_rmse_recovery/baseline/seed_43/recovery_command.json",
+      "source_sha256": "8231c10e210ab8410a4a7c73c9f3c2cac3df928acf5dc08a6bbc3fa90ee98fa3",
+      "export_sha256": "42e74904e9867b47349b80de4f5345d121d0629e67d536fafbdeeb261463cf30",
+      "bytes": 418
+    },
+    {
+      "source": "artifacts/ensol_rmse_recovery/baseline/seed_43/test_evaluation_command.json",
+      "destination": "evidence/artifacts/ensol_rmse_recovery/baseline/seed_43/test_evaluation_command.json",
+      "source_sha256": "0022874ae36a2cf905d071f3e64497e91252bd649eb172e0530f705abe69e536",
+      "export_sha256": "e5dded556e31519b03e20b1767eb7510e8d5be647acddd3408da5217c0415d2d",
+      "bytes": 395
+    },
+    {
+      "source": "artifacts/ensol_rmse_recovery/baseline/seed_44/ensol_seed_44_history.json",
+      "destination": "evidence/artifacts/ensol_rmse_recovery/baseline/seed_44/ensol_seed_44_history.json",
+      "source_sha256": "3213c530150d43c6888b69f75d982b2082451a9d4d65d4364cb71a802c1b731b",
+      "export_sha256": "be6a979cab1f736ad25ec4cc5e1f6dfedaca3ae071c5bd69c0103c0741aeb8f8",
+      "bytes": 18159
+    },
+    {
+      "source": "artifacts/ensol_rmse_recovery/baseline/seed_44/ensol_seed_44_metrics.json",
+      "destination": "evidence/artifacts/ensol_rmse_recovery/baseline/seed_44/ensol_seed_44_metrics.json",
+      "source_sha256": "beb31701802b21d870bb9ffc0dd28ce89fe3ff9906178c8803cc364235dfb62d",
+      "export_sha256": "3ee886b2f903a4bf09c8fd2435a66c55952aa4b3f4cbdc605fc2d850317b955e",
+      "bytes": 1533
+    },
+    {
+      "source": "artifacts/ensol_rmse_recovery/baseline/seed_44/recovery_audit.json",
+      "destination": "evidence/artifacts/ensol_rmse_recovery/baseline/seed_44/recovery_audit.json",
+      "source_sha256": "bc4ef3cec1f01ee87f529922900d8b89c983f6d3d95c3605e539748b84286bfc",
+      "export_sha256": "3c513a86d6b4e91b76a2bd3d4bff102542f8aae7035e59793131c52cf4e4293e",
+      "bytes": 241
+    },
+    {
+      "source": "artifacts/ensol_rmse_recovery/baseline/seed_44/recovery_command.json",
+      "destination": "evidence/artifacts/ensol_rmse_recovery/baseline/seed_44/recovery_command.json",
+      "source_sha256": "827a85e7a2d08887156d301b2b8dae92a70948f812dfe381f4595c6614a84250",
+      "export_sha256": "a99242d13a7f47edfc4b53377004179d4e1d3bd0a68defce31b5b73a81f06c80",
+      "bytes": 419
+    },
+    {
+      "source": "artifacts/ensol_rmse_recovery/baseline/seed_44/test_evaluation_command.json",
+      "destination": "evidence/artifacts/ensol_rmse_recovery/baseline/seed_44/test_evaluation_command.json",
+      "source_sha256": "6c812db9c934c9c8cec2b3dc4b81c050defe8fcd29c7e09ad0c5ea12bd2c34d7",
+      "export_sha256": "d0db0d4a713f880b06d9ff453ec5afc50d544d485fe36abd7e114d594eca45a8",
+      "bytes": 396
+    },
+    {
+      "source": "artifacts/ensol_rmse_recovery/ensemble_comparison.json",
+      "destination": "evidence/artifacts/ensol_rmse_recovery/ensemble_comparison.json",
+      "source_sha256": "60a925517f3c903d668e8531dc0c1207f699bc18b6a8ca74b1876bd8b24a8b85",
+      "export_sha256": "f24611508a3c02b8304749b26cc90f55b08847939811042cd9fca990a73617fa",
+      "bytes": 9441
+    },
+    {
+      "source": "artifacts/ensol_rmse_recovery/experiment_status.json",
+      "destination": "evidence/artifacts/ensol_rmse_recovery/experiment_status.json",
+      "source_sha256": "c665a51f2f09702fd6605c5c2227ece6118399b59779702428d4413933bde742",
+      "export_sha256": "b9d16da54b10d7ea1f27364c7c77769a751ff8c26a6db263bc7da2bffcb156aa",
+      "bytes": 671
+    },
+    {
+      "source": "artifacts/ensol_rmse_recovery/protocol.json",
+      "destination": "evidence/artifacts/ensol_rmse_recovery/protocol.json",
+      "source_sha256": "cfa06ee6d5c6c050d43801f5f3fed2214ddbaff6e9d1fdee97f3990e5a764468",
+      "export_sha256": "a733d3207f5f29449fef842cfa6d1838e9b4102b181812a68dd522bc036d4836",
+      "bytes": 8708
+    },
+    {
+      "source": "artifacts/ensol_rmse_recovery/solvation/seed_42/ensol_seed_42_history.json",
+      "destination": "evidence/artifacts/ensol_rmse_recovery/solvation/seed_42/ensol_seed_42_history.json",
+      "source_sha256": "1c8df60b9eabe30519257b38c1ed2dc836fc72dc720c2d76ccc85938922cf9b5",
+      "export_sha256": "c386ad9aa9b7838a2e8b874a95fb1fa05a44e7a1cc91b69e42520c834260713c",
+      "bytes": 6309
+    },
+    {
+      "source": "artifacts/ensol_rmse_recovery/solvation/seed_42/ensol_seed_42_metrics.json",
+      "destination": "evidence/artifacts/ensol_rmse_recovery/solvation/seed_42/ensol_seed_42_metrics.json",
+      "source_sha256": "a25cc0a1b590d82d0cd7f93a11960022aadd2397c9e5092b1f6ff8925a608410",
+      "export_sha256": "94d3966869cac445fe1f7672e940959b2d7442823aa6fa4e3f5d6e4acf8395a6",
+      "bytes": 2342
+    },
+    {
+      "source": "artifacts/ensol_rmse_recovery/solvation/seed_42/initialization_audit.json",
+      "destination": "evidence/artifacts/ensol_rmse_recovery/solvation/seed_42/initialization_audit.json",
+      "source_sha256": "fb945ddfdf3df1843ab12d729b101fadb4f3b515f5ea1b9b9a171f20676f2f65",
+      "export_sha256": "147b767cb6c3c7522c39c0655397c7d2beb9de9159500cd82e2d674b745b5a3e",
+      "bytes": 778
+    },
+    {
+      "source": "artifacts/ensol_rmse_recovery/solvation/seed_42/recovery_audit.json",
+      "destination": "evidence/artifacts/ensol_rmse_recovery/solvation/seed_42/recovery_audit.json",
+      "source_sha256": "b51c796402e54ba6d89f11812175feeee978fb5b27879cf68eb447b5827c8c36",
+      "export_sha256": "46379fa2f5e68868fa4e203ffe45dc065af8a3361568667c533be36f6fdaa746",
+      "bytes": 240
+    },
+    {
+      "source": "artifacts/ensol_rmse_recovery/solvation/seed_42/recovery_command.json",
+      "destination": "evidence/artifacts/ensol_rmse_recovery/solvation/seed_42/recovery_command.json",
+      "source_sha256": "5aa70f817364cebd825dba6e15e36416103341f4567df589cdf2191a199f0015",
+      "export_sha256": "0a2d5f045253e6ad535c8574004ab069196ca87d079851ad446dfe53693b1ad6",
+      "bytes": 522
+    },
+    {
+      "source": "artifacts/ensol_rmse_recovery/solvation/seed_42/test_evaluation_command.json",
+      "destination": "evidence/artifacts/ensol_rmse_recovery/solvation/seed_42/test_evaluation_command.json",
+      "source_sha256": "aaa7a766acb1406df212e33ac574839d11dd30fdf707f1ab5057c45d19ee8ebe",
+      "export_sha256": "b023bb8910d5655e503e1f4c2120e2a1bda5fb42f9ea391f02eea97376edbf46",
+      "bytes": 499
+    },
+    {
+      "source": "artifacts/ensol_rmse_recovery/solvation/seed_43/ensol_seed_43_history.json",
+      "destination": "evidence/artifacts/ensol_rmse_recovery/solvation/seed_43/ensol_seed_43_history.json",
+      "source_sha256": "e92e346fd81da41f5e5ce3e3335644faf24cbd9ba60177c08baf365d6b26ef80",
+      "export_sha256": "e99487373eaf1e2602cd3055f4b3a73d9c691d5c7e55a882f64c55adb1654bf5",
+      "bytes": 1576
+    },
+    {
+      "source": "artifacts/ensol_rmse_recovery/solvation/seed_43/ensol_seed_43_metrics.json",
+      "destination": "evidence/artifacts/ensol_rmse_recovery/solvation/seed_43/ensol_seed_43_metrics.json",
+      "source_sha256": "6652da7b5c8b886bf8bbe33fbefda34a2e6a033672348fa82a933900eda08682",
+      "export_sha256": "d3180e70a7d6adad13014f84553b1425698ba5fff9331c4f57a13231447ce882",
+      "bytes": 2353
+    },
+    {
+      "source": "artifacts/ensol_rmse_recovery/solvation/seed_43/initialization_audit.json",
+      "destination": "evidence/artifacts/ensol_rmse_recovery/solvation/seed_43/initialization_audit.json",
+      "source_sha256": "e1152808fb7d19ab967cf8d79e283a5847de3fdf2c91ea26b7031a8cc8c3d643",
+      "export_sha256": "4231c7e4e1fe53a43c54faf79a705422af7bf534d33b92e822486f853345ec46",
+      "bytes": 788
+    },
+    {
+      "source": "artifacts/ensol_rmse_recovery/solvation/seed_43/recovery_audit.json",
+      "destination": "evidence/artifacts/ensol_rmse_recovery/solvation/seed_43/recovery_audit.json",
+      "source_sha256": "ded388eee4f614014ac10503f34f26518202ea3c7a0c2c64dfcbff160a8d3b20",
+      "export_sha256": "5bc079bd128bfe2196dfe6bf9d06900e13d1f70d3eb61a0bbe703618c571842f",
+      "bytes": 240
+    },
+    {
+      "source": "artifacts/ensol_rmse_recovery/solvation/seed_43/recovery_command.json",
+      "destination": "evidence/artifacts/ensol_rmse_recovery/solvation/seed_43/recovery_command.json",
+      "source_sha256": "f8979bf45d0f2bfb3c89da83bdbb79ab0a4a73b34809a289060e8c1d3c9a956b",
+      "export_sha256": "4d0ab09c8b9233613dac8a1b5157d9c63c357a78ce6178af2df2f23902a3d752",
+      "bytes": 533
+    },
+    {
+      "source": "artifacts/ensol_rmse_recovery/solvation/seed_43/test_evaluation_command.json",
+      "destination": "evidence/artifacts/ensol_rmse_recovery/solvation/seed_43/test_evaluation_command.json",
+      "source_sha256": "4c92c30b3f1e857a99e5a17cd30244e1de048e6f2cc806aca74612338139c9cc",
+      "export_sha256": "4e1c0a0acde9d037973580287774a95b3c9485f53f7529be73f1768fae8567fb",
+      "bytes": 510
+    },
+    {
+      "source": "artifacts/ensol_rmse_recovery/solvation/seed_44/ensol_seed_44_history.json",
+      "destination": "evidence/artifacts/ensol_rmse_recovery/solvation/seed_44/ensol_seed_44_history.json",
+      "source_sha256": "bd35b6322c0c814f32551f9509ed4cefd97e6fa1f75ac734b2eb1db401ca7849",
+      "export_sha256": "7670af38edd9f0113b1fc3fe45565e5f7d76173b74448d55bb370e4d3534d936",
+      "bytes": 15775
+    },
+    {
+      "source": "artifacts/ensol_rmse_recovery/solvation/seed_44/ensol_seed_44_metrics.json",
+      "destination": "evidence/artifacts/ensol_rmse_recovery/solvation/seed_44/ensol_seed_44_metrics.json",
+      "source_sha256": "1e7e978fd95291f0899449b9df4f0d77783e3b3686bd477d28d123e594a78504",
+      "export_sha256": "1ea6590975d91bbdd81afd6b824d7f63cd404d4d86f151a0475b0ef42abdd85b",
+      "bytes": 2359
+    },
+    {
+      "source": "artifacts/ensol_rmse_recovery/solvation/seed_44/initialization_audit.json",
+      "destination": "evidence/artifacts/ensol_rmse_recovery/solvation/seed_44/initialization_audit.json",
+      "source_sha256": "94d179a108f146ffd756b58265f874e19eca250cc83043bf2707bc41774ce860",
+      "export_sha256": "a7d81f02b1f97671c80e8b0c0467457bab8ba7bf36b919fdc05aa72a75bb4f14",
+      "bytes": 788
+    },
+    {
+      "source": "artifacts/ensol_rmse_recovery/solvation/seed_44/recovery_audit.json",
+      "destination": "evidence/artifacts/ensol_rmse_recovery/solvation/seed_44/recovery_audit.json",
+      "source_sha256": "48189e48a91452cc99dfaf4abed8e5839150f5b35d5d0d2f7e9b0ad408eb9317",
+      "export_sha256": "13356503f42a26cda439f94b6eaa5db33cbc91273f9d570922c16baa4d4b2e60",
+      "bytes": 242
+    },
+    {
+      "source": "artifacts/ensol_rmse_recovery/solvation/seed_44/recovery_command.json",
+      "destination": "evidence/artifacts/ensol_rmse_recovery/solvation/seed_44/recovery_command.json",
+      "source_sha256": "1aadaefa93ec9aa582eef6f1ce6cef30cb62e837756d533bbb898a356e5227aa",
+      "export_sha256": "0bc5ab83589d823d934a9cac81c90a6e1a026ad9cd82b9af03120614f374c27c",
+      "bytes": 534
+    },
+    {
+      "source": "artifacts/ensol_rmse_recovery/solvation/seed_44/test_evaluation_command.json",
+      "destination": "evidence/artifacts/ensol_rmse_recovery/solvation/seed_44/test_evaluation_command.json",
+      "source_sha256": "888aaad5e61dd9557e9b3c039de2d9ad570769ff11d5bd79756518e2b7d5cee6",
+      "export_sha256": "c073359cc031ec8b16dcd62664467e7c9d365e8767ec1fcbeb145cc1801f8d88",
+      "bytes": 511
+    },
+    {
+      "source": "artifacts/ensol_second_split/experiment_status.json",
+      "destination": "evidence/artifacts/ensol_second_split/experiment_status.json",
+      "source_sha256": "a931093bd1ac95447bb3a58826c486f7c6c87706802b37662c80224cc2beafce",
+      "export_sha256": "e13c5f993f44417a82a10a794ac5ae23e05c39713f3f910b34f293d35d51dfbe",
+      "bytes": 631
+    },
+    {
+      "source": "artifacts/ensol_second_split/leakage_audit.json",
+      "destination": "evidence/artifacts/ensol_second_split/leakage_audit.json",
+      "source_sha256": "fc691cbf1dee17060af1f2906f28e1b49d1d82d077345649b3d791f4374bd31d",
+      "export_sha256": "2f09ec890e8e590f17424c271d90914534955502af4ff7bf3fcf9e411df1f1fb",
+      "bytes": 211
+    },
+    {
+      "source": "artifacts/ensol_second_split/protocol.json",
+      "destination": "evidence/artifacts/ensol_second_split/protocol.json",
+      "source_sha256": "1d785fa64416a05c6134af7b8770725452f3130ff288537962382dde3f4ffc81",
+      "export_sha256": "9b260c77504518b03d57dea9234b0eb4429511af99caf49bc8f217bf9c0b71d2",
+      "bytes": 912
+    },
+    {
+      "source": "artifacts/ensol_second_split/seed_42/pretraining/command.json",
+      "destination": "evidence/artifacts/ensol_second_split/seed_42/pretraining/command.json",
+      "source_sha256": "d9966b9a12d79c3e562965dd2b51ae75245546c4c3278c77f2ee913046af9a26",
+      "export_sha256": "07598c71c3ebff3d8dbb10cc6ab1db5c00382eea44de3315b2e8d95226af9194",
+      "bytes": 293
+    },
+    {
+      "source": "artifacts/ensol_second_split/seed_42/pretraining/history.json",
+      "destination": "evidence/artifacts/ensol_second_split/seed_42/pretraining/history.json",
+      "source_sha256": "6641156d245bebc773ac31ec18ce443c96d5b2fc7453ed948a23d6028506fc4e",
+      "export_sha256": "8702751d9a6729c7e837b7f3752e3362270e19044bee89fa7578236ebf094b96",
+      "bytes": 528
+    },
+    {
+      "source": "artifacts/ensol_second_split/seed_42/pretraining/progress.json",
+      "destination": "evidence/artifacts/ensol_second_split/seed_42/pretraining/progress.json",
+      "source_sha256": "04b1613aee8f2c60660d29346888e085dc7e137c198405eff268ed9936cae4b0",
+      "export_sha256": "70f0f7db1abb10f2ae5bfe6aa9ae212ec9679946cd5cdcbe56e2a1acce28050b",
+      "bytes": 221
+    },
+    {
+      "source": "artifacts/ensol_second_split/seed_42/pretraining/target_scaler.json",
+      "destination": "evidence/artifacts/ensol_second_split/seed_42/pretraining/target_scaler.json",
+      "source_sha256": "8e50ed0527e0983fad3fbbd52e0478714d94c52211ce4f26b1e6c055ec1dae56",
+      "export_sha256": "8149cc9e6b8948ece5139441588e4dd24e5cfa478d04719a8847dcc4fe87c1e4",
+      "bytes": 108
+    },
+    {
+      "source": "artifacts/ensol_solvation_replication/experiment_status.json",
+      "destination": "evidence/artifacts/ensol_solvation_replication/experiment_status.json",
+      "source_sha256": "b86e12a6f3c53c3935ff1baca217e18840860988724dd30b405b342c8f519f02",
+      "export_sha256": "e6d107b5491ea2352f50b3dbc3d97f5278b2c94da297e4e0e727cf763752dbe7",
+      "bytes": 201
+    },
+    {
+      "source": "artifacts/ensol_solvation_replication/protocol.json",
+      "destination": "evidence/artifacts/ensol_solvation_replication/protocol.json",
+      "source_sha256": "38fe1e7a00bd3ce4b846b38613ce3f5c658c7c2c05e90446d9188aaa845d0984",
+      "export_sha256": "21f2460a94bcec89142a67c2896598a5c00677262d57a1c91a0a429e5c4af6d6",
+      "bytes": 822
+    },
+    {
+      "source": "artifacts/ensol_solvation_replication/seed_43/comparison.json",
+      "destination": "evidence/artifacts/ensol_solvation_replication/seed_43/comparison.json",
+      "source_sha256": "5b780e1fedebd46aa4ff8f3ebf181872ba3b25e404c187e30e20889be98e1987",
+      "export_sha256": "419301b269c5e99a6e78c038f2b66f9df0e72331bce08ad4ad8eefa201d7ce0d",
+      "bytes": 1867
+    },
+    {
+      "source": "artifacts/ensol_solvation_replication/seed_43/experiment_status.json",
+      "destination": "evidence/artifacts/ensol_solvation_replication/seed_43/experiment_status.json",
+      "source_sha256": "6a57f0f2b60dfb81618f60c3c199c9c86406a4d95ec13db550ca14e26615f6c9",
+      "export_sha256": "b319d9d14801459c62221c29a431738bbd7579256d51a17d1f3d50a5c65e54f1",
+      "bytes": 450
+    },
+    {
+      "source": "artifacts/ensol_solvation_replication/seed_43/finetuning/command.json",
+      "destination": "evidence/artifacts/ensol_solvation_replication/seed_43/finetuning/command.json",
+      "source_sha256": "71d65db0b75d26314628d20b388796f806944bf50afe6e10e19d8ed47dc0a21f",
+      "export_sha256": "a6458fc18a89590bbc6e1e0b7c1ec6cd0c310a605268025a03f0212c3d146271",
+      "bytes": 422
+    },
+    {
+      "source": "artifacts/ensol_solvation_replication/seed_43/finetuning/ensol_seed_43_history.json",
+      "destination": "evidence/artifacts/ensol_solvation_replication/seed_43/finetuning/ensol_seed_43_history.json",
+      "source_sha256": "36d73b4a69eea35260227f62ef8b420c2f7cfe6a50b9c35af016b894ac79d1a4",
+      "export_sha256": "6b5cd2613a31359eafa120b730c9a57b803c04bebc76cc49dc095e50c66ddb51",
+      "bytes": 23666
+    },
+    {
+      "source": "artifacts/ensol_solvation_replication/seed_43/finetuning/ensol_seed_43_metrics.json",
+      "destination": "evidence/artifacts/ensol_solvation_replication/seed_43/finetuning/ensol_seed_43_metrics.json",
+      "source_sha256": "5c9a589031ade15a4b1f308f0ab97d5ba77633ebc2bc892c68a635d5e57d775a",
+      "export_sha256": "f7d50ea1f67db4bb4233b59372fdb30116eb5749b05223194df219951ecd4bd8",
+      "bytes": 2348
+    },
+    {
+      "source": "artifacts/ensol_solvation_replication/seed_43/finetuning/initialization_audit.json",
+      "destination": "evidence/artifacts/ensol_solvation_replication/seed_43/finetuning/initialization_audit.json",
+      "source_sha256": "7193d99e5cb49826a55c522d32f3044d9a4beba00583c85e3885f51a28bf8a79",
+      "export_sha256": "2f6d3ab46df69788c463bf8a51d9dd5bd984e5dd6ce3e58aac0d3d8a728f50b1",
+      "bytes": 758
+    },
+    {
+      "source": "artifacts/ensol_solvation_replication/seed_43/pretraining/command.json",
+      "destination": "evidence/artifacts/ensol_solvation_replication/seed_43/pretraining/command.json",
+      "source_sha256": "37ba72e0421410352e7d9443b92557ad571165f33485b6322b00165fd9dc5bfa",
+      "export_sha256": "de43fba7c70ec93f34b59c0aef752b81103c8c6bfb236a2a567bf318641fc5b7",
+      "bytes": 175
+    },
+    {
+      "source": "artifacts/ensol_solvation_replication/seed_43/pretraining/history.json",
+      "destination": "evidence/artifacts/ensol_solvation_replication/seed_43/pretraining/history.json",
+      "source_sha256": "8cae28518815f0a6e824448271ce4c7b1507d268789b5a0ce4d211fc3cd90229",
+      "export_sha256": "6bb42cc31001f21a82ba019408f01aac058c6f36f9e5737c3307e7f336db620e",
+      "bytes": 1318
+    },
+    {
+      "source": "artifacts/ensol_solvation_replication/seed_43/pretraining/metrics.json",
+      "destination": "evidence/artifacts/ensol_solvation_replication/seed_43/pretraining/metrics.json",
+      "source_sha256": "22d1228ade928defadf4da049011881d203b96818003b75bb568232067d0650f",
+      "export_sha256": "d3de2bde804737d5821a75b281e139f4051fee7b6ef9f2bab08a8aae289826c7",
+      "bytes": 324
+    },
+    {
+      "source": "artifacts/ensol_solvation_replication/seed_43/pretraining/progress.json",
+      "destination": "evidence/artifacts/ensol_solvation_replication/seed_43/pretraining/progress.json",
+      "source_sha256": "0f3765a81473433e20fb609ff4c976b040d352f22f38cf47064f42cdb56d38b7",
+      "export_sha256": "2dbea813d28c60f37037b3803ee1bf635981dc9fb1a18b97e3270bb96842969d",
+      "bytes": 221
+    },
+    {
+      "source": "artifacts/ensol_solvation_replication/seed_43/pretraining/target_scaler.json",
+      "destination": "evidence/artifacts/ensol_solvation_replication/seed_43/pretraining/target_scaler.json",
+      "source_sha256": "946032f9c9af804593df02a91812e9326e38398adb1409d1aec998d15ffe7096",
+      "export_sha256": "e9170b65ae2b17edc765b512be32d5c93fd5745d73de4d582458eae205feaf32",
+      "bytes": 108
+    },
+    {
+      "source": "artifacts/ensol_solvation_replication/seed_43/protocol.json",
+      "destination": "evidence/artifacts/ensol_solvation_replication/seed_43/protocol.json",
+      "source_sha256": "78b3a65b5f37f0b1b0c7db8e442b63dcbfa27276f082965ee38e993d4dcffe0e",
+      "export_sha256": "dcca56994c4365e28c622f116d6795156bed815884ce85e0e0dee6d31307a0f3",
+      "bytes": 956
+    },
+    {
+      "source": "artifacts/ensol_solvation_replication/seed_44/comparison.json",
+      "destination": "evidence/artifacts/ensol_solvation_replication/seed_44/comparison.json",
+      "source_sha256": "8a0f2f98baa93cf1076e919ba339d320e8737581c9333901d145d08c15ecfacc",
+      "export_sha256": "8c9678824a66f4e5cd6ab01bf2bd7b6ef62bfb52bc27014e5a98cf8fcc6cf966",
+      "bytes": 1865
+    },
+    {
+      "source": "artifacts/ensol_solvation_replication/seed_44/experiment_status.json",
+      "destination": "evidence/artifacts/ensol_solvation_replication/seed_44/experiment_status.json",
+      "source_sha256": "c6c2b55dc2813ab594daa7deafad01f38466eac9d3f9cd0b7640792d6a20005a",
+      "export_sha256": "4a0f5091702b8f757fd2fbd4cdc2a466e45980f31dc47ba3de824f1ef20481bc",
+      "bytes": 452
+    },
+    {
+      "source": "artifacts/ensol_solvation_replication/seed_44/finetuning/command.json",
+      "destination": "evidence/artifacts/ensol_solvation_replication/seed_44/finetuning/command.json",
+      "source_sha256": "d4b7b28d06dedebc8240a364e1c13461ea72443835c3c649ff5a289a6a3b19d1",
+      "export_sha256": "089fac63177ad417e7cebf6c02d9823cb836e47a46a8730a278b67a33344e6d4",
+      "bytes": 422
+    },
+    {
+      "source": "artifacts/ensol_solvation_replication/seed_44/finetuning/ensol_seed_44_history.json",
+      "destination": "evidence/artifacts/ensol_solvation_replication/seed_44/finetuning/ensol_seed_44_history.json",
+      "source_sha256": "3ef83f8f17ab0d5d5ba59547f26d78c66a141260f18b4df9889e34c44b74912c",
+      "export_sha256": "00d6e38f4f3d6b8e23d20b1647e1e81246aadad749b03f5899b1694ad9fecf5e",
+      "bytes": 23666
+    },
+    {
+      "source": "artifacts/ensol_solvation_replication/seed_44/finetuning/ensol_seed_44_metrics.json",
+      "destination": "evidence/artifacts/ensol_solvation_replication/seed_44/finetuning/ensol_seed_44_metrics.json",
+      "source_sha256": "5a558fc7a80e7b422a8568fa0b2413cf49da4a7ea71144426b9218d52637d31b",
+      "export_sha256": "264264761baa7817eea2e0045e17937882663bc29d7552948c341ee5c963316c",
+      "bytes": 2349
+    },
+    {
+      "source": "artifacts/ensol_solvation_replication/seed_44/finetuning/initialization_audit.json",
+      "destination": "evidence/artifacts/ensol_solvation_replication/seed_44/finetuning/initialization_audit.json",
+      "source_sha256": "30663c2f6881704be19488eefa44ccea1c1eb947795611560d3268bafd3e6b38",
+      "export_sha256": "3ccd6224d95d1284e13e2f56bcb7e4cbe4695ce01fb0c871040f78711865871a",
+      "bytes": 758
+    },
+    {
+      "source": "artifacts/ensol_solvation_replication/seed_44/pretraining/command.json",
+      "destination": "evidence/artifacts/ensol_solvation_replication/seed_44/pretraining/command.json",
+      "source_sha256": "fe4b471daf49789a26c96a5dc7184bb38a856648add25ee412c8704b80d3c9e6",
+      "export_sha256": "667ad177b4d15bcdefbe273d222ca16880c7032202452ab861a6b30dcd60d337",
+      "bytes": 175
+    },
+    {
+      "source": "artifacts/ensol_solvation_replication/seed_44/pretraining/history.json",
+      "destination": "evidence/artifacts/ensol_solvation_replication/seed_44/pretraining/history.json",
+      "source_sha256": "7bb548b22030b7ac5f41c455426bec2e8545d9f92ff938037d6b0812c70371fe",
+      "export_sha256": "1ef4ee3726161b7202f6d0b15815a324ac575be892189c78f54d24d552c0b271",
+      "bytes": 1314
+    },
+    {
+      "source": "artifacts/ensol_solvation_replication/seed_44/pretraining/metrics.json",
+      "destination": "evidence/artifacts/ensol_solvation_replication/seed_44/pretraining/metrics.json",
+      "source_sha256": "4bed19aec92ae7f0495c57e0c27e03a9096ec879781fddf17ffdf2ceb581a290",
+      "export_sha256": "7697a03d76cce19ba5d012926da47981b3bba48630119ce43dc4ecbdd6842501",
+      "bytes": 324
+    },
+    {
+      "source": "artifacts/ensol_solvation_replication/seed_44/pretraining/progress.json",
+      "destination": "evidence/artifacts/ensol_solvation_replication/seed_44/pretraining/progress.json",
+      "source_sha256": "e299c5ac33918d80a8a677ff5fd22677c55facb420c5b021ebf4c21c902f2b35",
+      "export_sha256": "ab2d37756cb330eb03ba518c975800d3793a5ab71833d99e00dd23da1a2f5690",
+      "bytes": 221
+    },
+    {
+      "source": "artifacts/ensol_solvation_replication/seed_44/pretraining/target_scaler.json",
+      "destination": "evidence/artifacts/ensol_solvation_replication/seed_44/pretraining/target_scaler.json",
+      "source_sha256": "946032f9c9af804593df02a91812e9326e38398adb1409d1aec998d15ffe7096",
+      "export_sha256": "e9170b65ae2b17edc765b512be32d5c93fd5745d73de4d582458eae205feaf32",
+      "bytes": 108
+    },
+    {
+      "source": "artifacts/ensol_solvation_replication/seed_44/protocol.json",
+      "destination": "evidence/artifacts/ensol_solvation_replication/seed_44/protocol.json",
+      "source_sha256": "f0f278c331c7f9bbda6f025c24f0e1e252c690564d5c549bcdc83d09f6236ba7",
+      "export_sha256": "cdd43c1bd509adc35f822360af6363c18f1ec03abe6258bcb548b1de60b8e47c",
+      "bytes": 956
+    },
+    {
+      "source": "artifacts/ensol_solvation_replication/validation_comparison.json",
+      "destination": "evidence/artifacts/ensol_solvation_replication/validation_comparison.json",
+      "source_sha256": "ed20d07796e133c909cf7a1e987cd2b470156f379db95f52d59e159beb90ce55",
+      "export_sha256": "b01470670b43de2bc4699dbf7d72b34931f1a3f9d29b99eccff32a2ddec7e302",
+      "bytes": 7723
+    },
+    {
+      "source": "artifacts/ensol_solvation_transfer/comparison.json",
+      "destination": "evidence/artifacts/ensol_solvation_transfer/comparison.json",
+      "source_sha256": "781f04f0cb8a7e76a8a3e32e79c27066382a88e3de5046c8da15c73f903b01f0",
+      "export_sha256": "0db38dd224bd728d62256fc7095bf069e6dfc5dc8c28a5b83d0b2c66bcae7500",
+      "bytes": 1853
+    },
+    {
+      "source": "artifacts/ensol_solvation_transfer/experiment_status.json",
+      "destination": "evidence/artifacts/ensol_solvation_transfer/experiment_status.json",
+      "source_sha256": "24968b747efb906f675ae5dc27d1bd281871840129dbbba02bd5e522213bcc09",
+      "export_sha256": "2d6b611dd5d844108a68832a2df6fbbc8972d04ea0de2352c106d7b615686ec7",
+      "bytes": 451
+    },
+    {
+      "source": "artifacts/ensol_solvation_transfer/finetuning/command.json",
+      "destination": "evidence/artifacts/ensol_solvation_transfer/finetuning/command.json",
+      "source_sha256": "10adf5a612fb8d60672175c8bac49a47952cc60ca7e52890543db471fc84f9d1",
+      "export_sha256": "1dd3ac3a6a2dfa4b558384a7b3f8add42a9c89047adbd7d053dddd80a3508fdd",
+      "bytes": 400
+    },
+    {
+      "source": "artifacts/ensol_solvation_transfer/finetuning/ensol_seed_42_history.json",
+      "destination": "evidence/artifacts/ensol_solvation_transfer/finetuning/ensol_seed_42_history.json",
+      "source_sha256": "4be1444f00a2638443d52f32d835cf0abb8fc84f3871c254a4b8900570d7eeca",
+      "export_sha256": "68db9e54dc64499bba1da3c5b4141f44971c4899963ffeda42921eb1c9eabe30",
+      "bytes": 23679
+    },
+    {
+      "source": "artifacts/ensol_solvation_transfer/finetuning/ensol_seed_42_metrics.json",
+      "destination": "evidence/artifacts/ensol_solvation_transfer/finetuning/ensol_seed_42_metrics.json",
+      "source_sha256": "a9e539f251c72528bd12046c6b98518dd8213806f17802501a646d96be57fc05",
+      "export_sha256": "07ece0fe92f5edce85ca494a712631836cbeca544e288d67cdca55134bdaf882",
+      "bytes": 2177
+    },
+    {
+      "source": "artifacts/ensol_solvation_transfer/finetuning/initialization_audit.json",
+      "destination": "evidence/artifacts/ensol_solvation_transfer/finetuning/initialization_audit.json",
+      "source_sha256": "bfc326ee9ab85af7ea4674c88f7786bd7e31f9a6b8eb5c23b3ca9846fcbb0a20",
+      "export_sha256": "3dac28f77c270748f49794d41ae0a57e4fff0ad91170c059d31005aa39074038",
+      "bytes": 748
+    },
+    {
+      "source": "artifacts/ensol_solvation_transfer/pretraining/command.json",
+      "destination": "evidence/artifacts/ensol_solvation_transfer/pretraining/command.json",
+      "source_sha256": "80c5afa0b554939e8942d6232d85f2b5cb0b3d7af23cd50ea622c07adca7de9b",
+      "export_sha256": "c8222f6f973cf9e775b34d0c514218f85efb4ce0c1619b7376afc8299ad6a1ce",
+      "bytes": 74
+    },
+    {
+      "source": "artifacts/ensol_solvation_transfer/pretraining/history.json",
+      "destination": "evidence/artifacts/ensol_solvation_transfer/pretraining/history.json",
+      "source_sha256": "bf87facbfcc5199bf725d06cfbed62a5c6efc8bf9b1a857aad4892df2e1cac84",
+      "export_sha256": "715230a004d91dab3aa23c8e463bce9590ba8699b485df4c0df6a3407d957110",
+      "bytes": 1313
+    },
+    {
+      "source": "artifacts/ensol_solvation_transfer/pretraining/metrics.json",
+      "destination": "evidence/artifacts/ensol_solvation_transfer/pretraining/metrics.json",
+      "source_sha256": "ce4aa266083c8c774f267eed366f8c4d9356b1adbc6cbd0ca3366859645878de",
+      "export_sha256": "e2c991a8678456c20aae9251814df14d4d4537662f8469bede44e5973145189e",
+      "bytes": 311
+    },
+    {
+      "source": "artifacts/ensol_solvation_transfer/pretraining/progress.json",
+      "destination": "evidence/artifacts/ensol_solvation_transfer/pretraining/progress.json",
+      "source_sha256": "4d561cc57cecc1d3349121ac8324bfe281f1d84a8f9d09fa9992f96a10c6aae5",
+      "export_sha256": "dc5d1e3de201957ac7b9ab53e41139502d91499bfc575006306f2e3b8f885118",
+      "bytes": 222
+    },
+    {
+      "source": "artifacts/ensol_solvation_transfer/pretraining/target_scaler.json",
+      "destination": "evidence/artifacts/ensol_solvation_transfer/pretraining/target_scaler.json",
+      "source_sha256": "946032f9c9af804593df02a91812e9326e38398adb1409d1aec998d15ffe7096",
+      "export_sha256": "e9170b65ae2b17edc765b512be32d5c93fd5745d73de4d582458eae205feaf32",
+      "bytes": 108
+    },
+    {
+      "source": "artifacts/ensol_solvation_transfer/protocol.json",
+      "destination": "evidence/artifacts/ensol_solvation_transfer/protocol.json",
+      "source_sha256": "58f3e4d668c61c6449a4b9c48bf3e54c0c84ed09ea9773d6e6a1e07be5d698ac",
+      "export_sha256": "86a75bcd42c40beb425dbc7ac86db793761e8f58e9761f62352dfb1a3560f703",
+      "bytes": 956
+    },
+    {
+      "source": "artifacts/ensol_stacked/benchmark.json",
+      "destination": "evidence/artifacts/ensol_stacked/benchmark.json",
+      "source_sha256": "6f357327ee11f65b2a350af87b613fd4f5c1f5cfe4793d60385446b53ead3d7b",
+      "export_sha256": "d041628b65435168d6d2622653d059da1f1f396ee8e7240e26da9c1e09ff7c99",
+      "bytes": 313
+    },
+    {
+      "source": "artifacts/ensol_stacked/comparison.json",
+      "destination": "evidence/artifacts/ensol_stacked/comparison.json",
+      "source_sha256": "0117e6ad121c88ded860e9aa3ed62b830a4398a4b40efc120c70890d0a6124c6",
+      "export_sha256": "a454a3cc92592a1eab5be6a04e9653d9342a6eb3661a5886a3be7677820d3448",
+      "bytes": 4222
+    },
+    {
+      "source": "artifacts/ensol_stacked/early/ensol_seed_42_history.json",
+      "destination": "evidence/artifacts/ensol_stacked/early/ensol_seed_42_history.json",
+      "source_sha256": "0e9e4c67cc82a3b352378cc9281cc7a1c00378c5ed13e4c96ff3dbebc7fddf24",
+      "export_sha256": "79da3284113350f91c8817154eb0075b133b265671070b1eea12f63fd97f1665",
+      "bytes": 4104
+    },
+    {
+      "source": "artifacts/ensol_stacked/early/ensol_seed_42_metrics.json",
+      "destination": "evidence/artifacts/ensol_stacked/early/ensol_seed_42_metrics.json",
+      "source_sha256": "e3601cb2e2324cb2dcd4d58a4a12a500759e837730efe127646692200f50ad17",
+      "export_sha256": "386e6ca7176b1fbc801550f62d0f1483c798ae4285203efaa86c576cf1eed7af",
+      "bytes": 1362
+    },
+    {
+      "source": "artifacts/ensol_stacked/experiment_status.json",
+      "destination": "evidence/artifacts/ensol_stacked/experiment_status.json",
+      "source_sha256": "d8cde7e638dfbbabadd1f4af0ded022db6c6192b66b9284af821f93f08406c67",
+      "export_sha256": "0eeba19cc8259a624dc47f087d7c795389425052de364bf66d8ac69183d33e64",
+      "bytes": 171
+    },
+    {
+      "source": "artifacts/ensol_stacked/sandwich/ensol_seed_42_history.json",
+      "destination": "evidence/artifacts/ensol_stacked/sandwich/ensol_seed_42_history.json",
+      "source_sha256": "6593bf16ceaaa5b410423b9e8cc2e8f059c28609f08237228bb5765d0893074a",
+      "export_sha256": "c3064488d6cd2ec095e124385971038290bbcb528a02e4f9a42b8eaad00f4d2a",
+      "bytes": 4100
+    },
+    {
+      "source": "artifacts/ensol_stacked/sandwich/ensol_seed_42_metrics.json",
+      "destination": "evidence/artifacts/ensol_stacked/sandwich/ensol_seed_42_metrics.json",
+      "source_sha256": "69d154f09632ceb1a12e26586e650a0affefc211e01f6ca362acfb3cd5331c30",
+      "export_sha256": "91d0ebe4c3cde7218258a9801bbe3ad063976c0ab465fb49988ae1215ff58c84",
+      "bytes": 1363
+    },
+    {
+      "source": "artifacts/history_seed_3511.json",
+      "destination": "evidence/artifacts/history_seed_3511.json",
+      "source_sha256": "ae5e19f0daa18ca9c054b7d8691b7596f4c12ec8cf2772e1562afe4674eb96d6",
+      "export_sha256": "5ca689674c4fde2dac4f2ab3beefc68b7d4c82eeef21e8e1e646dc80bab10f8b",
+      "bytes": 8450
+    },
+    {
+      "source": "artifacts/history_seed_3512.json",
+      "destination": "evidence/artifacts/history_seed_3512.json",
+      "source_sha256": "7a68bd4b92880fb84f84b7e01670466e23202a8d0c233aa61d909fd717b95903",
+      "export_sha256": "76f151d24130486324161c6354423279c90346cd9f891957440b0add7409f621",
+      "bytes": 6090
+    },
+    {
+      "source": "artifacts/history_seed_3513.json",
+      "destination": "evidence/artifacts/history_seed_3513.json",
+      "source_sha256": "ebf13f78853727b9e35d5e5fba13d26c10c28a44a51aa388fff74780d42804e6",
+      "export_sha256": "c9ec5f4a30e6ef82c47e28773862f376316758b3f7beadc0116e5a915cc043b5",
+      "bytes": 7386
+    },
+    {
+      "source": "artifacts/history_seed_3514.json",
+      "destination": "evidence/artifacts/history_seed_3514.json",
+      "source_sha256": "978674ec36796e284010b5581af19c6d054ac3a3358a4e1fad1118fc26c8a9db",
+      "export_sha256": "27068b950fb7534127ae4f6c8346e66a6e86a351c028c4eed1665eec12624c6d",
+      "bytes": 9629
+    },
+    {
+      "source": "artifacts/matplotlib_cache/fontlist-v390.json",
+      "destination": "evidence/artifacts/matplotlib_cache/fontlist-v390.json",
+      "source_sha256": "ade182958b10884812765e352217de32136d75334493c9fd897cf9fa38ea291e",
+      "export_sha256": "10b136a010608636608dae03983e7abdb26fecdd08a7ac1473368ac4c41725e1",
+      "bytes": 125933
+    },
+    {
+      "source": "artifacts/metrics.json",
+      "destination": "evidence/artifacts/metrics.json",
+      "source_sha256": "37cb8c9b3515a62a4a00724bcc85a335b3f1394d49a6f4bafb5ae092fe98d448",
+      "export_sha256": "37cb8c9b3515a62a4a00724bcc85a335b3f1394d49a6f4bafb5ae092fe98d448",
+      "bytes": 2444
+    },
+    {
+      "source": "artifacts/pretraining/experiment_status.json",
+      "destination": "evidence/artifacts/pretraining/experiment_status.json",
+      "source_sha256": "e48ae722078393541243dd758cf40c6beac8827e377a05e172e39394476508ed",
+      "export_sha256": "7218acfd86b2679ce590e1a61caef4d21b14746aef5a930554acf57cb308a055",
+      "bytes": 79
+    },
+    {
+      "source": "artifacts/pretraining/gdb17_pretraining_history.json",
+      "destination": "evidence/artifacts/pretraining/gdb17_pretraining_history.json",
+      "source_sha256": "799b99cb59b8ad7dc2a7ba8670675ad846ed7816e9cff82a0593278e9019204d",
+      "export_sha256": "6d417019425141ba05835000db0d17436821a0060b88b3231c629ada7b6269da",
+      "bytes": 2585
+    },
+    {
+      "source": "artifacts/pretraining/gdb17_pretraining_summary.json",
+      "destination": "evidence/artifacts/pretraining/gdb17_pretraining_summary.json",
+      "source_sha256": "47f88fc398368146c79a7baa8d17d6a09b55c2b3fee79865c513f061d1517a1e",
+      "export_sha256": "837d128f732cc703706d51377ff14d64137a63141366a241a4b0a70ac82b9a9e",
+      "bytes": 3134
+    },
+    {
+      "source": "artifacts/project_report/status.json",
+      "destination": "evidence/artifacts/project_report/status.json",
+      "source_sha256": "28bdea28c247e807d772f51ab7f0f1b0bd51783a30a4016ffcb56fe0edcb4725",
+      "export_sha256": "e356b844f315f5f7dd1696e419bf8bb1a4d5f659d5d89e46b1f5b32f719c9260",
+      "bytes": 124
+    },
+    {
+      "source": "artifacts/rmse_reassessment/future_evaluation_protocol.json",
+      "destination": "evidence/artifacts/rmse_reassessment/future_evaluation_protocol.json",
+      "source_sha256": "0e2d9f6823a8cac6f4e69a6085772013a8163c6f63c661717b273f038a771551",
+      "export_sha256": "e5b974bd5f3dd20892857c9c71b1ec844b47022f659c05f63bee429bacdb1307",
+      "bytes": 569
+    },
+    {
+      "source": "artifacts/rmse_reassessment/reassessment.json",
+      "destination": "evidence/artifacts/rmse_reassessment/reassessment.json",
+      "source_sha256": "14664ec54a42dc6b9910e9ef5a5cd97ac453a334124c113c101e57112fd4dbf6",
+      "export_sha256": "a3faa2ca49a47485ca8c8cb92092751c44b7f7699205c15d111e72343f105659",
+      "bytes": 92912
+    },
+    {
+      "source": "data/external_audit/raw/aqsoldb_provenance.json",
+      "destination": "evidence/data/external_audit/raw/aqsoldb_provenance.json",
+      "source_sha256": "ea9d434914ac575ef115239a4bd21dfdab585cae68903709917b3a33564c8d5d",
+      "export_sha256": "3f4b551db9bc71e1e81317d69d4dfa5df1f1bc55db263326f62d560c71e63f45",
+      "bytes": 253
+    },
+    {
+      "source": "data/external_audit/raw/aqsoldbc_mirror_provenance.json",
+      "destination": "evidence/data/external_audit/raw/aqsoldbc_mirror_provenance.json",
+      "source_sha256": "efe6799cfdecf002e52f06f22cdd1336794d0fa5bbceffba89fac549879d60e4",
+      "export_sha256": "829971d2c39f66a250d79a01abcd4dc46a19870be651fefca3ae433e94f64b60",
+      "bytes": 305
+    },
+    {
+      "source": "data/external_audit/raw/solprop_provenance.json",
+      "destination": "evidence/data/external_audit/raw/solprop_provenance.json",
+      "source_sha256": "27f6bcfbe94b5af96245c8117d393d3b22b4f486863cad10f7df624ccdca6dac",
+      "export_sha256": "0405fa3ba9463e098df93c1df38b9033aef6e4be67be744115878e0fe026b3d7",
+      "bytes": 202
+    },
+    {
+      "source": "data/external_validation/audit_summary.json",
+      "destination": "evidence/data/external_validation/audit_summary.json",
+      "source_sha256": "ba7a94b1172b273d90e40db0bbeb25a0bed6eb351362163a3a1308c6012d48fe",
+      "export_sha256": "1c9fc64682700fcb7de089f303eed8639922b111f8292003eef82fb47d785737",
+      "bytes": 4355
+    },
+    {
+      "source": "data/external_validation/descriptor_compatibility.json",
+      "destination": "evidence/data/external_validation/descriptor_compatibility.json",
+      "source_sha256": "6aa4d05f81f0f15cb073a5f932413fccf91139657eb20d5934ad201bd6dca304",
+      "export_sha256": "995e753dff1c5869addb43b156f3bc5a9838281648f54ad9a83526e008eda826",
+      "bytes": 1219
+    },
+    {
+      "source": "data/external_validation/protocol.json",
+      "destination": "evidence/data/external_validation/protocol.json",
+      "source_sha256": "816dd24df9c7bed0ccde3cbf593b908da5874338fae7bc1eff4623e1271638c2",
+      "export_sha256": "43a8a71d200876322950372b3052488d8d2455c4f13a82e8ba3b36fdb23785ae",
+      "bytes": 5889
+    },
+    {
+      "source": "data/external_validation/raw/provenance.json",
+      "destination": "evidence/data/external_validation/raw/provenance.json",
+      "source_sha256": "eb512b30e41eac7f7aaba36d94320ace19d0d4da95427ddec77c7eb61bbd26cb",
+      "export_sha256": "a71dbf45d6011401fa55592e5017ad9036516f1fda6ca390008dfac1034641a0",
+      "bytes": 2985
+    },
+    {
+      "source": "data/pretraining/aqueous_pilot/manifest.json",
+      "destination": "evidence/data/pretraining/aqueous_pilot/manifest.json",
+      "source_sha256": "86bf5138e4d724e236366df096fba81f3a3d00344ab05683822143da4f720915",
+      "export_sha256": "b2b53ae709c3aff0a97f8778f2931d71b5a21b363bb3d83e814fce1969b3f7fd",
+      "bytes": 1243
+    },
+    {
+      "source": "data/pretraining/gdb17_leadlike_2m_manifest.json",
+      "destination": "evidence/data/pretraining/gdb17_leadlike_2m_manifest.json",
+      "source_sha256": "063eddbba7128e11e786787e077cdaad624110de6181b5ca25fe86ab2c36b1c3",
+      "export_sha256": "9a80d6f64752e89bf8cfa7cddae90c103bbcc291fe37f8ade0086afba3534e77",
+      "bytes": 796
+    },
+    {
+      "source": "data/pretraining/solvation_pilot/manifest.json",
+      "destination": "evidence/data/pretraining/solvation_pilot/manifest.json",
+      "source_sha256": "4510b13325d549ef905f380bafdc9100b5cb1b2d945bed6654fc06815244e219",
+      "export_sha256": "6e8704f2ee1267a07fd514dcbe0482247f4485a2990078cf2ad4d2b1cfc843ac",
+      "bytes": 992
+    },
+    {
+      "source": "data/processed/audit.json",
+      "destination": "evidence/data/processed/audit.json",
+      "source_sha256": "0ad0055d15c409e21aff3723dcf41f8ae11b1d3c92bba4fbde2bad4a54ea8e63",
+      "export_sha256": "b37ce08530dac5dba58e2f43e0bd4dde40db82f474bb251cb514afd69ffbdc03",
+      "bytes": 1327
+    },
+    {
+      "source": "data/processed/mordred_2d.json",
+      "destination": "evidence/data/processed/mordred_2d.json",
+      "source_sha256": "db29a8e9b55998a1a23355017d88b35a8333ff95d4ad34bff24586cefc6cb1af",
+      "export_sha256": "b2dd64ee45374488f1e19cccf5334e2e542b6af09a70a63e3db9110f58c70edd",
+      "bytes": 103
+    },
+    {
+      "source": "data/second_split/manifest.json",
+      "destination": "evidence/data/second_split/manifest.json",
+      "source_sha256": "05a89dbc96174c70ba392126fdd2f009d0be70f89758101b83b665a1c676aeee",
+      "export_sha256": "fa42a7f03196e6dfc93da6a50907489225397b0ddc7704d171586c140acaa382",
+      "bytes": 1654
+    },
+    {
+      "source": "data/second_split/preparation_protocol.json",
+      "destination": "evidence/data/second_split/preparation_protocol.json",
+      "source_sha256": "8f42cba9be760d5eed196f5a06065913879bc03ff945bef05b1f8269e7b80837",
+      "export_sha256": "d54aecd2565fc1d213d89e6bbe0f7e59c378cd16b556b75c898ce89acda472b7",
+      "bytes": 716
+    },
+    {
+      "source": "outputs/ensol_baseline_metrics.json",
+      "destination": "evidence/outputs/ensol_baseline_metrics.json",
+      "source_sha256": "01c441fdbe80fc977b8705e8efad3031548610fb844817de07aef6737fcc011c",
+      "export_sha256": "1fe2d35251198b6271e2f4de4fa80fe1a96d4d8aa43ff517f6841b2dc26f6439",
+      "bytes": 1175
+    },
+    {
+      "source": "outputs/ensol_seed_43_metrics.json",
+      "destination": "evidence/outputs/ensol_seed_43_metrics.json",
+      "source_sha256": "cb805d61ad5a2e4ba470e6a8a68fe0f75fa1f0a4ae8f412432d1c01bfa9aa31a",
+      "export_sha256": "26b40f846ad49abcf7c5a41f7dc3ac29f48f34849c08ff992f55fdcf3215158b",
+      "bytes": 1173
+    },
+    {
+      "source": "outputs/ensol_seed_44_metrics.json",
+      "destination": "evidence/outputs/ensol_seed_44_metrics.json",
+      "source_sha256": "3f57dd48766ed8cba4c5fa494061dc55dedcc6c478205e36b858c3c13e208f54",
+      "export_sha256": "dfd90ba7d99ea52060e9d38aa9a992569920b9305316c27c2ce669dc51854356",
+      "bytes": 1173
+    },
+    {
+      "source": "outputs/ensol_three_seed_summary.json",
+      "destination": "evidence/outputs/ensol_three_seed_summary.json",
+      "source_sha256": "fe65969fc436266d0b6bcd58cd3cbe82bafd903f13c741a8829dc324fde15146",
+      "export_sha256": "a6fe711e4d420f6eacb58c98679ea6044508bdb148b27f1a2834574f07821b89",
+      "bytes": 4013
+    },
+    {
+      "source": "outputs/fastsolv_baseline_config.json",
+      "destination": "evidence/outputs/fastsolv_baseline_config.json",
+      "source_sha256": "0a0a61861edbaec94852416f17981b804998a24663613c525ad82e9f8a0e6d23",
+      "export_sha256": "c564e533250578e5e187b766acd778e29d9ac1e8728f006b337c570fb6cbac40",
+      "bytes": 813
+    },
+    {
+      "source": "outputs/fastsolv_baseline_data_audit.json",
+      "destination": "evidence/outputs/fastsolv_baseline_data_audit.json",
+      "source_sha256": "0ad0055d15c409e21aff3723dcf41f8ae11b1d3c92bba4fbde2bad4a54ea8e63",
+      "export_sha256": "b37ce08530dac5dba58e2f43e0bd4dde40db82f474bb251cb514afd69ffbdc03",
+      "bytes": 1327
+    },
+    {
+      "source": "outputs/fastsolv_baseline_metrics.json",
+      "destination": "evidence/outputs/fastsolv_baseline_metrics.json",
+      "source_sha256": "37cb8c9b3515a62a4a00724bcc85a335b3f1394d49a6f4bafb5ae092fe98d448",
+      "export_sha256": "37cb8c9b3515a62a4a00724bcc85a335b3f1394d49a6f4bafb5ae092fe98d448",
+      "bytes": 2444
+    },
+    {
+      "source": "outputs/history_seed_3511.json",
+      "destination": "evidence/outputs/history_seed_3511.json",
+      "source_sha256": "ae5e19f0daa18ca9c054b7d8691b7596f4c12ec8cf2772e1562afe4674eb96d6",
+      "export_sha256": "5ca689674c4fde2dac4f2ab3beefc68b7d4c82eeef21e8e1e646dc80bab10f8b",
+      "bytes": 8450
+    },
+    {
+      "source": "outputs/history_seed_3512.json",
+      "destination": "evidence/outputs/history_seed_3512.json",
+      "source_sha256": "7a68bd4b92880fb84f84b7e01670466e23202a8d0c233aa61d909fd717b95903",
+      "export_sha256": "76f151d24130486324161c6354423279c90346cd9f891957440b0add7409f621",
+      "bytes": 6090
+    },
+    {
+      "source": "outputs/history_seed_3513.json",
+      "destination": "evidence/outputs/history_seed_3513.json",
+      "source_sha256": "ebf13f78853727b9e35d5e5fba13d26c10c28a44a51aa388fff74780d42804e6",
+      "export_sha256": "c9ec5f4a30e6ef82c47e28773862f376316758b3f7beadc0116e5a915cc043b5",
+      "bytes": 7386
+    },
+    {
+      "source": "outputs/history_seed_3514.json",
+      "destination": "evidence/outputs/history_seed_3514.json",
+      "source_sha256": "978674ec36796e284010b5581af19c6d054ac3a3358a4e1fad1118fc26c8a9db",
+      "export_sha256": "27068b950fb7534127ae4f6c8346e66a6e86a351c028c4eed1665eec12624c6d",
+      "bytes": 9629
+    },
+    {
+      "source": "artifacts/ensol_rmse_recovery/solvation_ensemble_predictions.csv",
+      "destination": "evidence/artifacts/ensol_rmse_recovery/solvation_ensemble_predictions.csv",
+      "source_sha256": "12a637c3affb3ad308c798bbd25430d907791aa80364d334d49de522cabd5dc9",
+      "export_sha256": "12a637c3affb3ad308c798bbd25430d907791aa80364d334d49de522cabd5dc9",
+      "bytes": 1318881
+    },
+    {
+      "source": "artifacts/ensol_rmse_recovery/aqueous_ensemble_predictions.csv",
+      "destination": "evidence/artifacts/ensol_rmse_recovery/aqueous_ensemble_predictions.csv",
+      "source_sha256": "b90533f26b6c76d5e087f325ca85905e47961328951958c69a96cede658b5aec",
+      "export_sha256": "b90533f26b6c76d5e087f325ca85905e47961328951958c69a96cede658b5aec",
+      "bytes": 1318286
+    },
+    {
+      "source": "artifacts/ensol_rmse_recovery/baseline_ensemble_predictions.csv",
+      "destination": "evidence/artifacts/ensol_rmse_recovery/baseline_ensemble_predictions.csv",
+      "source_sha256": "2e81f815ca4dba477cf1708397c047b9452bde080e50b739ff4e9c3d7af68a47",
+      "export_sha256": "2e81f815ca4dba477cf1708397c047b9452bde080e50b739ff4e9c3d7af68a47",
+      "bytes": 1318404
+    },
+    {
+      "source": "artifacts/ensol_external_validation/solvation_ensemble_predictions.csv",
+      "destination": "evidence/artifacts/ensol_external_validation/solvation_ensemble_predictions.csv",
+      "source_sha256": "ca108954de735b69c734ac719f69363eaa1e26a8c8829fa5a5f9978d7ad18f42",
+      "export_sha256": "ca108954de735b69c734ac719f69363eaa1e26a8c8829fa5a5f9978d7ad18f42",
+      "bytes": 228613
+    },
+    {
+      "source": "artifacts/ensol_external_validation/baseline_ensemble_predictions.csv",
+      "destination": "evidence/artifacts/ensol_external_validation/baseline_ensemble_predictions.csv",
+      "source_sha256": "17f4f525fa258d3b83b47562120ada9a8c45af9f74413d4b56a1ab91b44fa18b",
+      "export_sha256": "17f4f525fa258d3b83b47562120ada9a8c45af9f74413d4b56a1ab91b44fa18b",
+      "bytes": 228618
+    },
+    {
+      "source": "artifacts/ensol_external_validation/baseline_seed_42_predictions.csv",
+      "destination": "evidence/artifacts/ensol_external_validation/baseline_seed_42_predictions.csv",
+      "source_sha256": "c02981303bd0befc22e7972879acbf6722a88fb6bb19f07c07429d9963e37294",
+      "export_sha256": "c02981303bd0befc22e7972879acbf6722a88fb6bb19f07c07429d9963e37294",
+      "bytes": 27077
+    },
+    {
+      "source": "artifacts/ensol_external_validation/solvation_seed_42_predictions.csv",
+      "destination": "evidence/artifacts/ensol_external_validation/solvation_seed_42_predictions.csv",
+      "source_sha256": "6ff0c491f52c4137cc3166ef8d6415632ac28f5d3ae85c5e57becb4ed47931d7",
+      "export_sha256": "6ff0c491f52c4137cc3166ef8d6415632ac28f5d3ae85c5e57becb4ed47931d7",
+      "bytes": 26813
+    },
+    {
+      "source": "artifacts/ensol_external_validation/baseline_seed_44_predictions.csv",
+      "destination": "evidence/artifacts/ensol_external_validation/baseline_seed_44_predictions.csv",
+      "source_sha256": "39e45c3618b5c84039ebb6ece1baff1bcd1e8f49334e4e81fb9ef05d33e1b637",
+      "export_sha256": "39e45c3618b5c84039ebb6ece1baff1bcd1e8f49334e4e81fb9ef05d33e1b637",
+      "bytes": 27008
+    },
+    {
+      "source": "artifacts/ensol_external_validation/solvation_seed_43_predictions.csv",
+      "destination": "evidence/artifacts/ensol_external_validation/solvation_seed_43_predictions.csv",
+      "source_sha256": "bf2780bb9777277a76a76b7764b043eb005d0b4215cd988293837e6667256dfe",
+      "export_sha256": "bf2780bb9777277a76a76b7764b043eb005d0b4215cd988293837e6667256dfe",
+      "bytes": 26441
+    },
+    {
+      "source": "artifacts/ensol_external_validation/solvation_seed_44_predictions.csv",
+      "destination": "evidence/artifacts/ensol_external_validation/solvation_seed_44_predictions.csv",
+      "source_sha256": "85d8f2ae476fcc7c9f20a3f6caf474b622a95d2d668207a81fe487fda4398b68",
+      "export_sha256": "85d8f2ae476fcc7c9f20a3f6caf474b622a95d2d668207a81fe487fda4398b68",
+      "bytes": 27111
+    },
+    {
+      "source": "artifacts/ensol_external_validation/baseline_seed_43_predictions.csv",
+      "destination": "evidence/artifacts/ensol_external_validation/baseline_seed_43_predictions.csv",
+      "source_sha256": "3315ad33326c834a429858d433302ecd0700f9048fadeddbb2c62c0075375932",
+      "export_sha256": "3315ad33326c834a429858d433302ecd0700f9048fadeddbb2c62c0075375932",
+      "bytes": 26288
+    },
+    {
+      "source": "outputs/fastsolv_baseline_test_predictions.csv",
+      "destination": "evidence/outputs/fastsolv_baseline_test_predictions.csv",
+      "source_sha256": "cc626d4a02326872b206bdccc4b41d460ddb17d4fe2583c67e10cfec2cf08581",
+      "export_sha256": "cc626d4a02326872b206bdccc4b41d460ddb17d4fe2583c67e10cfec2cf08581",
+      "bytes": 2658183
+    },
+    {
+      "source": "data/processed/split_manifest.csv.gz",
+      "destination": "evidence/data/processed/split_manifest.csv.gz",
+      "source_sha256": "69ee60d2dafc9fd2cdb3cdde74cbf59095794fab7979932bde8431cab1404f2e",
+      "export_sha256": "69ee60d2dafc9fd2cdb3cdde74cbf59095794fab7979932bde8431cab1404f2e",
+      "bytes": 705402
+    },
+    {
+      "source": "report/gentle_finetuning_pilot.md",
+      "destination": "report/gentle_finetuning_pilot.md",
+      "source_sha256": "0ab82c1b924e90e96e8d468aab735812549ce94472949aadddd3089292a381cb",
+      "export_sha256": "7e305104140d1f1b1473005197a55980585bb1225810e320b1ab21b58b084bf8",
+      "bytes": 719
+    },
+    {
+      "source": "report/data_scarce_architecture_options.md",
+      "destination": "report/data_scarce_architecture_options.md",
+      "source_sha256": "62955afc84c4d6fb6d7db27bdc7f7ac40a9056f91214df1581cb38f9c996ea14",
+      "export_sha256": "1c4fa758008a0fdb311bc077b468f15d8395fcf4d9640e98003aaf2a2f40f731",
+      "bytes": 9064
+    },
+    {
+      "source": "report/external_data_audit.md",
+      "destination": "report/external_data_audit.md",
+      "source_sha256": "a175500709772918a1bad8636e6bed3467a8aaa863423cc764ff3b94dfad25ae",
+      "export_sha256": "831219f64dcb322aa8d0fccc5e5a5c44412f50de197248aaaab2e01f56c785c5",
+      "bytes": 7406
+    },
+    {
+      "source": "report/combined_transfer_pilot.md",
+      "destination": "report/combined_transfer_pilot.md",
+      "source_sha256": "d085f3e584e8dfbff3dd91ee33750088ed075bc671a6403a45c86e59de5e7905",
+      "export_sha256": "5ef65c8cec07bbcb0dadaf2107f03617473f33c3945d21147008fc51b1dc8a9e",
+      "bytes": 1082
+    },
+    {
+      "source": "report/adamw_finetuning_pilot.md",
+      "destination": "report/adamw_finetuning_pilot.md",
+      "source_sha256": "379abe1d3f22434bdc8f36b93d85e9e5b6eeb38c0b35b2554f99a01edced194c",
+      "export_sha256": "f78757cb28ca8598c3ef75f66aa7f3364aecaec2dad866b0a6613a0da6f6d55a",
+      "bytes": 783
+    },
+    {
+      "source": "report/adamw_finetuning_wd_0p01_pilot.md",
+      "destination": "report/adamw_finetuning_wd_0p01_pilot.md",
+      "source_sha256": "a04fe4e86f1ebc71880a961b70c50e10f3b0c5e61509c6a813ef2a39760f1dfe",
+      "export_sha256": "098f123c19ed95bc17cc67648b8ce3a5b919688a187d0c01a8ffb96884beb0fe",
+      "bytes": 790
+    },
+    {
+      "source": "report/solvation_transfer_replication.md",
+      "destination": "report/solvation_transfer_replication.md",
+      "source_sha256": "61c57df079087aca749459f03f27a03efda677e3fbe28022ef3642210134929f",
+      "export_sha256": "c09da6b2935d695ea61db734e72435fd5887cffa5746c52aa2b97e4cb62b2f37",
+      "bytes": 1238
+    },
+    {
+      "source": "report/rmse_selection_reassessment.md",
+      "destination": "report/rmse_selection_reassessment.md",
+      "source_sha256": "ffcca4ffe82b004d0820f11084f6e7d191dc7d48ae9d016f74583bf1abc04c0d",
+      "export_sha256": "0ff62bf9b8e07482bb692eaad2c9a3fb6028efd0273b98cb6a1a78ed9e85dd38",
+      "bytes": 6348
+    },
+    {
+      "source": "report/ensol_work_and_results.md",
+      "destination": "report/ensol_work_and_results.md",
+      "source_sha256": "5844fd3f8f64beac3020d25f5009dcd704e0483107a7b75bc24f61ec4730524d",
+      "export_sha256": "5844fd3f8f64beac3020d25f5009dcd704e0483107a7b75bc24f61ec4730524d",
+      "bytes": 13003
+    },
+    {
+      "source": "report/complete_experiment_report.md",
+      "destination": "report/complete_experiment_report.md",
+      "source_sha256": "04e7714b394b155fef8a589ea799672d54b1370e6142e26a73f50af5701c2c18",
+      "export_sha256": "cd815903357c15e987920244273f5e1411bcf97d59e849de9413bf69411f356b",
+      "bytes": 14241
+    },
+    {
+      "source": "report/aqueous_transfer_investigation.md",
+      "destination": "report/aqueous_transfer_investigation.md",
+      "source_sha256": "b204e8586f408ceaf553c55c1a1aa55d7f78ec0969293b3dd3ce72eeefe8777c",
+      "export_sha256": "4f9329914db470191a8d222be4d1050628c09fc916378a28c1a2b9668c3d123d",
+      "bytes": 7103
+    },
+    {
+      "source": "report/adapter_solvation_comparison.md",
+      "destination": "report/adapter_solvation_comparison.md",
+      "source_sha256": "196cc2ca451fb8f1e2a6824529217b8df5c2f62a06506c9d0a9be5a2733518e2",
+      "export_sha256": "8d6e7dc12ec737e339e97c14814cb600cc5016abc2e54117a92028be038cbd56",
+      "bytes": 1426
+    },
+    {
+      "source": "report/frozen_solvation_comparison.md",
+      "destination": "report/frozen_solvation_comparison.md",
+      "source_sha256": "4e2cf8342257c41b51cdeeb09f0dc6cfbc28415a4bd300f21201cd4754c410b2",
+      "export_sha256": "228874c010b6bde38656d41a45197afe8777cb3688e4862503246755684b6f07",
+      "bytes": 994
+    },
+    {
+      "source": "report/rmse_selected_ensemble_comparison.md",
+      "destination": "report/rmse_selected_ensemble_comparison.md",
+      "source_sha256": "2481a75f98054f63a8ce0707931c57bd9a609b473b479aad49a913a6fe46b62c",
+      "export_sha256": "3e140f14cadf43f1eed15a642cf2fb3f65eab72c61b46a28adb91bb87a69a2a5",
+      "bytes": 1631
+    },
+    {
+      "source": "report/aqueous_transfer_replication.md",
+      "destination": "report/aqueous_transfer_replication.md",
+      "source_sha256": "08bcf6002b29dd8abcddef208c174511b74a9c6a1a4fed4ee6f081f48c6296a2",
+      "export_sha256": "bbe9645a1901922cf2ceeb1fe6902f3f21ac8785429cdf1ad7a6ce839ddb3f5a",
+      "bytes": 1412
+    },
+    {
+      "source": "report/external_solubility_validation.md",
+      "destination": "report/external_solubility_validation.md",
+      "source_sha256": "8f5f0e56afda0739e153b7becb685234a042858517bf60808704d154524ca3f2",
+      "export_sha256": "faf1a8f0d720b9f021e82e9676c2b7298f063a7bfc49c0b2778b0e42f02fbddf",
+      "bytes": 4746
+    }
+  ]
+}

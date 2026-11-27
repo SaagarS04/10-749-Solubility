@@ -1,0 +1,50 @@
+{
+  "architecture": "EnSol adopted model: AttentiveFP + cross-attention + quantile-RBF FiLM + 3-Gaussian MDN",
+  "source": "Nguyen et al., arXiv:2609.21151; official code commit 946a2addbd98b9f30f02bf494a0059c2e5c284e5c",
+  "pretraining": null,
+  "config": {
+    "stacked_order": null,
+    "geometry_order": null,
+    "geometry_connectivity": "spatial",
+    "zero_geometry": false,
+    "initialize_baseline": null,
+    "interaction_order": "early",
+    "seed": 42,
+    "hidden_dim": 256,
+    "batch_size": 32,
+    "learning_rate": 0.0001,
+    "epochs": 30,
+    "device": "cpu",
+    "parameter_count": 3535881
+  },
+  "split_counts": {
+    "train": 98294,
+    "validation": 12650,
+    "test": 11305
+  },
+  "best_epoch": 8,
+  "validation": {
+    "count": 12650,
+    "rmse": 0.8446915988632147,
+    "mae": 0.6055470705032349,
+    "r2": 0.5446485877037048,
+    "pearson_r": 0.756840705871582,
+    "spearman_r": 0.7809200461628537,
+    "within_0.7": 0.6830830039525692,
+    "within_1.0": 0.8250592885375494,
+    "nll": 3.533052998088565
+  },
+  "test": {
+    "count": 11305,
+    "rmse": 0.8373670387054747,
+    "mae": 0.6428972482681274,
+    "r2": 0.5082917213439941,
+    "pearson_r": 0.740669846534729,
+    "spearman_r": 0.7310946059502049,
+    "within_0.7": 0.6574082264484741,
+    "within_1.0": 0.7883237505528528,
+    "nll": 3.5827727389514896
+  },
+  "mean_predictive_variance": 0.14188621938228607,
+  "elapsed_seconds_this_run": 18.151307821273804
+}

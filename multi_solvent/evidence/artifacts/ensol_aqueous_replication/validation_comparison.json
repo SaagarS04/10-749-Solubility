@@ -1,0 +1,145 @@
+{
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "pairs": [
+    {
+      "seed": 42,
+      "baseline_best_epoch": 30,
+      "transfer_best_epoch": 12,
+      "baseline_validation": {
+        "count": 12650,
+        "rmse": 0.8392077854756302,
+        "mae": 0.5960728526115417,
+        "r2": 0.5505417585372925,
+        "pearson_r": 0.7562479972839355,
+        "spearman_r": 0.779721088780841,
+        "within_0.7": 0.7007114624505929,
+        "within_1.0": 0.8436363636363636,
+        "nll": 33.26600866621191
+      },
+      "transfer_validation": {
+        "count": 12650,
+        "rmse": 0.8300374817715341,
+        "mae": 0.5801652669906616,
+        "r2": 0.5603108406066895,
+        "pearson_r": 0.7593994736671448,
+        "spearman_r": 0.7814064255786491,
+        "within_0.7": 0.7049802371541501,
+        "within_1.0": 0.8490909090909091,
+        "nll": 8.12544433137645
+      },
+      "delta_transfer_minus_baseline": {
+        "rmse": -0.009170303704096106,
+        "mae": -0.015907585620880127,
+        "spearman_r": 0.0016853367978081346,
+        "nll": -25.14056433483546
+      }
+    },
+    {
+      "seed": 43,
+      "baseline_best_epoch": 6,
+      "transfer_best_epoch": 2,
+      "baseline_validation": {
+        "count": 12650,
+        "rmse": 0.8219802614983943,
+        "mae": 0.5867717266082764,
+        "r2": 0.5688055753707886,
+        "pearson_r": 0.7672895789146423,
+        "spearman_r": 0.7896414047569515,
+        "within_0.7": 0.6969169960474308,
+        "within_1.0": 0.8427667984189723,
+        "nll": 7.139421784029648
+      },
+      "transfer_validation": {
+        "count": 12650,
+        "rmse": 0.7960267507644367,
+        "mae": 0.5748702883720398,
+        "r2": 0.5956051349639893,
+        "pearson_r": 0.7745522856712341,
+        "spearman_r": 0.7987053735535473,
+        "within_0.7": 0.7078260869565217,
+        "within_1.0": 0.8570750988142293,
+        "nll": 2.000094760623374
+      },
+      "delta_transfer_minus_baseline": {
+        "rmse": -0.025953510733957574,
+        "mae": -0.011901438236236572,
+        "spearman_r": 0.009063968796595767,
+        "nll": -5.139327023406274
+      }
+    },
+    {
+      "seed": 44,
+      "baseline_best_epoch": 4,
+      "transfer_best_epoch": 18,
+      "baseline_validation": {
+        "count": 12650,
+        "rmse": 0.8372104969974121,
+        "mae": 0.58952397108078,
+        "r2": 0.5526785850524902,
+        "pearson_r": 0.7558053135871887,
+        "spearman_r": 0.7722883093654729,
+        "within_0.7": 0.6904347826086956,
+        "within_1.0": 0.8402371541501976,
+        "nll": 5.780633765982074
+      },
+      "transfer_validation": {
+        "count": 12650,
+        "rmse": 0.834208045286327,
+        "mae": 0.5910347104072571,
+        "r2": 0.5558812618255615,
+        "pearson_r": 0.760804295539856,
+        "spearman_r": 0.7826680713899916,
+        "within_0.7": 0.705296442687747,
+        "within_1.0": 0.8370750988142293,
+        "nll": 14.02158466587896
+      },
+      "delta_transfer_minus_baseline": {
+        "rmse": -0.0030024517110851523,
+        "mae": 0.0015107393264770508,
+        "spearman_r": 0.010379762024518735,
+        "nll": 8.240950899896886
+      }
+    }
+  ],
+  "statistics": {
+    "rmse": {
+      "baseline_mean": 0.8327995146571455,
+      "baseline_sample_std": 0.00942281643146927,
+      "transfer_mean": 0.8200907592740992,
+      "transfer_sample_std": 0.02094411084702723,
+      "paired_delta_mean": -0.012708755383046277,
+      "paired_delta_sample_std": 0.011877636876965147
+    },
+    "mae": {
+      "baseline_mean": 0.5907895167668661,
+      "baseline_sample_std": 0.004777964069018629,
+      "transfer_mean": 0.5820234219233195,
+      "transfer_sample_std": 0.008240854916116114,
+      "paired_delta_mean": -0.008766094843546549,
+      "paired_delta_sample_std": 0.009122625424486917
+    },
+    "spearman_r": {
+      "baseline_mean": 0.7805502676344217,
+      "baseline_sample_std": 0.008706212327692147,
+      "transfer_mean": 0.7875932901740628,
+      "transfer_sample_std": 0.009643999964370764,
+      "paired_delta_mean": 0.007043022539640879,
+      "paired_delta_sample_std": 0.0046863018827045695
+    },
+    "nll": {
+      "baseline_mean": 15.395354738741212,
+      "baseline_sample_std": 15.491345327829515,
+      "transfer_mean": 8.04904125262626,
+      "transfer_sample_std": 6.0111091288024685,
+      "paired_delta_mean": -7.346313486114949,
+      "paired_delta_sample_std": 16.799835766357997
+    }
+  },
+  "validation_gate_passed": true,
+  "test_gate_rule": "Every paired validation RMSE delta < 0 and mean paired MAE delta < 0; fixed before seeds 43/44.",
+  "note": "Three initialization/training seeds on one fixed split; no significance claim or independent split replication."
+}

@@ -1,0 +1,7 @@
+{
+  "paired_digest": "ce34b6b4f361e9899c0342bbb1984c084362c19e306f7a6a8f70915da3895af7",
+  "unchanged_after_training": true,
+  "trainable_parameters": 822537,
+  "total_parameters": 4058121,
+  "end_of_training_torch_rng_matches_full_control": true
+}

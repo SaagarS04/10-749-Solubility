@@ -1,0 +1,20 @@
+{
+  "source": "SolProp v1.2 AqueousSolu",
+  "source_sha256": "c3280344faaa562c2083734c6e58c730b3ce6997ee329b3ed9c2af732cb1a732",
+  "candidate_records_before_extra_review": 9629,
+  "candidate_parent_solutes_before_extra_review": 8237,
+  "quarantined_records": 11,
+  "cross_source_disagreement_records": 4,
+  "mass_concentration_review_records": 7,
+  "selected_actual_source_records": 8228,
+  "split_counts": {
+    "train": 7405,
+    "validation": 823
+  },
+  "selected_records_with_multiple_distinct_reported_values": 733,
+  "representative_policy": "Prefer more distinct reported values, then lower aggregate SD, then source ID; preserve the actual exact structure and its label, never assign a parent-averaged label.",
+  "protection": "Only candidates whose parent is absent from every BigSolDB split; external train/validation split grouped by parent.",
+  "conditions": "Nominal 298 K comes from the collection description; no per-row temperature or pH. An auxiliary task without temperature input, not additional BigSolDB rows.",
+  "note": "Counts of distinct values are not counts of independent experimental replicates. Cross-source agreement is not independent confirmation when collections reuse records.",
+  "training_started": false
+}

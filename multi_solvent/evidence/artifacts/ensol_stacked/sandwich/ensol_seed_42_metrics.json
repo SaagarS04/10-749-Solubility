@@ -1,0 +1,48 @@
+{
+  "architecture": "Two independent AttentiveFP atom blocks: sandwich attention",
+  "source": "Nguyen et al., arXiv:2609.21151; official code commit 946a2addbd98b9f30f02bf494a0059c2e5c284e5c",
+  "pretraining": null,
+  "config": {
+    "stacked_order": "sandwich",
+    "geometry_order": null,
+    "geometry_connectivity": "spatial",
+    "zero_geometry": false,
+    "initialize_baseline": null,
+    "interaction_order": "early",
+    "seed": 42,
+    "hidden_dim": 256,
+    "batch_size": 32,
+    "learning_rate": 0.0001,
+    "epochs": 10,
+    "device": "cpu",
+    "parameter_count": 5184777
+  },
+  "split_counts": {
+    "train": 98294,
+    "validation": 12650,
+    "test": 11305
+  },
+  "best_epoch": 6,
+  "validation": {
+    "count": 12650,
+    "rmse": 0.879396395175617,
+    "mae": 0.6544098854064941,
+    "r2": 0.5064630508422852,
+    "pearson_r": 0.7399370074272156,
+    "spearman_r": 0.7619893985688505,
+    "within_0.7": 0.6375494071146245,
+    "within_1.0": 0.7842687747035573
+  },
+  "test": {
+    "count": 11305,
+    "rmse": 0.865810607126037,
+    "mae": 0.6611284017562866,
+    "r2": 0.4743197560310364,
+    "pearson_r": 0.7303500175476074,
+    "spearman_r": 0.7177186698078202,
+    "within_0.7": 0.605749668288368,
+    "within_1.0": 0.7868199911543565
+  },
+  "mean_predictive_variance": 0.14259226620197296,
+  "elapsed_seconds_this_run": 3170.115093946457
+}

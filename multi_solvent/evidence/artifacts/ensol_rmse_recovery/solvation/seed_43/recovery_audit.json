@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "verified_epochs": 2,
+  "max_absolute_metric_difference": 0.0,
+  "absolute_tolerance": 1e-06,
+  "arm": "solvation",
+  "seed": 43,
+  "reused_checkpoint": null,
+  "historical_search_epochs": 30,
+  "recovery_epochs": 2
+}

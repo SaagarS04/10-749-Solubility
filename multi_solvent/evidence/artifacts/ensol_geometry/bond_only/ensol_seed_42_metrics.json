@@ -1,0 +1,45 @@
+{
+  "architecture": "Geometry EnSol: early attention, bonds connectivity with distances",
+  "source": "Nguyen et al., arXiv:2609.21151; official code commit 946a2addbd98b9f30f02bf494a0059c2e5c284e5c",
+  "pretraining": null,
+  "config": {
+    "geometry_order": "early",
+    "geometry_connectivity": "bonds",
+    "interaction_order": "early",
+    "seed": 42,
+    "hidden_dim": 256,
+    "batch_size": 32,
+    "learning_rate": 0.0001,
+    "epochs": 10,
+    "device": "cpu",
+    "parameter_count": 3544585
+  },
+  "split_counts": {
+    "train": 98294,
+    "validation": 12650,
+    "test": 11305
+  },
+  "best_epoch": 3,
+  "validation": {
+    "count": 12650,
+    "rmse": 0.8901518518581283,
+    "mae": 0.6575416922569275,
+    "r2": 0.49431681632995605,
+    "pearson_r": 0.7315691709518433,
+    "spearman_r": 0.7417230700305402,
+    "within_0.7": 0.6243478260869565,
+    "within_1.0": 0.7942292490118577
+  },
+  "test": {
+    "count": 11305,
+    "rmse": 0.8679846115791817,
+    "mae": 0.6594536304473877,
+    "r2": 0.4716765880584717,
+    "pearson_r": 0.7139408588409424,
+    "spearman_r": 0.7090749148676436,
+    "within_0.7": 0.6448474126492703,
+    "within_1.0": 0.7928350287483414
+  },
+  "mean_predictive_variance": 0.2746691107749939,
+  "elapsed_seconds_this_run": 2378.965060710907
+}

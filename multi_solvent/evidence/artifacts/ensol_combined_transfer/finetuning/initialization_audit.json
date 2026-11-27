@@ -1,0 +1,39 @@
+{
+  "method": "Sequential CombiSolv-QM then aqueous-solubility pretraining",
+  "sequential_aqueous": {
+    "seed": 42,
+    "best_epoch": 11,
+    "validation": {
+      "count": 823,
+      "rmse": 0.881534765781563,
+      "mae": 0.5955340266227722,
+      "r2": 0.8667619824409485,
+      "pearson_r": 0.9317119717597961,
+      "spearman_r": 0.9200051535687584,
+      "within_0.7": 0.7217496962332929,
+      "within_1.0": 0.8323207776427703,
+      "huber": 0.2893077446145536
+    },
+    "dataset_sha256": "5fb1b432b3da19aa92e1871f29f1d66f1ce3a140f141ddfe5fdd56730398390d",
+    "source_sha256": "13663e3d9bde5595d44f0ea0e85364c1be7976537a2029f1f190228237d567cd"
+  },
+  "path": "artifacts/ensol_combined_transfer/pretraining/paired_encoder.pt",
+  "best_pretraining_epoch": 4,
+  "auxiliary_validation": {
+    "count": 89715,
+    "rmse_kcal_mol": 0.5825869047651259,
+    "mae_kcal_mol": 0.33144650712122087
+  },
+  "dataset_sha256": "e938509f8e72139ea7ec88172bf554f436149803b1298a29f823e67f3fa5a715",
+  "transferred_modules": [
+    "solute_embedding",
+    "solvent_embedding",
+    "solute_to_solvent",
+    "solvent_to_solute",
+    "solute_encoder",
+    "solvent_encoder"
+  ],
+  "remaining_weights_unchanged": true,
+  "rng_unchanged_by_transfer": true,
+  "original_remaining_digest": "9d57c7401804a20633f045fabcb10d3679f35c042700125fbf7065535bc77736"
+}

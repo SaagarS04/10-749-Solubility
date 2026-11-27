@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "members": [
+    "solvation_42",
+    "solvation_43",
+    "solvation_44",
+    "baseline_42",
+    "baseline_43",
+    "baseline_44",
+    "aqueous_42",
+    "aqueous_43",
+    "aqueous_44"
+  ],
+  "protocol_sha256": "cfa06ee6d5c6c050d43801f5f3fed2214ddbaff6e9d1fdee97f3990e5a764468",
+  "new_test_evaluation_started": false
+}

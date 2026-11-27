@@ -1,0 +1,20 @@
+{
+  "seed": 43,
+  "pretraining_max_epochs": 5,
+  "pretraining_patience": 2,
+  "pretraining_selection": "auxiliary validation RMSE in kcal/mol",
+  "pretraining_loss": "MSE on targets standardized with training-only mean and std",
+  "pretraining_modules": "Both embeddings, both AttentiveFP encoders including pooling, both cross-attention directions; no FiLM/descriptors/solubility head",
+  "finetuning_epochs": 30,
+  "finetuning_selection": "validation Spearman",
+  "lr": 0.0001,
+  "batch_size": 32,
+  "cpu_threads": 6,
+  "test_evaluated": false,
+  "pretraining_checkpoint_interval_batches": 1000,
+  "input_sha256": {
+    "data/pretraining/solvation_pilot/dataset.csv.gz": "e938509f8e72139ea7ec88172bf554f436149803b1298a29f823e67f3fa5a715",
+    "data/processed/dataset.csv.gz": "5c5c056554c1c632163489c34f104f41de98c479b5b169228a34be687efc664b",
+    "data/processed/mordred_2d.csv": "93722a720e1cdb8d88cea518a0fd0c3f94175bd6ffaa66b19a0b0fde15a5aee7"
+  }
+}

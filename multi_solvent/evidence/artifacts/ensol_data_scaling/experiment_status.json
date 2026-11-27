@@ -1,0 +1,13 @@
+{
+  "stage": "complete",
+  "runner_pid": 3926,
+  "fractions": [
+    0.25,
+    0.5,
+    1.0
+  ],
+  "seed": 42,
+  "epochs": 30,
+  "fraction": 0.5,
+  "completed_epoch": 30
+}

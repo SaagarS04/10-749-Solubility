@@ -1,0 +1,8 @@
+{
+  "bottleneck": 32,
+  "position": "After paired graph pooling, before FiLM and prediction head",
+  "zero_initialized_output": true,
+  "existing_weights_unchanged": true,
+  "rng_preserved": true,
+  "adapter_parameters": 33344
+}

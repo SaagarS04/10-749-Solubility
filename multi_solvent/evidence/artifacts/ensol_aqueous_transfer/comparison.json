@@ -1,0 +1,60 @@
+{
+  "seed": 42,
+  "test_evaluated": false,
+  "aqueous_pretraining": {
+    "best_epoch": 20,
+    "epochs_completed": 20,
+    "validation": {
+      "count": 823,
+      "rmse": 0.953104831919931,
+      "mae": 0.6725691556930542,
+      "r2": 0.8442490696907043,
+      "pearson_r": 0.9190822243690491,
+      "spearman_r": 0.8973797312741142,
+      "within_0.7": 0.6500607533414338,
+      "within_1.0": 0.7861482381530984,
+      "huber": 0.34451018601547323
+    },
+    "dataset_sha256": "5fb1b432b3da19aa92e1871f29f1d66f1ce3a140f141ddfe5fdd56730398390d",
+    "early_stopped": false,
+    "split_counts": {
+      "train": 7405,
+      "validation": 823
+    }
+  },
+  "baseline_no_pretraining": {
+    "best_epoch": 30,
+    "validation": {
+      "count": 12650,
+      "rmse": 0.8392077854756302,
+      "mae": 0.5960728526115417,
+      "r2": 0.5505417585372925,
+      "pearson_r": 0.7562479972839355,
+      "spearman_r": 0.779721088780841,
+      "within_0.7": 0.7007114624505929,
+      "within_1.0": 0.8436363636363636,
+      "nll": 33.26600866621191
+    }
+  },
+  "aqueous_transfer": {
+    "best_epoch": 12,
+    "validation": {
+      "count": 12650,
+      "rmse": 0.8300374817715341,
+      "mae": 0.5801652669906616,
+      "r2": 0.5603108406066895,
+      "pearson_r": 0.7593994736671448,
+      "spearman_r": 0.7814064255786491,
+      "within_0.7": 0.7049802371541501,
+      "within_1.0": 0.8490909090909091,
+      "nll": 8.12544433137645
+    }
+  },
+  "validation_delta_transfer_minus_baseline": {
+    "rmse": -0.009170303704096106,
+    "mae": -0.015907585620880127,
+    "spearman_r": 0.0016853367978081346,
+    "nll": -25.14056433483546
+  },
+  "note": "One-seed pilot with additional supervised pretraining; not evidence of a general benefit without replication."
+}

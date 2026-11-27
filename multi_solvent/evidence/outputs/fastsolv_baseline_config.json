@@ -1,0 +1,37 @@
+{
+  "dataset": {
+    "name": "BigSolDB v2.2",
+    "zenodo_record": "22648301",
+    "raw_file": "data/raw/BigSolDBv2.2.csv",
+    "raw_md5": "a1e12ae9575319ac4f89fea6a63a6422",
+    "target_column": "LogS(mol/L)"
+  },
+  "split": {
+    "type": "solute_disjoint_random",
+    "train_fraction": 0.8,
+    "validation_fraction": 0.1,
+    "test_fraction": 0.1,
+    "seed": 3511
+  },
+  "model": {
+    "descriptor_set": "fastprop.ALL_2D",
+    "descriptor_count": 1613,
+    "input_activation": "clamp3",
+    "hidden_size": 3000,
+    "hidden_layers": 2,
+    "activation": "leaky_relu",
+    "sobolev_weight": 10.0
+  },
+  "training": {
+    "ensemble_seeds": [
+      3511,
+      3512,
+      3513,
+      3514
+    ],
+    "batch_size": 256,
+    "learning_rate": 0.0001,
+    "max_epochs": 100,
+    "early_stopping_patience": 20
+  }
+}

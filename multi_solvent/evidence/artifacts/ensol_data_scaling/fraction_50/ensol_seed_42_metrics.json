@@ -1,0 +1,42 @@
+{
+  "architecture": "Descriptor-EnSol hybrid",
+  "config": {
+    "dataset": "artifacts/ensol_data_scaling/fraction_50/dataset.csv.gz",
+    "output_dir": "artifacts/ensol_data_scaling/fraction_50",
+    "pretrained_solute": null,
+    "descriptor_hybrid": true,
+    "descriptors": "data/processed/mordred_2d.csv",
+    "validation_only": true,
+    "interaction_order": "early",
+    "stacked_order": null,
+    "geometry_order": null,
+    "geometry_cache": "data/processed/geometry/graphs.pt",
+    "geometry_connectivity": "spatial",
+    "zero_geometry": false,
+    "initialize_baseline": null,
+    "seed": 42,
+    "hidden_dim": 256,
+    "batch_size": 32,
+    "learning_rate": 0.0001,
+    "epochs": 30,
+    "device": "cpu",
+    "cpu_threads": 6,
+    "overwrite": false,
+    "log_training_evaluation": true,
+    "parameter_count": 4058121
+  },
+  "best_epoch": 5,
+  "validation": {
+    "count": 12650,
+    "rmse": 0.8947740916493812,
+    "mae": 0.6410139203071594,
+    "r2": 0.4890515208244324,
+    "pearson_r": 0.7155659198760986,
+    "spearman_r": 0.7291196326506265,
+    "within_0.7": 0.6508300395256917,
+    "within_1.0": 0.7973913043478261,
+    "nll": 4.124033705330649
+  },
+  "test_evaluated": false,
+  "elapsed_seconds_this_run": 5175.7888832092285
+}

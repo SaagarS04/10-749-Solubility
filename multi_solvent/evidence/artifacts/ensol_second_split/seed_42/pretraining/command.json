@@ -1,0 +1,14 @@
+[
+  ".venv/bin/python",
+  "-u",
+  "-m",
+  "pretraining.train_solvation",
+  "--seed",
+  "42",
+  "--dataset",
+  "data/second_split/solvation_dataset.csv.gz",
+  "--downstream-dataset",
+  "data/second_split/dataset.csv.gz",
+  "--output-dir",
+  "artifacts/ensol_second_split/seed_42/pretraining"
+]

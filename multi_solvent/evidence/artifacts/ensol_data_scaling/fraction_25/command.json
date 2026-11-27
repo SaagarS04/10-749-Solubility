@@ -1,0 +1,21 @@
+[
+  ".venv/bin/python",
+  "-u",
+  "-m",
+  "ensol.train",
+  "--descriptor-hybrid",
+  "--validation-only",
+  "--dataset",
+  "artifacts/ensol_data_scaling/fraction_25/dataset.csv.gz",
+  "--output-dir",
+  "artifacts/ensol_data_scaling/fraction_25",
+  "--epochs",
+  "30",
+  "--seed",
+  "42",
+  "--cpu-threads",
+  "6",
+  "--device",
+  "cpu",
+  "--log-training-evaluation"
+]

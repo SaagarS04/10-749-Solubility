@@ -1,0 +1,17 @@
+{
+  "variant": "local message passing -> bidirectional cross-attention -> message passing -> readout",
+  "parameter_count": 3535881,
+  "solute": "existing first layer before attention; existing second layer after attention",
+  "solvent": "existing first layer before attention; same layer weights reused after attention",
+  "initialization": "random",
+  "pilot_seed": 42,
+  "conditional_additional_seeds": [43, 44],
+  "expansion_rule": "pilot best validation Spearman must exceed original seed-42 best validation Spearman",
+  "baseline_validation_spearman": 0.7809200649586575,
+  "epochs": 10,
+  "learning_rate": 0.0001,
+  "batch_size": 32,
+  "optimizer": "Adam",
+  "dataset": "data/processed/dataset.csv.gz",
+  "output_dir": "artifacts/ensol_contextual"
+}

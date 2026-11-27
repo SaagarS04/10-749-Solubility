@@ -1,0 +1,21 @@
+{
+  "best_epoch": 20,
+  "epochs_completed": 20,
+  "validation": {
+    "count": 823,
+    "rmse": 0.953104831919931,
+    "mae": 0.6725691556930542,
+    "r2": 0.8442490696907043,
+    "pearson_r": 0.9190822243690491,
+    "spearman_r": 0.8973797312741142,
+    "within_0.7": 0.6500607533414338,
+    "within_1.0": 0.7861482381530984,
+    "huber": 0.34451018601547323
+  },
+  "dataset_sha256": "5fb1b432b3da19aa92e1871f29f1d66f1ce3a140f141ddfe5fdd56730398390d",
+  "early_stopped": false,
+  "split_counts": {
+    "train": 7405,
+    "validation": 823
+  }
+}

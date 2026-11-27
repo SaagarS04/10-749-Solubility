@@ -1,0 +1,86 @@
+{
+  "models_frozen": true,
+  "model_arms": [
+    "solvation",
+    "baseline"
+  ],
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "ensemble": "Equal weights; all three fixed members",
+  "identity": "Same fragment-parent, neutralized, stereo-free canonical tautomer used in previous audits; screening only",
+  "exclusions": [
+    "bigsoldb_any_split",
+    "aqueous_auxiliary_train_or_validation",
+    "solvation_auxiliary_either_role_train_or_validation"
+  ],
+  "prior_evaluation_files": [
+    "artifacts/test_predictions.csv",
+    "artifacts/ensol_aqueous_transfer/finetuning/ensol_seed_42_test_predictions.csv",
+    "artifacts/ensol_distance_control/real/ensol_seed_42_test_predictions.csv",
+    "artifacts/ensol_distance_control/zero/ensol_seed_42_test_predictions.csv",
+    "artifacts/ensol_rmse_recovery/baseline/seed_43/ensol_seed_43_test_predictions.csv",
+    "artifacts/ensol_rmse_recovery/baseline/seed_44/ensol_seed_44_test_predictions.csv",
+    "artifacts/ensol_rmse_recovery/baseline/seed_42/ensol_seed_42_test_predictions.csv",
+    "artifacts/ensol_rmse_recovery/aqueous/seed_43/ensol_seed_43_test_predictions.csv",
+    "artifacts/ensol_rmse_recovery/aqueous/seed_44/ensol_seed_44_test_predictions.csv",
+    "artifacts/ensol_rmse_recovery/aqueous/seed_42/ensol_seed_42_test_predictions.csv",
+    "artifacts/ensol_rmse_recovery/solvation/seed_43/ensol_seed_43_test_predictions.csv",
+    "artifacts/ensol_rmse_recovery/solvation/seed_44/ensol_seed_44_test_predictions.csv",
+    "artifacts/ensol_rmse_recovery/solvation/seed_42/ensol_seed_42_test_predictions.csv",
+    "artifacts/ensol_stacked/sandwich/ensol_seed_42_test_predictions.csv",
+    "artifacts/ensol_stacked/early/ensol_seed_42_test_predictions.csv",
+    "artifacts/ensol_hybrid/ensol_seed_42_test_predictions.csv",
+    "artifacts/ensol_pretrained/ensol_seed_44_test_predictions.csv",
+    "artifacts/ensol_pretrained/ensol_seed_42_test_predictions.csv",
+    "artifacts/ensol_pretrained/ensol_seed_43_test_predictions.csv",
+    "artifacts/ensol_hybrid_ensemble/test_predictions.csv",
+    "artifacts/ensol_hybrid_ensemble/seed_43/ensol_seed_43_test_predictions.csv",
+    "artifacts/ensol_hybrid_ensemble/seed_44/ensol_seed_44_test_predictions.csv",
+    "artifacts/ensol_hybrid_ensemble/seed_45/ensol_seed_45_test_predictions.csv",
+    "artifacts/ensol_geometry/early/ensol_seed_42_test_predictions.csv",
+    "artifacts/ensol_geometry/late/ensol_seed_42_test_predictions.csv",
+    "artifacts/ensol_geometry/bond_only/ensol_seed_42_test_predictions.csv",
+    "artifacts/ensol_long/sandwich/ensol_seed_42_test_predictions.csv",
+    "artifacts/ensol_long/early/ensol_seed_42_test_predictions.csv",
+    "artifacts/ensol_long/original/ensol_seed_42_test_predictions.csv",
+    "artifacts/ensol_aqueous_replication/aqueous_transfer_ensemble_test_predictions.csv",
+    "artifacts/ensol_aqueous_replication/baseline_ensemble_test_predictions.csv",
+    "artifacts/ensol_aqueous_replication/seed_43/finetuning/ensol_seed_43_test_predictions.csv",
+    "artifacts/ensol_aqueous_replication/seed_44/finetuning/ensol_seed_44_test_predictions.csv",
+    "artifacts/ensol/ensol_seed_44_test_predictions.csv",
+    "artifacts/ensol/ensol_seed_42_test_predictions.csv",
+    "artifacts/ensol/ensol_seed_43_test_predictions.csv",
+    "artifacts/ensol_contextual/ensol_seed_42_test_predictions.csv"
+  ],
+  "temperature_policy": "Primary score requires explicit per-row temperature. Leeds organic temperatures converted Celsius to Kelvin following pinned FASTSOLV author loader. Water Leeds units not independently verified and excluded from primary evaluation.",
+  "duplicates": "One exact solute/solvent/temperature/label record; differing labels at identical conditions excluded as ambiguous; provenance retained",
+  "minimum_primary_subset": {
+    "distinct_parent_solutes": 10,
+    "rows": 30
+  },
+  "metrics": [
+    "Row-weighted RMSE and MAE",
+    "Solute-balanced RMSE and MAE",
+    "Per-solvent metrics"
+  ],
+  "input_sha256": {
+    "data/processed/dataset.csv.gz": "5c5c056554c1c632163489c34f104f41de98c479b5b169228a34be687efc664b",
+    "data/pretraining/aqueous_pilot/dataset.csv.gz": "5fb1b432b3da19aa92e1871f29f1d66f1ce3a140f141ddfe5fdd56730398390d",
+    "data/pretraining/solvation_pilot/dataset.csv.gz": "e938509f8e72139ea7ec88172bf554f436149803b1298a29f823e67f3fa5a715",
+    "data/external_audit/all_sources_audit.csv.gz": "718299764d4d1e831a8aa787d50e622d6d232d8d2bd8b2fd51b3fb34638be1c0",
+    "artifacts/ensol_rmse_recovery/solvation/seed_42/ensol_seed_42_best.pt": "484a0abc245a39ea5bb7f84ed221d90f48c34c1a175a5f6498bd2bd9072c2de0",
+    "artifacts/ensol_rmse_recovery/solvation/seed_43/ensol_seed_43_best.pt": "1f99dc2cb0dd93a18a86b1801da65e360a74a7bc02e8b95805274b5e3d233f65",
+    "artifacts/ensol_rmse_recovery/solvation/seed_44/ensol_seed_44_best.pt": "8f04dc42b08b0a4e7088fe4253efa7fd62b699f0b94f1aa567676e7c2184ac10",
+    "artifacts/ensol_rmse_recovery/baseline/seed_42/ensol_seed_42_best.pt": "7dea2c17e05abc206f98dc1d0deea1748ec3f8229626a7353ebdf5e1088082bc",
+    "artifacts/ensol_rmse_recovery/baseline/seed_43/ensol_seed_43_best.pt": "48624685ce9e85bba7b67d777bbb427b8f3a05f9d98f363494d6923d5bba2f37",
+    "artifacts/ensol_rmse_recovery/baseline/seed_44/ensol_seed_44_best.pt": "6938f5908acbde833a7d9a46cee62544a0ba74558fc12e9b16121850d0d8389e",
+    "data/external_validation/raw/leeds_acetone.csv": "1a10217e80e3180a104b5dbc37733b1301c9b9fa2eaa87ff69c5a273144debee",
+    "data/external_validation/raw/leeds_benzene.csv": "a7ab8e63cbd7ef3ac9a2674138fbedef9e9e130cadbf5eef16e5238449a8e609",
+    "data/external_validation/raw/leeds_ethanol.csv": "b696d64350a8ab9367d076693129069ffb16ba1c95877d8a2823b77e99483878",
+    "data/external_validation/raw/leeds_water.csv": "4ff9ff405e4b6720dd4b4b3d06089e2ad89c3cf00809942a39ba59d2ef41fbf0"
+  },
+  "subset_sha256": "a64b2ea9ed9138b8eb3669048698b576de4b283de614ccf1f451a485776ec7dd"
+}

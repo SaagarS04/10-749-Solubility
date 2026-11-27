@@ -1,0 +1,22 @@
+[
+  ".venv/bin/python",
+  "-u",
+  "-m",
+  "ensol.train",
+  "--descriptor-hybrid",
+  "--solvation-pretrained-pair",
+  "artifacts/ensol_solvation_transfer/pretraining/paired_encoder.pt",
+  "--freeze-solvation-pair",
+  "--validation-only",
+  "--epochs",
+  "30",
+  "--seed",
+  "42",
+  "--cpu-threads",
+  "6",
+  "--device",
+  "cpu",
+  "--log-training-evaluation",
+  "--output-dir",
+  "artifacts/ensol_frozen_solvation"
+]

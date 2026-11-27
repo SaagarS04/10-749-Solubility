@@ -1,0 +1,70 @@
+{
+  "architecture": "Descriptor-EnSol hybrid",
+  "config": {
+    "dataset": "data/processed/dataset.csv.gz",
+    "output_dir": "artifacts/ensol_adapter_solvation",
+    "pretrained_solute": null,
+    "aqueous_pretrained_solute": null,
+    "solvation_pretrained_pair": "artifacts/ensol_solvation_transfer/pretraining/paired_encoder.pt",
+    "freeze_solvation_pair": true,
+    "residual_adapters": true,
+    "adapter_bottleneck": 32,
+    "descriptor_hybrid": true,
+    "descriptors": "data/processed/mordred_2d.csv",
+    "validation_only": true,
+    "interaction_order": "early",
+    "stacked_order": null,
+    "geometry_order": null,
+    "geometry_cache": "data/processed/geometry/graphs.pt",
+    "geometry_connectivity": "spatial",
+    "zero_geometry": false,
+    "initialize_baseline": null,
+    "seed": 42,
+    "hidden_dim": 256,
+    "batch_size": 32,
+    "learning_rate": 0.0001,
+    "epochs": 30,
+    "device": "cpu",
+    "cpu_threads": 6,
+    "overwrite": false,
+    "log_training_evaluation": true,
+    "parameter_count": 4091465,
+    "trainable_parameter_count": 855881
+  },
+  "pretraining": {
+    "method": "CombiSolv-QM supervised paired graph pretraining",
+    "path": "artifacts/ensol_solvation_transfer/pretraining/paired_encoder.pt",
+    "best_pretraining_epoch": 4,
+    "auxiliary_validation": {
+      "count": 89715,
+      "rmse_kcal_mol": 0.5825869047651259,
+      "mae_kcal_mol": 0.33144650712122087
+    },
+    "dataset_sha256": "e938509f8e72139ea7ec88172bf554f436149803b1298a29f823e67f3fa5a715",
+    "transferred_modules": [
+      "solute_embedding",
+      "solvent_embedding",
+      "solute_to_solvent",
+      "solvent_to_solute",
+      "solute_encoder",
+      "solvent_encoder"
+    ],
+    "remaining_weights_unchanged": true,
+    "rng_unchanged_by_transfer": true,
+    "original_remaining_digest": "9d57c7401804a20633f045fabcb10d3679f35c042700125fbf7065535bc77736"
+  },
+  "best_epoch": 9,
+  "validation": {
+    "count": 12650,
+    "rmse": 0.8396702431941694,
+    "mae": 0.5794094800949097,
+    "r2": 0.5500463247299194,
+    "pearson_r": 0.758986234664917,
+    "spearman_r": 0.7849832222977358,
+    "within_0.7": 0.7261660079051383,
+    "within_1.0": 0.8475889328063241,
+    "nll": 8.796446963803099
+  },
+  "test_evaluated": false,
+  "elapsed_seconds_this_run": 336.26965498924255
+}

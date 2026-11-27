@@ -1,0 +1,6 @@
+{
+  "state": "complete",
+  "decision": "pilot did not improve validation; additional seeds not run",
+  "baseline_validation_spearman": 0.7809200649586575,
+  "pilot_validation_spearman": 0.762371731446742
+}

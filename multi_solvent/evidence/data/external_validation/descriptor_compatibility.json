@@ -1,0 +1,38 @@
+{
+  "passed": true,
+  "reference_molecules": [
+    "Br.CC(C)c1ccc(NC2=NCCC3(CCCCC3)[Se]2)cc1",
+    "CC(=O)N[C@@H](CC(C)C)C(=O)O",
+    "CC(C)(O)P1(=O)OCC2(CO1)COP(=O)(C(C)(C)O)OC2",
+    "CC1(C)[C@H](C(=O)O)N2C(=O)C[C@H]2S1(=O)=O",
+    "CCCCCOC(C)=O",
+    "CCOc1cc(C=O)ccc1O",
+    "CN1CCN(c2cc3c(cc2F)c(=O)c(C(=O)O)cn3-c2ccc(F)cc2)CC1",
+    "CO[C@H]1O[C@@H]2O[C@@]3(C)CC[C@H]4[C@H](C)CC[C@@H]([C@H]1C)[C@@]24OO3",
+    "COc1cccc(C(=O)O)c1OC",
+    "Cc1c(C(=O)/C=C/c2ccccc2)[n+](=O)c2ccccc2n1[O-]",
+    "Cc1ccc[n+](C[n+]2cccc(C)c2)c1.F[P-](F)(F)(F)(F)F.F[P-](F)(F)(F)(F)F",
+    "Cn1nccc1O",
+    "NCCCCCC(=O)O",
+    "Nc1cccc2cccc(N)c12",
+    "O=C(Nc1ccccc1-c1ccc(Cl)cc1)c1cccnc1Cl",
+    "O=C(O)c1ccc(Cl)cc1C(=O)O",
+    "O=C1NC23NC(=O)NC2(N1)C(=O)NC3=O",
+    "O=[N+]([O-])N1C2C3N([N+](=O)[O-])C1C1N([N+](=O)[O-])C(C(N1[N+](=O)[O-])N3[N+](=O)[O-])N2[N+](=O)[O-]",
+    "OC1OC[C@H](O)[C@H](O)[C@H]1O",
+    "c1nc[nH]n1"
+  ],
+  "finite_mask_matches": true,
+  "max_absolute_reference_difference": 1.4551915228366852e-11,
+  "tolerances": {
+    "rtol": 1e-06,
+    "atol": 1e-06
+  },
+  "new_molecules": 538,
+  "versions": {
+    "fastprop": "1.2.2",
+    "mordredcommunity": "2.0.7",
+    "rdkit": "2026.9.1",
+    "numpy": "1.26.4"
+  }
+}

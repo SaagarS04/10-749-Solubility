@@ -1,0 +1,152 @@
+{
+  "original": {
+    "architecture": "EnSol adopted model: AttentiveFP + cross-attention + quantile-RBF FiLM + 3-Gaussian MDN",
+    "source": "Nguyen et al., arXiv:2609.21151; official code commit 946a2addbd98b9f30f02bf494a0059c2e5c284e5c",
+    "pretraining": null,
+    "config": {
+      "stacked_order": null,
+      "geometry_order": null,
+      "geometry_connectivity": "spatial",
+      "zero_geometry": false,
+      "initialize_baseline": null,
+      "interaction_order": "early",
+      "seed": 42,
+      "hidden_dim": 256,
+      "batch_size": 32,
+      "learning_rate": 0.0001,
+      "epochs": 30,
+      "device": "cpu",
+      "parameter_count": 3535881
+    },
+    "split_counts": {
+      "train": 98294,
+      "validation": 12650,
+      "test": 11305
+    },
+    "best_epoch": 8,
+    "validation": {
+      "count": 12650,
+      "rmse": 0.8446915988632147,
+      "mae": 0.6055470705032349,
+      "r2": 0.5446485877037048,
+      "pearson_r": 0.756840705871582,
+      "spearman_r": 0.7809200461628537,
+      "within_0.7": 0.6830830039525692,
+      "within_1.0": 0.8250592885375494,
+      "nll": 3.533052998088565
+    },
+    "test": {
+      "count": 11305,
+      "rmse": 0.8373670387054747,
+      "mae": 0.6428972482681274,
+      "r2": 0.5082917213439941,
+      "pearson_r": 0.740669846534729,
+      "spearman_r": 0.7310946059502049,
+      "within_0.7": 0.6574082264484741,
+      "within_1.0": 0.7883237505528528,
+      "nll": 3.5827727389514896
+    },
+    "mean_predictive_variance": 0.14188621938228607,
+    "elapsed_seconds_this_run": 18.151307821273804
+  },
+  "sandwich": {
+    "architecture": "Two independent AttentiveFP atom blocks: sandwich attention",
+    "source": "Nguyen et al., arXiv:2609.21151; official code commit 946a2addbd98b9f30f02bf494a0059c2e5c284e5c",
+    "pretraining": null,
+    "config": {
+      "stacked_order": "sandwich",
+      "geometry_order": null,
+      "geometry_connectivity": "spatial",
+      "zero_geometry": false,
+      "initialize_baseline": null,
+      "interaction_order": "early",
+      "seed": 42,
+      "hidden_dim": 256,
+      "batch_size": 32,
+      "learning_rate": 0.0001,
+      "epochs": 30,
+      "device": "cpu",
+      "parameter_count": 5184777
+    },
+    "split_counts": {
+      "train": 98294,
+      "validation": 12650,
+      "test": 11305
+    },
+    "best_epoch": 19,
+    "validation": {
+      "count": 12650,
+      "rmse": 0.8639102215260789,
+      "mae": 0.6368368864059448,
+      "r2": 0.5236923694610596,
+      "pearson_r": 0.748102605342865,
+      "spearman_r": 0.7665113768548246,
+      "within_0.7": 0.6446640316205534,
+      "within_1.0": 0.7978656126482213,
+      "nll": 8.40454313128362
+    },
+    "test": {
+      "count": 11305,
+      "rmse": 0.811372561608463,
+      "mae": 0.6283770799636841,
+      "r2": 0.5383461713790894,
+      "pearson_r": 0.7596116065979004,
+      "spearman_r": 0.7434227788319067,
+      "within_0.7": 0.6414860681114551,
+      "within_1.0": 0.8038036267138434,
+      "nll": 7.5991835304510795
+    },
+    "mean_predictive_variance": 0.048220403492450714,
+    "elapsed_seconds_this_run": 3562.950313091278
+  },
+  "early": {
+    "architecture": "Two independent AttentiveFP atom blocks: early attention",
+    "source": "Nguyen et al., arXiv:2609.21151; official code commit 946a2addbd98b9f30f02bf494a0059c2e5c284e5c",
+    "pretraining": null,
+    "config": {
+      "stacked_order": "early",
+      "geometry_order": null,
+      "geometry_connectivity": "spatial",
+      "zero_geometry": false,
+      "initialize_baseline": null,
+      "interaction_order": "early",
+      "seed": 42,
+      "hidden_dim": 256,
+      "batch_size": 32,
+      "learning_rate": 0.0001,
+      "epochs": 30,
+      "device": "cpu",
+      "parameter_count": 5184777
+    },
+    "split_counts": {
+      "train": 98294,
+      "validation": 12650,
+      "test": 11305
+    },
+    "best_epoch": 10,
+    "validation": {
+      "count": 12650,
+      "rmse": 0.8935054244339479,
+      "mae": 0.6593390107154846,
+      "r2": 0.4904993772506714,
+      "pearson_r": 0.7338602542877197,
+      "spearman_r": 0.7588781850649279,
+      "within_0.7": 0.6340711462450593,
+      "within_1.0": 0.7910671936758893,
+      "nll": 3.9360685271990627
+    },
+    "test": {
+      "count": 11305,
+      "rmse": 0.8921738257754847,
+      "mae": 0.6817576885223389,
+      "r2": 0.44181936979293823,
+      "pearson_r": 0.7124953866004944,
+      "spearman_r": 0.7135540119879115,
+      "within_0.7": 0.6185758513931888,
+      "within_1.0": 0.7697478991596639,
+      "nll": 3.928465251445981
+    },
+    "mean_predictive_variance": 0.12444454431533813,
+    "elapsed_seconds_this_run": 8584.679857969284
+  }
+}

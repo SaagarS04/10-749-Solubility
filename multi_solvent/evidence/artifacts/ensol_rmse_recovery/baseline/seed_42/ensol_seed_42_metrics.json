@@ -1,0 +1,54 @@
+{
+  "architecture": "Original EnSol + two FASTSOLV descriptor branches",
+  "source": "Nguyen et al., arXiv:2609.21151; official code commit 946a2addbd98b9f30f02bf494a0059c2e5c284e5c",
+  "pretraining": null,
+  "config": {
+    "stacked_order": null,
+    "geometry_order": null,
+    "geometry_connectivity": "spatial",
+    "zero_geometry": false,
+    "initialize_baseline": null,
+    "interaction_order": "early",
+    "seed": 42,
+    "hidden_dim": 256,
+    "batch_size": 32,
+    "learning_rate": 0.0001,
+    "pretrained_learning_rate": null,
+    "optimizer": "adam",
+    "weight_decay": 0.0,
+    "selection_metric": "rmse",
+    "epochs": 28,
+    "device": "cpu",
+    "parameter_count": 4058121
+  },
+  "split_counts": {
+    "train": 98294,
+    "validation": 12650,
+    "test": 11305
+  },
+  "best_epoch": 28,
+  "validation": {
+    "count": 12650,
+    "rmse": 0.8365848565917238,
+    "mae": 0.5986250042915344,
+    "r2": 0.5533468723297119,
+    "pearson_r": 0.7541826963424683,
+    "spearman_r": 0.776939535135847,
+    "within_0.7": 0.703399209486166,
+    "within_1.0": 0.8396837944664032,
+    "nll": 49.70936722015204
+  },
+  "test": {
+    "count": 11305,
+    "rmse": 0.807412136482378,
+    "mae": 0.6245725154876709,
+    "r2": 0.5428419709205627,
+    "pearson_r": 0.7637277841567993,
+    "spearman_r": 0.7473094523038237,
+    "within_0.7": 0.6414860681114551,
+    "within_1.0": 0.7933657673595754,
+    "nll": 28.231398150204875
+  },
+  "mean_predictive_variance": 0.03261246159672737,
+  "elapsed_seconds_this_run": 17.475075006484985
+}

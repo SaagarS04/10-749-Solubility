@@ -1,0 +1,28 @@
+{
+  "source": {
+    "paper": "Nguyen et al., EnSol, arXiv:2609.21151",
+    "official_repository": "https://github.com/thaonguyen217/EnSol",
+    "official_commit_inspected": "946a2addbd98b9f30f02bf494a0059c2e5c284e5c"
+  },
+  "dataset": "data/processed/dataset.csv.gz",
+  "split": "reuse frozen FASTSOLV solute-disjoint train/validation/test assignment",
+  "model": {
+    "atom_features": 12,
+    "bond_features": 6,
+    "hidden_dim": 256,
+    "solute_attentivefp_layers": 2,
+    "solute_attentivefp_timesteps": 2,
+    "solvent_attentivefp_layers": 1,
+    "solvent_attentivefp_timesteps": 1,
+    "cross_attention_heads": 4,
+    "temperature_rbf_centers": 10,
+    "mixture_components": 3
+  },
+  "training": {
+    "seeds": [42, 43, 44],
+    "batch_size": 32,
+    "learning_rate": 0.0001,
+    "epochs": 10,
+    "selection_metric": "validation Spearman correlation"
+  }
+}

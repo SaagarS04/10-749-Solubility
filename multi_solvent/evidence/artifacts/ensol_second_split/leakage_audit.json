@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "downstream_split_parent_counts": {
+    "train": 1251,
+    "validation": 156,
+    "test": 156
+  },
+  "auxiliary_protected_parent_overlap": 0,
+  "auxiliary_validation_training_overlap": 0
+}

@@ -1,0 +1,76 @@
+{
+  "architecture": "Original EnSol + two FASTSOLV descriptor branches",
+  "source": "Nguyen et al., arXiv:2609.21151; official code commit 946a2addbd98b9f30f02bf494a0059c2e5c284e5c",
+  "pretraining": {
+    "method": "CombiSolv-QM supervised paired graph pretraining",
+    "sequential_aqueous": null,
+    "path": "artifacts/ensol_solvation_transfer/pretraining/paired_encoder.pt",
+    "best_pretraining_epoch": 4,
+    "auxiliary_validation": {
+      "count": 89715,
+      "rmse_kcal_mol": 0.5825869047651259,
+      "mae_kcal_mol": 0.33144650712122087
+    },
+    "dataset_sha256": "e938509f8e72139ea7ec88172bf554f436149803b1298a29f823e67f3fa5a715",
+    "transferred_modules": [
+      "solute_embedding",
+      "solvent_embedding",
+      "solute_to_solvent",
+      "solvent_to_solute",
+      "solute_encoder",
+      "solvent_encoder"
+    ],
+    "remaining_weights_unchanged": true,
+    "rng_unchanged_by_transfer": true,
+    "original_remaining_digest": "9d57c7401804a20633f045fabcb10d3679f35c042700125fbf7065535bc77736"
+  },
+  "config": {
+    "stacked_order": null,
+    "geometry_order": null,
+    "geometry_connectivity": "spatial",
+    "zero_geometry": false,
+    "initialize_baseline": null,
+    "interaction_order": "early",
+    "seed": 42,
+    "hidden_dim": 256,
+    "batch_size": 32,
+    "learning_rate": 0.0001,
+    "pretrained_learning_rate": null,
+    "optimizer": "adam",
+    "weight_decay": 0.0,
+    "selection_metric": "rmse",
+    "epochs": 8,
+    "device": "cpu",
+    "parameter_count": 4058121
+  },
+  "split_counts": {
+    "train": 98294,
+    "validation": 12650,
+    "test": 11305
+  },
+  "best_epoch": 8,
+  "validation": {
+    "count": 12650,
+    "rmse": 0.8092515269475136,
+    "mae": 0.570264995098114,
+    "r2": 0.5820566415786743,
+    "pearson_r": 0.7733818292617798,
+    "spearman_r": 0.7945407404213728,
+    "within_0.7": 0.724505928853755,
+    "within_1.0": 0.8392885375494071,
+    "nll": 9.011959244818556
+  },
+  "test": {
+    "count": 11305,
+    "rmse": 0.7675187959140146,
+    "mae": 0.5815888047218323,
+    "r2": 0.5869013071060181,
+    "pearson_r": 0.78992760181427,
+    "spearman_r": 0.7794377126165636,
+    "within_0.7": 0.7003980539584255,
+    "within_1.0": 0.8311366651923927,
+    "nll": 9.354311990505929
+  },
+  "mean_predictive_variance": 0.04861060157418251,
+  "elapsed_seconds_this_run": 17.78354811668396
+}

@@ -1,0 +1,14 @@
+{
+  "primary_metric": "validation RMSE",
+  "direction": "minimize",
+  "tie_break": "earliest epoch",
+  "secondary_metrics": [
+    "MAE at RMSE-selected epoch",
+    "Spearman at RMSE-selected epoch",
+    "NLL at RMSE-selected epoch"
+  ],
+  "test_policy": "No new test evaluation during exploratory selection reassessment",
+  "status": "Prospective rule for future runs; existing historical results are retained",
+  "required_checkpoint_behavior": "Save best_validation_rmse checkpoint and resumable latest separately",
+  "training_cli_flag": "--selection-metric rmse"
+}

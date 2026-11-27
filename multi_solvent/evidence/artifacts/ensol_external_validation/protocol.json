@@ -1,0 +1,17 @@
+{
+  "external_protocol_sha256": "816dd24df9c7bed0ccde3cbf593b908da5874338fae7bc1eff4623e1271638c2",
+  "subset_sha256": "a64b2ea9ed9138b8eb3669048698b576de4b283de614ccf1f451a485776ec7dd",
+  "descriptor_cache_sha256": "39666051c088b4cae73d1404bb41297244de04bab1d63d0a2d2ef48c16c2e605",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "arms": [
+    "baseline",
+    "solvation"
+  ],
+  "no_training": true,
+  "batch_size": 32,
+  "paired_uncertainty": "2000 parent-cluster bootstrap resamples; seed 20261126"
+}

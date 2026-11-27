@@ -1,0 +1,20 @@
+{
+  "method": "Supervised aqueous solubility pretraining, full solute encoder including pooling",
+  "path": "artifacts/ensol_aqueous_replication/seed_43/pretraining/solute_encoder.pt",
+  "auxiliary_best_epoch": 20,
+  "auxiliary_validation": {
+    "count": 823,
+    "rmse": 0.9652385444504747,
+    "mae": 0.6788453459739685,
+    "r2": 0.8402581810951233,
+    "pearson_r": 0.9193862676620483,
+    "spearman_r": 0.9006012002880864,
+    "within_0.7": 0.660996354799514,
+    "within_1.0": 0.7776427703523694,
+    "huber": 0.3506963182408204
+  },
+  "auxiliary_dataset_sha256": "5fb1b432b3da19aa92e1871f29f1d66f1ce3a140f141ddfe5fdd56730398390d",
+  "non_solute_weights_unchanged": true,
+  "rng_unchanged_by_transfer": true,
+  "original_non_solute_digest": "148f8ee41052c20574ee83778cef06a075433fb1b22f1ffd65248d57924bcd51"
+}

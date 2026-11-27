@@ -1,0 +1,58 @@
+{
+  "leeds_readme.txt": {
+    "url": "https://raw.githubusercontent.com/BNNLab/Solubility_data/26f076ab68958707493db26a1b866342cbe89be2/Solubility Data/READ_ME_SOLUBILITY.txt",
+    "repo": "BNNLab/Solubility_data",
+    "commit": "26f076ab68958707493db26a1b866342cbe89be2",
+    "sha256": "becd41122a45ce1a0dafe0a941958a8dc3f99f309fea3a5913c67c689c12cc1b",
+    "bytes": 429
+  },
+  "leeds_acetone.csv": {
+    "url": "https://raw.githubusercontent.com/BNNLab/Solubility_data/26f076ab68958707493db26a1b866342cbe89be2/Solubility Data/acetone_solubility_data.csv",
+    "repo": "BNNLab/Solubility_data",
+    "commit": "26f076ab68958707493db26a1b866342cbe89be2",
+    "sha256": "1a10217e80e3180a104b5dbc37733b1301c9b9fa2eaa87ff69c5a273144debee",
+    "bytes": 42993
+  },
+  "leeds_benzene.csv": {
+    "url": "https://raw.githubusercontent.com/BNNLab/Solubility_data/26f076ab68958707493db26a1b866342cbe89be2/Solubility Data/benzene_solubility_data.csv",
+    "repo": "BNNLab/Solubility_data",
+    "commit": "26f076ab68958707493db26a1b866342cbe89be2",
+    "sha256": "a7ab8e63cbd7ef3ac9a2674138fbedef9e9e130cadbf5eef16e5238449a8e609",
+    "bytes": 39086
+  },
+  "leeds_ethanol.csv": {
+    "url": "https://raw.githubusercontent.com/BNNLab/Solubility_data/26f076ab68958707493db26a1b866342cbe89be2/Solubility Data/ethanol_solubility_data.csv",
+    "repo": "BNNLab/Solubility_data",
+    "commit": "26f076ab68958707493db26a1b866342cbe89be2",
+    "sha256": "b696d64350a8ab9367d076693129069ffb16ba1c95877d8a2823b77e99483878",
+    "bytes": 61173
+  },
+  "leeds_water.csv": {
+    "url": "https://raw.githubusercontent.com/BNNLab/Solubility_data/26f076ab68958707493db26a1b866342cbe89be2/Solubility Data/water_solubility_data.csv",
+    "repo": "BNNLab/Solubility_data",
+    "commit": "26f076ab68958707493db26a1b866342cbe89be2",
+    "sha256": "4ff9ff405e4b6720dd4b4b3d06089e2ad89c3cf00809942a39ba59d2ef41fbf0",
+    "bytes": 117481
+  },
+  "fastsolv_boobier.py": {
+    "url": "https://raw.githubusercontent.com/JacksonBurns/fastsolv/821cdda8ba5398ecb7a75104baac33195de1b413/paper/data/boobier.py",
+    "repo": "JacksonBurns/fastsolv",
+    "commit": "821cdda8ba5398ecb7a75104baac33195de1b413",
+    "sha256": "2ab99a59da7a25e6e42058d49489b23141b14470bf8687f1d62431a65713bfac",
+    "bytes": 1477
+  },
+  "fastsolv_vermeire.py": {
+    "url": "https://raw.githubusercontent.com/JacksonBurns/fastsolv/821cdda8ba5398ecb7a75104baac33195de1b413/paper/data/vermeire.py",
+    "repo": "JacksonBurns/fastsolv",
+    "commit": "821cdda8ba5398ecb7a75104baac33195de1b413",
+    "sha256": "2c1fd5264719b7bdaf1229d7f011089bf6de0a5cad813969df972e2898eb0592",
+    "bytes": 1520
+  },
+  "fastsolv_utils.py": {
+    "url": "https://raw.githubusercontent.com/JacksonBurns/fastsolv/821cdda8ba5398ecb7a75104baac33195de1b413/paper/data/utils.py",
+    "repo": "JacksonBurns/fastsolv",
+    "commit": "821cdda8ba5398ecb7a75104baac33195de1b413",
+    "sha256": "2c485fb80d4dfa0b8453a8039c4a8513d26cab514d0499b2644b9e15ef12856d",
+    "bytes": 3042
+  }
+}

@@ -1,0 +1,178 @@
+{
+  "checks": {
+    "molecules": 1692,
+    "atom_mismatches": 0,
+    "missing_bonds": 0,
+    "bond_feature_mismatches": 0,
+    "cross_fragment_edges": 0,
+    "nonfinite_coordinates": 0,
+    "specified_tetrahedral_mismatches": 0,
+    "median_edge_multiplier": 6.94281045751634,
+    "max_edge_multiplier": 13.953488372093023,
+    "fallback_counts": {
+      "ETKDG fallback: MMFF unsupported": 83,
+      "ETKDGv3 + MMFF94": 1599,
+      "ETKDG fallback: no converged MMFF conformer": 9,
+      "topology-only fallback: exception": 1
+    }
+  },
+  "validation": {
+    "baseline": {
+      "overall": {
+        "count": 12650,
+        "rmse": 0.8446915988632147,
+        "mae": 0.6055470705032349,
+        "r2": 0.5446485877037048,
+        "pearson_r": 0.756840705871582,
+        "spearman_r": 0.7809200461628537,
+        "within_0.7": 0.6830830039525692,
+        "within_1.0": 0.8250592885375494
+      },
+      "flexibility": {
+        "flexible (4+)": {
+          "rows": 3701,
+          "solutes": 54,
+          "rmse": 0.7759587898018702,
+          "mae": 0.6031435569805802
+        },
+        "moderate (1-3)": {
+          "rows": 6589,
+          "solutes": 80,
+          "rmse": 0.8900552259190179,
+          "mae": 0.5961977919495657
+        },
+        "rigid (0)": {
+          "rows": 2360,
+          "solutes": 28,
+          "rmse": 0.8176062774178952,
+          "mae": 0.6354189404160535
+        }
+      },
+      "fallback": {
+        "MMFF both": {
+          "rows": 12023,
+          "solutes": 152,
+          "rmse": 0.8198923980626508,
+          "mae": 0.586810356904728
+        },
+        "fallback involved": {
+          "rows": 627,
+          "solutes": 10,
+          "rmse": 1.2268139842819261,
+          "mae": 0.9648314734563903
+        }
+      }
+    },
+    "early": {
+      "overall": {
+        "count": 12650,
+        "rmse": 0.8953324440537234,
+        "mae": 0.6673768758773804,
+        "r2": 0.48841363191604614,
+        "pearson_r": 0.7216331958770752,
+        "spearman_r": 0.7360155237248803,
+        "within_0.7": 0.6388142292490119,
+        "within_1.0": 0.7864822134387351
+      },
+      "flexibility": {
+        "flexible (4+)": {
+          "rows": 3701,
+          "solutes": 54,
+          "rmse": 0.9470156903232714,
+          "mae": 0.7553927758595292
+        },
+        "moderate (1-3)": {
+          "rows": 6589,
+          "solutes": 80,
+          "rmse": 0.8444050249201599,
+          "mae": 0.5884822742986031
+        },
+        "rigid (0)": {
+          "rows": 2360,
+          "solutes": 28,
+          "rmse": 0.9485062880739741,
+          "mae": 0.7496180888661359
+        }
+      },
+      "fallback": {
+        "MMFF both": {
+          "rows": 12023,
+          "solutes": 152,
+          "rmse": 0.8767712230563038,
+          "mae": 0.6490482590613426
+        },
+        "fallback involved": {
+          "rows": 627,
+          "solutes": 10,
+          "rmse": 1.1968067906002937,
+          "mae": 1.0188354702379172
+        }
+      }
+    },
+    "late": {
+      "overall": {
+        "count": 12650,
+        "rmse": 0.8893904243788416,
+        "mae": 0.6480953693389893,
+        "r2": 0.4951815605163574,
+        "pearson_r": 0.7229633331298828,
+        "spearman_r": 0.7347653082154744,
+        "within_0.7": 0.6443478260869565,
+        "within_1.0": 0.8032411067193675
+      },
+      "flexibility": {
+        "flexible (4+)": {
+          "rows": 3701,
+          "solutes": 54,
+          "rmse": 0.8575450082404208,
+          "mae": 0.686305237292891
+        },
+        "moderate (1-3)": {
+          "rows": 6589,
+          "solutes": 80,
+          "rmse": 0.8959859599909847,
+          "mae": 0.6078357196700553
+        },
+        "rigid (0)": {
+          "rows": 2360,
+          "solutes": 28,
+          "rmse": 0.9194464065356277,
+          "mae": 0.7005768039212302
+        }
+      },
+      "fallback": {
+        "MMFF both": {
+          "rows": 12023,
+          "solutes": 152,
+          "rmse": 0.8840162689058756,
+          "mae": 0.6386372579587906
+        },
+        "fallback involved": {
+          "rows": 627,
+          "solutes": 10,
+          "rmse": 0.986796767903849,
+          "mae": 0.8294589233533447
+        }
+      }
+    }
+  },
+  "gate_diagnostics_first_validation_batch": {
+    "baseline": {
+      "mean_gate_output_norm": 19.865150451660156,
+      "within_molecule_mean_cosine": 0.5327079966664314
+    },
+    "early": {
+      "mean_gate_output_norm": 12.67822265625,
+      "within_molecule_mean_cosine": 0.7938587181270123
+    },
+    "late": {
+      "mean_gate_output_norm": 16.841718673706055,
+      "within_molecule_mean_cosine": 0.811370499432087
+    }
+  },
+  "limitations": [
+    "activation statistics are descriptive, not proof of oversmoothing",
+    "unassigned stereochemistry is not recovered by this audit",
+    "double-bond stereochemistry not independently checked"
+  ]
+}

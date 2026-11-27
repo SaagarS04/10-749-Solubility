@@ -1,0 +1,23 @@
+{
+  "experiment": "independent full AttentiveFP atom blocks around cross-attention",
+  "variants": {
+    "sandwich": "linear embedding -> block 1 -> cross-attention -> block 2 -> pooling",
+    "early": "linear embedding -> cross-attention -> block 1 -> block 2 -> pooling"
+  },
+  "solute_layers_per_block": 2,
+  "solvent_layers_per_block": 1,
+  "weight_sharing_between_blocks": false,
+  "pooling": "only after block 2; solute 2 readout timesteps and solvent 1",
+  "hidden_dim": 256,
+  "input": "original 2D graphs, 12 atom features and 6 bond features",
+  "geometry": false,
+  "initialization": "random; identical initial tensors in both pilot variants",
+  "pilot_seed": 42,
+  "batch_order": "same seed reset per epoch in both arms",
+  "optimizer": "Adam 1e-4",
+  "batch_size": 32,
+  "epochs": 10,
+  "selection": "validation Spearman",
+  "output": "artifacts/ensol_stacked",
+  "comparison": "sandwich versus early isolates attention placement; either versus original also changes depth and capacity"
+}

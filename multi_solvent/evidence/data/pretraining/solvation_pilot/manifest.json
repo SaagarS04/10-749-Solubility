@@ -1,0 +1,24 @@
+{
+  "source": "SolProp v1.2 CombiSolv-QM",
+  "source_archive_md5": "677d6f107df6fbd0e6d3963e32f06bdb",
+  "raw_pairs": 1000000,
+  "invalid_or_unsupported_rows": 76566,
+  "protected_identity_rows_either_role": 20811,
+  "duplicate_exact_pairs_removed": 0,
+  "retained_pairs": 905556,
+  "unique_exact_solutes": 10475,
+  "unique_parent_solutes": 10427,
+  "unique_exact_solvents": 274,
+  "new_parent_solutes_relative_to_BigSolDB": 10098,
+  "split_rows": {
+    "train": 815841,
+    "validation": 89715
+  },
+  "split_solute_parents": {
+    "train": 9384,
+    "validation": 1043
+  },
+  "target": "Calculated gas-to-solution solvation free energy at 298 K, kcal/mol, 1 M reference state; not logS",
+  "protection": "BigSolDB validation/test parent identities removed from both solute and solvent roles. Auxiliary validation parents also absent from training in either role and absent from all BigSolDB solutes.",
+  "dataset_sha256": "e938509f8e72139ea7ec88172bf554f436149803b1298a29f823e67f3fa5a715"
+}

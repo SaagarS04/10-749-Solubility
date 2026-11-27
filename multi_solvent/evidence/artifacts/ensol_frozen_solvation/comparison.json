@@ -1,0 +1,48 @@
+{
+  "seed": 42,
+  "test_evaluated": false,
+  "full_fine_tuning": {
+    "best_epoch": 9,
+    "validation": {
+      "count": 12650,
+      "rmse": 0.8197809222695539,
+      "mae": 0.5746328234672546,
+      "r2": 0.5711100101470947,
+      "pearson_r": 0.7724945545196533,
+      "spearman_r": 0.7979713305967387,
+      "within_0.7": 0.7094071146245059,
+      "within_1.0": 0.8392094861660079,
+      "nll": 10.299631227902744
+    },
+    "trainable_parameters": 4058121
+  },
+  "frozen_pair": {
+    "best_epoch": 5,
+    "validation": {
+      "count": 12650,
+      "rmse": 0.8345844334560031,
+      "mae": 0.5768274068832397,
+      "r2": 0.5554804801940918,
+      "pearson_r": 0.7591183185577393,
+      "spearman_r": 0.7847472896256363,
+      "within_0.7": 0.7262450592885376,
+      "within_1.0": 0.8481422924901186,
+      "nll": 4.198616059090309
+    },
+    "trainable_parameters": 822537
+  },
+  "delta_frozen_minus_full": {
+    "rmse": 0.01480351118644918,
+    "mae": 0.0021945834159851074,
+    "spearman_r": -0.013224040971102413,
+    "nll": -6.1010151688124346
+  },
+  "checks": {
+    "paired_digest": "ce34b6b4f361e9899c0342bbb1984c084362c19e306f7a6a8f70915da3895af7",
+    "unchanged_after_training": true,
+    "trainable_parameters": 822537,
+    "total_parameters": 4058121,
+    "end_of_training_torch_rng_matches_full_control": true
+  },
+  "note": "One seed; same pretrained initialization, downstream objective, optimizer settings, data split and budget. Frozen representations numerically checked against direct predictions."
+}

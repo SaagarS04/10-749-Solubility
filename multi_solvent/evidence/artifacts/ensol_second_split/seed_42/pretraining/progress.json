@@ -1,0 +1,8 @@
+{
+  "epoch": 3,
+  "rows_completed": 656000,
+  "rows_per_epoch": 815575,
+  "fraction_of_epoch": 0.8043404959691015,
+  "train_normalized_mse": 0.007701852874895671,
+  "estimated_training_epoch_minutes": 42.62332000770864
+}

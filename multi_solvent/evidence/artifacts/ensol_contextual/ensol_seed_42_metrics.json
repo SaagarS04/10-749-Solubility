@@ -1,0 +1,43 @@
+{
+  "architecture": "EnSol adopted model: AttentiveFP + cross-attention + quantile-RBF FiLM + 3-Gaussian MDN",
+  "source": "Nguyen et al., arXiv:2609.21151; official code commit 946a2addbd98b9f30f02bf494a0059c2e5c284e5c",
+  "pretraining": null,
+  "config": {
+    "interaction_order": "contextual",
+    "seed": 42,
+    "hidden_dim": 256,
+    "batch_size": 32,
+    "learning_rate": 0.0001,
+    "epochs": 10,
+    "device": "cpu",
+    "parameter_count": 3535881
+  },
+  "split_counts": {
+    "train": 98294,
+    "validation": 12650,
+    "test": 11305
+  },
+  "best_epoch": 7,
+  "validation": {
+    "count": 12650,
+    "rmse": 0.8689808216415005,
+    "mae": 0.6405749917030334,
+    "r2": 0.518084704875946,
+    "pearson_r": 0.7413471937179565,
+    "spearman_r": 0.762371731446742,
+    "within_0.7": 0.6426086956521739,
+    "within_1.0": 0.7775494071146245
+  },
+  "test": {
+    "count": 11305,
+    "rmse": 0.8561731164761215,
+    "mae": 0.6560571789741516,
+    "r2": 0.4859575033187866,
+    "pearson_r": 0.728874921798706,
+    "spearman_r": 0.7096085372090184,
+    "within_0.7": 0.6252100840336134,
+    "within_1.0": 0.7895621406457319
+  },
+  "mean_predictive_variance": 0.11182253807783127,
+  "elapsed_seconds_this_run": 2647.2082619667053
+}

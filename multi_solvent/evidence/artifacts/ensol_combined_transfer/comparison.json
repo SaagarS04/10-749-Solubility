@@ -1,0 +1,88 @@
+{
+  "models": {
+    "No pretraining": {
+      "best_epoch": 30,
+      "validation": {
+        "count": 12650,
+        "rmse": 0.8392077854756302,
+        "mae": 0.5960728526115417,
+        "r2": 0.5505417585372925,
+        "pearson_r": 0.7562479972839355,
+        "spearman_r": 0.779721088780841,
+        "within_0.7": 0.7007114624505929,
+        "within_1.0": 0.8436363636363636,
+        "nll": 33.26600866621191
+      }
+    },
+    "Aqueous only": {
+      "best_epoch": 12,
+      "validation": {
+        "count": 12650,
+        "rmse": 0.8300374817715341,
+        "mae": 0.5801652669906616,
+        "r2": 0.5603108406066895,
+        "pearson_r": 0.7593994736671448,
+        "spearman_r": 0.7814064255786491,
+        "within_0.7": 0.7049802371541501,
+        "within_1.0": 0.8490909090909091,
+        "nll": 8.12544433137645
+      }
+    },
+    "Solvation only": {
+      "best_epoch": 9,
+      "validation": {
+        "count": 12650,
+        "rmse": 0.8197809222695539,
+        "mae": 0.5746328234672546,
+        "r2": 0.5711100101470947,
+        "pearson_r": 0.7724945545196533,
+        "spearman_r": 0.7979713305967387,
+        "within_0.7": 0.7094071146245059,
+        "within_1.0": 0.8392094861660079,
+        "nll": 10.299631227902744
+      }
+    },
+    "Solvation then aqueous": {
+      "best_epoch": 1,
+      "validation": {
+        "count": 12650,
+        "rmse": 0.8255158834379194,
+        "mae": 0.5780225992202759,
+        "r2": 0.565088152885437,
+        "pearson_r": 0.774247944355011,
+        "spearman_r": 0.8042498343347015,
+        "within_0.7": 0.7136758893280633,
+        "within_1.0": 0.841897233201581,
+        "nll": 1.905878944274465
+      }
+    }
+  },
+  "protocol": {
+    "seed": 42,
+    "sequence": "Existing solvation checkpoint -> aqueous solute adaptation -> full BigSolDB fine-tuning",
+    "aqueous_max_epochs": 20,
+    "aqueous_patience": 5,
+    "aqueous_loss": "Huber delta=1",
+    "aqueous_selection": "Auxiliary validation RMSE",
+    "finetuning_epochs": 30,
+    "finetuning_selection": "Validation Spearman",
+    "finetuning_loss": "Mixture NLL",
+    "optimizer": "Fresh Adam at each new stage",
+    "lr": 0.0001,
+    "batch_size": 32,
+    "cpu_threads": 6,
+    "retained_from_solvation": [
+      "solvent_embedding",
+      "solvent_encoder",
+      "solute_to_solvent",
+      "solvent_to_solute"
+    ],
+    "test_evaluated": false,
+    "input_sha256": {
+      "artifacts/ensol_solvation_transfer/pretraining/paired_encoder.pt": "13663e3d9bde5595d44f0ea0e85364c1be7976537a2029f1f190228237d567cd",
+      "data/pretraining/aqueous_pilot/dataset.csv.gz": "5fb1b432b3da19aa92e1871f29f1d66f1ce3a140f141ddfe5fdd56730398390d",
+      "data/processed/dataset.csv.gz": "5c5c056554c1c632163489c34f104f41de98c479b5b169228a34be687efc664b",
+      "data/processed/mordred_2d.csv": "93722a720e1cdb8d88cea518a0fd0c3f94175bd6ffaa66b19a0b0fde15a5aee7"
+    }
+  }
+}

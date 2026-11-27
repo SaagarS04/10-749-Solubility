@@ -1,0 +1,18 @@
+[
+  ".venv/bin/python",
+  "-u",
+  "-m",
+  "ensol.train",
+  "--descriptor-hybrid",
+  "--epochs",
+  "30",
+  "--seed",
+  "45",
+  "--cpu-threads",
+  "6",
+  "--device",
+  "cpu",
+  "--log-training-evaluation",
+  "--output-dir",
+  "artifacts/ensol_hybrid_ensemble/seed_45"
+]

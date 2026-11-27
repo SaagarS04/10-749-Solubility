@@ -1,0 +1,62 @@
+{
+  "seed": 43,
+  "test_evaluated": false,
+  "models": {
+    "no_pretraining": {
+      "best_epoch": 6,
+      "validation": {
+        "count": 12650,
+        "rmse": 0.8219802614983943,
+        "mae": 0.5867717266082764,
+        "r2": 0.5688055753707886,
+        "pearson_r": 0.7672895789146423,
+        "spearman_r": 0.7896414047569515,
+        "within_0.7": 0.6969169960474308,
+        "within_1.0": 0.8427667984189723,
+        "nll": 7.139421784029648
+      }
+    },
+    "aqueous_pretraining": {
+      "best_epoch": 2,
+      "validation": {
+        "count": 12650,
+        "rmse": 0.7960267507644367,
+        "mae": 0.5748702883720398,
+        "r2": 0.5956051349639893,
+        "pearson_r": 0.7745522856712341,
+        "spearman_r": 0.7987053735535473,
+        "within_0.7": 0.7078260869565217,
+        "within_1.0": 0.8570750988142293,
+        "nll": 2.000094760623374
+      }
+    },
+    "solvation_pretraining": {
+      "best_epoch": 20,
+      "validation": {
+        "count": 12650,
+        "rmse": 0.8053067981546242,
+        "mae": 0.572069525718689,
+        "r2": 0.5861213207244873,
+        "pearson_r": 0.776207685470581,
+        "spearman_r": 0.7982902124871896,
+        "within_0.7": 0.7232411067193676,
+        "within_1.0": 0.8424505928853755,
+        "nll": 20.992229799018077
+      }
+    }
+  },
+  "pretraining": {
+    "seed": 43,
+    "best_epoch": 3,
+    "epochs_completed": 5,
+    "validation": {
+      "count": 89715,
+      "rmse_kcal_mol": 0.5536362233084525,
+      "mae_kcal_mol": 0.3154449916495398
+    },
+    "dataset_sha256": "e938509f8e72139ea7ec88172bf554f436149803b1298a29f823e67f3fa5a715",
+    "train_rows": 815841,
+    "validation_rows": 89715
+  },
+  "note": "Different auxiliary tasks and pretraining budgets; downstream architecture and fine-tuning settings fixed. One-seed pilot; assess main validation rather than auxiliary error."
+}

@@ -1,0 +1,10 @@
+{
+  "solute_adapter": {
+    "output_weight_norm": 2.4084179401397705,
+    "nonzero_output_weights": 8192
+  },
+  "solvent_adapter": {
+    "output_weight_norm": 1.2171616554260254,
+    "nonzero_output_weights": 7680
+  }
+}

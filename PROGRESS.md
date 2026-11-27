@@ -496,3 +496,8 @@ split → LoRA r = 16.
 2. `src/solu/data/build_cohort.py` → `data/processed/cohort_v20.parquet`, `cohort_v22.parquet`
    (`cohort.parquet` → v2.2 unless the v2.0 gate fails), `results/cohort_audit_{v20,v22}.json`.
 3. Gate check 9,044; `names.py`; `noise_floor.py`; `tests/test_cohort.py`; update this file; 3–5 line summary.
+
+
+## 2026-11-27 — Multi-solvent integration
+
+Added Michael's separate `multi_solvent/` source, tests, historical reports, figures, compact predictions and hashed provenance without changing the aqueous modeling pipeline. Added `docs/implementation_comparison.md` to distinguish tasks and document the actual L1 GSE residual, Bradley cohort-structure exposure, and missing `src/solu/latents` source. Anchored `/latents/` ignore to avoid excluding that source package in future. No new training was launched; the second solute split remains stopped. Validation results are recorded in the multi-solvent integration check report.

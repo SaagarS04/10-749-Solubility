@@ -58,3 +58,8 @@ Stages (each is one command; `python make.py <target>`):
 See the "Deviations" items in [PROGRESS.md](PROGRESS.md). In short: the test bound on labels was widened to −13.5 for
 one AqSolDB molecule; the team's Nannoolal studies used an uncommitted `nannoolal_method.py`, but the committed version
 reproduces their predictions exactly; `git` on Windows must not convert line endings (handled by `acquire.py`).
+
+
+## Multi-solvent experiments (Michael)
+
+The separate [multi_solvent component](multi_solvent/README.md) contains our FASTSOLV/EnSol implementations, transfer-learning experiments, figures, reports and compact prediction evidence. Its dependencies and task differ from this aqueous pipeline. See the [implementation comparison](docs/implementation_comparison.md) for the presentation mapping, results and reproducibility caveats.

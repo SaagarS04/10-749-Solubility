@@ -1,0 +1,18 @@
+{
+  "source": "data/raw/gdb17/GDB17.50000000LL.smi.gz",
+  "source_url": "https://zenodo.org/record/5172018/files/GDB17.50000000LL.smi.gz?download=1",
+  "source_sha256": "52d1b2d8adfa0a1cdc42f9bc6bf8d879067718d050c7d32126926554db8fcd6d",
+  "source_rows": 11487778,
+  "sampling": "uniform reservoir sampling followed by canonicalization and fixed-seed shuffle",
+  "seed": 42,
+  "requested_source_sample": 2050000,
+  "invalid_after_sampling": 0,
+  "duplicates_after_canonicalization": 1,
+  "excluded_bigsoldb_overlap": 0,
+  "bigsoldb_exclusion_set_size": 1692,
+  "train_molecules": 1980000,
+  "validation_molecules": 20000,
+  "total_molecules": 2000000,
+  "output": "data/pretraining/gdb17_leadlike_2m.tsv.gz",
+  "output_sha256": "97cdf7b4c9cfd0f32a583f3ebeb19a5276b412beee9e909091cc043920ab240d"
+}

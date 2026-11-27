@@ -1,0 +1,226 @@
+{
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "arms": [
+    "solvation",
+    "baseline",
+    "aqueous"
+  ],
+  "members": [
+    {
+      "arm": "solvation",
+      "seed": 42,
+      "source": "artifacts/ensol_solvation_transfer/finetuning",
+      "history_sha256": "4be1444f00a2638443d52f32d835cf0abb8fc84f3871c254a4b8900570d7eeca",
+      "target_epoch": 8,
+      "target_validation": {
+        "count": 12650,
+        "rmse": 0.8092515269475136,
+        "mae": 0.570264995098114,
+        "r2": 0.5820566415786743,
+        "pearson_r": 0.7733818292617798,
+        "spearman_r": 0.7945407404213728,
+        "within_0.7": 0.724505928853755,
+        "within_1.0": 0.8392885375494071,
+        "nll": 9.011959244818556
+      },
+      "retained_checkpoint": null,
+      "retained_sha256": null,
+      "initialization": "artifacts/ensol_solvation_transfer/pretraining/paired_encoder.pt",
+      "initialization_sha256": "13663e3d9bde5595d44f0ea0e85364c1be7976537a2029f1f190228237d567cd"
+    },
+    {
+      "arm": "solvation",
+      "seed": 43,
+      "source": "artifacts/ensol_solvation_replication/seed_43/finetuning",
+      "history_sha256": "36d73b4a69eea35260227f62ef8b420c2f7cfe6a50b9c35af016b894ac79d1a4",
+      "target_epoch": 2,
+      "target_validation": {
+        "count": 12650,
+        "rmse": 0.801855381036581,
+        "mae": 0.5708736777305603,
+        "r2": 0.5896613597869873,
+        "pearson_r": 0.7791359424591064,
+        "spearman_r": 0.7952640192009612,
+        "within_0.7": 0.7140711462450593,
+        "within_1.0": 0.8397628458498023,
+        "nll": 3.1036256241421456
+      },
+      "retained_checkpoint": null,
+      "retained_sha256": null,
+      "initialization": "artifacts/ensol_solvation_replication/seed_43/pretraining/paired_encoder.pt",
+      "initialization_sha256": "e55cd22e933ce492a5043337ef0d945496e10fdc646f694bfe85f8a9ca6c6234"
+    },
+    {
+      "arm": "solvation",
+      "seed": 44,
+      "source": "artifacts/ensol_solvation_replication/seed_44/finetuning",
+      "history_sha256": "3ef83f8f17ab0d5d5ba59547f26d78c66a141260f18b4df9889e34c44b74912c",
+      "target_epoch": 20,
+      "target_validation": {
+        "count": 12650,
+        "rmse": 0.8229802666403855,
+        "mae": 0.5968964099884033,
+        "r2": 0.5677558183670044,
+        "pearson_r": 0.7657191753387451,
+        "spearman_r": 0.7812894675907595,
+        "within_0.7": 0.69699604743083,
+        "within_1.0": 0.8327272727272728,
+        "nll": 22.988553257290082
+      },
+      "retained_checkpoint": null,
+      "retained_sha256": null,
+      "initialization": "artifacts/ensol_solvation_replication/seed_44/pretraining/paired_encoder.pt",
+      "initialization_sha256": "78467f66be87959e6e1492b82fd94676b2665e47f26334d6f9e3f449c6210deb"
+    },
+    {
+      "arm": "baseline",
+      "seed": 42,
+      "source": "artifacts/ensol_hybrid",
+      "history_sha256": "7bf44898eb038c14d6e9cd1d6a2bd29201e0e11c520a2734b939100d937daad8",
+      "target_epoch": 28,
+      "target_validation": {
+        "count": 12650,
+        "rmse": 0.8365848565917238,
+        "mae": 0.5986250042915344,
+        "r2": 0.5533468723297119,
+        "pearson_r": 0.7541826963424683,
+        "spearman_r": 0.776939535135847,
+        "within_0.7": 0.703399209486166,
+        "within_1.0": 0.8396837944664032,
+        "nll": 49.70936722015204
+      },
+      "retained_checkpoint": null,
+      "retained_sha256": null,
+      "initialization": null,
+      "initialization_sha256": null
+    },
+    {
+      "arm": "baseline",
+      "seed": 43,
+      "source": "artifacts/ensol_hybrid_ensemble/seed_43",
+      "history_sha256": "db66daecce2e6c485a685efc27bb349c05541745791bbcd5dbf6a1c157943264",
+      "target_epoch": 2,
+      "target_validation": {
+        "count": 12650,
+        "rmse": 0.8214978690859832,
+        "mae": 0.5795889496803284,
+        "r2": 0.5693116188049316,
+        "pearson_r": 0.7606731057167053,
+        "spearman_r": 0.7797661540151138,
+        "within_0.7": 0.7040316205533597,
+        "within_1.0": 0.843399209486166,
+        "nll": 3.644545929050257
+      },
+      "retained_checkpoint": null,
+      "retained_sha256": null,
+      "initialization": null,
+      "initialization_sha256": null
+    },
+    {
+      "arm": "baseline",
+      "seed": 44,
+      "source": "artifacts/ensol_hybrid_ensemble/seed_44",
+      "history_sha256": "34ecdf372f273b7c3fbe44aea02a391ec32f195fc48cdd8369975c83061473f4",
+      "target_epoch": 23,
+      "target_validation": {
+        "count": 12650,
+        "rmse": 0.8321428537514953,
+        "mae": 0.5897434949874878,
+        "r2": 0.5580775141716003,
+        "pearson_r": 0.7553911209106445,
+        "spearman_r": 0.7710926074609527,
+        "within_0.7": 0.6887747035573123,
+        "within_1.0": 0.8350197628458498,
+        "nll": 56.901716397713294
+      },
+      "retained_checkpoint": null,
+      "retained_sha256": null,
+      "initialization": null,
+      "initialization_sha256": null
+    },
+    {
+      "arm": "aqueous",
+      "seed": 42,
+      "source": "artifacts/ensol_aqueous_transfer/finetuning",
+      "history_sha256": "624d11174aa4d5aac7800486f2ae9cb07fb82817e1d5482561d0dd1277c1cbe2",
+      "target_epoch": 12,
+      "target_validation": {
+        "count": 12650,
+        "rmse": 0.8300374817715341,
+        "mae": 0.5801652669906616,
+        "r2": 0.5603108406066895,
+        "pearson_r": 0.7593994736671448,
+        "spearman_r": 0.7814064255786491,
+        "within_0.7": 0.7049802371541501,
+        "within_1.0": 0.8490909090909091,
+        "nll": 8.12544433137645
+      },
+      "retained_checkpoint": "artifacts/ensol_aqueous_transfer/finetuning/ensol_seed_42_best.pt",
+      "retained_sha256": "6702dfd20513070090b26bcd3bbbed53b49c871e0a1abf0fc59209b61ffaee1e",
+      "initialization": "artifacts/ensol_aqueous_transfer/pretraining/solute_encoder.pt",
+      "initialization_sha256": "b0c2d193b9227c0dabeaf53c7d4414ddd9fa5382cfaef66a31413985e5082110"
+    },
+    {
+      "arm": "aqueous",
+      "seed": 43,
+      "source": "artifacts/ensol_aqueous_replication/seed_43/finetuning",
+      "history_sha256": "e866acb20e253c190f7fc4dc9c1aa85f31273c2a069b33fa5ba48b08df9cc64b",
+      "target_epoch": 2,
+      "target_validation": {
+        "count": 12650,
+        "rmse": 0.7960267507644367,
+        "mae": 0.5748702883720398,
+        "r2": 0.5956051349639893,
+        "pearson_r": 0.7745522856712341,
+        "spearman_r": 0.7987053735535473,
+        "within_0.7": 0.7078260869565217,
+        "within_1.0": 0.8570750988142293,
+        "nll": 2.000094760623374
+      },
+      "retained_checkpoint": "artifacts/ensol_aqueous_replication/seed_43/finetuning/ensol_seed_43_best.pt",
+      "retained_sha256": "b934d50c76b1ebafb3309c92962377a56a81311e04c94eb38177ae1def688fd1",
+      "initialization": "artifacts/ensol_aqueous_replication/seed_43/pretraining/solute_encoder.pt",
+      "initialization_sha256": "1bf49fa85f4dfd3a6edfb64faebae145a4c13a24b8a1833ee03c63d62d7f13a0"
+    },
+    {
+      "arm": "aqueous",
+      "seed": 44,
+      "source": "artifacts/ensol_aqueous_replication/seed_44/finetuning",
+      "history_sha256": "afe7934ae363ccc69f91cd534e4bbb73902d0951a8deadb06176f6ed6d38e76c",
+      "target_epoch": 3,
+      "target_validation": {
+        "count": 12650,
+        "rmse": 0.8258641889744167,
+        "mae": 0.5946370959281921,
+        "r2": 0.5647211074829102,
+        "pearson_r": 0.7602289915084839,
+        "spearman_r": 0.7803802987597072,
+        "within_0.7": 0.6833992094861661,
+        "within_1.0": 0.8438735177865613,
+        "nll": 3.1911872364032883
+      },
+      "retained_checkpoint": null,
+      "retained_sha256": null,
+      "initialization": "artifacts/ensol_aqueous_replication/seed_44/pretraining/solute_encoder.pt",
+      "initialization_sha256": "b4a89c3c4ee8346755feff14d52f552643e73925b5489cde7d50012ae2feb3a2"
+    }
+  ],
+  "input_sha256": {
+    "data/processed/dataset.csv.gz": "5c5c056554c1c632163489c34f104f41de98c479b5b169228a34be687efc664b",
+    "data/processed/mordred_2d.csv": "93722a720e1cdb8d88cea518a0fd0c3f94175bd6ffaa66b19a0b0fde15a5aee7"
+  },
+  "selection": "Lowest validation RMSE within original 30 epochs, earliest exact tie",
+  "recovery": "Reuse matching retained checkpoint, otherwise replay only through fixed selected epoch",
+  "verification": "All recorded validation RMSE, MAE and Spearman values in replayed prefix within absolute 1e-6; selected epoch unchanged",
+  "test_rule": "Evaluate all nine fixed members only after all validation recovery audits pass; equal three-seed ensembles",
+  "test_history": "Reused benchmark previously inspected; not an untouched final holdout",
+  "optimizer": "Adam",
+  "learning_rate": 0.0001,
+  "batch_size": 32,
+  "cpu_threads": 6,
+  "original_epoch_budget": 30
+}

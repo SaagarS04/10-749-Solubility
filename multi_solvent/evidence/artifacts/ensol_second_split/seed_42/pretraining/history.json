@@ -1,0 +1,22 @@
+[
+  {
+    "epoch": 1,
+    "train_normalized_mse": 0.047814875566175204,
+    "validation": {
+      "count": 89698,
+      "rmse_kcal_mol": 0.7417362202280361,
+      "mae_kcal_mol": 0.4678177874938314
+    },
+    "elapsed_seconds_this_session": 1627.0018711670418
+  },
+  {
+    "epoch": 2,
+    "train_normalized_mse": 0.013440057230825607,
+    "validation": {
+      "count": 89698,
+      "rmse_kcal_mol": 0.6152797936154571,
+      "mae_kcal_mol": 0.3534881988853291
+    },
+    "elapsed_seconds_this_session": 2155.223050208995
+  }
+]

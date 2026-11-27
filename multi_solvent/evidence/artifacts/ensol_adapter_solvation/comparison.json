@@ -1,0 +1,87 @@
+{
+  "seed": 42,
+  "test_evaluated": false,
+  "full_fine_tuning": {
+    "best_epoch": 9,
+    "validation": {
+      "count": 12650,
+      "rmse": 0.8197809222695539,
+      "mae": 0.5746328234672546,
+      "r2": 0.5711100101470947,
+      "pearson_r": 0.7724945545196533,
+      "spearman_r": 0.7979713305967387,
+      "within_0.7": 0.7094071146245059,
+      "within_1.0": 0.8392094861660079,
+      "nll": 10.299631227902744
+    },
+    "trainable_parameters": 4058121
+  },
+  "adapters": {
+    "best_epoch": 9,
+    "validation": {
+      "count": 12650,
+      "rmse": 0.8396702431941694,
+      "mae": 0.5794094800949097,
+      "r2": 0.5500463247299194,
+      "pearson_r": 0.758986234664917,
+      "spearman_r": 0.7849832222977358,
+      "within_0.7": 0.7261660079051383,
+      "within_1.0": 0.8475889328063241,
+      "nll": 8.796446963803099
+    },
+    "trainable_parameters": 855881
+  },
+  "delta_adapter_minus_full": {
+    "rmse": 0.019889320924615483,
+    "mae": 0.004776656627655029,
+    "spearman_r": -0.012988108299002987,
+    "nll": -1.5031842640996445
+  },
+  "checks": {
+    "paired_digest": "ce34b6b4f361e9899c0342bbb1984c084362c19e306f7a6a8f70915da3895af7",
+    "unchanged_after_training": true,
+    "trainable_parameters": 855881,
+    "total_parameters": 4091465,
+    "end_of_training_torch_rng_matches_full_control": true
+  },
+  "note": "One seed; same pretrained initialization, downstream objective, optimizer settings, data split and budget. Frozen representations numerically checked against direct predictions.",
+  "frozen_control": {
+    "best_epoch": 5,
+    "validation": {
+      "count": 12650,
+      "rmse": 0.8345844334560031,
+      "mae": 0.5768274068832397,
+      "r2": 0.5554804801940918,
+      "pearson_r": 0.7591183185577393,
+      "spearman_r": 0.7847472896256363,
+      "within_0.7": 0.7262450592885376,
+      "within_1.0": 0.8481422924901186,
+      "nll": 4.198616059090309
+    },
+    "trainable_parameters": 822537
+  },
+  "delta_adapter_minus_frozen": {
+    "rmse": 0.0050858097381663026,
+    "mae": 0.002582073211669922,
+    "spearman_r": 0.00023593267209942592,
+    "nll": 4.59783090471279
+  },
+  "adapter_initialization": {
+    "bottleneck": 32,
+    "position": "After paired graph pooling, before FiLM and prediction head",
+    "zero_initialized_output": true,
+    "existing_weights_unchanged": true,
+    "rng_preserved": true,
+    "adapter_parameters": 33344
+  },
+  "adapter_fit": {
+    "solute_adapter": {
+      "output_weight_norm": 2.4084179401397705,
+      "nonzero_output_weights": 8192
+    },
+    "solvent_adapter": {
+      "output_weight_norm": 1.2171616554260254,
+      "nonzero_output_weights": 7680
+    }
+  }
+}

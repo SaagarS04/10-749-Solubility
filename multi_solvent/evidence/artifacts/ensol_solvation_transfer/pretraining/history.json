@@ -1,0 +1,52 @@
+[
+  {
+    "epoch": 1,
+    "train_normalized_mse": 0.04910218092852909,
+    "validation": {
+      "count": 89715,
+      "rmse_kcal_mol": 0.7617355478389347,
+      "mae_kcal_mol": 0.47587655670971757
+    },
+    "elapsed_seconds_this_session": 1649.180118958
+  },
+  {
+    "epoch": 2,
+    "train_normalized_mse": 0.013922445661712128,
+    "validation": {
+      "count": 89715,
+      "rmse_kcal_mol": 0.6723605009669018,
+      "mae_kcal_mol": 0.4036875680133022
+    },
+    "elapsed_seconds_this_session": 1749.1797480829991
+  },
+  {
+    "epoch": 3,
+    "train_normalized_mse": 0.00771567627769072,
+    "validation": {
+      "count": 89715,
+      "rmse_kcal_mol": 0.6203603691295486,
+      "mae_kcal_mol": 0.36173725642906
+    },
+    "elapsed_seconds_this_session": 1690.4814764580078
+  },
+  {
+    "epoch": 4,
+    "train_normalized_mse": 0.005429707996146266,
+    "validation": {
+      "count": 89715,
+      "rmse_kcal_mol": 0.5825869047651259,
+      "mae_kcal_mol": 0.33144650712122087
+    },
+    "elapsed_seconds_this_session": 1673.2053206249984
+  },
+  {
+    "epoch": 5,
+    "train_normalized_mse": 0.0043661983153501565,
+    "validation": {
+      "count": 89715,
+      "rmse_kcal_mol": 0.5863998915125748,
+      "mae_kcal_mol": 0.3307797541471921
+    },
+    "elapsed_seconds_this_session": 1639.8011477919936
+  }
+]

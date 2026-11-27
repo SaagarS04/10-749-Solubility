@@ -1,0 +1,20 @@
+{
+  "source": "RDKit ETKDGv3 with up to 10 conformers; MMFF94 optimization",
+  "seed": "deterministic per-molecule SMILES SHA256-derived integer",
+  "selection": "lowest-energy converged MMFF conformer; otherwise first ETKDG conformer; topology-only if embedding fails",
+  "embedding_rms_pruning_angstrom": 0.5,
+  "distance_cutoff_angstrom": 4.5,
+  "edge_features": "6 bond indicators + 16 Gaussian distance features + geometry-valid flag",
+  "edges": "union of chemical bonds and intramolecular neighbors within cutoff",
+  "variants": {
+    "early": "linear embedding -> cross attention -> geometry GNN -> pooling",
+    "late": "linear embedding -> geometry GNN -> cross attention -> pooling"
+  },
+  "solute_layers": 2,
+  "solvent_layers": 1,
+  "hidden_dim": 256,
+  "unchanged": ["dataset split", "Adam 1e-4", "batch size 32", "10 epochs", "temperature FiLM", "3-component mixture head"],
+  "pilot_seed": 42,
+  "expansion": "additional seeds 43 and 44 only if pilot best validation Spearman exceeds original seed 42",
+  "limitations": ["approximate conformers", "unspecified stereochemistry remains unresolved", "no intermolecular contact geometry", "comparison to original also changes graph topology and edge feature count"]
+}

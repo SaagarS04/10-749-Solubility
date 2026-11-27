@@ -1,0 +1,14 @@
+{
+  "stage": "complete",
+  "pid": 23183,
+  "completed_members": [
+    "baseline_42",
+    "baseline_43",
+    "baseline_44",
+    "solvation_42",
+    "solvation_43",
+    "solvation_44"
+  ],
+  "arm": "solvation",
+  "seed": 44
+}

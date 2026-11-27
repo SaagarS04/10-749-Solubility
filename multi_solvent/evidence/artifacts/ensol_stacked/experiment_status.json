@@ -1,0 +1,8 @@
+{
+  "stage": "complete",
+  "validation_spearman": {
+    "sandwich": 0.7619893985688505,
+    "early": 0.7588781850649279,
+    "original_baseline": 0.7809200649586575
+  }
+}

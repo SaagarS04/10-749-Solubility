@@ -1,0 +1,28 @@
+{
+  "seed": 42,
+  "sequence": "Existing solvation checkpoint -> aqueous solute adaptation -> full BigSolDB fine-tuning",
+  "aqueous_max_epochs": 20,
+  "aqueous_patience": 5,
+  "aqueous_loss": "Huber delta=1",
+  "aqueous_selection": "Auxiliary validation RMSE",
+  "finetuning_epochs": 30,
+  "finetuning_selection": "Validation Spearman",
+  "finetuning_loss": "Mixture NLL",
+  "optimizer": "Fresh Adam at each new stage",
+  "lr": 0.0001,
+  "batch_size": 32,
+  "cpu_threads": 6,
+  "retained_from_solvation": [
+    "solvent_embedding",
+    "solvent_encoder",
+    "solute_to_solvent",
+    "solvent_to_solute"
+  ],
+  "test_evaluated": false,
+  "input_sha256": {
+    "artifacts/ensol_solvation_transfer/pretraining/paired_encoder.pt": "13663e3d9bde5595d44f0ea0e85364c1be7976537a2029f1f190228237d567cd",
+    "data/pretraining/aqueous_pilot/dataset.csv.gz": "5fb1b432b3da19aa92e1871f29f1d66f1ce3a140f141ddfe5fdd56730398390d",
+    "data/processed/dataset.csv.gz": "5c5c056554c1c632163489c34f104f41de98c479b5b169228a34be687efc664b",
+    "data/processed/mordred_2d.csv": "93722a720e1cdb8d88cea518a0fd0c3f94175bd6ffaa66b19a0b0fde15a5aee7"
+  }
+}

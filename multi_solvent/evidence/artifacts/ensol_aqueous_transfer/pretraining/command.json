@@ -1,0 +1,6 @@
+[
+  ".venv/bin/python",
+  "-u",
+  "-m",
+  "pretraining.train_aqueous"
+]

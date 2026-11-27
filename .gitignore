@@ -4,7 +4,7 @@ external/
 data/raw/*.csv
 data/interim/
 # large generated artefacts
-latents/
+/latents/
 *.npy
 *.pt
 *.safetensors

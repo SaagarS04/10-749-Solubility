@@ -1,0 +1,11 @@
+{
+  "optimizer": "adamw",
+  "weight_decay": 0.01,
+  "groups": [
+    {
+      "name": "all_trainable",
+      "learning_rate": 0.0001,
+      "parameter_count": 4058121
+    }
+  ]
+}

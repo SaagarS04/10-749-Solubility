@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "verified_epochs": 12,
+  "max_absolute_metric_difference": 0.0,
+  "absolute_tolerance": 1e-06,
+  "arm": "aqueous",
+  "seed": 42,
+  "reused_checkpoint": "artifacts/ensol_aqueous_transfer/finetuning/ensol_seed_42_best.pt",
+  "historical_search_epochs": 30,
+  "recovery_epochs": 12
+}

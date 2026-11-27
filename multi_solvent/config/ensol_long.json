@@ -1,0 +1,17 @@
+{
+  "variants": ["original", "sandwich", "early"],
+  "seed": 42,
+  "resume_from": "each variant's latest epoch-10 checkpoint including Adam optimizer state",
+  "total_epochs": 30,
+  "additional_epochs": 20,
+  "optimizer": "Adam",
+  "learning_rate": 0.0001,
+  "scheduler": null,
+  "batch_size": 32,
+  "selection": "highest validation Spearman over all 30 epochs; previous best preserved",
+  "metrics": ["online training NLL", "end-of-epoch training NLL and RMSE", "validation NLL, RMSE, and Spearman"],
+  "historical_metrics": "missing losses before epoch 10 cannot be reconstructed; epoch 10 reconstructed using latest checkpoint",
+  "legacy_resume_limitation": "old checkpoints lack random-generator state; continuation is not exactly equivalent to an uninterrupted original run",
+  "output": "artifacts/ensol_long",
+  "live_plot": "outputs/ensol_long_learning_curves.png"
+}

@@ -1,0 +1,23 @@
+{
+  "method": "CombiSolv-QM supervised paired graph pretraining",
+  "sequential_aqueous": null,
+  "path": "artifacts/ensol_solvation_replication/seed_43/pretraining/paired_encoder.pt",
+  "best_pretraining_epoch": 3,
+  "auxiliary_validation": {
+    "count": 89715,
+    "rmse_kcal_mol": 0.5536362233084525,
+    "mae_kcal_mol": 0.3154449916495398
+  },
+  "dataset_sha256": "e938509f8e72139ea7ec88172bf554f436149803b1298a29f823e67f3fa5a715",
+  "transferred_modules": [
+    "solute_embedding",
+    "solvent_embedding",
+    "solute_to_solvent",
+    "solvent_to_solute",
+    "solute_encoder",
+    "solvent_encoder"
+  ],
+  "remaining_weights_unchanged": true,
+  "rng_unchanged_by_transfer": true,
+  "original_remaining_digest": "73c20ec246fedcae03f9ece764751aea234b11032410890513ba1329c3c7fea4"
+}

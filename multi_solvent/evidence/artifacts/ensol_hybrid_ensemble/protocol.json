@@ -1,0 +1,18 @@
+{
+  "seeds": [
+    42,
+    43,
+    44,
+    45
+  ],
+  "epochs": 30,
+  "batch_size": 32,
+  "learning_rate": 0.0001,
+  "hidden_dim": 256,
+  "checkpoint_selection": "validation_spearman",
+  "aggregation": "equal_weight_predicted_means",
+  "input_sha256": {
+    "data/processed/dataset.csv.gz": "5c5c056554c1c632163489c34f104f41de98c479b5b169228a34be687efc664b",
+    "data/processed/mordred_2d.csv": "93722a720e1cdb8d88cea518a0fd0c3f94175bd6ffaa66b19a0b0fde15a5aee7"
+  }
+}

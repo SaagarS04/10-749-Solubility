@@ -1,0 +1,15 @@
+{
+  "stage": "complete",
+  "decisions": {
+    "early": {
+      "pilot_validation_spearman": 0.7360155237248803,
+      "baseline_validation_spearman": 0.7809200649586575,
+      "decision": "no validation improvement; stop after pilot"
+    },
+    "late": {
+      "pilot_validation_spearman": 0.7347653082154744,
+      "baseline_validation_spearman": 0.7809200649586575,
+      "decision": "no validation improvement; stop after pilot"
+    }
+  }
+}

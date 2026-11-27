@@ -1,0 +1,16 @@
+{
+  "purpose": "isolate bond distance features without changing chemical connectivity",
+  "graph": "original EnSol atoms, bond edges, and edge order",
+  "edge_features": "6 original bond features + 16 Gaussian bond-distance features + validity indicator",
+  "attention": "original ordering before GNN",
+  "geometry_source": "existing cached RDKit ETKDGv3/MMFF94 conformers and recorded fallbacks",
+  "seed": 42,
+  "initialization": "random",
+  "optimizer": "Adam, lr 1e-4",
+  "batch_size": 32,
+  "epochs": 10,
+  "selection": "best validation Spearman",
+  "split": "unchanged frozen BigSolDB solute-disjoint split",
+  "output": "artifacts/ensol_geometry/bond_only",
+  "limitation": "bond lengths offer little direct conformational information; no angle or nonbonded geometry features"
+}

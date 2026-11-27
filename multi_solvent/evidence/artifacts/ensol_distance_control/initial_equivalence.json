@@ -1,0 +1,12 @@
+{
+  "validation_rows": 12650,
+  "source_epoch": 8,
+  "source_sha256": "24b6903b7704aff7e9c97bc428304d7e87213d6670cdaf89c610412965f4487c",
+  "real_distance_max_output_difference": 0.0,
+  "zero_distance_max_output_difference": 0.0,
+  "matched_batch_order": "torch/python/numpy seed reset to 42 + continuation epoch in both arms",
+  "optimizer": "fresh Adam in both arms, lr=1e-4",
+  "continuation_epochs": 10,
+  "zeroed_features_in_control": "all 17 added geometry columns, including validity flag",
+  "selection": "best validation Spearman including epoch 0"
+}

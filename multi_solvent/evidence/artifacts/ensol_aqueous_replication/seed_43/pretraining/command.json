@@ -1,0 +1,10 @@
+[
+  ".venv/bin/python",
+  "-u",
+  "-m",
+  "pretraining.train_aqueous",
+  "--seed",
+  "43",
+  "--output-dir",
+  "artifacts/ensol_aqueous_replication/seed_43/pretraining"
+]

@@ -1,0 +1,19 @@
+{
+  "stage": "complete",
+  "runner_pid": 74476,
+  "seed": 43,
+  "test_evaluated": true,
+  "completed_epoch": 30,
+  "validation": {
+    "count": 12650,
+    "rmse": 0.7960267507644367,
+    "mae": 0.5748702883720398,
+    "r2": 0.5956051349639893,
+    "pearson_r": 0.7745522856712341,
+    "spearman_r": 0.7987053735535473,
+    "within_0.7": 0.7078260869565217,
+    "within_1.0": 0.8570750988142293,
+    "nll": 2.000094760623374
+  },
+  "best_epoch": 2
+}

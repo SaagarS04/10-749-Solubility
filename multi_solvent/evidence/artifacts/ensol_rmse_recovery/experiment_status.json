@@ -1,0 +1,31 @@
+{
+  "stage": "complete",
+  "runner_pid": 18804,
+  "recovered_members": [
+    "solvation_42",
+    "solvation_43",
+    "solvation_44",
+    "baseline_42",
+    "baseline_43",
+    "baseline_44",
+    "aqueous_42",
+    "aqueous_43",
+    "aqueous_44"
+  ],
+  "test_evaluated": true,
+  "arm": "aqueous",
+  "seed": 44,
+  "target_epoch": 3,
+  "completed_epoch": 3,
+  "validation": {
+    "count": 12650,
+    "rmse": 0.8258641889744167,
+    "mae": 0.5946370959281921,
+    "r2": 0.5647211074829102,
+    "pearson_r": 0.7602289915084839,
+    "spearman_r": 0.7803802987597072,
+    "within_0.7": 0.6833992094861661,
+    "within_1.0": 0.8438735177865613,
+    "nll": 3.1911872364032883
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "seed": 42,
+  "epochs": 30,
+  "pretrained_lr": 0.0001,
+  "fresh_lr": 0.0001,
+  "optimizer": "AdamW",
+  "batch_size": 32,
+  "cpu_threads": 6,
+  "selection": "Validation Spearman",
+  "loss": "Gaussian mixture NLL",
+  "test_evaluated": false,
+  "initialization": "Existing solvation pretraining; matched fresh remaining modules",
+  "input_sha256": {
+    "artifacts/ensol_solvation_transfer/pretraining/paired_encoder.pt": "13663e3d9bde5595d44f0ea0e85364c1be7976537a2029f1f190228237d567cd",
+    "data/processed/dataset.csv.gz": "5c5c056554c1c632163489c34f104f41de98c479b5b169228a34be687efc664b",
+    "data/processed/mordred_2d.csv": "93722a720e1cdb8d88cea518a0fd0c3f94175bd6ffaa66b19a0b0fde15a5aee7"
+  },
+  "weight_decay": 0.01,
+  "decay_scope": "All trainable parameters including biases; PyTorch AdamW decoupled decay"
+}

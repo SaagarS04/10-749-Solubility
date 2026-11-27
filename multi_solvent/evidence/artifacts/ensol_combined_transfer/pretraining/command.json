@@ -1,0 +1,12 @@
+[
+  ".venv/bin/python",
+  "-u",
+  "-m",
+  "pretraining.train_aqueous",
+  "--seed",
+  "42",
+  "--solvation-pretrained-pair",
+  "artifacts/ensol_solvation_transfer/pretraining/paired_encoder.pt",
+  "--output-dir",
+  "artifacts/ensol_combined_transfer/pretraining"
+]

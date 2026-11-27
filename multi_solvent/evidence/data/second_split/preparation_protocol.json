@@ -1,0 +1,16 @@
+{
+  "split_seed": 3512,
+  "split_unit": "conservative parent solute identity",
+  "fractions": [
+    0.8,
+    0.1,
+    0.1
+  ],
+  "auxiliary_split_seed": 42,
+  "source_sha256": {
+    "data/processed/dataset.csv.gz": "5c5c056554c1c632163489c34f104f41de98c479b5b169228a34be687efc664b",
+    "data/pretraining/solvation_pilot/molecule_identity_audit.csv.gz": "f29b791b653b3d8a3ddf4471bd37dd011f731352e97e597e6d8232f18c172ab8",
+    "data/external_audit/raw/SolProp_v1.2.zip": "f66bb046bc1d5b8471d36436e485d0cb9d95fb7111aa2db4deb85fdbbea6b766"
+  },
+  "note": "All original measured structures and labels retained. Parent keys only group and screen overlap. Second split is stricter than the original exact-SMILES split."
+}

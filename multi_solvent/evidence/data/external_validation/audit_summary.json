@@ -1,0 +1,124 @@
+{
+  "sources": {
+    "AqSolDB": {
+      "rows": 9982,
+      "screened_unseen_rows": 38,
+      "screened_unseen_parent_solutes": 38,
+      "primary_rows_before_deduplication": 0,
+      "primary_parent_solutes": 0,
+      "overlap_rows": {
+        "bigsoldb_any_split": 963,
+        "aqueous_auxiliary_train_or_validation": 7548,
+        "solvation_auxiliary_either_role_train_or_validation": 2965
+      }
+    },
+    "AqSolDBc_mirror": {
+      "rows": 8047,
+      "screened_unseen_rows": 48,
+      "screened_unseen_parent_solutes": 48,
+      "primary_rows_before_deduplication": 0,
+      "primary_parent_solutes": 0,
+      "overlap_rows": {
+        "bigsoldb_any_split": 591,
+        "aqueous_auxiliary_train_or_validation": 6531,
+        "solvation_auxiliary_either_role_train_or_validation": 2263
+      }
+    },
+    "Leeds_acetone": {
+      "rows": 452,
+      "screened_unseen_rows": 186,
+      "screened_unseen_parent_solutes": 185,
+      "primary_rows_before_deduplication": 149,
+      "primary_parent_solutes": 148,
+      "overlap_rows": {
+        "bigsoldb_any_split": 136,
+        "aqueous_auxiliary_train_or_validation": 71,
+        "solvation_auxiliary_either_role_train_or_validation": 87
+      }
+    },
+    "Leeds_benzene": {
+      "rows": 464,
+      "screened_unseen_rows": 204,
+      "screened_unseen_parent_solutes": 194,
+      "primary_rows_before_deduplication": 179,
+      "primary_parent_solutes": 169,
+      "overlap_rows": {
+        "bigsoldb_any_split": 61,
+        "aqueous_auxiliary_train_or_validation": 106,
+        "solvation_auxiliary_either_role_train_or_validation": 108
+      }
+    },
+    "Leeds_ethanol": {
+      "rows": 695,
+      "screened_unseen_rows": 312,
+      "screened_unseen_parent_solutes": 311,
+      "primary_rows_before_deduplication": 301,
+      "primary_parent_solutes": 300,
+      "overlap_rows": {
+        "bigsoldb_any_split": 173,
+        "aqueous_auxiliary_train_or_validation": 120,
+        "solvation_auxiliary_either_role_train_or_validation": 114
+      }
+    },
+    "Leeds_water": {
+      "rows": 900,
+      "screened_unseen_rows": 19,
+      "screened_unseen_parent_solutes": 19,
+      "primary_rows_before_deduplication": 0,
+      "primary_parent_solutes": 0,
+      "overlap_rows": {
+        "bigsoldb_any_split": 170,
+        "aqueous_auxiliary_train_or_validation": 653,
+        "solvation_auxiliary_either_role_train_or_validation": 395
+      }
+    },
+    "SolProp_AqueousSolu": {
+      "rows": 11804,
+      "screened_unseen_rows": 7,
+      "screened_unseen_parent_solutes": 7,
+      "primary_rows_before_deduplication": 0,
+      "primary_parent_solutes": 0,
+      "overlap_rows": {
+        "bigsoldb_any_split": 992,
+        "aqueous_auxiliary_train_or_validation": 9700,
+        "solvation_auxiliary_either_role_train_or_validation": 3213
+      }
+    },
+    "SolProp_CombiSolu-Exp": {
+      "rows": 4953,
+      "screened_unseen_rows": 112,
+      "screened_unseen_parent_solutes": 2,
+      "primary_rows_before_deduplication": 36,
+      "primary_parent_solutes": 1,
+      "overlap_rows": {
+        "bigsoldb_any_split": 4257,
+        "aqueous_auxiliary_train_or_validation": 392,
+        "solvation_auxiliary_either_role_train_or_validation": 2283
+      }
+    },
+    "SolProp_CombiSolu-Exp-HighT": {
+      "rows": 1306,
+      "screened_unseen_rows": 5,
+      "screened_unseen_parent_solutes": 1,
+      "primary_rows_before_deduplication": 5,
+      "primary_parent_solutes": 1,
+      "overlap_rows": {
+        "bigsoldb_any_split": 877,
+        "aqueous_auxiliary_train_or_validation": 202,
+        "solvation_auxiliary_either_role_train_or_validation": 969
+      }
+    }
+  },
+  "selected_rows": 670,
+  "selected_parent_solutes": 511,
+  "selected_solvents": 39,
+  "conflicting_condition_rows_excluded": 0,
+  "eligible_for_primary_evaluation": true,
+  "exposure_set_parent_counts": {
+    "bigsoldb_any_split": 1631,
+    "aqueous_auxiliary_train_or_validation": 8229,
+    "solvation_auxiliary_either_role_train_or_validation": 10427
+  },
+  "scope_note": "GDB17 pretraining is not an ancestor of either frozen model and is not an exclusion set. Auxiliary validation exposure is conservatively excluded even if unused by a particular arm. Earlier source audits are label exposure through curation, so previously inspected collections are not pristine blind tests.",
+  "test_prediction_started": false
+}

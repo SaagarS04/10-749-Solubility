@@ -1,0 +1,13 @@
+{
+  "seed": 44,
+  "best_epoch": 5,
+  "epochs_completed": 5,
+  "validation": {
+    "count": 89715,
+    "rmse_kcal_mol": 0.5352324221780159,
+    "mae_kcal_mol": 0.3007087933911777
+  },
+  "dataset_sha256": "e938509f8e72139ea7ec88172bf554f436149803b1298a29f823e67f3fa5a715",
+  "train_rows": 815841,
+  "validation_rows": 89715
+}

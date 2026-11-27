@@ -1,0 +1,58 @@
+{
+  "dataset": "BigSolDB v2.2",
+  "raw_path": "data/raw/BigSolDBv2.2.csv",
+  "raw_md5": "a1e12ae9575319ac4f89fea6a63a6422",
+  "raw_rows": 125752,
+  "retained_rows": 122249,
+  "removed_rows": 3503,
+  "removal_reasons": {
+    "invalid_solute_smiles": 0,
+    "invalid_solvent_smiles": 319,
+    "invalid_temperature": 0,
+    "invalid_target": 3503
+  },
+  "unique_solutes": 1624,
+  "unique_solvents": 72,
+  "observation_groups": 122057,
+  "temperature": {
+    "count": 122249.0,
+    "mean": 303.3541874534761,
+    "std": 15.493963431702037,
+    "min": 243.15,
+    "25%": 293.15,
+    "50%": 303.15,
+    "75%": 313.15,
+    "max": 425.77
+  },
+  "logS": {
+    "count": 122249.0,
+    "mean": -1.0247218000146312,
+    "std": 1.1979228260482595,
+    "min": -9.128882789071405,
+    "25%": -1.7441512509499637,
+    "50%": -0.9014588884947524,
+    "75%": -0.1754622051894865,
+    "max": 2.4910710059840993
+  },
+  "split_seed": 3511,
+  "split": {
+    "train": {
+      "rows": 98294,
+      "row_fraction": 0.8040474768709764,
+      "solutes": 1300,
+      "solvents": 72
+    },
+    "validation": {
+      "rows": 12650,
+      "row_fraction": 0.10347732905790641,
+      "solutes": 162,
+      "solvents": 65
+    },
+    "test": {
+      "rows": 11305,
+      "row_fraction": 0.09247519407111715,
+      "solutes": 162,
+      "solvents": 64
+    }
+  }
+}

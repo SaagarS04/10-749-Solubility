@@ -1,0 +1,13 @@
+{
+  "early": {
+    "seconds_20_batches": 2.8030131669947878,
+    "estimated_training_epoch_minutes": 7.174983756161085,
+    "parameter_count": 3544585
+  },
+  "late": {
+    "seconds_20_batches": 3.7921359169995412,
+    "estimated_training_epoch_minutes": 9.706880412123773,
+    "parameter_count": 3544585
+  },
+  "geometry_sha256": "5ab28ebe0bbfd5677d182c2a418034ee48b564bfc9c95ffe6dd70c63e48f637c"
+}

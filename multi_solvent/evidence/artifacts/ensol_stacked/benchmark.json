@@ -1,0 +1,12 @@
+{
+  "sandwich": {
+    "seconds_20_batches": 1.9167610829754267,
+    "estimated_training_epoch_minutes": 4.906409215885067,
+    "parameter_count": 5184777
+  },
+  "early": {
+    "seconds_20_batches": 1.709117165999487,
+    "estimated_training_epoch_minutes": 4.374894862363375,
+    "parameter_count": 5184777
+  }
+}

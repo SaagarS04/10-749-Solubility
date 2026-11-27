@@ -1,0 +1,59 @@
+{
+  "split_seed": 3512,
+  "split_unit": "parent solute",
+  "downstream_rows": 122249,
+  "downstream": {
+    "train": {
+      "rows": 99343,
+      "exact_solutes": 1301,
+      "parent_solutes": 1251
+    },
+    "validation": {
+      "rows": 11854,
+      "exact_solutes": 161,
+      "parent_solutes": 156
+    },
+    "test": {
+      "rows": 11052,
+      "exact_solutes": 162,
+      "parent_solutes": 156
+    }
+  },
+  "original_to_second_row_partition_counts": {
+    "test": {
+      "test": 1272,
+      "train": 8776,
+      "validation": 1004
+    },
+    "train": {
+      "test": 8903,
+      "train": 80318,
+      "validation": 10122
+    },
+    "validation": {
+      "test": 1130,
+      "train": 9200,
+      "validation": 1524
+    }
+  },
+  "new_protected_parents_exposed_to_original_solvation": 66,
+  "auxiliary_rows": 905273,
+  "auxiliary_split_rows": {
+    "train": 815575,
+    "validation": 89698
+  },
+  "auxiliary_train_parent_solutes": 9384,
+  "auxiliary_validation_parent_solutes": 1043,
+  "invalid_auxiliary_rows": 76566,
+  "protected_auxiliary_rows_excluded": 21212,
+  "leakage_audit": {
+    "downstream_parent_partitions_disjoint": true,
+    "auxiliary_protected_overlap_either_role": 0,
+    "auxiliary_validation_vs_training_either_role_overlap": 0
+  },
+  "output_sha256": {
+    "data/second_split/dataset.csv.gz": "c939b92f2463dc95badcf67a91c927ea40d48674e6f3770d2f286b702d98780d",
+    "data/second_split/solvation_dataset.csv.gz": "041230717eae73717dd3c20af9c501eaa2d3dd8d10b1a70ecb6f34f96136c414"
+  },
+  "limitation": "New random partition of existing data, not new experimental measurements. Two splits cannot establish universal performance."
+}

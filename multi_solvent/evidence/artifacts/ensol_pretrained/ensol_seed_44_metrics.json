@@ -1,0 +1,65 @@
+{
+  "architecture": "EnSol adopted model: AttentiveFP + cross-attention + quantile-RBF FiLM + 3-Gaussian MDN",
+  "source": "Nguyen et al., arXiv:2609.21151; official code commit 946a2addbd98b9f30f02bf494a0059c2e5c284e5c",
+  "pretraining": {
+    "path": "artifacts/pretraining/ensol_solute_pretrained.pt",
+    "pretraining_best_epoch": 5,
+    "pretraining_validation": {
+      "loss": 0.10095592774450779,
+      "atom_loss": 0.09247432127594948,
+      "bond_loss": 0.00848160682944581,
+      "atom_accuracy": 0.9591669524789451,
+      "bond_accuracy": 0.9961383245198998
+    },
+    "loaded_message_passing_tensors": 19,
+    "randomly_initialized_pooling_tensors": [
+      "mol_conv.att_src",
+      "mol_conv.att_dst",
+      "mol_conv.bias",
+      "mol_conv.lin.weight",
+      "mol_gru.weight_ih",
+      "mol_gru.weight_hh",
+      "mol_gru.bias_ih",
+      "mol_gru.bias_hh",
+      "lin2.weight",
+      "lin2.bias"
+    ]
+  },
+  "config": {
+    "seed": 44,
+    "hidden_dim": 256,
+    "batch_size": 32,
+    "learning_rate": 0.0001,
+    "epochs": 10,
+    "device": "cpu",
+    "parameter_count": 3535881
+  },
+  "split_counts": {
+    "train": 98294,
+    "validation": 12650,
+    "test": 11305
+  },
+  "best_epoch": 9,
+  "validation": {
+    "count": 12650,
+    "rmse": 0.8612676067241258,
+    "mae": 0.6426790356636047,
+    "r2": 0.5266018509864807,
+    "pearson_r": 0.7492238283157349,
+    "spearman_r": 0.7685836387354503,
+    "within_0.7": 0.6331225296442687,
+    "within_1.0": 0.7943873517786562
+  },
+  "test": {
+    "count": 11305,
+    "rmse": 0.9147690218824044,
+    "mae": 0.7061041593551636,
+    "r2": 0.4131883382797241,
+    "pearson_r": 0.7203298211097717,
+    "spearman_r": 0.7031122644580943,
+    "within_0.7": 0.5967271118973906,
+    "within_1.0": 0.7416187527642636
+  },
+  "mean_predictive_variance": 0.18171074986457825,
+  "elapsed_seconds_this_run": 2335.8098220825195
+}

@@ -1,0 +1,12 @@
+{
+  "paired_digest": "ce34b6b4f361e9899c0342bbb1984c084362c19e306f7a6a8f70915da3895af7",
+  "pairs": 11764,
+  "labels_used": false,
+  "test_inputs_included": false,
+  "rng_preserved": true,
+  "max_abs_difference_mu_sigma_pi": [
+    1.1920928955078125e-07,
+    2.384185791015625e-07,
+    5.960464477539063e-08
+  ]
+}
