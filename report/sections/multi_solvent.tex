@@ -1,0 +1,307 @@
+\section{Multi-solvent solubility and transfer learning}
+\label{sec:multi_solvent}
+
+The aqueous study probes a molecular representation for solubility in water. Here we predict
+\(y=\log_{10} S\) in \(\mathrm{mol\,L^{-1}}\) for a \emph{solute, solvent, and temperature}. This lets us ask
+whether a representation learned for an auxiliary chemical property still helps when the surrounding environment varies.
+We compare a descriptor-based FastSolv baseline with EnSol-style graph models and test where a frozen MolFormer
+representation contributes. These experiments use a separate split and report row-weighted RMSE, so their scores
+complement the aqueous scaffold and size experiments.
+
+\subsection{Data and evaluation}
+
+After preparation, BigSolDB~2.2~\citep{krasnov2025bigsoldb} contains 122,249 measurements over 1,624 solutes and
+72 solvents. The fixed random solute split assigns 98,294 rows from 1,300 solutes to training, 12,650 from 162 to
+validation, and 11,305 from 162 to test. All solvents and temperatures recorded for one exact canonical solute stay
+in the same partition. This evaluates generalization to unseen solute identities. The split does not enforce disjoint
+scaffolds or solvents. Descriptor imputation and scaling use training rows only and are fitted separately by molecular
+role. For residuals \(e_i=\hat y_i-y_i\), we report
+\[
+  \mathrm{RMSE}=\sqrt{\frac{1}{n}\sum_i e_i^2},\qquad
+  \mathrm{MAE}=\frac{1}{n}\sum_i |e_i|.
+\]
+Both metrics weight individual measurements equally. Repeated temperatures can give a single solute substantial weight.
+
+External evaluation uses the CombiSolu solubility tables from SolProp~\citep{vermeire2022solprop} and the Leeds
+acetone, benzene, and ethanol collections~\citep{boobier2020leeds}. We score frozen models on identical rows for each
+comparison. The broadest set contains 6,236 of 6,259 SolProp rows and 1,469 of 1,611 organic Leeds rows. The excluded
+rows lack measured log solubility or a temperature, respectively. The separate Leeds water file lacks per-row
+temperatures. For 80 SolProp rows with numeric temperatures and a missing unit field, we interpreted the values as
+Kelvin using the range documented for the collection. SolProp includes water and a high-temperature collection.
+We report the nonaqueous subset as well so the water rows do not obscure the solvent-specific comparison.
+
+The full benchmark retains overlaps. We also evaluate four exposure filters. A training-only filter
+excludes solute parents present in BigSolDB training. A second filter excludes parents from every BigSolDB split.
+A transfer-specific filter excludes solutes present in BigSolDB training or in either molecular role of the CombiSolv-QM
+pretraining and validation data. An earlier, stricter subset excludes every BigSolDB split and both auxiliary data sets
+and applies the original measurement eligibility rules. We report it for continuity. The strict SolProp subset contains
+two parents, so an aggregate score there largely reflects those molecules. Several exploratory runs reuse the same
+internal validation and test split. We use those results as development evidence.
+
+\subsection{Models and transfer}
+
+\paragraph{FastSolv-style baseline.}
+We reproduce the main design choices of the descriptor-based model of \citet{attia2025fastsolv} on our own split.
+The model reads two vectors of 1,613 two-dimensional Mordred descriptors and temperature, then predicts a scalar
+through two hidden layers of width 3,000. It trains on squared error with a temperature-derivative penalty on
+eligible multi-temperature measurements. We average four seeds at their validation-RMSE checkpoints.
+
+\paragraph{EnSol and descriptor fusion.}
+Our graph model follows the adopted EnSol implementation~\citep{nguyen2026ensol}. Explicit-hydrogen molecular
+graphs carry 12 atom and six bond features. Separate projections map solute and solvent atoms to a hidden width of
+256. Four-head bidirectional cross-attention acts on the initial node embeddings in the code we used. AttentiveFP
+then applies two message-passing layers on the solute and one on the solvent, with two and one graph-readout steps,
+respectively. Quantile-based radial basis functions encode temperature, and feature-wise linear modulation conditions
+the solvent embedding. The output is a three-component Gaussian mixture. Training minimizes negative log likelihood,
+and the prediction is the mixture mean \(\hat y=\sum_{k=1}^3 \pi_k\mu_k\). For the descriptor hybrid, two independent
+\(1613\to128\to64\) MLPs encode the same descriptor inputs available to FastSolv. Their outputs join the graph features
+at the prediction head. This adds both information and parameters. The two changes were evaluated together.
+
+\paragraph{Auxiliary supervision.}
+Aqueous pretraining learns a solute encoder using aqueous log solubility at nominal room temperature. The model lacks
+per-record temperature and pH for this task and transfers the solute encoder to the downstream network.
+Solvation pretraining uses calculated solvation free energies from CombiSolv-QM~\citep{vermeire2021solvation} to
+supervise the paired encoders and the interaction layers. Solvation free energy describes the transfer of a molecule
+into solution. Solid solubility additionally depends on the free-energy cost of leaving the solid phase, which varies
+with crystal form. We use the calculated property as an auxiliary signal and learn the downstream mapping from
+measured solubilities. During auxiliary preparation, BigSolDB validation and test parent identities were excluded
+from both molecular roles in CombiSolv-QM. The downstream mixtures and descriptor branches are fit on BigSolDB.
+
+\paragraph{MolFormer bridge to the aqueous study.}
+The aqueous experiments probe frozen MolFormer features directly. Here we average the molecular tokens from layer 6
+of frozen MolFormer-XL~\citep{ross2022molformer} and use the vector for both roles. Late fusion adds learned projections
+of these vectors during BigSolDB fine-tuning. Early fusion includes the same frozen vectors during solvation
+pretraining and transfers their projections with the paired graph layers to fine-tuning. These pilot comparisons
+hold the downstream split fixed and use seed 42. The auxiliary objective and training environment differ across some
+historical runs, so the single-seed ordering motivates replication.
+
+\subsection{Internal accuracy and training coverage}
+
+Table~\ref{tab:ms_internal} summarizes our fixed BigSolDB test split. The three EnSol hybrid ensembles average
+seeds 42, 43, and 44. Checkpoints were recovered retrospectively at the minimum validation RMSE within their
+original 30-epoch budgets. Solvation pretraining reduces RMSE by 0.079 relative to the same architecture from
+scratch, about 10\%, and also improves MAE and rank correlation. Aqueous pretraining produces nearly the same
+RMSE as scratch EnSol. The parity panels in Figure~\ref{fig:ms_parity} show the same measured values for all models.
+
+\begin{table}[!htbp]
+\centering
+\caption{Fixed solute-disjoint BigSolDB test set, 11,305 rows. Each entry is scored from averaged predictions.
+All errors are in \(\log_{10}(\mathrm{mol\,L^{-1}})\) units.}
+\label{tab:ms_internal}
+\begin{tabular}{lrrr}
+\toprule
+Model & RMSE & MAE & Spearman \\
+\midrule
+FastSolv-style ensemble & 0.780 & 0.618 & 0.764 \\
+Descriptor EnSol from scratch & 0.783 & 0.602 & 0.759 \\
+Descriptor EnSol with aqueous pretraining & 0.783 & 0.598 & 0.762 \\
+Descriptor EnSol with solvation pretraining & \textbf{0.704} & \textbf{0.530} & \textbf{0.806} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering\includegraphics[width=\linewidth]{multi_solvent/MS1_internal_parity.pdf}
+\caption{Measured versus predicted solubility on the same held-out BigSolDB rows. Log-scaled hexbin density
+shows where examples concentrate, and the dashed line indicates identity.}
+\label{fig:ms_parity}
+\end{figure}
+
+We varied training coverage in two ways (Figure~\ref{fig:ms_scaling}). EnSol's nested solute subsets contain
+325, 650, and 1,300 molecules, with all rows for each selected solute retained. Minimum validation RMSE falls
+from 0.963 to 0.895 to 0.837. Smaller sets have fewer optimizer updates under equal epoch budgets. The FastSolv
+experiment-count test instead groups records by \emph{solute, solvent, and source} and samples complete temperature
+series. With the same four seeds and fixed evaluation sets, BigSolDB RMSE decreases from 0.943 through 0.862 and
+0.812 to 0.780 at 500, 2,000, 5,000, and 11,313 experiments. Leeds is nonmonotonic and the full set performs best
+among the four points. Both curves use one nested draw. Experiment count increases alongside chemical diversity,
+so these runs measure their combined effect.
+
+\begin{figure}[!htbp]
+\centering\includegraphics[width=\linewidth]{multi_solvent/MS2_data_scaling.pdf}
+\caption{Training coverage. EnSol varies the number of training solutes, with validation RMSE from one seed.
+FastSolv varies the number of complete experimental series, with test RMSE from four-seed ensembles.
+The different axes and evaluation sets reflect the two questions.}
+\label{fig:ms_scaling}
+\end{figure}
+
+\clearpage
+\subsection{External generalization}
+
+Table~\ref{tab:ms_external} reports the same frozen models under each filter. With only BigSolDB training solutes
+removed, the solvation-pretrained model leads on nonaqueous SolProp (0.534) and is close to FastSolv on Leeds
+(0.846 versus 0.855). Excluding CombiSolv-QM exposures as well preserves the gain over scratch EnSol on both datasets.
+The stricter protocol reverses the EnSol ranking on SolProp, where scratch EnSol is better on both
+3,4,5-trimethoxybenzoic acid and budesonide. The former contributes 36 of 41 rows and all of the strict nonaqueous
+rows. On strict Leeds, solvation pretraining improves EnSol by 0.056 RMSE. A parent-cluster bootstrap gives a 95\% interval
+of \([-0.090,-0.024]\) for pretrained minus scratch RMSE conditional on the fitted ensembles and evaluated molecules.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{External RMSE under matched row-level comparisons. The original strict rows use the archived
+evaluation sets. Bold identifies the lowest RMSE for each row.}
+\label{tab:ms_external}
+\begin{tabular}{llrrrr}
+\toprule
+Benchmark & Excluded solutes & Rows & Scratch & Solvation & FastSolv \\
+\midrule
+SolProp (all) & None & 6,236 & 0.695 & \textbf{0.592} & 0.704 \\
+ & BigSolDB train & 1,751 & 1.104 & \textbf{0.879} & 1.118 \\
+ & All BigSolDB splits & 1,115 & 1.262 & \textbf{1.005} & 1.262 \\
+ & BigSolDB train + solvation & 1,118 & 0.892 & \textbf{0.706} & 0.879 \\
+ & Original strict & 41 & \textbf{0.444} & 0.603 & 0.538 \\
+\addlinespace
+SolProp (nonaqueous) & None & 5,230 & 0.441 & \textbf{0.356} & 0.417 \\
+ & BigSolDB train & 1,292 & 0.720 & \textbf{0.534} & 0.701 \\
+ & All BigSolDB splits & 738 & 0.740 & \textbf{0.525} & 0.677 \\
+ & BigSolDB train + solvation & 911 & 0.659 & \textbf{0.501} & 0.658 \\
+ & Original strict & 36 & \textbf{0.208} & 0.463 & 0.270 \\
+\addlinespace
+Leeds & None & 1,469 & 0.871 & \textbf{0.812} & 0.818 \\
+ & BigSolDB train & 1,203 & 0.915 & \textbf{0.846} & 0.855 \\
+ & All BigSolDB splits & 1,132 & 0.920 & \textbf{0.851} & 0.855 \\
+ & BigSolDB train + solvation & 1,041 & 0.929 & \textbf{0.855} & 0.866 \\
+ & Original strict & 629 & 0.949 & 0.893 & \textbf{0.873} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering\includegraphics[width=\linewidth]{multi_solvent/MS3_external_filters.pdf}
+\caption{External RMSE moves with the solute exposure rule. The two panels use distinct horizontal ranges.
+The strict nonaqueous SolProp point represents one parent solute.}
+\label{fig:ms_external}
+\end{figure}
+
+\paragraph{Comparison to the EnSol paper.}
+\citet{nguyen2026ensol} report \(0.824\pm0.032\) RMSE on 6,236 SolProp rows and \(0.944\pm0.017\) on 1,469
+Leeds rows, averaging individual seed scores. Their protocol removes external benchmark solutes from BigSolDB
+\emph{before training} so that the full benchmark can be scored. We train on a fixed internal split and remove
+overlaps at evaluation time. Our full scores include training overlaps, and our filtered scores retain different
+subsets of the benchmark. We also add descriptors and average predictions. The published numbers therefore provide
+context for our own matched comparisons.
+
+\clearpage
+\paragraph{Water versus other solvents.}
+With BigSolDB training solutes removed, scratch EnSol has 1.787 RMSE on 459 water rows and 0.720 on 1,292
+nonaqueous rows. Solvation pretraining improves both to 1.465 and 0.534, respectively. Aqueous pretraining gives
+1.758 and 0.689. Once both auxiliary exposure groups are removed as well, aqueous pretraining raises water RMSE
+from 1.174 to 1.304 on 138 rows, while solvation pretraining lowers it to 0.907. SolProp water spans temperatures
+up to 593 K and includes many high-temperature experiments. BigSolDB water training ends at 373.15 K, and the
+aqueous auxiliary task has nominal room-temperature supervision. The water comparison also changes solute composition
+and experimental conditions, so temperature extrapolation alone cannot explain the observed pattern.
+
+\begin{figure}[!htbp]
+\centering\includegraphics[width=\linewidth]{multi_solvent/MS4_solprop_water.pdf}
+\caption{SolProp water and nonaqueous errors after excluding BigSolDB training solutes (left), and after removing
+molecules exposed to either auxiliary task as well (right). The solvation-pretrained ensemble improves both groups.}
+\label{fig:ms_water}
+\end{figure}
+
+\subsection{Which transfer and architecture changes helped?}
+
+\paragraph{Solvation-only, joint supervision, and MolFormer.}
+The joint pretraining run adds a separate aqueous prediction head and interleaved aqueous batches while the
+paired network learns calculated solvation free energies. Under the matched solvation training schedule used in
+the ten-epoch comparison, the solvation-only arm reached 0.521 kcal/mol auxiliary validation RMSE at its selected
+checkpoint. The joint arm ended at 0.601 kcal/mol, and fine-tuning gave worse BigSolDB validation RMSE
+(0.839 versus 0.807). The hybrid MolFormer experiment instead keeps solvation supervision and varies when
+the frozen layer-6 features enter. Validation RMSE reaches 0.802 with late fusion and 0.791 with early fusion.
+These are selected validation scores from one seed, with early fusion completed on a Colab A100. We retrieved the
+final validation summary from the notebook. The two fusion runs did not evaluate the held-out BigSolDB test set.
+Figure~\ref{fig:ms_transfer} also shows the isolated auxiliary validation spike in the solvation-only history.
+The saved record establishes the spike and recovery, while its cause remains unresolved.
+
+\begin{figure}[!htbp]
+\centering\includegraphics[width=\linewidth]{multi_solvent/MS6_transfer_and_fusion.pdf}
+\caption{Auxiliary solvation validation and downstream checkpoint selection. The left panel uses a log axis to show
+the transient spike. The right compares minima on the same BigSolDB validation split. The two MolFormer arms also
+differ in when their feature projections first receive supervision.}
+\label{fig:ms_transfer}
+\end{figure}
+
+\paragraph{Graph architecture, geometry, and optimization.}
+The original GDB-17 experiment used two million sampled molecules for masked atom and bond reconstruction, with
+overlap exclusions and a separate auxiliary validation slice~\citep{ruddigkeit2012gdb17}. Across three seeds it did
+not improve BigSolDB RMSE. The geometry pilots used ETKDG conformers, MMFF where supported, and either spatial
+neighbor edges with radial basis distance features or added distances on existing bonds. These single-conformer
+variants failed to improve validation at the tested budget. A warm-start control initialized distance weights to zero
+and compared actual distances with zero inputs. Both arms retained the original starting checkpoint as their best
+validation candidate. This supports caution about the particular geometric inputs and fine-tuning settings tested.
+
+The first attention reordering reused existing message-passing layers. A later test inserted full message-passing
+blocks before and after cross-attention and compared this with a parameter-matched model placing both blocks after
+attention. Validation did not consistently improve. Extension to 30 epochs reduced training loss, while the
+validation curve improved modestly or plateaued. Descriptor EnSol shows a larger drop in training than validation
+RMSE (Figure~\ref{fig:ms_architecture}). We also tried scalar regression, parameter freezing and residual adapters,
+AdamW regularization, different learning rates, and sequential aqueous adaptation. These were exploratory tests
+with varied budgets. The three-seed controlled summary above provides the primary comparison.
+A separate fixed-update width study compares widths 256 and 384 on 325 and 1,300 training solutes. At the snapshot
+used here, only the 256-wide, 325-solute arm had completed. We leave the capacity effect unresolved pending the
+other arms.
+
+\begin{figure}[!htbp]
+\centering\includegraphics[width=\linewidth]{multi_solvent/MS7_architecture_curves.pdf}
+\caption{Thirty-epoch seed-42 architecture comparison and the descriptor model's training--validation gap.
+Training RMSE appears only where end-of-epoch inference was recorded. The attention-order arms share depth with
+one another. Adding descriptors also changes the prediction head.}
+\label{fig:ms_architecture}
+\end{figure}
+
+\clearpage
+\subsection{Measurement disagreement and limits of prediction}
+
+\citet{attia2025fastsolv} reported 0.75 log units of pairwise measurement disagreement from 34 cross-dataset
+matches within 1 K. Their notebook joins the stored solute and solvent SMILES strings, sorts the matched
+temperatures, and retains the first pair for a given molecular pair and ordered temperatures before applying its
+source-string rule. We applied that procedure to BigSolDB~2.2 and the corresponding external collections. The
+literal-string version gives 0.689 across 37 matches. Canonicalizing SMILES while retaining the first-pair rule
+produces 725 matches and 0.318 RMSE. Keeping all eligible pairs on the canonical identities yields 0.267 across
+1,147 pairs. Canonicalization recognizes equivalent atom orderings without collapsing specified stereochemistry or
+formal charge. Eleven temperatures for one N-acetylglycine--acetonitrile study comparison account for about 94\%
+of the squared disagreement in our literal-string first-pair result. The computed RMSE is sensitive to which studies
+the matching rules represent.
+
+Within BigSolDB~2.2, the separate audit of different-DOI matches at exact temperatures gives 0.295 RMSE across
+5,582 pairs. Different DOIs suggest distinct publications and leave the independence of measurements uncertain.
+On the held-out BigSolDB test subset with exact-temperature repeats, 469 pairs have a measurement disagreement
+RMSE of 0.117. These pairs cover 852 scored rows across 23 solutes. On the same rows FastSolv and solvation-pretrained
+EnSol have RMSE 0.882 and 0.703, respectively. Widening the temperature tolerance to 1 K increases disagreement to
+0.260, and model errors remain larger (Figure~\ref{fig:ms_noise}). Pair disagreement reflects variation between
+two measurements. If their errors are independent, unbiased, and equally variable, the single-measurement RMSE
+would be the pairwise RMSE divided by \(\sqrt{2}\). The audit lacks the provenance and coverage needed to infer
+an overall irreducible test error from that assumption. The exact repeat subset covers 7.5\% of the test rows, and
+none of the rows in the original strictly filtered external sets has a matching cross-dataset repeat in our audit.
+
+\begin{figure}[!htbp]
+\centering\includegraphics[width=\linewidth]{multi_solvent/MS5_measurement_disagreement.pdf}
+\caption{Left: pairwise disagreement under different matching rules. Numbers above the bars are pair counts.
+Right: repeat disagreement and model error on the BigSolDB conditions covered by repeats. The two error
+calculations are paired-measurement and model-to-measurement RMSE, respectively.}
+\label{fig:ms_noise}
+\end{figure}
+
+FastSolv and pretrained EnSol correlate more with each other than with measurements on BigSolDB and strict Leeds
+(Figure~\ref{fig:ms_correlation}). On BigSolDB pairs with exact-temperature repeats, model residuals still correlate
+at about 0.90 when each model is scored against a different source's value. Thus both models can make similar errors
+even where measurements agree closely. Shared training coverage, shared representational blind spots, and omitted
+condition variables can each produce correlated errors. Taken together, the repeat comparison and learning curves
+support room for improvement from training coverage or modeling choices. They provide limited evidence about noise
+on conditions without repeats.
+
+\begin{figure}[!htbp]
+\centering\includegraphics[width=0.86\linewidth]{multi_solvent/MS8_prediction_correlations.pdf}
+\caption{Pearson correlation of the models' predictions with each other and with experimental labels on each
+evaluation set. Strict SolProp has only two parent solutes.}
+\label{fig:ms_correlation}
+\end{figure}
+
+\subsection{Reproducibility and scope}
+\label{sec:ms_reproduction}
+The \texttt{multi\_solvent/} directory contains the archived implementation, experiment protocols, prediction
+evidence, and earlier reports. The companion \texttt{report/multi\_solvent\_data/} snapshot adds the scaling curves,
+external score tables, repeat audit, model correlations, and the three MolFormer checkpoint scores used here.
+Regenerate the eight appendix figures with \texttt{python report/make\_multi\_solvent\_figures.py} from the repository
+root. The two Colab fusion minima were transcribed from the completed notebook summaries. Large checkpoints and
+raw data remain outside Git. A future strict reproduction would remove SolProp and Leeds solutes before fitting the
+BigSolDB models and score the complete external benchmarks. The present comparison supports the benefit of calculated
+solvation supervision on the tested split and a promising early-fusion validation result.

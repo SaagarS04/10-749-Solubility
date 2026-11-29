@@ -1,13 +1,15 @@
 \section*{Contributions and acknowledgements}
 
-\textbf{Anthony Xu:} [TEAM TO FILL]. \textbf{Michael Liang:} [TEAM TO FILL]. \textbf{Saagar Shah:} [TEAM TO FILL].
+\textbf{Anthony Xu:} [TEAM TO FILL]. \textbf{Michael Liang:} Multi-solvent FastSolv and EnSol benchmarks,
+transfer and MolFormer fusion experiments, and measurement-disagreement analysis. \textbf{Saagar Shah:} [TEAM TO FILL].
 
 \paragraph{AI-use disclosure.} A Claude Code agent implemented the data pipeline, models, analyses, figures and this
-draft under a written plan authored by the team, with the pre-registered hypotheses and decision rules fixed in that
-plan before any result was computed. The team reviewed the plan, approved each stage, and verified the code, the saved
-results and the citations. [TEAM TO FILL: edit this paragraph so that it is accurate.] We thank the course staff for
-the suggestion to study frontier-model latents.
+aqueous draft under a written plan authored by the team. OpenAI Codex assisted with the multi-solvent implementations,
+analysis, figures, and appendix under Michael's direction. The aqueous hypotheses were pre-registered and the
+multi-solvent study was exploratory. [TEAM TO FILL: review disclosure and verification details.] We thank the course
+staff for the suggestion to study frontier-model latents.
 
 \paragraph{Code and reproducibility.} Code, configurations, split definitions and all saved results are at
-\texttt{[TEAM TO FILL: repository URL]}; \texttt{make all} reproduces every number in this report from the public data
-(Appendix~\ref{sec:reproducibility}). Total GPU time was \totalGpuHours{} hours on one 16\,GB RTX 5070 Ti.
+\url{https://github.com/SaagarS04/10-749-Solubility}. \texttt{make all} runs the aqueous pipeline
+(Appendix~\ref{sec:reproducibility}); the multi-solvent study has a separate evidence bundle and figure command
+(Appendix~\ref{sec:ms_reproduction}). The aqueous pipeline used \totalGpuHours{} GPU-hours on one 16\,GB RTX 5070 Ti.

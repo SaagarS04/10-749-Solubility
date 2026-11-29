@@ -1,0 +1,189 @@
+{
+  "within_bigsoldb_test": {
+    "exact": {
+      "pairs": 469,
+      "pair_rmse": 0.11725655376730046,
+      "equal_condition_rmse": 0.11569597739277851,
+      "fastsolv": {
+        "all": {
+          "rows": 11305,
+          "solutes": 162,
+          "model_rmse": 0.7804766706408439
+        },
+        "matched": {
+          "rows": 852,
+          "solutes": 23,
+          "model_rmse": 0.8815599979439904
+        },
+        "unmatched": {
+          "rows": 10453,
+          "solutes": 162,
+          "model_rmse": 0.7716541955898185
+        }
+      },
+      "ensol": {
+        "all": {
+          "rows": 11305,
+          "solutes": 162,
+          "model_rmse": 0.7035447260182678
+        },
+        "matched": {
+          "rows": 852,
+          "solutes": 23,
+          "model_rmse": 0.7025197520649007
+        },
+        "unmatched": {
+          "rows": 10453,
+          "solutes": 162,
+          "model_rmse": 0.7036282034806346
+        }
+      }
+    },
+    "within_1K": {
+      "pairs": 655,
+      "pair_rmse": 0.26015787366801624,
+      "fastsolv": {
+        "all": {
+          "rows": 11305,
+          "solutes": 162,
+          "model_rmse": 0.7804766706408439
+        },
+        "matched": {
+          "rows": 1039,
+          "solutes": 27,
+          "model_rmse": 0.8776345223119989
+        },
+        "unmatched": {
+          "rows": 10266,
+          "solutes": 162,
+          "model_rmse": 0.7699606451673168
+        }
+      },
+      "ensol": {
+        "all": {
+          "rows": 11305,
+          "solutes": 162,
+          "model_rmse": 0.7035447260182678
+        },
+        "matched": {
+          "rows": 1039,
+          "solutes": 27,
+          "model_rmse": 0.7311055580542659
+        },
+        "unmatched": {
+          "rows": 10266,
+          "solutes": 162,
+          "model_rmse": 0.7006949454392893
+        }
+      }
+    }
+  },
+  "external": {
+    "SolProp": {
+      "against_BigSolDB": {
+        "all": {
+          "rows": 41,
+          "solutes": 2,
+          "model_rmse": 0.5377771244436389
+        },
+        "matched": {
+          "rows": 0,
+          "solutes": 0,
+          "model_rmse": null
+        },
+        "unmatched": {
+          "rows": 41,
+          "solutes": 2,
+          "model_rmse": 0.5377771244436389
+        }
+      },
+      "against_other_external_dataset": {
+        "all": {
+          "rows": 41,
+          "solutes": 2,
+          "model_rmse": 0.5377771244436389
+        },
+        "matched": {
+          "rows": 0,
+          "solutes": 0,
+          "model_rmse": null
+        },
+        "unmatched": {
+          "rows": 41,
+          "solutes": 2,
+          "model_rmse": 0.5377771244436389
+        }
+      }
+    },
+    "Leeds": {
+      "against_BigSolDB": {
+        "all": {
+          "rows": 629,
+          "solutes": 527,
+          "model_rmse": 0.8727381743033699
+        },
+        "matched": {
+          "rows": 0,
+          "solutes": 0,
+          "model_rmse": null
+        },
+        "unmatched": {
+          "rows": 629,
+          "solutes": 527,
+          "model_rmse": 0.8727381743033699
+        }
+      },
+      "against_other_external_dataset": {
+        "all": {
+          "rows": 629,
+          "solutes": 527,
+          "model_rmse": 0.8727381743033699
+        },
+        "matched": {
+          "rows": 0,
+          "solutes": 0,
+          "model_rmse": null
+        },
+        "unmatched": {
+          "rows": 629,
+          "solutes": 527,
+          "model_rmse": 0.8727381743033699
+        }
+      }
+    }
+  },
+  "cross_dataset_provenance": {
+    "different_doi_pairs": 1102,
+    "within_0_01": 262,
+    "confirmed_shared_author_examples": [
+      {
+        "dois": [
+          "10.1021/acs.jced.1c00340",
+          "10.1021/acs.jced.0c00166"
+        ],
+        "shared_authors": "Jingping Sun",
+        "pairs": 36,
+        "within_0_01": 36
+      },
+      {
+        "dois": [
+          "10.1016/j.jct.2017.04.014",
+          "10.1021/acs.jced.0c00286"
+        ],
+        "shared_authors": "Keke Zhang and Junbo Gong",
+        "pairs": 81,
+        "within_0_01": 19
+      }
+    ],
+    "exact_temperature": {
+      "pairs": 792,
+      "pair_rmse": 0.12939778424507978,
+      "equal_condition_rmse": 0.1356669075607776
+    },
+    "exact_temperature_without_shared_author_examples": {
+      "pairs": 675,
+      "pair_rmse": 0.1393435088125174,
+      "equal_condition_rmse": 0.15008712018784462
+    }
+  }
+}

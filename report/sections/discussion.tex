@@ -36,8 +36,7 @@ degree, so Joback's 30--90\,K error injects 0.3--0.9 log units of noise into the
 noise floor of \noiseFloorMae{} log units. One caveat bounds the claim: the Bradley variant is label-free only with
 respect to solubility, since it consumes experimental melting points for molecules outside the cohort.
 
-\paragraph{Limitations and outlook.} We tested one LLM family and one chemistry encoder; five scaffold folds with very
-unequal group sizes limit statistical power under shift; the GC model is scored on the molecules it covers; LoRA used a
-single seed and two ranks; the noise floor comes from \noiseMolecules{} molecules; and we did not test 3D-aware or
-multi-solvent models such as FastSolv~\citep{attia2025fastsolv}. The cheapest next steps: stack the frozen latents with
-the GC features, and look for further parameter-free relations to add.
+\paragraph{Limitations and outlook.} Our aqueous study uses one LLM family, one chemistry encoder, uneven scaffold
+folds, and a single LoRA seed. Group-contribution results depend on coverage, and the aqueous repeat analysis covers
+\noiseMolecules{} molecules. Appendix~\ref{sec:multi_solvent} compares EnSol with FastSolv across solvents and
+reports the gains from solvation supervision and MolFormer fusion in EnSol.

@@ -1,0 +1,3 @@
+pretraining,selected_epoch,validation_RMSE,validation_MAE
+solvation,27,0.8074855858664853,0.5724735856056213
+joint,2,0.8394257325770653,0.5912593603134155

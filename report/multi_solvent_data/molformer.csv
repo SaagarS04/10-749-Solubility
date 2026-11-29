@@ -1,0 +1,4 @@
+arm,validation_rmse,selected_epoch,seed,source
+Solvation only,0.8074855858664853,27,42,Local saved control
+Late MolFormer,0.8019366976639049,26,42,"Completed Colab output, transcribed"
+Early MolFormer,0.791179988409272,25,42,"Completed Colab output, transcribed"

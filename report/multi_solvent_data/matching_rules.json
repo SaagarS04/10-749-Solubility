@@ -1,0 +1,124 @@
+{
+  "published": {
+    "first_pair": {
+      "pairs": 34,
+      "rmse": 0.75
+    }
+  },
+  "literal_smiles": {
+    "BigSolDB\u2013SolProp": {
+      "first_pair": {
+        "pairs": 23,
+        "solutes": 1,
+        "solvents": 2,
+        "rmse": 0.8503576844354903
+      },
+      "all_pairs": {
+        "pairs": 34,
+        "solutes": 1,
+        "solvents": 6,
+        "rmse": 0.7000308866657005
+      }
+    },
+    "BigSolDB\u2013Leeds": {
+      "first_pair": {
+        "pairs": 13,
+        "solutes": 12,
+        "solvents": 2,
+        "rmse": 0.27018135521653125
+      },
+      "all_pairs": {
+        "pairs": 13,
+        "solutes": 12,
+        "solvents": 2,
+        "rmse": 0.27018135521653125
+      }
+    },
+    "SolProp\u2013Leeds": {
+      "first_pair": {
+        "pairs": 1,
+        "solutes": 1,
+        "solvents": 1,
+        "rmse": 0.0006992831709697889
+      },
+      "all_pairs": {
+        "pairs": 1,
+        "solutes": 1,
+        "solvents": 1,
+        "rmse": 0.0006992831709697889
+      }
+    },
+    "pooled": {
+      "first_pair": {
+        "pairs": 37,
+        "solutes": 12,
+        "solvents": 4,
+        "rmse": 0.6893095337774221
+      },
+      "all_pairs": {
+        "pairs": 48,
+        "solutes": 12,
+        "solvents": 7,
+        "rmse": 0.6057097123056376
+      }
+    }
+  },
+  "canonical_smiles": {
+    "BigSolDB\u2013SolProp": {
+      "first_pair": {
+        "pairs": 518,
+        "solutes": 27,
+        "solvents": 30,
+        "rmse": 0.23240599381686866
+      },
+      "all_pairs": {
+        "pairs": 915,
+        "solutes": 31,
+        "solvents": 30,
+        "rmse": 0.18762575597992368
+      }
+    },
+    "BigSolDB\u2013Leeds": {
+      "first_pair": {
+        "pairs": 197,
+        "solutes": 140,
+        "solvents": 3,
+        "rmse": 0.47653658249866565
+      },
+      "all_pairs": {
+        "pairs": 215,
+        "solutes": 140,
+        "solvents": 3,
+        "rmse": 0.4643848649243911
+      }
+    },
+    "SolProp\u2013Leeds": {
+      "first_pair": {
+        "pairs": 10,
+        "solutes": 9,
+        "solvents": 2,
+        "rmse": 0.21277420418320328
+      },
+      "all_pairs": {
+        "pairs": 17,
+        "solutes": 9,
+        "solvents": 2,
+        "rmse": 0.45114611032424623
+      }
+    },
+    "pooled": {
+      "first_pair": {
+        "pairs": 725,
+        "solutes": 164,
+        "solvents": 31,
+        "rmse": 0.31767992778787696
+      },
+      "all_pairs": {
+        "pairs": 1147,
+        "solutes": 168,
+        "solvents": 31,
+        "rmse": 0.26743746860209344
+      }
+    }
+  }
+}

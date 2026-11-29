@@ -5,11 +5,9 @@ candidate molecule can be formulated, absorbed, separated or disposed of, yet it
 published models sit within roughly 0.5--1 log units of experiment, and cross-source measurement noise is of the same
 order~\citep{attia2025fastsolv}. Classical approaches fit additive group contributions (GC)~\citep{nannoolal2004group}
 or a handful of descriptors (ESOL)~\citep{delaney2004esol}; modern ones learn graph representations from scratch
-(Chemprop~\citep{heid2024chemprop}). Our midway report pursued the latter with a graph network pre-trained on GDB-17.
-Following the instructor's suggestion we dropped that plan and asked a different question: \emph{do the hidden states
-of frontier models already encode experimentally measured solubility?} If they do, a linear read-out from a frozen model
-is nearly free, and the layer at which the signal peaks tells us something about where chemistry lives inside these
-networks.
+(Chemprop~\citep{heid2024chemprop}). We ask whether frontier-model hidden states encode measured aqueous solubility.
+A linear read-out tests what the frozen model already represents. We then test whether MolFormer features
+and solvation supervision help a graph model across solvents and temperatures (Appendix~\ref{sec:multi_solvent}).
 
 We extract per-layer hidden states for \nMolecules{} neutral, single-fragment organic molecules (AqSolDB plus BigSolDB
 2.2 water measurements, curated with our team's exact pipeline) from a general open-weight LLM, Qwen3-4B

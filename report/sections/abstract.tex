@@ -19,4 +19,5 @@ from it (\GseLoraSixteenScaffoldMae) beats the same LoRA from the pre-trained we
 ablation ($\lambda_M=\lambda_G=0$) attributes most of that gain to the cheap $\log P$ auxiliary task inside the
 objective rather than to the equation, which helps only when the melting points entering it are measured
 (\ablBradleyGseScaffoldMae) and not estimated (\ablGdbGseScaffoldMae{} against \ablLogpOnlyScaffoldMae{} for the
-ablation). Every number here is generated from saved predictions by one command.
+ablation). Across solvents, solvation pretraining lowers EnSol test RMSE from 0.783 to 0.704, and early MolFormer
+fusion improves validation RMSE in one seeded comparison.

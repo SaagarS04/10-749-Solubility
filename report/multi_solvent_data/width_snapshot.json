@@ -1,0 +1,12 @@
+[
+  {
+    "training_solutes": 325,
+    "training_rows": 26627,
+    "hidden_width": 256,
+    "parameters": 4058121,
+    "selected_optimizer_update": 2000,
+    "train_rmse": 0.41509408025161965,
+    "validation_rmse": 0.9548414128130882,
+    "test_rmse": 1.0244632269132086
+  }
+]
