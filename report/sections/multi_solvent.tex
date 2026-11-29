@@ -207,7 +207,8 @@ checkpoint. The joint arm ended at 0.601 kcal/mol, and fine-tuning gave worse Bi
 (0.839 versus 0.807). The hybrid MolFormer experiment instead keeps solvation supervision and varies when
 the frozen layer-6 features enter. Validation RMSE reaches 0.802 with late fusion and 0.791 with early fusion.
 These are selected validation scores from one seed, with early fusion completed on a Colab A100. We retrieved the
-final validation summary from the notebook. The two fusion runs did not evaluate the held-out BigSolDB test set.
+final validation summary from the notebook. We retained the validation logs; the final fusion checkpoints were
+unavailable for evaluation on the held-out BigSolDB test set.
 Figure~\ref{fig:ms_transfer} also shows the isolated auxiliary validation spike in the solvation-only history.
 The saved record establishes the spike and recovery, while its cause remains unresolved.
 
@@ -300,7 +301,8 @@ evaluation set. Strict SolProp has only two parent solutes.}
 The \texttt{multi\_solvent/} directory contains the archived implementation, experiment protocols, prediction
 evidence, and earlier reports. The companion \texttt{report/multi\_solvent\_data/} snapshot adds the scaling curves,
 external score tables, repeat audit, model correlations, and the three MolFormer checkpoint scores used here.
-Regenerate the eight appendix figures with \texttt{python report/make\_multi\_solvent\_figures.py} from the repository
+Regenerate the appendix figures and the main-text MolFormer comparison with
+\texttt{python report/make\_multi\_solvent\_figures.py} from the repository
 root. The two Colab fusion minima were transcribed from the completed notebook summaries. Large checkpoints and
 raw data remain outside Git. A future strict reproduction would remove SolProp and Leeds solutes before fitting the
 BigSolDB models and score the complete external benchmarks. The present comparison supports the benefit of calculated

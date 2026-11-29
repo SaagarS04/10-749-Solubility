@@ -38,6 +38,13 @@ and continue training them; head-only runs freeze them.
 \input{tables_appendix}
 
 \begin{figure}[h]\centering
+\includegraphics[width=0.74\linewidth]{F2_layer_sweep.pdf}
+\caption{Full aqueous layer sweep. Scaffold-split test MAE of the ridge probe by relative layer depth for the Qwen
+sizes and input representations, MolFormer, and the random-weights MolFormer control. Bands show one fold SD.}
+\label{fig:layer_sweep}
+\end{figure}
+
+\begin{figure}[h]\centering
 \includegraphics[width=0.74\linewidth]{F3_random_vs_scaffold.pdf}
 \caption{Test MAE per model on the random (open) and scaffold (filled) splits with fold-bootstrap 95\% intervals; the
 dashed line is the cross-source noise floor. GC is scored on the molecules it covers. This is Table~\ref{tab:main}

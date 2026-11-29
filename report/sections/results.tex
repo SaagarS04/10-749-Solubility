@@ -18,7 +18,7 @@ small ones. The scaffold fold SD (0.1--0.3) is an
 order of magnitude larger than on the random split (0.02) because two of the five test folds are single-group folds,
 which limits what that split can resolve.
 
-\paragraph{Where in the network (H1; Figure~\ref{fig:layer_sweep}).} Inner-validation MAE is minimised at an
+\paragraph{Where in the network (H1; Figures~\ref{fig:layer_sweep} and~\ref{fig:molformer_bridge}).} Inner-validation MAE is minimised at an
 intermediate layer for every representation, at \bestLayerFracQwenSmiles\% of depth for Qwen3-4B (layer
 \bestLayerQwenSmiles{} of \nLayersQwenSmiles) and \bestLayerFracMolformerSmiles\% for MolFormer. The profile is nearly
 flat beyond the first few blocks, and on the scaffold \emph{test} folds the selected layer does not beat the last one
@@ -30,11 +30,12 @@ prompt. The permuted-label control task (Figure~\ref{fig:selectivity}, appendix)
 every layer, a selectivity of about 0.9 log units.
 
 \begin{figure}[t]\centering
-\includegraphics[width=0.74\linewidth]{F2_layer_sweep.pdf}
-\caption{Scaffold-split test MAE of the ridge probe at every layer (relative depth) for Qwen3-0.6B/1.7B/4B (SMILES),
-Qwen3-4B (name), MolFormer and randomly initialised MolFormer; shaded bands are $\pm$1 fold SD, dashed references are
-the GC model and the noise floor.}
-\label{fig:layer_sweep}
+\includegraphics[width=\linewidth]{multi_solvent/MS9_molformer_bridge.pdf}
+\caption{From aqueous probes to multi-solvent prediction. Left: scaffold-test MAE for frozen MolFormer ridge probes
+($\pm$1 fold SD). Inner validation selected layer 6, which we use for both solute and solvent in EnSol. Right:
+BigSolDB validation RMSE when the frozen features enter at fine-tuning (late) or already at solvation pretraining
+(early). The fusion runs used one seed (Appendix~\ref{sec:multi_solvent}).}
+\label{fig:molformer_bridge}
 \end{figure}
 
 \paragraph{Structure, not memorisation (H2; Figure~\ref{fig:name_vs_smiles}).} On the \hTwoN{} scaffold-split molecules

@@ -180,12 +180,37 @@ def correlations():
     finish(fig, "MS8_prediction_correlations")
 
 
+def molformer_bridge():
+    aqueous = pd.read_csv(REPORT.parent / "results/h1_layers.csv")
+    aqueous = aqueous[aqueous.model.eq("molformer_smiles")].sort_values("layer")
+    fusion = pd.read_csv(DATA / "molformer.csv")
+    selected = aqueous.loc[aqueous.val_mae_mean.idxmin()]
+    assert selected.layer == 6
+    fig, (ax, bx) = plt.subplots(1, 2, figsize=(7.3, 2.38), layout="constrained")
+    ax.fill_between(aqueous.layer, aqueous.mae_mean - aqueous.mae_std,
+                    aqueous.mae_mean + aqueous.mae_std, color=BLUE, alpha=.15, linewidth=0)
+    ax.plot(aqueous.layer, aqueous.mae_mean, color=BLUE)
+    ax.scatter(selected.layer, selected.mae_mean, color=TEAL, s=30, zorder=4)
+    ax.annotate("Layer 6", (selected.layer, selected.mae_mean), xytext=(0, -13),
+                textcoords="offset points", ha="center", fontsize=8)
+    ax.set_xticks([0, 3, 6, 9, 12])
+    labels(ax, "Frozen MolFormer layer", "Scaffold test MAE", "Aqueous ridge probes")
+    for y, row, color in zip(range(len(fusion)), fusion.itertuples(), [BLUE, ORANGE, TEAL]):
+        bx.scatter(row.validation_rmse, y, color=color, s=36, zorder=3)
+        bx.annotate(f"{row.validation_rmse:.4f}", (row.validation_rmse, y), xytext=(6, 0),
+                    textcoords="offset points", va="center", fontsize=8)
+    bx.set_yticks(range(3), ["No MolFormer", "Late fusion", "Early fusion"])
+    bx.set(ylim=(2.5, -.5), xlim=(.787, .819), xticks=[.79, .80, .81])
+    labels(bx, "BigSolDB validation RMSE", "", "Multi-solvent EnSol, seed 42")
+    finish(fig, "MS9_molformer_bridge")
+
+
 def main():
     OUTPUT.mkdir(parents=True, exist_ok=True)
     plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 9, "axes.titleweight": "bold",
                          "axes.titlesize": 10, "axes.spines.top": False, "axes.spines.right": False,
                          "axes.labelcolor": "#203645", "text.color": "#203645", "pdf.fonttype": 42})
-    for plot in [internal, scaling, external, solvent, matching, pretraining, architecture, correlations]:
+    for plot in [internal, scaling, external, solvent, matching, pretraining, architecture, correlations, molformer_bridge]:
         plot()
 
 

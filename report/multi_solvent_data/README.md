@@ -1,6 +1,6 @@
 # Multi-solvent report evidence
 
-This snapshot supplements the archived `multi_solvent/evidence/` directory. Run `python report/make_multi_solvent_figures.py` from the repository root with NumPy, pandas and Matplotlib installed. The command renders all eight PDF figures without training or network access.
+This snapshot supplements the archived `multi_solvent/evidence/` directory. Run `python report/make_multi_solvent_figures.py` from the repository root with NumPy, pandas and Matplotlib installed. The command renders the eight appendix figures and the main-text MolFormer figure without training or network access. The latter also reads the aqueous probe's `results/h1_layers.csv`.
 
 | File | Origin and scope |
 |---|---|
