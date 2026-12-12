@@ -1,4 +1,4 @@
-# Multi-solvent solubility and transfer learning (Michael)
+# Multi-solvent solubility and transfer learning
 
 This component preserves the FastSolv/EnSol experiments alongside the existing aqueous representation-learning project. Run commands **from this directory**; it has separate packages and dependencies and does not replace the root pipeline.
 
@@ -47,7 +47,7 @@ The verifier checks exported file hashes and recomputes ensemble metrics directl
 
 ## Training and data
 
-Large raw datasets, GDB molecules, virtual environments, checkpoints and downloaded model dependencies remain on Michael's original machine and are deliberately excluded from Git. Archived evidence alone cannot resume training or regenerate predictions. Runner scripts retain original relative paths; they expect data/checkpoints under this directory when run here. Consult each runner and its archived configuration before starting a costly experiment.
+Large raw datasets, GDB molecules, virtual environments, checkpoints and downloaded model dependencies are stored outside Git. Archived evidence alone cannot resume training or regenerate predictions. Runner scripts retain original relative paths; they expect data/checkpoints under this directory when run here. Consult each runner and its archived configuration before starting a costly experiment.
 
 Start preparation with `python -m baseline.prepare --skip-descriptors` after obtaining the licensed/source BigSolDB CSV at `data/raw/BigSolDBv2.2.csv`; inspect `--help` on preparation/training modules. Source URLs, hashes, exclusions and record counts are retained in `evidence/data/` manifests and audit reports. No claim is made that the root GPU environment can run this component unchanged.
 

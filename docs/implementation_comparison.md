@@ -32,7 +32,7 @@ The MP mask restricts only the supervised MP term. The supplied presentation's s
 
 **Structure exposure:** the Bradley variant has `collocate_cohort: true` in `configs/physics.yaml`. It includes target-cohort molecular structures with computed Crippen logP during auxiliary adaptation, without their measured solubility labels. That is transductive structure/property exposure, not leakage of measured logS. Describe it explicitly; do not call it a strictly unseen-molecule auxiliary pretraining protocol. The GDB variants do not collocate the cohort.
 
-## How Michael's component connects
+## How the multi-solvent experiments connect
 
 Both projects test transfer under scarce solubility labels. The root project learns **single-molecule sequence representations for water**; `multi_solvent/` learns **solute–solvent graph interactions plus descriptors and temperature**. The root physics stage predicts molecular logP/melting point with an empirical solubility constraint. Our successful auxiliary stage predicts calculated **solute–solvent solvation free energy**, then transfers pair representations into BigSolDB solubility training.
 

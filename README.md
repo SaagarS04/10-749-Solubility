@@ -60,6 +60,6 @@ one AqSolDB molecule; the team's Nannoolal studies used an uncommitted `nannoola
 reproduces their predictions exactly; `git` on Windows must not convert line endings (handled by `acquire.py`).
 
 
-## Multi-solvent experiments (Michael)
+## Multi-solvent experiments
 
 The separate [multi_solvent component](multi_solvent/README.md) contains our FASTSOLV/EnSol implementations, transfer-learning experiments, figures, reports and compact prediction evidence. Its dependencies and task differ from this aqueous pipeline. See the [implementation comparison](docs/implementation_comparison.md) for the presentation mapping, results and reproducibility caveats.
