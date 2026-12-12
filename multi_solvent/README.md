@@ -2,6 +2,8 @@
 
 This component preserves the FastSolv/EnSol experiments alongside the existing aqueous representation-learning project. Run commands **from this directory**; it has separate packages and dependencies and does not replace the root pipeline.
 
+Start with the [reproduction guide](REPRODUCING.md) for dataset setup, training commands, and a map from the paper's results to the saved predictions and figure data.
+
 ## What is included
 
 - `baseline/`: FASTSOLV-style descriptor model, preparation, training and external-data audits.

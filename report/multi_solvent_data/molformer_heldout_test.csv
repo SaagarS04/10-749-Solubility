@@ -1,0 +1,13 @@
+model,subset,rows,solutes,rmse,mae
+EnSol control,All solvents,11305,162,0.7558501072728676,0.5654887499354437
+EnSol control,Water,835,76,1.1160771086082433,0.8125171872231762
+EnSol control,Non-water,10470,152,0.7193965103098195,0.5457878191679886
+"Plain MolFormer, late fusion",All solvents,11305,162,0.7478897839536827,0.5555266674812239
+"Plain MolFormer, late fusion",Water,835,76,1.0767294457419516,0.8230245847243639
+"Plain MolFormer, late fusion",Non-water,10470,152,0.7151835807865904,0.5341932614737721
+"Plain MolFormer, early fusion",All solvents,11305,162,0.7740166157129512,0.5835435238899828
+"Plain MolFormer, early fusion",Water,835,76,1.0871580261425111,0.8032392485858901
+"Plain MolFormer, early fusion",Non-water,10470,152,0.743385217626542,0.5660224226367754
+"Bradley physics-adapted MolFormer, late fusion",All solvents,11305,162,0.7745742584774745,0.575138894786522
+"Bradley physics-adapted MolFormer, late fusion",Water,835,76,0.9756670735245478,0.7099830141333395
+"Bradley physics-adapted MolFormer, late fusion",Non-water,10470,152,0.7562379303734523,0.5643848508844598

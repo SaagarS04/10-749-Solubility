@@ -1,0 +1,91 @@
+sweep,count,model,benchmark,scope,rows,rmse
+experiments,500,EnSol,BigSolDB v2.2,Non-water,10470,0.9668355253050618
+experiments,500,EnSol,BigSolDB v2.2,Water only,835,1.6453042794960735
+experiments,500,FastSolv,BigSolDB v2.2,Non-water,10470,0.8940099184143381
+experiments,500,FastSolv,BigSolDB v2.2,Water only,835,1.4230342768829989
+experiments,500,EnSol,Leeds,Non-water,1203,1.0891051624598405
+experiments,500,FastSolv,Leeds,Non-water,1203,0.9373593470192376
+experiments,500,EnSol,SolProp,Non-water,1292,0.9493136707164008
+experiments,500,EnSol,SolProp,Water only,459,3.224178178226589
+experiments,500,FastSolv,SolProp,Non-water,1292,0.7760997088173655
+experiments,500,FastSolv,SolProp,Water only,459,2.472374327246467
+experiments,2000,EnSol,BigSolDB v2.2,Non-water,10470,0.8389930786064302
+experiments,2000,EnSol,BigSolDB v2.2,Water only,835,1.2432798405500047
+experiments,2000,FastSolv,BigSolDB v2.2,Non-water,10470,0.8272511846225882
+experiments,2000,FastSolv,BigSolDB v2.2,Water only,835,1.2174304882271745
+experiments,2000,EnSol,Leeds,Non-water,1203,0.9999259886299924
+experiments,2000,FastSolv,Leeds,Non-water,1203,0.931862324365372
+experiments,2000,EnSol,SolProp,Non-water,1292,0.7591094927211599
+experiments,2000,EnSol,SolProp,Water only,459,2.524926960641057
+experiments,2000,FastSolv,SolProp,Non-water,1292,0.711265776876309
+experiments,2000,FastSolv,SolProp,Water only,459,2.3739558796208184
+experiments,5000,EnSol,BigSolDB v2.2,Non-water,10470,0.8469884476760886
+experiments,5000,EnSol,BigSolDB v2.2,Water only,835,1.1749417780764844
+experiments,5000,FastSolv,BigSolDB v2.2,Non-water,10470,0.7846879830503883
+experiments,5000,FastSolv,BigSolDB v2.2,Water only,835,1.095273633730701
+experiments,5000,EnSol,Leeds,Non-water,1203,0.9778936347887875
+experiments,5000,FastSolv,Leeds,Non-water,1203,0.8979909088828074
+experiments,5000,EnSol,SolProp,Non-water,1292,0.8562184656822472
+experiments,5000,EnSol,SolProp,Water only,459,2.322814709991728
+experiments,5000,FastSolv,SolProp,Non-water,1292,0.6920423478053442
+experiments,5000,FastSolv,SolProp,Water only,459,2.146797047859393
+experiments,8000,EnSol,BigSolDB v2.2,Non-water,10470,0.816649561850573
+experiments,8000,EnSol,BigSolDB v2.2,Water only,835,1.102135977658882
+experiments,8000,FastSolv,BigSolDB v2.2,Non-water,10470,0.7973290596452165
+experiments,8000,FastSolv,BigSolDB v2.2,Water only,835,1.0408822920080691
+experiments,8000,EnSol,Leeds,Non-water,1203,0.942764128875872
+experiments,8000,FastSolv,Leeds,Non-water,1203,0.8926743410471264
+experiments,8000,EnSol,SolProp,Non-water,1292,0.7616911022775604
+experiments,8000,EnSol,SolProp,Water only,459,1.6860054223860046
+experiments,8000,FastSolv,SolProp,Non-water,1292,0.704056481148203
+experiments,8000,FastSolv,SolProp,Water only,459,1.8785389063877644
+experiments,11313,EnSol,BigSolDB v2.2,Non-water,10470,0.7884187095020735
+experiments,11313,EnSol,BigSolDB v2.2,Water only,835,1.0560280851787371
+experiments,11313,FastSolv,BigSolDB v2.2,Non-water,10470,0.7659194913813762
+experiments,11313,FastSolv,BigSolDB v2.2,Water only,835,0.9441449005510754
+experiments,11313,EnSol,Leeds,Non-water,1203,0.944724171849188
+experiments,11313,FastSolv,Leeds,Non-water,1203,0.8547126176925007
+experiments,11313,EnSol,SolProp,Non-water,1292,0.788742265725361
+experiments,11313,EnSol,SolProp,Water only,459,1.7777630693028974
+experiments,11313,FastSolv,SolProp,Non-water,1292,0.7006796911407788
+experiments,11313,FastSolv,SolProp,Water only,459,1.8392914531792488
+solutes,325,EnSol,BigSolDB v2.2,Non-water,10470,0.9454565836243272
+solutes,325,EnSol,BigSolDB v2.2,Water only,835,1.270515974627812
+solutes,325,FastSolv,BigSolDB v2.2,Non-water,10470,0.9025610628129096
+solutes,325,FastSolv,BigSolDB v2.2,Water only,835,1.2302288996743018
+solutes,325,EnSol,Leeds,Non-water,1203,0.982245327360115
+solutes,325,FastSolv,Leeds,Non-water,1203,0.9685260288915356
+solutes,325,EnSol,SolProp,Non-water,1292,0.7789842658113892
+solutes,325,EnSol,SolProp,Water only,459,2.1986702337442887
+solutes,325,FastSolv,SolProp,Non-water,1292,0.7155744129590245
+solutes,325,FastSolv,SolProp,Water only,459,2.13775985171286
+solutes,650,EnSol,BigSolDB v2.2,Non-water,10470,0.8528803617681545
+solutes,650,EnSol,BigSolDB v2.2,Water only,835,1.125301202973333
+solutes,650,FastSolv,BigSolDB v2.2,Non-water,10470,0.8050295850694055
+solutes,650,FastSolv,BigSolDB v2.2,Water only,835,1.126913529993417
+solutes,650,EnSol,Leeds,Non-water,1203,1.0090061536800583
+solutes,650,FastSolv,Leeds,Non-water,1203,0.8951884256305394
+solutes,650,EnSol,SolProp,Non-water,1292,0.7720697905737047
+solutes,650,EnSol,SolProp,Water only,459,2.2434589497001234
+solutes,650,FastSolv,SolProp,Non-water,1292,0.6446894265279381
+solutes,650,FastSolv,SolProp,Water only,459,2.2550917496079124
+solutes,975,EnSol,BigSolDB v2.2,Non-water,10470,0.9378109866655868
+solutes,975,EnSol,BigSolDB v2.2,Water only,835,1.2805994186791212
+solutes,975,FastSolv,BigSolDB v2.2,Non-water,10470,0.7916799076808663
+solutes,975,FastSolv,BigSolDB v2.2,Water only,835,0.9976296282256188
+solutes,975,EnSol,Leeds,Non-water,1203,0.993887057335927
+solutes,975,FastSolv,Leeds,Non-water,1203,0.8727754755600715
+solutes,975,EnSol,SolProp,Non-water,1292,0.7912613352512498
+solutes,975,EnSol,SolProp,Water only,459,2.1720717092070347
+solutes,975,FastSolv,SolProp,Non-water,1292,0.6761903292116153
+solutes,975,FastSolv,SolProp,Water only,459,1.812385067598432
+solutes,1300,EnSol,BigSolDB v2.2,Non-water,10470,0.7884187398524073
+solutes,1300,EnSol,BigSolDB v2.2,Water only,835,1.0560278019557996
+solutes,1300,FastSolv,BigSolDB v2.2,Non-water,10470,0.7659194913813762
+solutes,1300,FastSolv,BigSolDB v2.2,Water only,835,0.9441449005510754
+solutes,1300,EnSol,Leeds,Non-water,1203,0.944724171849188
+solutes,1300,FastSolv,Leeds,Non-water,1203,0.8547126176925007
+solutes,1300,EnSol,SolProp,Non-water,1292,0.788742265725361
+solutes,1300,EnSol,SolProp,Water only,459,1.7777630693028974
+solutes,1300,FastSolv,SolProp,Non-water,1292,0.7006796911407788
+solutes,1300,FastSolv,SolProp,Water only,459,1.8392914531792488

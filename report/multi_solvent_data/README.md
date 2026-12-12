@@ -1,6 +1,6 @@
 # Multi-solvent report evidence
 
-This snapshot supplements the archived `multi_solvent/evidence/` directory. Run `python report/make_multi_solvent_figures.py` from the repository root with NumPy, pandas and Matplotlib installed. The command renders the eight appendix figures and the main-text MolFormer figure without training or network access. The latter also reads the aqueous probe's `results/h1_layers.csv`.
+This snapshot supplements the archived `multi_solvent/evidence/` directory. Run `python report/make_multi_solvent_figures.py` from the repository root with NumPy, pandas and Matplotlib installed to render the earlier repository figure set. The aqueous MolFormer figure also reads `results/h1_layers.csv`. The three held-out score exports below capture later report results. See the [reproduction guide](../../multi_solvent/REPRODUCING.md) for the report's cohort and model selections.
 
 | File | Origin and scope |
 |---|---|
@@ -13,6 +13,9 @@ This snapshot supplements the archived `multi_solvent/evidence/` directory. Run 
 | `repeat_coverage.json` | Within-BigSolDB repeats and model error coverage under exact and within-1-K temperature matching. |
 | `joint_curves.csv` and `joint_finetuning.csv` | Completed ten-epoch seed-42 auxiliary histories and downstream validation comparison. Solvation auxiliary RMSE uses kcal/mol. BigSolDB metrics use log molar solubility. |
 | `molformer.csv` | Local solvation-only control and the late-/early-fusion validation minima transcribed from the completed Colab notebook. Both fusion entries are seed 42 and validation-only. |
+| `training_coverage_test.csv` | Held-out RMSE for EnSol and FastSolv by training budget, benchmark and solvent group. The report uses `sweep=experiments`. |
+| `molformer_heldout_test.csv` | BigSolDB test metrics for the matched EnSol control and three single-seed MolFormer fusion variants. The run label “Bradley physics-adapted” corresponds to GSE-adapted MolFormer in the report. |
+| `solvation_ensemble_benchmarks.csv` | Saved test metrics for solvation-pretrained runs and comparison models. Use `BigSolDB test` and `5-epoch ensemble` for the ensemble reference in the MolFormer figure. |
 | `validation_curves.csv` | Seed-42 histories from the complete 30-epoch baseline, depth/attention-order, and descriptor-hybrid runs. Empty training RMSE fields mark epochs without fixed-checkpoint training inference. |
 | `correlation.csv` | Pearson correlations from joined FastSolv and solvation-pretrained EnSol predictions on BigSolDB and the original strict external subsets. |
 | `width_snapshot.json` | Completed arms of the capacity experiment at the draft snapshot. The full comparison was still running. |
